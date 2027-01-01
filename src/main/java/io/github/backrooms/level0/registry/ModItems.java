@@ -8,7 +8,10 @@ import java.util.function.UnaryOperator;
 import io.github.backrooms.level0.BackroomsMod;
 import io.github.backrooms.level0.item.ActionItem;
 import io.github.backrooms.level0.item.ActionItem.Cost;
+import io.github.backrooms.level0.item.CalmingConsumeEffect;
+import io.github.backrooms.level0.item.FieldJournalItem;
 import io.github.backrooms.level0.item.StickyTapeItem;
+import io.github.backrooms.level0.item.TorchItem;
 import io.github.backrooms.level0.item.WarpberriesItem;
 import io.github.backrooms.level0.world.NoclipHandler;
 import io.github.backrooms.level0.world.Objects;
@@ -51,6 +54,7 @@ public final class ModItems {
                     MobEffects.SLOWNESS, MobEffects.MINING_FATIGUE, MobEffects.NAUSEA,
                     MobEffects.BLINDNESS, MobEffects.DARKNESS)))
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 30)))
+            .onConsume(new CalmingConsumeEffect(35.0F))
             .build();
 
     public static final Item ALMOND_WATER = item("almond_water", p -> p
@@ -67,25 +71,25 @@ public final class ModItems {
 
     // Drinks. Most of them look like Almond Water, which is the problem.
     public static final Item SUPER_ALMOND_WATER = item("super_almond_water", p -> drink(p, "super_almond_water", 8, 1.0F,
-            clear(), effect(MobEffects.INSTANT_HEALTH, 0, 1), effect(MobEffects.REGENERATION, 20, 1), effect(MobEffects.ABSORPTION, 120, 1))
+            clear(), effect(MobEffects.INSTANT_HEALTH, 0, 1), effect(MobEffects.REGENERATION, 20, 1), effect(MobEffects.ABSORPTION, 120, 1), calm(70))
             .rarity(Rarity.RARE));
     public static final Item CASHEW_WATER = item("cashew_water", p -> drink(p, "cashew_water", 0, 0.0F,
-            effect(MobEffects.HUNGER, 10, 49), effect(MobEffects.POISON, 6, 0)));
+            effect(MobEffects.HUNGER, 10, 49), effect(MobEffects.POISON, 6, 0), calm(-10)));
     public static final Item LIQUID_PAIN = item("liquid_pain", p -> drink(p, "liquid_pain", 0, 0.0F,
-            effect(MobEffects.INSTANT_DAMAGE, 0, 1), effect(MobEffects.WITHER, 12, 1), effect(MobEffects.NAUSEA, 15, 0)));
+            effect(MobEffects.INSTANT_DAMAGE, 0, 1), effect(MobEffects.WITHER, 12, 1), effect(MobEffects.NAUSEA, 15, 0), calm(-25)));
     public static final Item LUCKY_MILK = item("lucky_milk", p -> drink(p, "lucky_milk", 3, 0.4F,
-            effect(MobEffects.SPEED, 90, 0), effect(MobEffects.HASTE, 90, 0), effect(MobEffects.LUCK, 90, 0)));
+            effect(MobEffects.SPEED, 90, 0), effect(MobEffects.HASTE, 90, 0), effect(MobEffects.LUCK, 90, 0), calm(15)));
 
     // Food
     public static final Item ROYAL_RATION = item("royal_ration", p -> eat(p, "royal_ration", 20, 1.0F,
-            effect(MobEffects.SATURATION, 1, 0), effect(MobEffects.NAUSEA, 5, 0)).rarity(Rarity.RARE));
+            effect(MobEffects.SATURATION, 1, 0), effect(MobEffects.NAUSEA, 5, 0), calm(25)).rarity(Rarity.RARE));
     public static final Item WARPBERRIES = item("warpberries", WarpberriesItem::new, p -> eat(p, "warpberries", 2, 0.1F));
     public static final Item GREASY_MARSHMALLOW = item("greasy_marshmallow", p -> eat(p, "greasy_marshmallow", 2, 0.1F,
             effect(MobEffects.SLOWNESS, 20, 1), effect(MobEffects.MINING_FATIGUE, 20, 0)));
     public static final Item MELTED_MARSHMALLOW = item("melted_marshmallow", p -> eat(p, "melted_marshmallow", 5, 0.5F,
-            effect(MobEffects.STRENGTH, 45, 0), effect(MobEffects.SPEED, 45, 0)));
+            effect(MobEffects.STRENGTH, 45, 0), effect(MobEffects.SPEED, 45, 0), calm(12)));
     public static final Item DUMB_GUM = item("dumb_gum", p -> eat(p, "dumb_gum", 1, 0.0F,
-            effect(MobEffects.SLOWNESS, 15, 4), effect(MobEffects.BLINDNESS, 15, 0), effect(MobEffects.NAUSEA, 20, 0)));
+            effect(MobEffects.SLOWNESS, 15, 4), effect(MobEffects.BLINDNESS, 15, 0), effect(MobEffects.NAUSEA, 20, 0), calm(5)));
 
     // Tools
     public static final Item LIQUID_SILENCE = action("liquid_silence", Objects::liquidSilence, Cost.ONE_ITEM, 20, Items.GLASS_BOTTLE, p -> p.stacksTo(16));
@@ -96,11 +100,26 @@ public final class ModItems {
             p -> p.stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final Item REALITY_FRESHENER = action("reality_freshener", SublevelEffects::stabilise, Cost.DURABILITY, 40, null, p -> p.durability(8));
 
+    // Light, for as long as the charge lasts. See TorchItem for how each is charged.
+    public static final Item FLASHLIGHT = item("flashlight", p -> new TorchItem(p, false, 16.0, 13), p -> described(p, "flashlight").durability(600));
+    public static final Item CRANK_TORCH = item("crank_torch", p -> new TorchItem(p, true, 9.0, 10), p -> described(p, "crank_torch").durability(120));
+
+    // Things that were left behind.
+    public static final Item FIELD_JOURNAL = item("field_journal", FieldJournalItem::new, p -> described(p, "field_journal").stacksTo(1));
+    public static final Item TORN_SCHEMATIC = action("torn_schematic", Objects::readSchematic, Cost.ONE_ITEM, 20, null, p -> p.stacksTo(16));
+    public static final Item CASSETTE_HUM = cassette("cassette_hum");
+    public static final Item CASSETTE_STEPS = cassette("cassette_steps");
+    public static final Item CASSETTE_RAIN = cassette("cassette_rain");
+
     // Object 2. A key is gone once the door behind you has closed.
     public static final Item LEVEL_KEY_0 = key("level_key_0", null);
     public static final Item LEVEL_KEY_0_1 = key("level_key_0_1", Sublevel.ZENITH);
     public static final Item LEVEL_KEY_0_5 = key("level_key_0_5", Sublevel.INFIRMARY);
     public static final Item LEVEL_KEY_0_7 = key("level_key_0_7", Sublevel.REMINISCENCE);
+    public static final Item LEVEL_KEY_1 = key("level_key_1", Sublevel.LEVEL_1);
+    public static final Item LEVEL_KEY_2 = key("level_key_2", Sublevel.LEVEL_2);
+    public static final Item LEVEL_KEY_3 = key("level_key_3", Sublevel.LEVEL_3);
+    public static final Item LEVEL_KEY_4 = key("level_key_4", Sublevel.LEVEL_4);
     public static final Item HUB_KEY = key("hub_key", Sublevel.HUB);
 
     /** A line of grey text under the item's name. */
@@ -138,6 +157,16 @@ public final class ModItems {
     private static Item action(String name, ActionItem.Action action, Cost cost, int cooldown, @Nullable Item leftover,
             UnaryOperator<Item.Properties> settings) {
         return item(name, p -> new ActionItem(p, action, cost, cooldown, leftover), p -> settings.apply(described(p, name)));
+    }
+
+    private static Item cassette(String name) {
+        return action(name, (level, player) -> Objects.playCassette(level, player, name), Cost.NOTHING, 20 * 7, null,
+                p -> p.stacksTo(1).rarity(Rarity.UNCOMMON));
+    }
+
+    /** What something does to your sanity. */
+    private static ConsumeEffect calm(int amount) {
+        return new CalmingConsumeEffect(amount);
     }
 
     private static Item key(String name, @Nullable Sublevel destination) {

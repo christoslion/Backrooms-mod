@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:root",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "sanity_zero"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:hanging_light"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.nobody_home.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.nobody_home.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

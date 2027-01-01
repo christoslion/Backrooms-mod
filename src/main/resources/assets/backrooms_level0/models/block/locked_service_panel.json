@@ -1,0 +1,141 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "brass": "backrooms_level0:block/mat_brass",
+    "steel": "backrooms_level0:block/mat_steel",
+    "warning": "backrooms_level0:block/mat_warning",
+    "white_metal": "backrooms_level0:block/mat_white_metal",
+    "particle": "backrooms_level0:block/mat_brass"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        14
+      ],
+      "to": [
+        15,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#white_metal"
+        },
+        "south": {
+          "texture": "#white_metal"
+        },
+        "east": {
+          "texture": "#white_metal"
+        },
+        "west": {
+          "texture": "#white_metal"
+        },
+        "up": {
+          "texture": "#white_metal"
+        },
+        "down": {
+          "texture": "#white_metal"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        1,
+        13
+      ],
+      "to": [
+        14,
+        15,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel"
+        },
+        "south": {
+          "texture": "#steel"
+        },
+        "east": {
+          "texture": "#steel"
+        },
+        "west": {
+          "texture": "#steel"
+        },
+        "up": {
+          "texture": "#steel"
+        },
+        "down": {
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        11,
+        12.5
+      ],
+      "to": [
+        13,
+        14,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#warning"
+        },
+        "south": {
+          "texture": "#warning"
+        },
+        "east": {
+          "texture": "#warning"
+        },
+        "west": {
+          "texture": "#warning"
+        },
+        "up": {
+          "texture": "#warning"
+        },
+        "down": {
+          "texture": "#warning"
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        6,
+        12
+      ],
+      "to": [
+        13,
+        9,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brass"
+        },
+        "south": {
+          "texture": "#brass"
+        },
+        "east": {
+          "texture": "#brass"
+        },
+        "west": {
+          "texture": "#brass"
+        },
+        "up": {
+          "texture": "#brass"
+        },
+        "down": {
+          "texture": "#brass"
+        }
+      }
+    }
+  ]
+}

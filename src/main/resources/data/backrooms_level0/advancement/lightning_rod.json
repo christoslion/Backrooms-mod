@@ -1,0 +1,32 @@
+{
+  "parent": "backrooms_level0:electropolis",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "struck_by_lightning"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:lightning_rod"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.lightning_rod.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.lightning_rod.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

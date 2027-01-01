@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:white_concrete",
+    "D": "minecraft:paper"
+  },
+  "result": {
+    "id": "backrooms_level0:office_wall",
+    "count": 8
+  }
+}

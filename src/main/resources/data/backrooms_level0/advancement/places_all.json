@@ -1,0 +1,31 @@
+{
+  "parent": "backrooms_level0:places_10",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "places_all"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:hub_key"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.places_all.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.places_all.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  }
+}

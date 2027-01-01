@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "backrooms_level0:block/sagging_cable"
+    },
+    "axis=z": {
+      "model": "backrooms_level0:block/sagging_cable",
+      "y": 90
+    }
+  }
+}

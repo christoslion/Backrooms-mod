@@ -1,16 +1,22 @@
 {
   "attributes": {
-    "minecraft:audio/ambient_sounds": {},
-    "minecraft:visual/fog_color": "#4a3216",
-    "minecraft:visual/fog_start_distance": 12.0,
-    "minecraft:visual/fog_end_distance": 72.0,
-    "minecraft:visual/ambient_light_color": "#4a3a20"
+    "minecraft:audio/ambient_sounds": {
+      "loop": "backrooms_level0:ambient.void_hum",
+      "additions": {
+        "sound": "backrooms_level0:player.footstep",
+        "tick_chance": 0.0012
+      }
+    },
+    "minecraft:visual/fog_color": "#060505",
+    "minecraft:visual/fog_start_distance": 2.0,
+    "minecraft:visual/fog_end_distance": 18.0,
+    "minecraft:visual/ambient_light_color": "#141110"
   },
   "has_precipitation": false,
   "temperature": 0.8,
   "downfall": 0.0,
   "effects": {
-    "water_color": "#3f76e4"
+    "water_color": "#5a6468"
   },
   "carvers": [],
   "features": []

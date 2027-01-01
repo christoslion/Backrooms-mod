@@ -49,7 +49,7 @@ public final class Level0Layout {
         BATHROOM, STAIRWELL, CONSTRUCTION,              // 0.2
         CUBE, DRIFT,                                    // 0.3
         ZENITH_DOOR(Sublevel.ZENITH), INFIRMARY_DOOR(Sublevel.INFIRMARY),
-        REMINISCENCE_DOOR(Sublevel.REMINISCENCE), HUB_DOOR(Sublevel.HUB);
+        REMINISCENCE_DOOR(Sublevel.REMINISCENCE), HUB_DOOR(Sublevel.HUB), LEVEL_1_DOOR(Sublevel.LEVEL_1);
 
         /** Where the doorway in this room leads, or null. */
         public final Sublevel leadsTo;
@@ -164,6 +164,17 @@ public final class Level0Layout {
                 && zone(x, z + 1).type == ZoneType.NONE && zone(x + 1, z + 1).type == ZoneType.NONE;
     }
 
+    /** Which of the journal's places a cell belongs to. */
+    public Feature place(int cx, int cz) {
+        if (isManila(cx, cz)) return Feature.MANILA_ROOM;
+        return switch (zone(cx, cz).type) {
+            case RED -> Feature.RED_ROOMS;
+            case REMODELED -> Feature.REMODELED_MESS;
+            case ICY -> Feature.ICY_ROOMS;
+            case NONE -> Feature.LEVEL_0;
+        };
+    }
+
     /** 6x6-cell zones without any working lights. The way down to Level 0.5 is only found here. */
     public boolean isBlackout(int cx, int cz) {
         return chance(Math.floorDiv(cx, 6), Math.floorDiv(cz, 6), 32, 5);
@@ -189,6 +200,7 @@ public final class Level0Layout {
             Room door = r < 980 ? isBlackout(cx, cz) ? Room.INFIRMARY_DOOR : Room.PLAIN
                     : r >= 982 && r < 985 ? Room.ZENITH_DOOR
                     : r >= 985 && r < 988 ? Room.HUB_DOOR
+                    : r >= 988 && r < 991 ? Room.LEVEL_1_DOOR
                     : r >= 991 ? Room.REMINISCENCE_DOOR : Room.PLAIN;
             return door.leadsTo != null && features.contains(door.leadsTo.feature) ? door : Room.PLAIN;
         }

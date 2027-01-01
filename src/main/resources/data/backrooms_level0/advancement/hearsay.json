@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "rumour"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:torn_schematic"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.hearsay.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.hearsay.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

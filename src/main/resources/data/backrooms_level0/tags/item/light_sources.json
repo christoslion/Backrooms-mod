@@ -1,0 +1,22 @@
+{
+  "values": [
+    "minecraft:torch",
+    "minecraft:lantern",
+    "minecraft:glowstone",
+    "minecraft:sea_lantern",
+    "minecraft:shroomlight",
+    "minecraft:jack_o_lantern",
+    "minecraft:redstone_torch",
+    "minecraft:glowstone_dust",
+    "minecraft:glow_berries",
+    "minecraft:blaze_rod",
+    "minecraft:lava_bucket",
+    "backrooms_level0:firesalt",
+    "backrooms_level0:flashlight",
+    "backrooms_level0:crank_torch",
+    "backrooms_level0:lightning_in_a_bottle",
+    "backrooms_level0:hanging_light",
+    "backrooms_level0:fluorescent_light",
+    "backrooms_level0:industrial_light"
+  ]
+}

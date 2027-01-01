@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "backrooms_level0:office_chair"
+  ],
+  "result": {
+    "id": "backrooms_level0:overturned_chair"
+  }
+}

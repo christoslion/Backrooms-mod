@@ -1,0 +1,118 @@
+package io.github.backrooms.level0.player;
+
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
+
+import io.github.backrooms.level0.entity.BackroomsMonster;
+import io.github.backrooms.level0.registry.ModSounds;
+import io.github.backrooms.level0.registry.ModTriggers;
+import io.github.backrooms.level0.world.Feature;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * How well somebody is holding together. Drains in the dark, alone and near creatures, and comes back
+ * slowly in calm, lit places. There is no bar: players notice it by what they start to see and hear.
+ * Sounds caused by it are only sent to the player who imagines them.
+ */
+public final class Sanity {
+    private static final int UNEASY = 60, AFRAID = 35, BREAKING = 12;
+
+    /** When each player last had a clear head, for the advancement about keeping going regardless. */
+    private static final Map<ServerPlayer, Integer> SECONDS_BROKEN = new WeakHashMap<>();
+
+    public static void register() {
+        ServerTickEvents.END_LEVEL_TICK.register(level -> {
+            if (level.getGameTime() % 20 != 0) return;
+            for (ServerPlayer player : List.copyOf(level.players())) {
+                if (player.isAlive() && !player.isSpectator()) update(level, player);
+            }
+        });
+    }
+
+    private static void update(ServerLevel level, ServerPlayer player) {
+        if (!Places.isBackrooms(level)) {
+            change(player, 1.5F);
+            SECONDS_BROKEN.remove(player);
+            return;
+        }
+        if (player.isCreative()) return;
+        change(player, perSecond(level, player));
+        float sanity = PlayerData.sanity(player);
+        if (sanity < UNEASY) imagine(level, player, sanity);
+
+        int broken = sanity < BREAKING ? SECONDS_BROKEN.merge(player, 1, Integer::sum) : 0;
+        if (sanity >= BREAKING) {
+            Integer before = SECONDS_BROKEN.remove(player);
+            if (before != null && sanity >= UNEASY) ModTriggers.fire(player, "sanity_recovered");
+            else if (before != null) SECONDS_BROKEN.put(player, 0);
+        }
+        if (broken >= 60) ModTriggers.fire(player, "sanity_endured");
+        if (sanity <= 0.0F) ModTriggers.fire(player, "sanity_zero");
+    }
+
+    /** From full to nothing takes about seven minutes alone in complete darkness. */
+    static float perSecond(ServerLevel level, ServerPlayer player) {
+        Feature place = Places.at(level, player.blockPosition());
+        if (place == Feature.MANILA_ROOM || place == Feature.REMINISCENCE) return 0.4F;
+        int light = level.getBrightness(LightLayer.BLOCK, BlockPos.containing(player.getEyePosition()));
+        boolean overexposed = place == Feature.INVERTED || place == Feature.MALIGNANCE;
+        float change = overexposed ? -0.1F : light <= 3 ? -0.2F : light <= 7 ? -0.06F : 0.04F;
+        boolean alone = level.getNearestPlayer(player.getX(), player.getY(), player.getZ(), 24.0,
+                other -> other != player && !other.isSpectator()) == null;
+        if (alone && light <= 7) change -= 0.04F;
+        boolean hunted = !level.getEntitiesOfClass(BackroomsMonster.class, player.getBoundingBox().inflate(14.0),
+                monster -> monster.isUnsettling() && monster.hasLineOfSight(player)).isEmpty();
+        if (hunted) change = Math.min(change, 0.0F) - 0.5F;
+        return change;
+    }
+
+    /** Positive to calm somebody down, negative to frighten them. */
+    public static void change(Player player, float amount) {
+        if (!player.level().isClientSide()) PlayerData.setSanity(player, PlayerData.sanity(player) + amount);
+    }
+
+    private static void imagine(ServerLevel level, ServerPlayer player, float sanity) {
+        RandomSource random = player.getRandom();
+        int rarity = sanity < BREAKING ? 9 : sanity < AFRAID ? 22 : 60;
+        if (random.nextInt(rarity) != 0) return;
+        int kind = random.nextInt(sanity < AFRAID ? 5 : 2);
+        switch (kind) {
+            // A few steps behind, always out of sight.
+            case 0, 1 -> hear(player, ModSounds.PLAYER_FOOTSTEP, behind(player, 3.0 + random.nextInt(4)), 0.7F);
+            case 2 -> hear(player, ModSounds.PLAYER_WHISPER, behind(player, 1.0), 0.6F);
+            case 3 -> hear(player, ModSounds.PLAYER_TINNITUS, player.getEyePosition(), 0.5F);
+            default -> hear(player, ModSounds.PLAYER_HEARTBEAT, player.getEyePosition(), 0.8F);
+        }
+        if (sanity < BREAKING && random.nextInt(3) == 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 20 * 5, 0, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20 * 3, 0, true, false));
+        }
+    }
+
+    private static Vec3 behind(ServerPlayer player, double distance) {
+        Vec3 look = player.getLookAngle();
+        return player.position().subtract(new Vec3(look.x, 0.0, look.z).normalize().scale(distance));
+    }
+
+    private static void hear(ServerPlayer player, SoundEvent sound, Vec3 at, float volume) {
+        float pitch = 0.9F + player.getRandom().nextFloat() * 0.2F;
+        player.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound), SoundSource.AMBIENT,
+                at.x, at.y, at.z, volume, pitch, player.getRandom().nextLong()));
+    }
+
+    private Sanity() {}
+}

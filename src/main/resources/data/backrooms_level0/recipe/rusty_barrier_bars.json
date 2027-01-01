@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BRB",
+    "BBB"
+  ],
+  "key": {
+    "B": "minecraft:iron_bars",
+    "R": "minecraft:raw_iron"
+  },
+  "result": {
+    "id": "backrooms_level0:rusty_barrier_bars",
+    "count": 8
+  }
+}

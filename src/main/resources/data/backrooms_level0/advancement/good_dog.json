@@ -1,0 +1,28 @@
+{
+  "parent": "backrooms_level0:say_cheese",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "stared_down_hound"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:bone"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.good_dog.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.good_dog.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

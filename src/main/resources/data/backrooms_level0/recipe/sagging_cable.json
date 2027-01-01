@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SRS"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "backrooms_level0:sagging_cable",
+    "count": 3
+  }
+}

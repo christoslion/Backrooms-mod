@@ -1,0 +1,29 @@
+{
+  "parent": "backrooms_level0:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "backrooms_level0:almond_water"
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:almond_water"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.almonds.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.almonds.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

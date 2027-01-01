@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:root",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "escaped"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:grass_block"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.fresh_air.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.fresh_air.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

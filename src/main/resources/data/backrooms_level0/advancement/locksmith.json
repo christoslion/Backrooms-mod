@@ -1,0 +1,139 @@
+{
+  "parent": "backrooms_level0:the_hub",
+  "criteria": {
+    "level_key_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:level_key_0"
+          }
+        ]
+      }
+    },
+    "level_key_0_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:level_key_0_1"
+          }
+        ]
+      }
+    },
+    "level_key_0_5": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:level_key_0_5"
+          }
+        ]
+      }
+    },
+    "level_key_0_7": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:level_key_0_7"
+          }
+        ]
+      }
+    },
+    "level_key_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:level_key_1"
+          }
+        ]
+      }
+    },
+    "level_key_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:level_key_2"
+          }
+        ]
+      }
+    },
+    "level_key_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:level_key_3"
+          }
+        ]
+      }
+    },
+    "level_key_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:level_key_4"
+          }
+        ]
+      }
+    },
+    "hub_key": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:hub_key"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:level_key_0"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.locksmith.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.locksmith.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "level_key_0"
+    ],
+    [
+      "level_key_0_1"
+    ],
+    [
+      "level_key_0_5"
+    ],
+    [
+      "level_key_0_7"
+    ],
+    [
+      "level_key_1"
+    ],
+    [
+      "level_key_2"
+    ],
+    [
+      "level_key_3"
+    ],
+    [
+      "level_key_4"
+    ],
+    [
+      "hub_key"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

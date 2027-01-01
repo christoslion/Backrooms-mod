@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:water_bucket",
+    "minecraft:gray_dye"
+  ],
+  "result": {
+    "id": "backrooms_level0:puddle",
+    "count": 4
+  }
+}

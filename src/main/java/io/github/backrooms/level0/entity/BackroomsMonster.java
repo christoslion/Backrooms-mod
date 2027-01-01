@@ -1,0 +1,99 @@
+package io.github.backrooms.level0.entity;
+
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.targeting.TargetingConditions;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Everything that lives in the Backrooms. Creatures are placed by {@link EntitySpawner}, never by the
+ * vanilla spawner, and wander off for good once nobody is near or they have been ignored for a while.
+ */
+public abstract class BackroomsMonster extends Monster {
+    /** Which of its textures a creature uses, and for some whether it is awake. Zero is the usual look. */
+    private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(BackroomsMonster.class, EntityDataSerializers.INT);
+
+    private static final double FORGOTTEN_DISTANCE = 72.0;
+    private static final int PATIENCE = 20 * 60 * 3;
+
+    private int boredom;
+
+    protected BackroomsMonster(EntityType<? extends BackroomsMonster> type, Level level) {
+        super(type, level);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(VARIANT, 0);
+    }
+
+    public final int variant() {
+        return entityData.get(VARIANT);
+    }
+
+    protected final void setVariant(int variant) {
+        entityData.set(VARIANT, variant);
+    }
+
+    /** Whether being near it wears on people's nerves. */
+    public boolean isUnsettling() {
+        return true;
+    }
+
+    /** Whether the player is looking at it and could see it. */
+    public final boolean isWatchedBy(Player player) {
+        Vec3 towards = getEyePosition().subtract(player.getEyePosition());
+        return player.getLookAngle().dot(towards.normalize()) > 0.75 && player.hasLineOfSight(this);
+    }
+
+    protected final NearestAttackableTargetGoal<Player> hunt(TargetingConditions.Selector when) {
+        return new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, when);
+    }
+
+    @Override
+    public void checkDespawn() {
+        if (isPersistenceRequired() || requiresCustomPersistence()) return;
+        Player nearest = level().getNearestPlayer(this, FORGOTTEN_DISTANCE);
+        boolean busy = getTarget() != null || nearest != null && (distanceTo(nearest) < 12.0 || isWatchedBy(nearest));
+        boredom = busy ? 0 : boredom + 1;
+        if (nearest == null || boredom > PATIENCE) discard();
+    }
+
+    @Override
+    protected @Nullable SoundEvent getHurtSound(DamageSource source) {
+        return getAmbientSound();
+    }
+
+    @Override
+    protected @Nullable SoundEvent getDeathSound() {
+        return getHurtSound(damageSources().generic());
+    }
+
+    @Override
+    public float getVoicePitch() {
+        return 0.9F + random.nextFloat() * 0.2F;
+    }
+
+    /** Drags somebody towards this creature. Their own client moves them, so it has to be told. */
+    protected final void pull(ServerLevel level, LivingEntity victim, double strength) {
+        Vec3 towards = position().subtract(victim.position()).normalize().scale(strength);
+        victim.setDeltaMovement(towards.x, 0.2, towards.z);
+        if (victim instanceof ServerPlayer player) {
+            player.connection.send(new ClientboundSetEntityMotionPacket(player));
+        }
+    }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "backrooms_level0:there_and_back",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "two_way_8"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:rail"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.commuter.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.commuter.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

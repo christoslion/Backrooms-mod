@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:level_2",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_2_1"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:steel_locker"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.staff_only.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.staff_only.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

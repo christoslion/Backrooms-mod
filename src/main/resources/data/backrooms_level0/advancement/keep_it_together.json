@@ -1,0 +1,32 @@
+{
+  "parent": "backrooms_level0:nobody_home",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "sanity_endured"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:cracked_stone_bricks"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.keep_it_together.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.keep_it_together.description"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

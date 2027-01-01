@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " N ",
+    "NRN"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "R": "minecraft:red_dye"
+  },
+  "result": {
+    "id": "backrooms_level0:toolbox"
+  }
+}

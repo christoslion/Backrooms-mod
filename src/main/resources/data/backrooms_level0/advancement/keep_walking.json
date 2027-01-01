@@ -1,0 +1,31 @@
+{
+  "parent": "backrooms_level0:seeing_red",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "escaped_red_rooms"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:tallied_crimson_wallpaper"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.keep_walking.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.keep_walking.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

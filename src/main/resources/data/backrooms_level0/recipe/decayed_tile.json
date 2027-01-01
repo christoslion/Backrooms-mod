@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": "backrooms_level0:pristine_tile",
+    "D": "minecraft:rotten_flesh"
+  },
+  "result": {
+    "id": "backrooms_level0:decayed_tile",
+    "count": 8
+  }
+}

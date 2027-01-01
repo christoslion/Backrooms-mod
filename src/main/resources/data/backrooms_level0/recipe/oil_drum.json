@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "N N",
+    "NNN"
+  ],
+  "key": {
+    "N": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "backrooms_level0:oil_drum"
+  }
+}

@@ -1,0 +1,154 @@
+package io.github.backrooms.level0.entity;
+
+import java.util.List;
+
+import io.github.backrooms.level0.BackroomsMod;
+import io.github.backrooms.level0.player.Places;
+import io.github.backrooms.level0.registry.ModEntities;
+import io.github.backrooms.level0.world.BackroomsChunkGenerator;
+import io.github.backrooms.level0.world.Feature;
+import io.github.backrooms.level0.world.LevelHazards;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * The only thing that puts creatures into the Backrooms, and the guard that keeps every vanilla one
+ * out. Rare on purpose: most of the time there is nothing behind you.
+ */
+public final class EntitySpawner {
+    /** Once per this many ticks, each player has a chance of company. */
+    private static final int INTERVAL = 20 * 15;
+    private static final int MIN_DISTANCE = 14, MAX_DISTANCE = 30;
+    private static final int MAX_NEARBY = 2, MAX_MOTHS = 5;
+    private static final double NEARBY = 56.0;
+    private static final int TRIES = 24;
+
+    /** What can turn up somewhere. Only in block light of at most maxLight. */
+    private record Entry(EntityType<? extends BackroomsMonster> type, int weight, int maxLight) {}
+
+    /** The chance per attempt, in percent, and the candidates. */
+    private record Table(int chance, List<Entry> entries) {}
+
+    private static @Nullable Table table(Feature place) {
+        Entry smiler = new Entry(ModEntities.SMILER, 30, 5), hound = new Entry(ModEntities.HOUND, 30, 11);
+        Entry stealer = new Entry(ModEntities.SKIN_STEALER, 14, 15), wretch = new Entry(ModEntities.WRETCH, 22, 9);
+        Entry clump = new Entry(ModEntities.CLUMP, 22, 8), moth = new Entry(ModEntities.DEATHMOTH, 26, 15);
+        return switch (place) {
+            case ZENITH_STATION -> new Table(14, List.of(new Entry(ModEntities.AUTOMATON, 1, 15)));
+            case INFIRMARY -> new Table(16, List.of(new Entry(ModEntities.THE_DROWNED, 1, 15)));
+            case LEVEL_1 -> new Table(7, List.of(smiler, hound, stealer));
+            case CORRUPTED_CORRIDOR -> new Table(10, List.of(smiler, hound, stealer));
+            case LEVEL_2 -> new Table(12, List.of(smiler, hound, clump, moth, wretch));
+            case LOCKED -> new Table(12, List.of(hound, hound, smiler, moth, wretch));
+            case LEVEL_3 -> new Table(16, List.of(smiler, hound, clump, moth, stealer, wretch));
+            case LEVEL_4 -> new Table(7, List.of(hound, new Entry(ModEntities.DULLER, 40, 15)));
+            // Everywhere else is empty. That is not the same as safe.
+            default -> null;
+        };
+    }
+
+    public static void register() {
+        ServerEntityEvents.ALLOW_LOAD.register(EntitySpawner::allow);
+        ServerTickEvents.END_LEVEL_TICK.register(level -> {
+            if (level.getGameTime() % 20 != 0 || level.getDifficulty() == Difficulty.PEACEFUL || !Places.isBackrooms(level)) return;
+            for (ServerPlayer player : List.copyOf(level.players())) {
+                // Spread out, so that a group does not get everything at once.
+                boolean due = (level.getGameTime() / 20 + player.getId()) % (INTERVAL / 20) == 0;
+                if (due && !player.isSpectator() && !player.isCreative() && player.isAlive()) attempt(level, player);
+            }
+        });
+    }
+
+    /** No vanilla creature appears by itself in the Backrooms. Pets that are brought along, and commands, are fine. */
+    private static boolean allow(Entity entity, ServerLevel level, @Nullable EntitySpawnReason reason, boolean fromDisk) {
+        if (!(entity instanceof Mob) || !Places.isBackrooms(level)) return true;
+        if (BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getNamespace().equals(BackroomsMod.MOD_ID)) return true;
+        if (fromDisk) {
+            // Stand-ins that older versions of the mod used in Levels 0.1 and 0.5.
+            return entity.getType() != EntityTypes.COPPER_GOLEM && entity.getType() != EntityTypes.DROWNED;
+        }
+        if (reason == null) return true;
+        return switch (reason) {
+            case NATURAL, CHUNK_GENERATION, SPAWNER, STRUCTURE, JOCKEY, REINFORCEMENT, PATROL, EVENT, TRIGGERED, TRIAL_SPAWNER -> false;
+            default -> true;
+        };
+    }
+
+    private static void attempt(ServerLevel level, ServerPlayer player) {
+        Feature place = Places.at(level, player.blockPosition());
+        Table table = place == null ? null : table(place);
+        RandomSource random = level.getRandom();
+        if (table == null || random.nextInt(100) >= table.chance) return;
+        Entry entry = pick(table, random);
+        List<BackroomsMonster> nearby = level.getEntitiesOfClass(BackroomsMonster.class, player.getBoundingBox().inflate(NEARBY));
+        boolean moths = entry.type == ModEntities.DEATHMOTH;
+        long count = nearby.stream().filter(monster -> monster instanceof Deathmoth == moths).count();
+        if (count >= (moths ? MAX_MOTHS : MAX_NEARBY)) return;
+
+        BlockPos pos = findSpot(level, player, entry);
+        if (pos == null) return;
+        int group = !moths ? 1 : place == Feature.LEVEL_3 ? 2 + random.nextInt(3) : 1 + random.nextInt(2);
+        for (int i = 0; i < group; i++) spawn(level, entry.type, pos);
+        // Now and then the lights know first.
+        if (!moths && random.nextInt(4) == 0) LevelHazards.blackout(level, player.blockPosition(), 60 + random.nextInt(60));
+    }
+
+    private static Entry pick(Table table, RandomSource random) {
+        int roll = random.nextInt(table.entries.stream().mapToInt(Entry::weight).sum());
+        for (Entry entry : table.entries) {
+            roll -= entry.weight;
+            if (roll < 0) return entry;
+        }
+        throw new IllegalStateException();
+    }
+
+    public static @Nullable BackroomsMonster spawn(ServerLevel level, EntityType<? extends BackroomsMonster> type, BlockPos pos) {
+        BackroomsMonster monster = type.create(level, EntitySpawnReason.EVENT);
+        if (monster == null) return null;
+        monster.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, level.getRandom().nextFloat() * 360.0F, 0.0F);
+        if (monster instanceof Deathmoth moth && level.getRandom().nextInt(5) == 0) moth.setFemale();
+        level.addFreshEntity(monster);
+        return monster;
+    }
+
+    /** Somewhere on the floor, out of sight, in the same place, and with room to stand. */
+    private static @Nullable BlockPos findSpot(ServerLevel level, ServerPlayer player, Entry entry) {
+        RandomSource random = level.getRandom();
+        Feature place = Places.at(level, player.blockPosition());
+        for (int i = 0; i < TRIES; i++) {
+            double angle = random.nextDouble() * Math.PI * 2.0;
+            double distance = MIN_DISTANCE + random.nextInt(MAX_DISTANCE - MIN_DISTANCE);
+            BlockPos pos = new BlockPos(player.getBlockX() + (int) (Math.cos(angle) * distance), BackroomsChunkGenerator.FLOOR_Y + 1,
+                    player.getBlockZ() + (int) (Math.sin(angle) * distance));
+            if (!level.hasChunkAt(pos) || level.getBlockState(pos.below()).isAir()) continue;
+            if (level.getBrightness(LightLayer.BLOCK, pos.above()) > entry.maxLight || Places.at(level, pos) != place) continue;
+            if (!level.noCollision(entry.type.getSpawnAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5))) continue;
+            Vec3 eye = player.getEyePosition();
+            HitResult clip = level.clip(new ClipContext(eye, Vec3.atCenterOf(pos).add(0.0, 1.0, 0.0),
+                    ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player));
+            boolean visible = clip.getType() == HitResult.Type.MISS;
+            boolean inView = player.getLookAngle().dot(Vec3.atCenterOf(pos).subtract(eye).normalize()) > 0.3;
+            if (visible && inView) continue;
+            return pos;
+        }
+        return null;
+    }
+
+    private EntitySpawner() {}
+}

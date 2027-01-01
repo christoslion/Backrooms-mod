@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "two_way"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:lead"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.there_and_back.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.there_and_back.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

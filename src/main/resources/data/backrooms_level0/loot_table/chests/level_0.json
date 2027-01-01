@@ -10,6 +10,21 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "backrooms_level0:field_journal",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:crank_torch",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:torn_schematic",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
           "name": "backrooms_level0:almond_water",
           "weight": 10,
           "modifier": {

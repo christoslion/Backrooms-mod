@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NGN",
+    "GBG",
+    "NGN"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "G": "minecraft:glass",
+    "B": "minecraft:black_dye"
+  },
+  "result": {
+    "id": "backrooms_level0:blacked_out_window",
+    "count": 4
+  }
+}

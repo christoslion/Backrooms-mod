@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NGN",
+    "GEG",
+    "NGN"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "G": "minecraft:glass",
+    "E": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "backrooms_level0:watching_window",
+    "count": 4
+  }
+}

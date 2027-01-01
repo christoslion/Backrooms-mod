@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "notes_10"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:writable_book"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.primary_source.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.primary_source.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

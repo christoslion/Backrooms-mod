@@ -1,0 +1,132 @@
+{
+  "parent": "backrooms_level0:almonds",
+  "criteria": {
+    "almond_water": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "backrooms_level0:almond_water"
+        }
+      }
+    },
+    "super_almond_water": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "backrooms_level0:super_almond_water"
+        }
+      }
+    },
+    "cashew_water": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "backrooms_level0:cashew_water"
+        }
+      }
+    },
+    "liquid_pain": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "backrooms_level0:liquid_pain"
+        }
+      }
+    },
+    "lucky_milk": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "backrooms_level0:lucky_milk"
+        }
+      }
+    },
+    "royal_ration": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "backrooms_level0:royal_ration"
+        }
+      }
+    },
+    "warpberries": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "backrooms_level0:warpberries"
+        }
+      }
+    },
+    "greasy_marshmallow": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "backrooms_level0:greasy_marshmallow"
+        }
+      }
+    },
+    "melted_marshmallow": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "backrooms_level0:melted_marshmallow"
+        }
+      }
+    },
+    "dumb_gum": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "backrooms_level0:dumb_gum"
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:vending_machine"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.full_menu.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.full_menu.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "almond_water"
+    ],
+    [
+      "super_almond_water"
+    ],
+    [
+      "cashew_water"
+    ],
+    [
+      "liquid_pain"
+    ],
+    [
+      "lucky_milk"
+    ],
+    [
+      "royal_ration"
+    ],
+    [
+      "warpberries"
+    ],
+    [
+      "greasy_marshmallow"
+    ],
+    [
+      "melted_marshmallow"
+    ],
+    [
+      "dumb_gum"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

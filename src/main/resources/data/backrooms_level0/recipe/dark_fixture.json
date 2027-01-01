@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "backrooms_level0:hanging_light",
+    "minecraft:black_dye",
+    "minecraft:ink_sac"
+  ],
+  "result": {
+    "id": "backrooms_level0:dark_fixture"
+  }
+}

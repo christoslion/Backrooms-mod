@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NWN",
+    "NWN"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "W": "minecraft:gray_wool"
+  },
+  "result": {
+    "id": "backrooms_level0:cubicle_partition",
+    "count": 4
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:field_notes",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "places_5"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:map"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.places_5.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.places_5.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

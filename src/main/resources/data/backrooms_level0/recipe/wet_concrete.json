@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": "backrooms_level0:cracked_concrete",
+    "D": "minecraft:water_bucket"
+  },
+  "result": {
+    "id": "backrooms_level0:wet_concrete",
+    "count": 8
+  }
+}

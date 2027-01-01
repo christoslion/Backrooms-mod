@@ -1,5 +1,10 @@
 package io.github.backrooms.level0.world;
 
+import io.github.backrooms.level0.player.Journal;
+import io.github.backrooms.level0.registry.ModGameRules;
+import io.github.backrooms.level0.registry.ModSounds;
+import io.github.backrooms.level0.registry.ModTriggers;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -92,11 +97,29 @@ public final class Objects {
                 return room == Level0Layout.Room.PITFALL || room.leadsTo != null;
             });
         } else if (level.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator && generator.sublevel != Sublevel.HUB) {
-            cell = new SublevelLayout(generator.sublevel, level.getSeed()).arrivalCell(cx, cz);
+            int[] column = SublevelLayout.arrival(generator.sublevel, level.getSeed(), ModGameRules.enabled(level.getGameRules()),
+                    player.getBlockX(), player.getBlockZ());
+            return new BlockPos(column[0], Level0ChunkGenerator.FLOOR_Y + 1, column[1]);
         } else {
             return null;
         }
         return cell == null ? null : new BlockPos(cell[0] * Level0Layout.CELL + 4, Level0ChunkGenerator.FLOOR_Y + 1, cell[1] * Level0Layout.CELL + 4);
+    }
+
+    /** Hints at a way the reader has not taken. Useless, and not used up, for somebody who knows them all. */
+    public static boolean readSchematic(ServerLevel level, ServerPlayer player) {
+        Feature from = Journal.rumour(player);
+        player.sendOverlayMessage(from == null ? Component.translatable("message.backrooms_level0.rumour.none")
+                : Component.translatable("message.backrooms_level0.rumour.schematic", Component.translatable("journal.backrooms_level0." + from.id)));
+        return from != null;
+    }
+
+    /** The tape plays for everybody nearby. Only the listener can make out the words. */
+    public static boolean playCassette(ServerLevel level, ServerPlayer player, String tape) {
+        level.playSound(null, player.blockPosition(), ModSounds.ITEM_CASSETTE, SoundSource.RECORDS, 1.0F, 1.0F);
+        player.sendSystemMessage(Component.translatable("item.backrooms_level0." + tape + ".words").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+        ModTriggers.fire(player, tape);
+        return true;
     }
 
     private Objects() {}

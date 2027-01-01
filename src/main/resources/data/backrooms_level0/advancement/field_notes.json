@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:root",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "opened_journal"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:field_journal"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.field_notes.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.field_notes.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

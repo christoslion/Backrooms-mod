@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "backrooms_level0:pipe",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "backrooms_level0:leaking_pipe"
+  }
+}

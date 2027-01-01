@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:root",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_red_rooms"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:crimson_wallpaper"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.seeing_red.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.seeing_red.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

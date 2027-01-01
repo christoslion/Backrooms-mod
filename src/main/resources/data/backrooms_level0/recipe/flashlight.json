@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "G",
+    "L",
+    "I"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "L": "minecraft:redstone_lamp",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "backrooms_level0:flashlight"
+  }
+}

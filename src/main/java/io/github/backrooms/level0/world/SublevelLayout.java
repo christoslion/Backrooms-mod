@@ -1,5 +1,7 @@
 package io.github.backrooms.level0.world;
 
+import java.util.Set;
+
 /**
  * Decides what stands in each column of a sublevel. No Minecraft imports, so it is unit tested.
  * It borrows the walls of a {@link Level0Layout} with a different seed, and so inherits its
@@ -78,6 +80,14 @@ public final class SublevelLayout {
                     : r < 9 ? Room.STAIRS : r < 55 ? Room.WARD : r < 80 ? Room.DEBRIS : Room.PLAIN;
             default -> Room.PLAIN;
         };
+    }
+
+    /** The block column where someone who enters a sublevel near (x, z) should arrive. */
+    public static int[] arrival(Sublevel sublevel, long seed, Set<Feature> features, int x, int z) {
+        if (sublevel == Sublevel.HUB) return new int[] {0, 0};
+        if (sublevel.isBeyondLevel0()) return new LevelLayout(sublevel, seed, features).arrival(x, z);
+        int[] cell = new SublevelLayout(sublevel, seed).arrivalCell(cell(x), cell(z));
+        return new int[] {cell[0] * CELL + CELL / 2, cell[1] * CELL + CELL / 2};
     }
 
     /** Where someone who enters near this cell should arrive: always next to a way back out. */

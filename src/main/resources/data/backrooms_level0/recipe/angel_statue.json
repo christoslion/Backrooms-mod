@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " Q ",
+    "QQQ",
+    "QQQ"
+  ],
+  "key": {
+    "Q": "minecraft:quartz"
+  },
+  "result": {
+    "id": "backrooms_level0:angel_statue"
+  }
+}

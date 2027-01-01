@@ -1,0 +1,31 @@
+{
+  "parent": "backrooms_level0:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:sticky_tape"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:sticky_tape"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.breadcrumbs.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.breadcrumbs.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

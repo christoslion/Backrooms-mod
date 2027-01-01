@@ -1,0 +1,173 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "tube": "backrooms_level0:block/mat_tube",
+    "white_metal": "backrooms_level0:block/mat_white_metal",
+    "particle": "backrooms_level0:block/mat_tube"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        15,
+        3
+      ],
+      "to": [
+        16,
+        16,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#white_metal"
+        },
+        "south": {
+          "texture": "#white_metal"
+        },
+        "east": {
+          "texture": "#white_metal"
+        },
+        "west": {
+          "texture": "#white_metal"
+        },
+        "up": {
+          "texture": "#white_metal"
+        },
+        "down": {
+          "texture": "#white_metal"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        14,
+        3
+      ],
+      "to": [
+        16,
+        15,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#white_metal"
+        },
+        "south": {
+          "texture": "#white_metal"
+        },
+        "east": {
+          "texture": "#white_metal"
+        },
+        "west": {
+          "texture": "#white_metal"
+        },
+        "up": {
+          "texture": "#white_metal"
+        },
+        "down": {
+          "texture": "#white_metal"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        14,
+        12
+      ],
+      "to": [
+        16,
+        15,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#white_metal"
+        },
+        "south": {
+          "texture": "#white_metal"
+        },
+        "east": {
+          "texture": "#white_metal"
+        },
+        "west": {
+          "texture": "#white_metal"
+        },
+        "up": {
+          "texture": "#white_metal"
+        },
+        "down": {
+          "texture": "#white_metal"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        14.5,
+        5
+      ],
+      "to": [
+        16,
+        15,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tube"
+        },
+        "south": {
+          "texture": "#tube"
+        },
+        "east": {
+          "texture": "#tube"
+        },
+        "west": {
+          "texture": "#tube"
+        },
+        "up": {
+          "texture": "#tube"
+        },
+        "down": {
+          "texture": "#tube"
+        }
+      },
+      "light_emission": 15
+    },
+    {
+      "from": [
+        0,
+        14.5,
+        9
+      ],
+      "to": [
+        16,
+        15,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tube"
+        },
+        "south": {
+          "texture": "#tube"
+        },
+        "east": {
+          "texture": "#tube"
+        },
+        "west": {
+          "texture": "#tube"
+        },
+        "up": {
+          "texture": "#tube"
+        },
+        "down": {
+          "texture": "#tube"
+        }
+      },
+      "light_emission": 15
+    }
+  ]
+}

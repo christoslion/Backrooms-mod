@@ -9,22 +9,14 @@ import java.util.concurrent.CompletableFuture;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.github.backrooms.level0.block.LevelSignBlock;
 import io.github.backrooms.level0.block.ThresholdBlock;
 import io.github.backrooms.level0.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.level.WorldGenRegion;
-import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
@@ -40,8 +32,9 @@ import org.jspecify.annotations.Nullable;
 
 /** Builds every dimension listed in {@link Sublevel}. {@link SublevelLayout} decides what goes where. */
 public class SublevelChunkGenerator extends BackroomsChunkGenerator {
-    /** Marks the creature that dissolves in Level 0.5's water. */
-    public static final String DROWNED_TAG = "backrooms_level0.the_drowned";
+    private static final int CELL = Level0Layout.CELL;
+    /** Room for Level 3.5's skyscrapers. */
+    private static final int CITY_HEIGHT = 128;
 
     private static final Codec<Sublevel> SUBLEVEL_CODEC = Codec.STRING.xmap(Sublevel::byId, sublevel -> sublevel.id);
 
@@ -67,6 +60,20 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
             case INFIRMARY -> single(biomes, "aquaclaustrophobic_infirmary");
             case REMINISCENCE -> single(biomes, "the_reminiscence_district");
             case HUB -> single(biomes, "the_hub");
+            case LEVEL_1 -> new RoomBiomeSource(biomes, (seed, features) -> {
+                LevelLayout layout = new LevelLayout(Sublevel.LEVEL_1, seed, features);
+                return (cx, cz) -> layout.isGarden(layout.cell(cx * CELL + 4), layout.cell(cz * CELL + 4)) ? 1 : 0;
+            }, "habitable_zone", "concrete_garden");
+            case CORRIDOR -> single(biomes, "corrupted_corridor");
+            case MALIGNANCE -> single(biomes, "malignance");
+            case INVERTED -> single(biomes, "inverted");
+            case LEVEL_2 -> new RoomBiomeSource(biomes, (seed, features) -> {
+                LevelLayout layout = new LevelLayout(Sublevel.LEVEL_2, seed, features);
+                return (cx, cz) -> layout.isLocked(layout.cell(cx * CELL + 4), layout.cell(cz * CELL + 4)) ? 1 : 0;
+            }, "abandoned_utility_halls", "locked");
+            case LEVEL_3 -> single(biomes, "electrical_station");
+            case ELECTROPOLIS -> single(biomes, "electropolis");
+            case LEVEL_4 -> single(biomes, "abandoned_office");
         };
     }
 
@@ -83,14 +90,13 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
     public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState randomState,
             StructureManager structureManager, @Nullable WorldGenRegion carverBiomeRegion,
             Set<Holder<Biome>> possibleBiomes) {
-        SublevelLayout layout = new SublevelLayout(sublevel, seed());
-        Set<Feature> features = features();
+        Columns columns = columns(seed(), features());
         int minX = chunk.getPos().getMinBlockX(), minZ = chunk.getPos().getMinBlockZ();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int x = minX; x < minX + 16; x++) {
             for (int z = minZ; z < minZ + 16; z++) {
-                BlockState[] column = column(layout, features, x, z);
-                for (int y = 0; y < HEIGHT; y++) {
+                BlockState[] column = columns.at(x, z);
+                for (int y = 0; y < column.length; y++) {
                     // Block entities have to wait for applyBiomeDecoration.
                     if (!column[y].isAir() && !column[y].hasBlockEntity()) {
                         chunk.setBlockState(pos.set(x, y, z), column[y], Block.UPDATE_CLIENTS);
@@ -104,12 +110,13 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
     @Override
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
         super.applyBiomeDecoration(level, chunk, structureManager);
-        SublevelLayout layout = new SublevelLayout(sublevel, level.getSeed());
-        Set<Feature> features = features();
+        // Nothing beyond Level 0 uses block entities: see SearchableBlock.
+        if (sublevel.isBeyondLevel0() || sublevel == Sublevel.HUB) return;
+        Columns columns = columns(level.getSeed(), features());
         int minX = chunk.getPos().getMinBlockX(), minZ = chunk.getPos().getMinBlockZ();
         for (int x = minX; x < minX + 16; x++) {
             for (int z = minZ; z < minZ + 16; z++) {
-                BlockState[] column = column(layout, features, x, z);
+                BlockState[] column = columns.at(x, z);
                 for (int y = STAND; y <= STAND + 1; y++) {
                     if (!column[y].hasBlockEntity()) continue;
                     BlockPos pos = new BlockPos(x, y, z);
@@ -123,16 +130,43 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
         }
     }
 
-    private BlockState[] column(SublevelLayout layout, Set<Feature> features, int x, int z) {
-        BlockState[] column = new BlockState[HEIGHT];
-        Arrays.fill(column, AIR);
-        switch (sublevel) {
-            case ZENITH -> zenith(layout, column, x, z);
-            case INFIRMARY -> infirmary(layout, column, x, z);
-            case REMINISCENCE -> reminiscence(layout, column, x, z);
-            case HUB -> hub(features, column, x, z);
+    /** Works out one column of the level, as block states indexed by y. */
+    private interface Columns {
+        BlockState[] at(int x, int z);
+    }
+
+    private Columns columns(long seed, Set<Feature> features) {
+        int height = getGenDepth();
+        if (sublevel.isBeyondLevel0()) {
+            LevelLayout layout = new LevelLayout(sublevel, seed, features);
+            return (x, z) -> {
+                BlockState[] column = air(height);
+                LevelBuilder.build(layout, column, x, z);
+                return column;
+            };
         }
+        SublevelLayout layout = new SublevelLayout(sublevel, seed);
+        return (x, z) -> {
+            BlockState[] column = air(height);
+            switch (sublevel) {
+                case ZENITH -> zenith(layout, column, x, z);
+                case INFIRMARY -> infirmary(layout, column, x, z);
+                case REMINISCENCE -> reminiscence(layout, column, x, z);
+                default -> HubBuilder.build(layout, features, column, x, z);
+            }
+            return column;
+        };
+    }
+
+    private static BlockState[] air(int height) {
+        BlockState[] column = new BlockState[height];
+        Arrays.fill(column, AIR);
         return column;
+    }
+
+    @Override
+    public int getGenDepth() {
+        return sublevel == Sublevel.ELECTROPOLIS ? CITY_HEIGHT : HEIGHT;
     }
 
     // ------------------------------------------------------------------ one method per sublevel
@@ -262,91 +296,5 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
         if (layout.isLight(x, z)) column[ceiling] = state(light);
         else if (layout.isVent(x, z)) column[ceiling] = state(ModBlocks.VENT_GRATE);
         furnish(column, layout.tile(x, z), false, ceiling, state(wall), state(wall));
-    }
-
-    private static void hub(Set<Feature> features, BlockState[] column, int x, int z) {
-        if (!HubLayout.isInside(x, z)) return;
-        BlockState concrete = state(ModBlocks.HUB_CONCRETE);
-        int ceiling = FLOOR_Y + HubLayout.ceiling(z);
-        column[FLOOR_Y - 1] = BEDROCK;
-        fill(column, FLOOR_Y, FLOOR_Y + 12, concrete);
-        int door = HubLayout.doorOffset(x), side = Math.abs(z);
-
-        if (HubLayout.isOpen(x, z)) {
-            fill(column, STAND, ceiling, AIR);
-            if (side <= 3) column[FLOOR_Y] = state(z == 0 && Math.floorMod(x, 4) < 2 ? ModBlocks.MARKED_ASPHALT : ModBlocks.ASPHALT);
-            if (z == 0 && door == HubLayout.SPACING / 2) column[ceiling] = state(ModBlocks.INDUSTRIAL_LIGHT);
-            // What the M.E.G. left behind at both ends of the tunnel.
-            if (Math.abs(x) == HubLayout.HALF_LENGTH - 1) {
-                if (side == 6) column[STAND] = barrel();
-                if (z == -5) column[STAND] = state(Blocks.CRAFTING_TABLE);
-                if (z == 5) column[STAND] = state(Blocks.LANTERN);
-            }
-            return;
-        }
-
-        int depth = side - HubLayout.HALF_WIDTH;
-        if (depth < 1 || Math.abs(x) > HubLayout.HALF_LENGTH) return;
-        if (door == HubLayout.SPACING / 2 && depth == 1) column[STAND + 3] = state(ModBlocks.INDUSTRIAL_LIGHT);
-        if (door > 2 || depth > 2) return;
-
-        HubLayout.Door leadsTo = openDoor(features, HubLayout.door(x, z < 0));
-        if (door == 2) {
-            if (depth == 1) fill(column, STAND, STAND + 4, state(ModBlocks.VOIDSTONE));
-            return;
-        }
-        if (depth == 1) {
-            fill(column, STAND, STAND + 3, AIR);
-            column[STAND + 3] = state(ModBlocks.VOIDSTONE);
-            if (door == 0) column[STAND + 4] = ModBlocks.LEVEL_SIGN.defaultBlockState().setValue(
-                    LevelSignBlock.LEVEL, LevelSignBlock.Symbol.of(leadsTo));
-        } else if (leadsTo == HubLayout.Door.SEALED) {
-            fill(column, STAND, STAND + 3, state(Blocks.SMOOTH_STONE));
-        } else {
-            fill(column, STAND, STAND + 3, ModBlocks.THRESHOLD.defaultBlockState()
-                    .setValue(ThresholdBlock.TARGET, ThresholdBlock.Target.of(leadsTo)));
-        }
-    }
-
-    /** A door to a level that is switched off looks like any other sealed door. */
-    private static HubLayout.Door openDoor(Set<Feature> features, HubLayout.Door door) {
-        if (door == HubLayout.Door.SEALED) return door;
-        Sublevel sublevel = ThresholdBlock.Target.of(door).sublevel;
-        return features.contains(sublevel == null ? Feature.LEVEL_0 : sublevel.feature) ? door : HubLayout.Door.SEALED;
-    }
-
-    // ------------------------------------------------------------------ inhabitants
-
-    @Override
-    public void spawnOriginalMobs(WorldGenRegion region) {
-        if (sublevel != Sublevel.ZENITH && sublevel != Sublevel.INFIRMARY) return;
-        SublevelLayout layout = new SublevelLayout(sublevel, region.getSeed());
-        // The centre of the chunk's first cell, which is always free of furniture.
-        int x = region.getCenter().getMinBlockX() + 4, z = region.getCenter().getMinBlockZ() + 4;
-        int cx = Math.floorDiv(x, Level0Layout.CELL), cz = Math.floorDiv(z, Level0Layout.CELL);
-        if (layout.room(cx, cz) == SublevelLayout.Room.EXIT) return;
-        int roll = layout.hash(cx, cz, 30) % 100;
-
-        if (sublevel == Sublevel.ZENITH && roll < 10) {
-            // The last automatons that still work.
-            spawn(region, EntityTypes.COPPER_GOLEM, x, z);
-        } else if (sublevel == Sublevel.INFIRMARY && layout.isHospital(cx, cz) && roll < 20) {
-            Mob drowned = spawn(region, EntityTypes.DROWNED, x, z);
-            if (drowned == null) return;
-            drowned.setCustomName(Component.translatable("entity.backrooms_level0.the_drowned"));
-            // Slow, but it does not lose track of anyone.
-            drowned.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.16);
-            drowned.getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(64.0);
-        }
-    }
-
-    private static @Nullable Mob spawn(WorldGenRegion region, EntityType<? extends Mob> type, int x, int z) {
-        Mob mob = type.create(region.getLevel(), EntitySpawnReason.CHUNK_GENERATION);
-        if (mob == null) return null;
-        mob.snapTo(x + 0.5, STAND, z + 0.5, region.getRandom().nextFloat() * 360.0F, 0.0F);
-        mob.setPersistenceRequired();
-        if (type == EntityTypes.DROWNED) mob.addTag(DROWNED_TAG);
-        region.addFreshEntity(mob);
-        return mob;
     }
 }

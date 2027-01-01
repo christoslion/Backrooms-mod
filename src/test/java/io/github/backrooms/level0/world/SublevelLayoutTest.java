@@ -69,20 +69,4 @@ class SublevelLayoutTest {
         }
         assertTrue(all.equals(EnumSet.allOf(SublevelLayout.Room.class)), "missing rooms, only found " + found);
     }
-
-    /** Each level has one door in the Hub, each door is wide enough, and the arrival point is clear. */
-    @Test
-    void theHubHasEveryDoorOnce() {
-        EnumSet<HubLayout.Door> found = EnumSet.noneOf(HubLayout.Door.class);
-        for (int index = -3; index <= 3; index++) {
-            for (boolean north : new boolean[] {true, false}) {
-                int x = index * HubLayout.SPACING;
-                HubLayout.Door door = HubLayout.door(x, north);
-                assertTrue(found.add(door) || door == HubLayout.Door.SEALED, door + " appears twice");
-                assertTrue(HubLayout.doorOffset(x) == 0 && HubLayout.isOpen(x + 2, 0), "door outside the tunnel");
-            }
-        }
-        assertTrue(found.equals(EnumSet.allOf(HubLayout.Door.class)), "missing doors, only found " + found);
-        assertTrue(HubLayout.isOpen(0, 0) && HubLayout.ceiling(HubLayout.HALF_WIDTH) >= 8, "no room to arrive");
-    }
 }

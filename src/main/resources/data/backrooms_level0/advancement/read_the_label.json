@@ -1,0 +1,38 @@
+{
+  "parent": "backrooms_level0:almonds",
+  "criteria": {
+    "backrooms_level0:liquid_pain": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "backrooms_level0:liquid_pain"
+        }
+      }
+    },
+    "backrooms_level0:cashew_water": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "backrooms_level0:cashew_water"
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:liquid_pain"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.read_the_label.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.read_the_label.description"
+    }
+  },
+  "requirements": [
+    [
+      "backrooms_level0:liquid_pain",
+      "backrooms_level0:cashew_water"
+    ]
+  ]
+}

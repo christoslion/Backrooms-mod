@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_bars_cap_alt",
+  "textures": {
+    "bars": "backrooms_level0:block/rusty_barrier_bars",
+    "edge": "backrooms_level0:block/rusty_barrier_bars"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "parent": "backrooms_level0:level_1",
+  "criteria": {
+    "steam": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "hazard.steam"
+      }
+    },
+    "shock": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "hazard.shock"
+      }
+    },
+    "sludge": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "hazard.sludge"
+      }
+    },
+    "blackout": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "hazard.blackout"
+      }
+    },
+    "pollen": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "hazard.pollen"
+      }
+    },
+    "decay": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "hazard.decay"
+      }
+    },
+    "lightning": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "hazard.lightning"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:leaking_pipe"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.occupational_hazards.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.occupational_hazards.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "steam"
+    ],
+    [
+      "shock"
+    ],
+    [
+      "sludge"
+    ],
+    [
+      "blackout"
+    ],
+    [
+      "pollen"
+    ],
+    [
+      "decay"
+    ],
+    [
+      "lightning"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

@@ -1,0 +1,79 @@
+package io.github.backrooms.level0.player;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import io.github.backrooms.level0.world.Feature;
+
+/**
+ * What there is to know about each place: where its square sits in the Field Journal, how dangerous
+ * it is, and which creatures and hazards can be recorded there. No Minecraft imports. Names and
+ * descriptions are in the language file, under "journal.backrooms_level0.(place)".
+ */
+public enum Guide {
+    //                        x   y   tier               creatures                                   hazards
+    LEVEL_0(Feature.LEVEL_0, 0, 0, Tier.UNSAFE, "", "pitfall"),
+    MANILA_ROOM(Feature.MANILA_ROOM, 0, -2, Tier.SAFE, "", ""),
+    RED_ROOMS(Feature.RED_ROOMS, -2, -2, Tier.DEADLY, "", "loop"),
+    ZENITH_STATION(Feature.ZENITH_STATION, -2, 0, Tier.UNSAFE, "automaton", "heat,cold"),
+    REMODELED_MESS(Feature.REMODELED_MESS, 2, -2, Tier.DEADLY, "", "collapse"),
+    ICY_ROOMS(Feature.ICY_ROOMS, 4, -2, Tier.UNSAFE, "", "cold"),
+    INFIRMARY(Feature.INFIRMARY, -2, 2, Tier.DANGEROUS, "the_drowned", "bad_water"),
+    REMINISCENCE(Feature.REMINISCENCE, 2, 0, Tier.SAFE, "", ""),
+    HUB(Feature.HUB, 0, 2, Tier.UNSAFE, "", "blackout"),
+    LEVEL_1(Feature.LEVEL_1, 4, 2, Tier.UNSAFE, "smiler,hound,skin_stealer", "blackout"),
+    CORRUPTED_CORRIDOR(Feature.CORRUPTED_CORRIDOR, 6, 0, Tier.DANGEROUS, "smiler,hound,skin_stealer", "blackout"),
+    CONCRETE_GARDEN(Feature.CONCRETE_GARDEN, 4, 0, Tier.UNSAFE, "", "pollen"),
+    MALIGNANCE(Feature.MALIGNANCE, 8, 0, Tier.DANGEROUS, "", "decay"),
+    INVERTED(Feature.INVERTED, 8, 2, Tier.DEADLY, "window", "mother"),
+    LEVEL_2(Feature.LEVEL_2, 4, 4, Tier.DANGEROUS, "smiler,hound,clump,deathmoth,wretch", "steam,blackout"),
+    LOCKED(Feature.LOCKED, 2, 4, Tier.DANGEROUS, "hound,smiler,deathmoth,wretch", "steam,blackout"),
+    LEVEL_3(Feature.LEVEL_3, 4, 6, Tier.DEADLY, "smiler,hound,clump,deathmoth,skin_stealer,wretch", "steam,shock,sludge,blackout"),
+    ELECTROPOLIS(Feature.ELECTROPOLIS, 6, 6, Tier.DEADLY, "window", "lightning"),
+    LEVEL_4(Feature.LEVEL_4, 0, 6, Tier.UNSAFE, "hound,duller,window", "blackout");
+
+    /** How likely it is that somebody who stays will regret it. Colours are RGB. */
+    public enum Tier {
+        SAFE(0x6FA868), UNSAFE(0xC9A840), DANGEROUS(0xC8702C), DEADLY(0xB02A22);
+
+        public final int colour;
+
+        Tier(int colour) {
+            this.colour = colour;
+        }
+    }
+
+    public final Feature place;
+    public final int x, y;
+    public final Tier tier;
+    /** Everything that can be recorded here apart from loot, as note ids. */
+    public final List<String> notes;
+
+    Guide(Feature place, int x, int y, Tier tier, String creatures, String hazards) {
+        this.place = place;
+        this.x = x;
+        this.y = y;
+        this.tier = tier;
+        List<String> notes = new ArrayList<>();
+        add(notes, "entity.", creatures);
+        add(notes, "hazard.", hazards);
+        this.notes = List.copyOf(notes);
+    }
+
+    private static void add(List<String> notes, String prefix, String ids) {
+        for (String id : ids.split(",")) {
+            if (!id.isEmpty()) notes.add(prefix + id);
+        }
+    }
+
+    public static Guide of(Feature place) {
+        for (Guide guide : values()) {
+            if (guide.place == place) return guide;
+        }
+        throw new IllegalArgumentException("Not in the guide: " + place);
+    }
+
+    public boolean isComplete(JournalData journal) {
+        return !notes.isEmpty() && journal.notesAbout(place.id).containsAll(notes);
+    }
+}

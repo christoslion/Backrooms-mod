@@ -1,0 +1,23 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "backrooms_level0:ambient.blown_out",
+      "additions": {
+        "sound": "backrooms_level0:player.whisper",
+        "tick_chance": 0.0015
+      }
+    },
+    "minecraft:visual/fog_color": "#dcdcdc",
+    "minecraft:visual/fog_start_distance": 6.0,
+    "minecraft:visual/fog_end_distance": 40.0,
+    "minecraft:visual/ambient_light_color": "#c8c8c8"
+  },
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#5a6468"
+  },
+  "carvers": [],
+  "features": []
+}

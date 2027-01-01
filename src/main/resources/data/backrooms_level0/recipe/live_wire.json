@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "backrooms_level0:sagging_cable",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "backrooms_level0:live_wire"
+  }
+}

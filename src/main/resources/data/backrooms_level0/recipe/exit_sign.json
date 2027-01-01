@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "N N",
+    "DGD"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "D": "minecraft:green_dye",
+    "G": "minecraft:glowstone_dust"
+  },
+  "result": {
+    "id": "backrooms_level0:exit_sign"
+  }
+}

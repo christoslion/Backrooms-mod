@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "backrooms_level0:hanging_light"
+  ],
+  "result": {
+    "id": "backrooms_level0:recessed_light"
+  }
+}

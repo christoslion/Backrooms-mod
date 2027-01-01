@@ -7,6 +7,7 @@ import java.util.Queue;
 import java.util.WeakHashMap;
 
 import io.github.backrooms.level0.BackroomsMod;
+import io.github.backrooms.level0.player.Journal;
 import io.github.backrooms.level0.registry.ModBlocks;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
@@ -15,11 +16,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.monster.zombie.Drowned;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -61,7 +60,6 @@ public final class SublevelEffects {
             if (sublevel == Sublevel.ZENITH) temperature(level, player);
             else if (sublevel == Sublevel.INFIRMARY) pollutedWater(level, player);
         }
-        if (sublevel == Sublevel.INFIRMARY && level.getGameTime() % 10 == 0) dissolveDrowned(level);
     }
 
     private static void tickLevel0(ServerLevel level) {
@@ -109,7 +107,9 @@ public final class SublevelEffects {
         switch (layout(Sublevel.ZENITH, level).climate(cell(player.getBlockX()), cell(player.getBlockZ()))) {
             // Fire Resistance protects, like it would from a magma block.
             case HOT -> {
-                if (level.getGameTime() % 60 == 0) player.hurtServer(level, level.damageSources().hotFloor(), 1.0F);
+                if (level.getGameTime() % 60 != 0) return;
+                player.hurtServer(level, level.damageSources().hotFloor(), 1.0F);
+                Journal.hazard(player, "heat");
             }
             case COLD -> freeze(player);
             default -> { }
@@ -119,22 +119,16 @@ public final class SublevelEffects {
     /** Slightly faster than players thaw. One piece of leather armour is enough to prevent it. */
     private static void freeze(ServerPlayer player) {
         if (player.canFreeze() && !player.isCreative()) {
+            if (player.getTicksFrozen() > 60) Journal.hazard(player, "cold");
             player.setTicksFrozen(Math.min(player.getTicksRequiredToFreeze() + 2, player.getTicksFrozen() + 3));
         }
     }
 
     private static void pollutedWater(ServerLevel level, ServerPlayer player) {
         if (player.isCreative() || !player.isInWater() || level.getGameTime() % 200 != 0 || player.getRandom().nextInt(4) != 0) return;
+        Journal.hazard(player, "bad_water");
         player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 20 * 8));
         player.addEffect(new MobEffectInstance(MobEffects.HUNGER, 20 * 15));
-    }
-
-    private static void dissolveDrowned(ServerLevel level) {
-        for (Drowned drowned : level.getEntities(EntityTypes.DROWNED,
-                mob -> mob.entityTags().contains(SublevelChunkGenerator.DROWNED_TAG) && mob.isInWater())) {
-            drowned.hurtServer(level, level.damageSources().dryOut(), 3.0F);
-            level.sendParticles(ParticleTypes.BUBBLE_POP, drowned.getX(), drowned.getY(0.5), drowned.getZ(), 12, 0.3, 0.5, 0.3, 0.02);
-        }
     }
 
     /** Level 0.2 is as good as new whenever somebody walks in and nobody else is there to have seen it. */
@@ -197,6 +191,7 @@ public final class SublevelEffects {
         if (layout.zone(cell(x), cell(z)).type() != Level0Layout.ZoneType.REMODELED || layout.isZoneEdge(cell(x), cell(z))) return;
         BlockPos floor = new BlockPos(x, FLOOR_Y, z);
 
+        Journal.hazard(player, "collapse");
         int roll = player.getRandom().nextInt(10);
         if (roll < 5) {
             dropCeiling(level, floor.atY(CEILING_Y));

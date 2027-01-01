@@ -1,0 +1,28 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "backrooms_level0:ambient.concrete_hall"
+    },
+    "minecraft:visual/fog_color": "#8a9478",
+    "minecraft:visual/fog_start_distance": 6.0,
+    "minecraft:visual/fog_end_distance": 40.0,
+    "minecraft:visual/ambient_light_color": "#4a4c38",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:spore_blossom_air"
+        },
+        "probability": 0.01
+      }
+    ]
+  },
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#5a6468",
+    "grass_color": "#7a9a48"
+  },
+  "carvers": [],
+  "features": []
+}

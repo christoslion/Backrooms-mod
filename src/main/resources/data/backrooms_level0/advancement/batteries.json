@@ -1,0 +1,34 @@
+{
+  "parent": "backrooms_level0:root",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "backrooms_level0:flashlight",
+              "backrooms_level0:crank_torch"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:flashlight"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.batteries.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.batteries.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

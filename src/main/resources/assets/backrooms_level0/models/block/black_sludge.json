@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "black_sludge": "backrooms_level0:block/black_sludge",
+    "particle": "backrooms_level0:block/black_sludge"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#black_sludge"
+        },
+        "south": {
+          "texture": "#black_sludge"
+        },
+        "east": {
+          "texture": "#black_sludge"
+        },
+        "west": {
+          "texture": "#black_sludge"
+        },
+        "up": {
+          "texture": "#black_sludge"
+        },
+        "down": {
+          "texture": "#black_sludge"
+        }
+      }
+    }
+  ]
+}

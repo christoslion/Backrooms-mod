@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:slime_ball",
+    "minecraft:ink_sac",
+    "minecraft:coal"
+  ],
+  "result": {
+    "id": "backrooms_level0:black_sludge",
+    "count": 4
+  }
+}

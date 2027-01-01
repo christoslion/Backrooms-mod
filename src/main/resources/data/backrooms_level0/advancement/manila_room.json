@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:root",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_manila_room"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:manila_wallpaper"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.manila_room.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.manila_room.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

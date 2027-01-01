@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:level_3",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_3_5"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:skyscraper_window"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.electropolis.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.electropolis.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

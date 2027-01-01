@@ -18,17 +18,23 @@ import net.minecraft.world.level.gamerules.GameRuleType;
 import net.minecraft.world.level.gamerules.GameRuleTypeVisitor;
 import net.minecraft.world.level.gamerules.GameRules;
 
-/** One on/off game rule per {@link Feature}, listed under "Backrooms" when creating a world. */
+/** One on/off game rule per {@link Feature} and one for navigation, listed under "Backrooms" when creating a world. */
 public final class ModGameRules {
     private static final Map<Feature, GameRule<Boolean>> RULES = new EnumMap<>(Feature.class);
 
+    private static final GameRuleCategory CATEGORY = GameRuleCategory.register(BackroomsMod.id("generation"));
+
+    /** On: compasses spin and the debug screen hides coordinates anywhere in the Backrooms. */
+    public static final GameRule<Boolean> NAVIGATION = register("diegetic_navigation");
+
     public static void register() {
-        GameRuleCategory category = GameRuleCategory.register(BackroomsMod.id("generation"));
-        for (Feature feature : Feature.values()) {
-            GameRule<Boolean> rule = new GameRule<>(category, GameRuleType.BOOL, BooleanArgument.INSTANCE,
-                    GameRuleTypeVisitor::visitBoolean, Codec.BOOL, value -> value ? 1 : 0, true, FeatureFlagSet.of());
-            RULES.put(feature, Registry.register(BuiltInRegistries.GAME_RULE, BackroomsMod.id("generate_" + feature.id), rule));
-        }
+        for (Feature feature : Feature.values()) RULES.put(feature, register("generate_" + feature.id));
+    }
+
+    private static GameRule<Boolean> register(String name) {
+        GameRule<Boolean> rule = new GameRule<>(CATEGORY, GameRuleType.BOOL, BooleanArgument.INSTANCE,
+                GameRuleTypeVisitor::visitBoolean, Codec.BOOL, value -> value ? 1 : 0, true, FeatureFlagSet.of());
+        return Registry.register(BuiltInRegistries.GAME_RULE, BackroomsMod.id(name), rule);
     }
 
     public static GameRule<Boolean> rule(Feature feature) {

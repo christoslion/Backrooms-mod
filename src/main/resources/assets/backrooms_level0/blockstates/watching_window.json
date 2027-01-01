@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "backrooms_level0:block/watching_window"
+    },
+    "axis=z": {
+      "model": "backrooms_level0:block/watching_window",
+      "y": 90
+    }
+  }
+}

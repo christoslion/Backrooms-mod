@@ -1,12 +1,12 @@
 package io.github.backrooms.level0.block;
 
-import io.github.backrooms.level0.world.HubLayout;
 import io.github.backrooms.level0.world.Sublevel;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The darkness in a doorway between levels. Like a Nether portal it has no item and cannot be mined;
@@ -19,13 +19,21 @@ public class ThresholdBlock extends Block {
         LEVEL_0_5("level_0_5", Sublevel.INFIRMARY),
         LEVEL_0_7("level_0_7", Sublevel.REMINISCENCE),
         THE_HUB("the_hub", Sublevel.HUB),
+        LEVEL_1("level_1", Sublevel.LEVEL_1),
+        LEVEL_1_1("level_1_1", Sublevel.CORRIDOR),
+        LEVEL_1_3("level_1_3", Sublevel.MALIGNANCE),
+        LEVEL_1_5("level_1_5", Sublevel.INVERTED),
+        LEVEL_2("level_2", Sublevel.LEVEL_2),
+        LEVEL_3("level_3", Sublevel.LEVEL_3),
+        LEVEL_3_5("level_3_5", Sublevel.ELECTROPOLIS),
+        LEVEL_4("level_4", Sublevel.LEVEL_4),
         /** Out of the Backrooms, to the player's respawn point. */
         OUTSIDE("outside", null);
 
         private final String name;
-        public final Sublevel sublevel;
+        public final @Nullable Sublevel sublevel;
 
-        Target(String name, Sublevel sublevel) {
+        Target(String name, @Nullable Sublevel sublevel) {
             this.name = name;
             this.sublevel = sublevel;
         }
@@ -35,18 +43,11 @@ public class ThresholdBlock extends Block {
             return name;
         }
 
-        public static Target of(HubLayout.Door door) {
-            return switch (door) {
-                case LEVEL_0_1 -> LEVEL_0_1;
-                case LEVEL_0_5 -> LEVEL_0_5;
-                case LEVEL_0_7 -> LEVEL_0_7;
-                default -> LEVEL_0;
-            };
-        }
-
-        public static Target to(Sublevel sublevel) {
+        /** Null is Level 0. */
+        public static Target to(@Nullable Sublevel sublevel) {
+            if (sublevel == null) return LEVEL_0;
             for (Target target : values()) {
-                if (target.sublevel == sublevel && sublevel != null) return target;
+                if (target.sublevel == sublevel) return target;
             }
             throw new IllegalArgumentException("No doorway leads to " + sublevel);
         }

@@ -11,7 +11,10 @@
 <a href="#install">Install</a> ·
 <a href="#your-first-trip">First trip</a> ·
 <a href="#level-0">Level 0</a> ·
-<a href="#other-levels">Other levels</a> ·
+<a href="#level-0-sublevels-and-the-hub">Sublevels</a> ·
+<a href="#levels-1-to-4">Levels 1 to 4</a> ·
+<a href="#staying-alive">Staying alive</a> ·
+<a href="#field-journal">Journal</a> ·
 <a href="#items">Items</a> ·
 <a href="#choose-your-levels">World options</a> ·
 <a href="#for-developers">Developers</a>
@@ -19,7 +22,8 @@
 
 If you are not careful and you noclip out of reality in the wrong place, you end up in Level 0:
 an endless maze of damp carpet, yellow wallpaper and humming lights. This mod adds it to
-Minecraft, with the strange places hidden inside it and a hub that connects them.
+Minecraft, with the strange places hidden inside it, Levels 1 to 4 below it, the things that
+live there, and a hub that connects them.
 
 Everything works in survival, and every item can be crafted.
 
@@ -79,14 +83,14 @@ Most of Level 0 looks the same. These parts of it do not.
 Look out for **barrels** in the corners, here and in every level except the Red Rooms. They hold food,
 Almond Water, tape and sometimes a key.
 
-## Other levels
+## Level 0 sublevels and the Hub
 
 Each of these is its own dimension. You always arrive next to a way back.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/the-hub.png" alt="The Hub"><br><b>The Hub</b><br>A silent tunnel with doors to every level. The symbol above a door says where it leads; a red cross means it is sealed. Doors are one-way. Supplies are at both ends.<br><b>Way in:</b> concrete room, or a Hub Key</td>
-<td width="50%" valign="top"><img src="docs/level-0-1.png" alt="Level 0.1: Zenith Station"><br><b>Level 0.1: Zenith Station</b><br>A wrecked station of metal and glass: bedrooms, kitchens, greenhouses with crops, and tall glass halls. Copper golems still work here. Some zones burn you (orange fog) or freeze you (pale fog). Best loot.<br><b>Way in:</b> metal room</td>
+<td width="50%" valign="top"><img src="docs/the-hub.png" alt="The Hub"><br><b>The Hub</b><br>A low, dark service corridor. You never see further than the next pair of doors. Press the red button, step through before the door falls shut. The symbol above shows the level; a red cross means it stays shut.<br><b>Way in:</b> smooth concrete room, an exit in Level 4, or a Hub Key</td>
+<td width="50%" valign="top"><img src="docs/level-0-1.png" alt="Level 0.1: Zenith Station"><br><b>Level 0.1: Zenith Station</b><br>A wrecked station of metal and glass: bedrooms, kitchens, greenhouses with crops, and tall glass halls. A few automatons still do their rounds and only hit back. Some zones burn you (orange fog) or freeze you (pale fog). Best loot.<br><b>Way in:</b> metal room</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/level-0-5.png" alt="Level 0.5: Infirmary"><br><b>Level 0.5: Infirmary</b><br>Flooded passages and a rotting hospital. The water makes you sick. The Drowned are slow and do not give up, but they dissolve in the water.<br><b>Way in:</b> pale room with a blue light, in the dark parts of Level 0</td>
@@ -96,12 +100,140 @@ Each of these is its own dimension. You always arrive next to a way back.
 
 Levels 0.1 and 0.5 have small yellow doorways that lead back to Level 0.
 
+## Levels 1 to 4
+
+**Way in:** the cracked, wet concrete room in Level 0, a Hub door or a Level Key. From there on, look for
+doorways with a green **exit sign**. Each leads somewhere else, and your journal remembers where.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-1.png" alt="Level 1: Habitable Zone"><br><b>Level 1: Habitable Zone</b><br>An endless warehouse with fog, puddles and real supplies in crates. Wet concrete is as slippery as ice. The power fails now and then.</td>
+<td width="50%" valign="top"><img src="docs/level-1-1.png" alt="Level 1.1: Corrupted Corridor"><br><b>Level 1.1: Corrupted Corridor</b><br>One straight corridor in four sections, each darker and stranger. The only exit is where you came in.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-1-2.png" alt="Level 1.2: Concrete Garden"><br><b>Level 1.2: Concrete Garden</b><br>Part of Level 1, overgrown. No creatures, but the pollen makes you slow and dizzy.</td>
+<td width="50%" valign="top"><img src="docs/level-1-3.png" alt="Level 1.3: Malignance"><br><b>Level 1.3: Malignance</b><br>A white ward with 16 rooms and medical supplies. In the black, decayed parts you get hurt for being healthy.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-1-5.png" alt="Level 1.5: Inverted"><br><b>Level 1.5: Inverted</b><br>Upside down and far too bright. Hurry through the wide dark parts and keep away from lit windows.</td>
+<td width="50%" valign="top"><img src="docs/level-2.png" alt="Level 2: Abandoned Utility Halls"><br><b>Level 2: Abandoned Utility Halls</b><br>Narrow tunnels, pipes and machines. Cracked pipes hiss first and then burst: wait for the gap.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-2-1.png" alt="Level 2.1: Locked"><br><b>Level 2.1: Locked</b><br>Part of Level 2 with white brick, lockers and lounges. Tools, but hardly any food.</td>
+<td width="50%" valign="top"><img src="docs/level-3.png" alt="Level 3: Electrical Station"><br><b>Level 3: Electrical Station</b><br>Dark brick halls full of cable. Live wires shock you, more so in a puddle. Black sludge burns. Generators, cages, and a quiet sanctum.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-3-5.png" alt="Level 3.5: Electropolis"><br><b>Level 3.5: Electropolis</b><br>A dead city under a constant storm. Lightning will find you outdoors. Ladders lead to the roofs, should you want that.</td>
+<td width="50%" valign="top"><img src="docs/level-4.png" alt="Level 4: Abandoned Office"><br><b>Level 4: Abandoned Office</b><br>Nearly empty. Vending machines and water coolers still hold Almond Water. The way on to the Hub is here.</td>
+</tr>
+</table>
+
+**Right-click** crates, lockers, filing cabinets, water coolers and vending machines to search them. Each works once,
+and many are already empty.
+
+## Staying alive
+
+<p align="center"><img src="docs/creatures.png" alt="Smiler, Hound, Clump, two Deathmoths, Skin-Stealer before and after, Wretch, Duller, The Drowned, Automaton"></p>
+
+Creatures are rare, never more than a few at a time, and no ordinary Minecraft mob spawns in the Backrooms.
+
+| Creature | Where | What to do |
+| --- | --- | --- |
+| **Smiler** | 1, 1.1, 2, 2.1, 3 | Likes light and people who run. Look at it and back away, or throw it a torch |
+| **Hound** | 1, 1.1, 2, 2.1, 3, 4 | Stare at it. It holds still for about five seconds, once |
+| **Clump** | 2, 3 | Looks like a pile of limbs until you come close. Takes far more damage while it sleeps |
+| **Deathmoth** | 2, 2.1, 3 | Pale ones only want your light. Dark red ones bite |
+| **Skin-Stealer** | 1, 1.1, 3 | Looks like a person. Hunts people who are alone and not looking |
+| **Wretch** | 2, 2.1, 3 | Slow and nearly blind. Walk around it |
+| **Duller** | 4 | Steals from you through walls. Kill it to get your things back. Hates Almond Water |
+| **Windows** | 1.5, 3.5, 4 | Lit windows. Stay two blocks away |
+| **The Drowned** | 0.5 | Never stops, dissolves in water |
+
+**Sanity** has no bar. Darkness, being alone and being hunted wear it down, and light brings it back slowly. You notice
+it when the edges of the screen close in and you hear steps behind you. Almond Water helps most; the Manila Room and
+Level 0.7 are good places to rest. Death resets it.
+
+**Compasses and coordinates** do not work in the Backrooms, unless you turn off `backrooms_level0:diegetic_navigation`.
+
+## Field Journal
+
+<p align="center"><img src="docs/field-journal.png" alt="The Field Journal: squares for levels, arrows between them, and a page about Level 2"></p>
+
+It is a map of how the levels connect, not of any level itself. It starts with Level 0 and fills in as you travel.
+
+- `→` you have gone this way, but not back. It becomes `↔` once you do.
+- A dashed line to a **?** is a rumour, from a Torn Schematic or a computer that is still on.
+- Click a square for its danger, its known ways, and what you have seen there: creatures, hazards and finds.
+- Drag to move, scroll to zoom. Losing the book loses nothing, the notes belong to you.
+
+There are also **45 advancements** in their own tab. 
+
+<details>
+<summary><b>All advancements (spoilers)</b></summary>
+
+<br>
+
+| | Name | How |
+| --- | --- | --- |
+|  | **Wrong Turn** | Slip through the wall and into Level 0 |
+|  | **Field Notes** | Open your Field Journal and see how little is in it |
+|  | **Hearsay** | Find out about a door you have never seen |
+|  | **There and Back Again, Unfortunately** | Take the same connection in both directions |
+| Goal | **Commuter** | Know eight connections in both directions |
+|  | **Cartographer of Nowhere** | Put 5 places into your Field Journal |
+| Goal | **It Goes On** | Put 10 places into your Field Journal |
+| Challenge | **No Stone Left** | Fill the map: reach every single place there is |
+|  | **Primary Source** | Record 10 observations |
+| Challenge | **Case Closed** | Record every creature and hazard of one dangerous place |
+|  | **Table for Nobody** | Find the Manila Room |
+|  | **Fresh Air** | Get out of the Backrooms alive |
+|  | **Trust Fall** | Jump into a hole in the dark, on purpose or otherwise |
+| Goal | **Swept Under the Carpet** | Visit everything that is hidden inside Level 0 |
+|  | **Seeing Red** | Look underneath the wallpaper |
+| Challenge | **Keep Walking** | Get out of the Red Rooms without any help |
+|  | **Please Hold** | Enter the Hub. Someone will be with you shortly |
+| Challenge | **Locksmith** | Hold every kind of Level Key at least once |
+|  | **Mind the Puddles** | Reach Level 1 |
+|  | **Touch Grass** | Find the Concrete Garden. Then leave it again, if you can |
+|  | **Straight and Narrow** | Walk into the Corrupted Corridor |
+|  | **First, Do No Harm** | Check in to Malignance |
+|  | **Wrong Side Up** | Stand on the ceiling of Level 1.5 |
+|  | **Pipe Dreams** | Reach Level 2 |
+|  | **Staff Only** | Find the part of Level 2 that somebody locked |
+|  | **High Voltage** | Reach Level 3 |
+|  | **The City Never Wakes** | Reach Electropolis |
+| Hidden | **Nowhere to Ground** | Be struck by lightning in Electropolis and live |
+| Goal | **Out of Office** | Reach Level 4 |
+|  | **Notes of Vanilla** | Drink Almond Water |
+|  | **Read the Label** | Drink something that only looked like Almond Water |
+| Challenge | **The Full Menu** | Try every drink and every snack the Backrooms have to offer |
+|  | **Breadcrumbs** | Get some Sticky Tape, before you need it |
+|  | **Batteries Not Included** | Carry your own light |
+| Goal | **Mixtape for No One** | Listen to all three cassettes |
+|  | **Say Cheese** | Notice a Smiler, and let it notice you |
+| Goal | **Who Is a Good Dog?** | Stare down a Hound until it loses its nerve |
+| Challenge | **Pest Control** | Kill a Smiler, a Hound, a Clump, a Deathmoth, a Wretch, a Duller and a Skin-Stealer |
+| Hidden | **A Familiar Face** | See somebody else down here |
+| Hidden | **Finders Keepers** | Lose something to an arm that came through the wall |
+| Hidden | **Do Not Wave Back** | Look through a window that is lit from the other side |
+| Challenge | **Occupational Hazards** | Survive long enough to note down steam, live wires, sludge, a power cut, pollen, the Decay and lightning |
+|  | **The Lights Are On** | Lose the last of your sanity |
+| Goal | **Deep Breath** | Come back from the edge |
+| Hidden | **Keep It Together** | Carry on for a whole minute at the very end of your nerves |
+
+</details>
+
 ## Items
 
 | | Item | What it does | Recipe |
 | :-: | --- | --- | --- |
+| <img src="docs/icons/field_journal.png" width="36" alt=""> | **Field Journal** | Maps every place you find. You get one on your first visit. [More](#field-journal) | book + leather + feather + yellow dye |
+| <img src="docs/icons/flashlight.png" width="36" alt=""> | **Flashlight** | Right-click: on/off. Crouch and right-click: refill with redstone. 10 minutes | glass, redstone lamp, iron ingot, top to bottom |
+| <img src="docs/icons/crank_torch.png" width="36" alt=""> | **Hand-Crank Torch** | Weaker, 2 minutes, and crouching winds it up again for free | glass; torch + stick; copper ingot |
+| <img src="docs/icons/torn_schematic.png" width="36" alt=""> | **Torn Schematic** | Draws one way you have not taken yet into your journal | paper + blue dye + ink sac (makes 2) |
+| <img src="docs/icons/cassette_hum.png" width="36" alt=""> | **Cassettes** | Three recordings. Somebody left them running | 2 iron nuggets + dried kelp + redstone + yellow, red or blue dye |
 | <img src="docs/icons/sticky_tape.png" width="36" alt=""> | **Sticky Tape** | Marks walls, floors and ceilings. 128 uses. [How it works](#marking-your-way) | 3 paper + slime ball *or* honeycomb + blue dye |
-| <img src="docs/icons/almond_water.png" width="36" alt=""> | **Almond Water** | Food, 30 s of night vision, removes most bad effects | glass bottle + sugar + wheat seeds |
+| <img src="docs/icons/almond_water.png" width="36" alt=""> | **Almond Water** | Calms you down, removes most bad effects, 30 s of night vision. Hold it and Dullers stay away | glass bottle + sugar + wheat seeds |
 | <img src="docs/icons/super_almond_water.png" width="36" alt=""> | **Super Almond Water** | Heals you and gives extra hearts | 2 Almond Water + golden apple |
 | <img src="docs/icons/ariadnes_string.png" width="36" alt=""> | **Ariadne's String** | Tells you where the nearest exit is, and how far. Never runs out | lapis above, 3 string around, compass in the middle |
 | <img src="docs/icons/reality_freshener.png" width="36" alt=""> | **Reality Freshener** | For a minute nothing collapses around you, and the Red Rooms let you go. 8 uses | glass bottle + iron nugget + orange dye + amethyst shard |
@@ -128,6 +260,10 @@ Right-click anywhere to go to that level. Used up when it works. Each one is an
 | <img src="docs/icons/level_key_0_1.png" width="36" alt=""> | **Level Key: 0.1** | Zenith Station | Station Panel |
 | <img src="docs/icons/level_key_0_5.png" width="36" alt=""> | **Level Key: 0.5** | Infirmary | Waterlogged Wallpaper |
 | <img src="docs/icons/level_key_0_7.png" width="36" alt=""> | **Level Key: 0.7** | Reminiscence District | Faded Wallpaper |
+| <img src="docs/icons/level_key_1.png" width="36" alt=""> | **Level Key: 1** | Level 1 | Cracked Concrete |
+| <img src="docs/icons/level_key_2.png" width="36" alt=""> | **Level Key: 2** | Level 2 | Chalky Concrete |
+| <img src="docs/icons/level_key_3.png" width="36" alt=""> | **Level Key: 3** | Level 3 | Station Bricks |
+| <img src="docs/icons/level_key_4.png" width="36" alt=""> | **Level Key: 4** | Level 4 | Office Wall |
 | <img src="docs/icons/hub_key.png" width="36" alt=""> | **Hub Key** | The Hub | Hub Concrete |
 
 ### Materials and the compass
@@ -196,6 +332,10 @@ You can switch any level off when you create a world:
 | `backrooms_level0:generate_level_0_5` | The Infirmary |
 | `backrooms_level0:generate_level_0_7` | The Reminiscence District |
 | `backrooms_level0:generate_the_hub` | The Hub |
+| `backrooms_level0:generate_level_1`, `_2`, `_3`, `_4` | That level |
+| `backrooms_level0:generate_level_1_1`, `_1_3`, `_1_5`, `_3_5` | That sublevel |
+| `backrooms_level0:generate_level_1_2`, `_2_1` | The Concrete Garden, Locked |
+| `backrooms_level0:diegetic_navigation` | Spinning compasses and hidden coordinates |
 
 Operators can change them later with `/gamerule`. Areas that were already explored keep their
 look, but doorways and keys to a level that is off stop working at once.
@@ -219,11 +359,30 @@ Inside Level 0:
 /locate biome backrooms_level0:the_icy_rooms
 ```
 
-Dimensions: `level_0`, `level_0_1`, `level_0_5`, `level_0_7` and `the_hub`, all starting with `backrooms_level0:`.
+Inside Level 1 and Level 2:
+
+```
+/locate biome backrooms_level0:concrete_garden
+/locate biome backrooms_level0:locked
+```
+
+Dimensions: `level_0`, `level_0_1`, `level_0_5`, `level_0_7`, `the_hub`, `level_1`, `level_1_1`, `level_1_3`, `level_1_5`,
+`level_2`, `level_3`, `level_3_5` and `level_4`. Creatures: `/summon backrooms_level0:smiler`, and so on. All start with `backrooms_level0:`.
 
 </details>
 
 ## Questions
+
+<details>
+<summary><b>I updated from 0.3.0 and my Hub still looks the old way</b></summary>
+
+<br>
+
+Areas that were already explored keep their look. Leave the Hub, close the world, and delete the folder
+`dimensions/backrooms_level0/the_hub` inside your world's save folder. The new Hub appears on your next visit.
+Doorways to Level 1 only turn up in parts of Level 0 that nobody has been to yet.
+
+</details>
 
 <details>
 <summary><b>I updated from 0.2.0. What happens to my world?</b></summary>
@@ -246,7 +405,9 @@ Close where it can be, but survival comes first:
 - The Red Rooms have no known exit on the wiki. Here they let you go eventually.
 - On the wiki, most doors in the Hub are locked. Here every door to a finished level is open.
 - The wiki's article on Level 0.7 does not describe what it looks like, so that is this mod's own idea.
-- Level 1 is not in the mod yet. Exits that lead there on the wiki take you home instead.
+- There are no outposts, traders or survivors. Everything is abandoned.
+- Levels 1 to 4 are ordinary solid rooms: nothing loops or moves you there.
+- Where the wiki is vague, [the design notes](docs/ARCHITECTURE.md) say what was assumed.
 
 </details>
 
@@ -276,12 +437,17 @@ Build with JDK 25: `./gradlew build`. The jar lands in `build/libs/`. GitHub bui
 | `world/SublevelLayout`, `world/HubLayout` | The same for the other dimensions |
 | `world/*ChunkGenerator`, `world/Furniture` | Turn layouts into blocks |
 | `world/NoclipHandler` | Every way of moving between levels |
-| `world/SublevelEffects`, `world/Objects` | What levels and items do |
+| `world/LevelLayout`, `world/LevelBuilder` | Levels 1 to 4: the plan, and turning it into blocks |
+| `world/SublevelEffects`, `world/LevelHazards`, `world/Objects` | What levels and items do |
+| `entity/` | Creatures, and the only thing that spawns them |
+| `player/` | Sanity, the journal, and how both are saved and sent |
+| `client/`, `mixin/client/` | Models, the journal screen, the vignette, the compass |
 | `world/Feature`, `registry/ModGameRules` | The world options |
 
-**To add a level:** add it to `Feature` and `Sublevel`, give it a `dimension` and a `biome` JSON, and
-build its columns in `SublevelChunkGenerator`. For a door in the Hub, add it to `HubLayout.Door`,
-`ThresholdBlock.Target` and `LevelSignBlock.Symbol`. Ten Hub doors are still sealed.
+**To add a level:** add it to `Feature` and `Sublevel`, give it a `dimension` and a `biome` JSON,
+plan it in `LevelLayout`, and give it a row in `player/Guide` with a 128x128 picture in `textures/gui/journal/`. For a door in
+the Hub, add it to `HubLayout.Door`, `ThresholdBlock.Target` and `LevelSignBlock.Symbol`. Ten Hub doors are still sealed.
+The full design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 The tests check that every room can be reached, that the Red Rooms repeat without a seam, and that
 every item can be crafted from vanilla items.
@@ -300,7 +466,8 @@ Based on the Backrooms Wikidot wiki:
 [0.7](https://backrooms-wiki.wikidot.com/level-0-7),
 [Manila Room](https://backrooms-wiki.wikidot.com/manila-room),
 [Red Rooms](https://backrooms-wiki.wikidot.com/red-rooms),
-[The Hub](https://backrooms-wiki.wikidot.com/the-hub) and
+[The Hub](https://backrooms-wiki.wikidot.com/the-hub),
+the pages on Levels 1 to 4, their sublevels and Entities 2, 3, 4, 5, 6, 8 and 10, and
 [Objects](https://backrooms-wiki.wikidot.com/objects).
 Its text is under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Keep this credit, and
 check that license's share-alike terms before picking a license for this repository.

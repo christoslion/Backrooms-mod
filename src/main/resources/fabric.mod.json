@@ -3,11 +3,12 @@
   "id": "backrooms_level0",
   "version": "${version}",
   "name": "The Backrooms",
-  "description": "Noclip into Level 0 and the places hidden inside it: the Manila Room, the Red Rooms, its sublevels, and the Hub.",
+  "description": "Noclip into Levels 0 to 4, their sub-levels and the Hub. Map them in your Field Journal, and try to keep a clear head.",
   "authors": ["Your Name"],
   "environment": "*",
   "entrypoints": {
-    "main": ["io.github.backrooms.level0.BackroomsMod"]
+    "main": ["io.github.backrooms.level0.BackroomsMod"],
+    "client": ["io.github.backrooms.level0.client.BackroomsClient"]
   },
   "mixins": ["backrooms_level0.mixins.json"],
   "depends": {

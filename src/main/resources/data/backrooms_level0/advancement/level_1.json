@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:root",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_1"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:wet_concrete"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.level_1.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.level_1.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

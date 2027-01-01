@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "backrooms_level0:pipe",
+    "minecraft:red_dye",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "backrooms_level0:valve_pipe"
+  }
+}

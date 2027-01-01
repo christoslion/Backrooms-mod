@@ -1,0 +1,28 @@
+{
+  "parent": "backrooms_level0:say_cheese",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "robbed"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_chest"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.finders_keepers.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.finders_keepers.description"
+    },
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

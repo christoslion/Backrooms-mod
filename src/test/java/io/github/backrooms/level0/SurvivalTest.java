@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
 class SurvivalTest {
     private static final String PREFIX = "backrooms_level0:";
     /** Portals, the Hub's signs, and marks left by the Sticky Tape item. */
-    private static final Set<String> NO_ITEM = Set.of("threshold", "level_sign", "tape");
+    private static final Set<String> NO_ITEM = Set.of("threshold", "level_sign", "tape", "glow");
     private static final Path RESOURCES = Path.of("src/main/resources");
     private static final Path DATA = RESOURCES.resolve("data/backrooms_level0");
 
@@ -97,7 +97,10 @@ class SurvivalTest {
             if (NO_ITEM.contains(block)) continue;
             assertTrue(Files.exists(DATA.resolve("loot_table/blocks/" + block + ".json")), block + " drops nothing");
             assertTrue(mineable.contains('"' + PREFIX + block + '"'), block + " is not mineable");
-            assertTrue(solid.contains('"' + PREFIX + block + '"'), block + " is not solid");
+            // Furniture, pipes and the like are not full cubes, so nobody can suffocate in them.
+            Path model = RESOURCES.resolve("assets/backrooms_level0/models/block/" + block + ".json");
+            boolean cube = Files.exists(model) && Files.readString(model).contains("minecraft:block/cube");
+            assertTrue(!cube || solid.contains('"' + PREFIX + block + '"'), block + " is not solid");
         }
     }
 }

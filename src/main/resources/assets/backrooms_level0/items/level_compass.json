@@ -9,7 +9,15 @@
           "backrooms_level0:level_0_1",
           "backrooms_level0:level_0_5",
           "backrooms_level0:level_0_7",
-          "backrooms_level0:the_hub"
+          "backrooms_level0:the_hub",
+          "backrooms_level0:level_1",
+          "backrooms_level0:level_1_1",
+          "backrooms_level0:level_1_3",
+          "backrooms_level0:level_1_5",
+          "backrooms_level0:level_2",
+          "backrooms_level0:level_3",
+          "backrooms_level0:level_3_5",
+          "backrooms_level0:level_4"
         ],
         "model": {
           "type": "minecraft:range_dispatch",

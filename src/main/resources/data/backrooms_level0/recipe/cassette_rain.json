@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:iron_nugget",
+    "minecraft:iron_nugget",
+    "minecraft:dried_kelp",
+    "minecraft:redstone",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "backrooms_level0:cassette_rain"
+  }
+}

@@ -2,11 +2,15 @@ package io.github.backrooms.level0.world;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 import io.github.backrooms.level0.BackroomsMod;
 import io.github.backrooms.level0.block.ThresholdBlock;
+import io.github.backrooms.level0.player.Journal;
 import io.github.backrooms.level0.registry.ModBlocks;
 import io.github.backrooms.level0.registry.ModGameRules;
+import io.github.backrooms.level0.registry.ModTriggers;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -39,6 +43,9 @@ public final class NoclipHandler {
     /** Given to players who have gone far enough into Level 0.7 to be able to retrace their steps. */
     private static final String STRAYED_TAG = "backrooms_level0.strayed";
     private static final double STRAY_DISTANCE = 24.0;
+    /** Ticks after an arrival during which doorways do nothing, so nobody bounces back and forth. */
+    private static final int DOORWAY_COOLDOWN = 30;
+    private static final Map<ServerPlayer, Long> LAST_DOORWAY = new WeakHashMap<>();
 
     public static void register() {
         ServerTickEvents.END_LEVEL_TICK.register(level -> {
@@ -61,12 +68,15 @@ public final class NoclipHandler {
             return;
         }
         if (player.getY() < PIT_EXIT_Y) {
+            Journal.hazard(player, "pitfall");
             leave(player);
             return;
         }
 
         BlockState feet = level.getBlockState(player.blockPosition());
         if (feet.is(ModBlocks.THRESHOLD)) {
+            Long last = LAST_DOORWAY.get(player);
+            if (last != null && Math.abs(level.getGameTime() - last) < DOORWAY_COOLDOWN) return;
             ThresholdBlock.Target target = feet.getValue(ThresholdBlock.TARGET);
             if (target == ThresholdBlock.Target.OUTSIDE) leave(player);
             else travel(level, player, target.sublevel);
@@ -107,8 +117,10 @@ public final class NoclipHandler {
             if (player.getRandom().nextInt(RED_EXIT_ODDS) == 0) {
                 // Nothing tells them. From here on, walking away simply works.
                 player.removeTag(TRAPPED_TAG);
+                ModTriggers.fire(player, "escaped_red_rooms");
             } else {
                 player.teleportRelative(dx, 0.0, dz);
+                Journal.hazard(player, "loop");
             }
         }
     }
@@ -156,9 +168,13 @@ public final class NoclipHandler {
         }
         player.removeTag(STRAYED_TAG);
         player.removeTag(TRAPPED_TAG);
-        int[] cell = sublevel == null ? layout(target).safeCell(cell(x), cell(z))
-                : new SublevelLayout(sublevel, target.getSeed()).arrivalCell(cell(x), cell(z));
-        send(player, target, centre(cell[0]), centre(cell[1]), player.getYRot());
+        if (sublevel == null) {
+            int[] cell = layout(target).safeCell(cell(x), cell(z));
+            send(player, target, centre(cell[0]), centre(cell[1]), player.getYRot());
+        } else {
+            int[] column = SublevelLayout.arrival(sublevel, target.getSeed(), ModGameRules.enabled(target.getGameRules()), x, z);
+            send(player, target, column[0] + 0.5, column[1] + 0.5, player.getYRot());
+        }
         return true;
     }
 
@@ -173,7 +189,7 @@ public final class NoclipHandler {
         return null;
     }
 
-    /** What Warpberries do: into Level 0 from anywhere, and from there into one of its sublevels. */
+    /** What Warpberries do: into Level 0 from anywhere, and from there into any other level. */
     public static void warp(ServerLevel from, ServerPlayer player) {
         if (!from.dimension().equals(BackroomsMod.LEVEL_0)) {
             travel(from, player, null);
@@ -193,8 +209,10 @@ public final class NoclipHandler {
         // Half a block up, because Level 0.5's floor is half a block higher than the others.
         Vec3 arrival = new Vec3(x, Level0ChunkGenerator.FLOOR_Y + 1.5, z);
         player.resetFallDistance();
+        LAST_DOORWAY.put(player, target.getGameTime());
         player.teleport(new TeleportTransition(target, arrival, Vec3.ZERO, yRot, player.getXRot(),
                 TeleportTransition.DO_NOTHING));
+        Journal.arrive(player);
     }
 
     private static int cell(int block) {

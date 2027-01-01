@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:leather",
+    "minecraft:feather",
+    "minecraft:yellow_dye"
+  ],
+  "result": {
+    "id": "backrooms_level0:field_journal"
+  }
+}

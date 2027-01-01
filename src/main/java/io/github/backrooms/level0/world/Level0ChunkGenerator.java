@@ -253,6 +253,7 @@ public class Level0ChunkGenerator extends BackroomsChunkGenerator {
             case INFIRMARY -> ModBlocks.WATERLOGGED_WALLPAPER;
             case REMINISCENCE -> ModBlocks.FADED_WALLPAPER;
             case HUB -> ModBlocks.HUB_CONCRETE;
+            default -> ModBlocks.CRACKED_CONCRETE;
         };
     }
 
@@ -262,6 +263,7 @@ public class Level0ChunkGenerator extends BackroomsChunkGenerator {
             case INFIRMARY -> ModBlocks.DAMP_CARPET;
             case REMINISCENCE -> ModBlocks.FADED_CARPET;
             case HUB -> ModBlocks.ASPHALT;
+            default -> ModBlocks.WET_CONCRETE;
         };
     }
 

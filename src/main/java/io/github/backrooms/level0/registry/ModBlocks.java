@@ -6,23 +6,39 @@ import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 import io.github.backrooms.level0.BackroomsMod;
+import io.github.backrooms.level0.block.AxisPropBlock;
+import io.github.backrooms.level0.block.ConnectingPipeBlock;
+import io.github.backrooms.level0.block.DoorButtonBlock;
+import io.github.backrooms.level0.block.FixtureBlock;
 import io.github.backrooms.level0.block.FlickeringLightBlock;
+import io.github.backrooms.level0.block.GlowBlock;
+import io.github.backrooms.level0.block.LeakingPipeBlock;
 import io.github.backrooms.level0.block.LevelSignBlock;
+import io.github.backrooms.level0.block.LiveWireBlock;
 import io.github.backrooms.level0.block.ParticleBlock;
+import io.github.backrooms.level0.block.PropBlock;
+import io.github.backrooms.level0.block.RustyBarsBlock;
+import io.github.backrooms.level0.block.SearchableBlock;
+import io.github.backrooms.level0.block.ShapedBlock;
+import io.github.backrooms.level0.block.SludgeBlock;
 import io.github.backrooms.level0.block.SparkingLightBlock;
 import io.github.backrooms.level0.block.TapeBlock;
+import io.github.backrooms.level0.block.TerminalBlock;
 import io.github.backrooms.level0.block.ThresholdBlock;
+import io.github.backrooms.level0.block.VendingMachineBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.material.PushReaction;
 
 public final class ModBlocks {
@@ -121,10 +137,147 @@ public final class ModBlocks {
     public static final Block LEVEL_SIGN = blockOnly("level_sign", LevelSignBlock::new,
             p -> p.strength(-1.0F, 3600000.0F).noLootTable().sound(BlockSoundSets.STONE).lightLevel(state -> 5));
 
+    // ---------------------------------------------------------------- Levels 1 to 4. Shapes are in PropShapes.
+
+    public static final Block CRACKED_CONCRETE = block("cracked_concrete", Block::new,
+            p -> tough(p).sound(BlockSoundSets.STONE));
+    public static final Block REBAR_CONCRETE = block("rebar_concrete", Block::new,
+            p -> tough(p).sound(BlockSoundSets.STONE));
+    public static final Block PAINTED_CINDER_BLOCK = block("painted_cinder_block", Block::new,
+            p -> tough(p).sound(BlockSoundSets.STONE));
+    public static final Block BLUE_TILE = block("blue_tile", Block::new,
+            p -> tough(p).sound(BlockSoundSets.STONE));
+    public static final Block PRISTINE_TILE = block("pristine_tile", Block::new,
+            p -> tough(p).sound(BlockSoundSets.WOOL));
+    public static final Block DECAYED_TILE = block("decayed_tile", Block::new,
+            p -> tough(p).sound(BlockSoundSets.WOOL));
+    public static final Block CHALKY_CONCRETE = block("chalky_concrete", Block::new,
+            p -> tough(p).sound(BlockSoundSets.STONE));
+    public static final Block WHITE_BRICK = block("white_brick", Block::new,
+            p -> tough(p).sound(BlockSoundSets.STONE));
+    public static final Block STATION_BRICKS = block("station_bricks", Block::new,
+            p -> tough(p).sound(BlockSoundSets.STONE));
+    public static final Block GRAY_STATION_BRICKS = block("gray_station_bricks", Block::new,
+            p -> tough(p).sound(BlockSoundSets.STONE));
+    public static final Block OFFICE_WALL = block("office_wall", Block::new,
+            p -> tough(p).sound(BlockSoundSets.WOOD));
+    public static final Block OFFICE_CARPET = block("office_carpet", Block::new,
+            p -> tough(p).sound(BlockSoundSets.WOOL));
+    public static final Block PALE_WALL = block("pale_wall", Block::new,
+            p -> tough(p).sound(BlockSoundSets.STONE));
+    public static final Block SHADED_WALL = block("shaded_wall", Block::new,
+            p -> tough(p).sound(BlockSoundSets.STONE));
+    public static final Block BRUTALIST_CONCRETE = block("brutalist_concrete", Block::new,
+            p -> tough(p).sound(BlockSoundSets.STONE));
+    public static final Block SKYSCRAPER_WINDOW = block("skyscraper_window", Block::new,
+            p -> tough(p).sound(BlockSoundSets.GLASS));
+    /** Covered in a film of water: nearly as slippery as ice. */
+    public static final Block WET_CONCRETE = block("wet_concrete", Block::new,
+            p -> tough(p).sound(BlockSoundSets.STONE).friction(0.94F));
+
+    // Pipes and cables
+    public static final Block PIPE = block("pipe", p -> new ConnectingPipeBlock(6.0F, ConnectingPipeBlock.PIPES, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block FLANGED_PIPE = block("flanged_pipe", p -> new ConnectingPipeBlock(6.0F, ConnectingPipeBlock.PIPES, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block VALVE_PIPE = block("valve_pipe", p -> new ConnectingPipeBlock(6.0F, ConnectingPipeBlock.PIPES, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block LEAKING_PIPE = block("leaking_pipe", p -> new LeakingPipeBlock(6.0F, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block CONDUIT = block("conduit", p -> new ConnectingPipeBlock(3.0F, ConnectingPipeBlock.CONDUITS, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block SAGGING_CABLE = block("sagging_cable", p -> new AxisPropBlock(PropShapes.SAGGING_CABLE, p),
+            p -> prop(p).noCollision().sound(BlockSoundSets.WOOL));
+    public static final Block LIVE_WIRE = block("live_wire", p -> new LiveWireBlock(PropShapes.LIVE_WIRE, p),
+            p -> prop(p).noCollision().sound(BlockSoundSets.WOOL).lightLevel(state -> 4));
+
+    // Lights
+    public static final Block HANGING_LIGHT = block("hanging_light", p -> new FixtureBlock(PropShapes.HANGING_LIGHT, p),
+            p -> prop(p).sound(BlockSoundSets.GLASS).randomTicks()
+                    .lightLevel(state -> state.getValue(FixtureBlock.LIT) ? 13 : 0));
+    public static final Block RECESSED_LIGHT = block("recessed_light", p -> new FixtureBlock(PropShapes.RECESSED_LIGHT, p),
+            p -> prop(p).sound(BlockSoundSets.GLASS).randomTicks()
+                    .lightLevel(state -> state.getValue(FixtureBlock.LIT) ? 14 : 0));
+    public static final Block EXIT_SIGN = block("exit_sign", p -> new PropBlock(PropShapes.EXIT_SIGN, p),
+            p -> prop(p).sound(BlockSoundSets.GLASS).lightLevel(state -> 5));
+    public static final Block FLOODLIGHT = block("floodlight", p -> new PropBlock(PropShapes.FLOODLIGHT, p),
+            p -> prop(p).sound(BlockSoundSets.METAL).lightLevel(state -> 15));
+    public static final Block DARK_FIXTURE = block("dark_fixture", p -> new AxisPropBlock(PropShapes.DARK_FIXTURE, p),
+            p -> prop(p).sound(BlockSoundSets.GLASS));
+
+    // Furniture and equipment
+    public static final Block OFFICE_DESK = block("office_desk", p -> new PropBlock(PropShapes.OFFICE_DESK, p),
+            p -> prop(p).sound(BlockSoundSets.WOOD));
+    public static final Block OFFICE_CHAIR = block("office_chair", p -> new PropBlock(PropShapes.OFFICE_CHAIR, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block OVERTURNED_CHAIR = block("overturned_chair", p -> new PropBlock(PropShapes.OVERTURNED_CHAIR, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block FLATBED_TROLLEY = block("flatbed_trolley", p -> new PropBlock(PropShapes.FLATBED_TROLLEY, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block OIL_DRUM = block("oil_drum", p -> new PropBlock(PropShapes.OIL_DRUM, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block TOOLBOX = block("toolbox", p -> new PropBlock(PropShapes.TOOLBOX, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block UTILITY_MACHINE = block("utility_machine", p -> new PropBlock(PropShapes.UTILITY_MACHINE, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block GENERATOR = block("generator", p -> new PropBlock(PropShapes.GENERATOR, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block BREAKER_PANEL = block("breaker_panel", p -> new PropBlock(PropShapes.BREAKER_PANEL, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block FUSE_BOX = block("fuse_box", p -> new PropBlock(PropShapes.FUSE_BOX, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block LOCKED_SERVICE_PANEL = block("locked_service_panel", p -> new PropBlock(PropShapes.LOCKED_SERVICE_PANEL, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block ANGEL_STATUE = block("angel_statue", p -> new PropBlock(PropShapes.ANGEL_STATUE, p),
+            p -> prop(p).sound(BlockSoundSets.STONE));
+    public static final Block CRT_MONITOR = block("crt_monitor", p -> new TerminalBlock(PropShapes.CRT_MONITOR, p),
+            p -> prop(p).sound(BlockSoundSets.GLASS).lightLevel(state -> 3));
+    public static final Block DEAD_MONITOR = block("dead_monitor", p -> new PropBlock(PropShapes.CRT_MONITOR, p),
+            p -> prop(p).sound(BlockSoundSets.GLASS));
+    public static final Block SUPPLY_CRATE = block("supply_crate",
+            p -> new SearchableBlock(PropShapes.SUPPLY_CRATE, "supply_crate", SoundEvents.BARREL_OPEN, p),
+            p -> prop(p).sound(BlockSoundSets.WOOD));
+    public static final Block FILING_CABINET = block("filing_cabinet",
+            p -> new SearchableBlock(PropShapes.FILING_CABINET, "filing_cabinet", SoundEvents.IRON_TRAPDOOR_OPEN, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block STEEL_LOCKER = block("steel_locker",
+            p -> new SearchableBlock(PropShapes.STEEL_LOCKER, "steel_locker", SoundEvents.IRON_DOOR_OPEN, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block WATER_COOLER = block("water_cooler",
+            p -> new SearchableBlock(PropShapes.WATER_COOLER, "water_cooler", SoundEvents.BOTTLE_FILL, p),
+            p -> prop(p).sound(BlockSoundSets.GLASS));
+    public static final Block VENDING_MACHINE = block("vending_machine",
+            p -> new VendingMachineBlock(PropShapes.VENDING_MACHINE_LOWER, PropShapes.VENDING_MACHINE_UPPER, p),
+            p -> prop(p).sound(BlockSoundSets.METAL)
+                    .lightLevel(state -> state.getValue(VendingMachineBlock.HALF) == DoubleBlockHalf.UPPER ? 9 : 0));
+
+    // Windows, walls and floors
+    public static final Block CUBICLE_PARTITION = block("cubicle_partition", p -> new AxisPropBlock(PropShapes.CUBICLE_PARTITION, p),
+            p -> prop(p).sound(BlockSoundSets.WOOL));
+    public static final Block BLACKED_OUT_WINDOW = block("blacked_out_window", p -> new AxisPropBlock(PropShapes.BLACKED_OUT_WINDOW, p),
+            p -> prop(p).sound(BlockSoundSets.GLASS));
+    /** Never look too long at a window that is not blacked out. */
+    public static final Block WATCHING_WINDOW = block("watching_window", p -> new AxisPropBlock(PropShapes.WATCHING_WINDOW, p),
+            p -> prop(p).sound(BlockSoundSets.GLASS).lightLevel(state -> 7));
+    public static final Block RUSTY_BARRIER_BARS = block("rusty_barrier_bars", RustyBarsBlock::new,
+            p -> tough(p).noOcclusion().sound(BlockSoundSets.METAL));
+    public static final Block REBAR = block("rebar", p -> new ShapedBlock(PropShapes.REBAR, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block PUDDLE = block("puddle", p -> new ShapedBlock(PropShapes.PUDDLE, p),
+            p -> p.instabreak().noCollision().noOcclusion().sound(BlockSoundSets.WET_GRASS).pushReaction(PushReaction.POPPED));
+    public static final Block BLACK_SLUDGE = block("black_sludge", p -> new SludgeBlock(PropShapes.BLACK_SLUDGE, p),
+            p -> prop(p).noCollision().sound(BlockSoundSets.SLIME_BLOCK));
+    public static final Block DOOR_BUTTON = block("door_button", DoorButtonBlock::new,
+            p -> p.strength(1.5F).noCollision().sound(BlockSoundSets.METAL).pushReaction(PushReaction.POPPED));
+
     /** Placed by the Sticky Tape item. */
     public static final Block TAPE = blockOnly("tape", TapeBlock::new,
             p -> p.instabreak().noCollision().noOcclusion().noLootTable().sound(BlockSoundSets.WOOL)
                     .pushReaction(PushReaction.POPPED));
+
+    /** No item: it is only ever the light of somebody's torch. */
+    public static final Block GLOW = blockOnly("glow", GlowBlock::new,
+            p -> p.replaceable().noCollision().noLootTable().air().lightLevel(state -> state.getValue(GlowBlock.LIGHT)));
 
     /** No item on purpose: it is a portal, not a building block. */
     public static final Block THRESHOLD = blockOnly("threshold", ThresholdBlock::new,
@@ -133,6 +286,11 @@ public final class ModBlocks {
     /** Very slow to mine, blast proof, and needs a pickaxe to drop anything. */
     private static BlockBehaviour.Properties tough(BlockBehaviour.Properties properties) {
         return properties.strength(30.0F, 1200.0F).requiresCorrectToolForDrops();
+    }
+
+    /** Equipment: not a full cube, and quicker to take apart than the building itself. */
+    private static BlockBehaviour.Properties prop(BlockBehaviour.Properties properties) {
+        return properties.strength(4.0F, 30.0F).requiresCorrectToolForDrops().noOcclusion();
     }
 
     private static Block blockOnly(String name, Function<BlockBehaviour.Properties, Block> factory,

@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:fresh_air",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "hazard.pitfall"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.trust_fall.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.trust_fall.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

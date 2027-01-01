@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:has_component",
+    "component": "backrooms_level0:lit",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "backrooms_level0:item/flashlight_on"
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "backrooms_level0:item/flashlight"
+    }
+  }
+}

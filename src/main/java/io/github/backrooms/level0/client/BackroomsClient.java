@@ -1,0 +1,51 @@
+package io.github.backrooms.level0.client;
+
+import io.github.backrooms.level0.BackroomsMod;
+import io.github.backrooms.level0.entity.BackroomsMonster;
+import io.github.backrooms.level0.item.FieldJournalItem;
+import io.github.backrooms.level0.registry.ModEntities;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
+
+/** Everything that only exists where there is a screen. */
+public final class BackroomsClient implements ClientModInitializer {
+    private static final boolean[] PLAIN = {false}, GLOWING = {true};
+
+    @Override
+    public void onInitializeClient() {
+        creature(ModEntities.SMILER, CreatureShapes::smiler, 0.0F, GLOWING, "smiler");
+        creature(ModEntities.HOUND, CreatureShapes::hound, 0.6F, GLOWING, "hound");
+        creature(ModEntities.CLUMP, CreatureShapes::clump, 0.8F, PLAIN, "clump");
+        creature(ModEntities.DEATHMOTH, CreatureShapes::deathmoth, 0.3F, new boolean[] {true, true}, "deathmoth", "deathmoth_female");
+        creature(ModEntities.SKIN_STEALER, CreatureShapes::skinStealer, 0.5F, new boolean[] {false, true}, "skin_stealer", "skin_stealer_revealed");
+        creature(ModEntities.WRETCH, CreatureShapes::wretch, 0.5F, PLAIN, "wretch");
+        creature(ModEntities.DULLER, CreatureShapes::duller, 0.4F, PLAIN, "duller");
+        creature(ModEntities.THE_DROWNED, CreatureShapes::theDrowned, 0.6F, PLAIN, "the_drowned");
+        creature(ModEntities.AUTOMATON, CreatureShapes::automaton, 0.5F, GLOWING, "automaton");
+
+        // Beneath everything else on the screen.
+        HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS, BackroomsMod.id("unease"), new UneaseOverlay());
+        FieldJournalItem.openScreen = () -> Minecraft.getInstance().gui.setScreen(new JournalScreen());
+    }
+
+    private static void creature(EntityType<? extends BackroomsMonster> type, ModelLayerRegistry.TexturedLayerDefinitionProvider shape,
+            float shadow, boolean[] glows, String... textures) {
+        Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
+        ModelLayerLocation layer = new ModelLayerLocation(id, "main");
+        ModelLayerRegistry.registerModelLayer(layer, shape);
+        EntityRendererProvider<BackroomsMonster> provider = context -> new CreatureRenderer(context, layer, shadow, textures, glows);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ResourceKey.create(ClientRegistries.ENTITY_RENDERER, id), provider);
+    }
+}

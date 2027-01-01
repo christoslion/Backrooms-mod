@@ -1,0 +1,31 @@
+{
+  "parent": "backrooms_level0:primary_source",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "place_complete"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.case_closed.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.case_closed.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

@@ -1,0 +1,48 @@
+package io.github.backrooms.level0.registry;
+
+import io.github.backrooms.level0.BackroomsMod;
+import io.github.backrooms.level0.entity.Automaton;
+import io.github.backrooms.level0.entity.BackroomsMonster;
+import io.github.backrooms.level0.entity.Clump;
+import io.github.backrooms.level0.entity.Deathmoth;
+import io.github.backrooms.level0.entity.Duller;
+import io.github.backrooms.level0.entity.Hound;
+import io.github.backrooms.level0.entity.SkinStealer;
+import io.github.backrooms.level0.entity.Smiler;
+import io.github.backrooms.level0.entity.TheDrowned;
+import io.github.backrooms.level0.entity.Wretch;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+
+/** Models and textures are registered on the client, in BackroomsClient. */
+public final class ModEntities {
+    public static final EntityType<Smiler> SMILER = entity("smiler", Smiler::new, 0.8F, 2.1F, Smiler.attributes());
+    public static final EntityType<Hound> HOUND = entity("hound", Hound::new, 0.9F, 1.1F, Hound.attributes());
+    public static final EntityType<Clump> CLUMP = entity("clump", Clump::new, 1.2F, 1.1F, Clump.attributes());
+    public static final EntityType<Deathmoth> DEATHMOTH = entity("deathmoth", Deathmoth::new, 0.7F, 0.5F, Deathmoth.attributes());
+    public static final EntityType<SkinStealer> SKIN_STEALER = entity("skin_stealer", SkinStealer::new, 0.6F, 2.1F, SkinStealer.attributes());
+    public static final EntityType<Wretch> WRETCH = entity("wretch", Wretch::new, 0.6F, 1.8F, Wretch.attributes());
+    public static final EntityType<Duller> DULLER = entity("duller", Duller::new, 0.6F, 2.6F, Duller.attributes());
+    public static final EntityType<TheDrowned> THE_DROWNED = entity("the_drowned", TheDrowned::new, 0.7F, 1.9F, TheDrowned.attributes());
+    public static final EntityType<Automaton> AUTOMATON = entity("automaton", Automaton::new, 0.8F, 1.7F, Automaton.attributes());
+
+    private static <T extends BackroomsMonster> EntityType<T> entity(String name, EntityType.EntityFactory<T> factory,
+            float width, float height, AttributeSupplier.Builder attributes) {
+        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, BackroomsMod.id(name));
+        EntityType<T> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key, EntityType.Builder.of(factory, MobCategory.MONSTER)
+                .sized(width, height).eyeHeight(height * 0.88F).clientTrackingRange(8).notInPeaceful().build(key));
+        FabricDefaultAttributeRegistry.register(type, attributes);
+        return type;
+    }
+
+    /** Calling this loads the class, which registers everything above. */
+    public static void register() {}
+
+    private ModEntities() {}
+}

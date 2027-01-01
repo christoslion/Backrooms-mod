@@ -14,7 +14,17 @@ public enum Feature {
     ICY_ROOMS("level_0_3"),
     INFIRMARY("level_0_5"),
     REMINISCENCE("level_0_7"),
-    HUB("the_hub");
+    HUB("the_hub"),
+    LEVEL_1("level_1"),
+    CORRUPTED_CORRIDOR("level_1_1"),
+    CONCRETE_GARDEN("level_1_2"),
+    MALIGNANCE("level_1_3"),
+    INVERTED("level_1_5"),
+    LEVEL_2("level_2"),
+    LOCKED("level_2_1"),
+    LEVEL_3("level_3"),
+    ELECTROPOLIS("level_3_5"),
+    LEVEL_4("level_4");
 
     public static final Set<Feature> ALL = Collections.unmodifiableSet(EnumSet.allOf(Feature.class));
 

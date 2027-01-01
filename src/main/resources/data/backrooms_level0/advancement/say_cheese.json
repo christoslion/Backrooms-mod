@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:batteries",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entity.smiler"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:firesalt"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.say_cheese.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.say_cheese.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

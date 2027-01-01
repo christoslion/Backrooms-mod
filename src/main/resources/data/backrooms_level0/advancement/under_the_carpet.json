@@ -1,0 +1,64 @@
+{
+  "parent": "backrooms_level0:root",
+  "criteria": {
+    "entered_level_0_1": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_0_1"
+      }
+    },
+    "entered_level_0_2": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_0_2"
+      }
+    },
+    "entered_level_0_3": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_0_3"
+      }
+    },
+    "entered_level_0_5": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_0_5"
+      }
+    },
+    "entered_level_0_7": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_0_7"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:damp_carpet"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.under_the_carpet.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.under_the_carpet.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "entered_level_0_1"
+    ],
+    [
+      "entered_level_0_2"
+    ],
+    [
+      "entered_level_0_3"
+    ],
+    [
+      "entered_level_0_5"
+    ],
+    [
+      "entered_level_0_7"
+    ]
+  ]
+}

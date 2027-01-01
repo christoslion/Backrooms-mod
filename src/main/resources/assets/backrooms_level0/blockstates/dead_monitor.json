@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "backrooms_level0:block/dead_monitor"
+    },
+    "facing=east": {
+      "model": "backrooms_level0:block/dead_monitor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "backrooms_level0:block/dead_monitor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "backrooms_level0:block/dead_monitor",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "backrooms_level0:nobody_home",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "sanity_recovered"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:lucky_milk"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.deep_breath.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.deep_breath.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

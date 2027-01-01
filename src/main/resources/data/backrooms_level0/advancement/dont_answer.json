@@ -1,0 +1,28 @@
+{
+  "parent": "backrooms_level0:say_cheese",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entity.window"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:watching_window"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.dont_answer.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.dont_answer.description"
+    },
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

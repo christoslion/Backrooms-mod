@@ -1,0 +1,46 @@
+{
+  "parent": "backrooms_level0:batteries",
+  "criteria": {
+    "cassette_hum": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "cassette_hum"
+      }
+    },
+    "cassette_steps": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "cassette_steps"
+      }
+    },
+    "cassette_rain": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "cassette_rain"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:cassette_steps"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.mixtape.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.mixtape.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "cassette_hum"
+    ],
+    [
+      "cassette_steps"
+    ],
+    [
+      "cassette_rain"
+    ]
+  ]
+}
