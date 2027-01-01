@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": "backrooms_level0:carpet_fiber"
+  },
+  "result": {
+    "id": "backrooms_level0:damp_carpet"
+  }
+}

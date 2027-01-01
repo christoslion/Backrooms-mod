@@ -1,0 +1,15 @@
+{
+  "block.backrooms_level0.damp_carpet": "Damp Carpet",
+  "block.backrooms_level0.yellow_wallpaper": "Yellow Wallpaper",
+  "block.backrooms_level0.wallpaper_baseboard": "Wallpaper Baseboard",
+  "block.backrooms_level0.drop_ceiling_tile": "Drop Ceiling Tile",
+  "block.backrooms_level0.fluorescent_light": "Fluorescent Light",
+  "block.backrooms_level0.flickering_fluorescent_light": "Flickering Fluorescent Light",
+  "block.backrooms_level0.vent_grate": "Vent Grate",
+  "item.backrooms_level0.almond_water": "Almond Water",
+  "item.backrooms_level0.wallpaper_scrap": "Wallpaper Scrap",
+  "item.backrooms_level0.carpet_fiber": "Soggy Carpet Fiber",
+  "item.backrooms_level0.level_compass": "Level 0 Compass",
+  "itemGroup.backrooms_level0": "Backrooms: Level 0",
+  "subtitles.backrooms_level0.buzz": "Fluorescent lights hum"
+}

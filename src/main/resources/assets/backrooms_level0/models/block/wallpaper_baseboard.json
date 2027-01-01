@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "backrooms_level0:block/wallpaper_baseboard",
+    "top": "backrooms_level0:block/yellow_wallpaper",
+    "bottom": "backrooms_level0:block/damp_carpet"
+  }
+}

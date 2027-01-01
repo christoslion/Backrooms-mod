@@ -1,0 +1,12 @@
+{
+  "ambient.level0.buzz": {
+    "subtitle": "subtitles.backrooms_level0.buzz",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/level0_buzz",
+        "stream": true,
+        "volume": 0.35
+      }
+    ]
+  }
+}

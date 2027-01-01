@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "backrooms_level0",
+  "version": "${version}",
+  "name": "Backrooms: Level 0",
+  "description": "Noclip into The Lobby: damp carpet, mono-yellow wallpaper and the hum of fluorescent lights.",
+  "authors": ["Your Name"],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["io.github.backrooms.level0.BackroomsMod"]
+  },
+  "mixins": ["backrooms_level0.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
