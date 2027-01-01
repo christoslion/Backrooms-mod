@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "backrooms_level0:roller_shutter",
+    "count": 4
+  }
+}

@@ -1,5 +1,6 @@
 package io.github.backrooms.level0.world;
 
+import java.util.List;
 import java.util.Set;
 
 import org.jspecify.annotations.Nullable;
@@ -44,6 +45,7 @@ public final class Level0Layout {
 
     public enum Room {
         PLAIN, HALLWAY, NARROW, TILTED, PILLARS, STUB, HALL, PITFALL,
+        BLIND, LOBBY, SUNKEN, SUMP, PARTITIONED, NICHES,
         MANILA,
         RED, TALLY,                                     // Red Rooms
         BATHROOM, STAIRWELL, CONSTRUCTION,              // 0.2
@@ -71,19 +73,38 @@ public final class Level0Layout {
     /** False for the mazes of other levels, which only borrow the walls. */
     private final boolean special;
 
+    private final Placement placement;
+    /** Null for bare mazes. */
+    private final @Nullable Sites sites;
+
+    /** As the seed has it, without anything that players have changed. */
     public Level0Layout(long seed, Set<Feature> features) {
-        this(seed, features, true);
+        this(seed, features, Placement.SEEDED);
     }
 
-    private Level0Layout(long seed, Set<Feature> features, boolean special) {
+    public Level0Layout(long seed, Set<Feature> features, Placement placement) {
+        this(seed, features, placement, true);
+    }
+
+    private Level0Layout(long seed, Set<Feature> features, Placement placement, boolean special) {
         this.seed = seed;
+        this.placement = placement;
+        // The Hub's door is as common as a way back would be: it is how people find their feet.
+        this.sites = !special ? null : new Sites((x, z, salt) -> hash(x, z, 400 + salt), placement, features, CELL,
+                (cx, cz) -> isManila(cx, cz) || zone(cx, cz).type != ZoneType.NONE || inHall(cx, cz), Sublevel.LEVEL_1,
+                List.of(Sublevel.HUB), List.of(Sublevel.ZENITH, Sublevel.INFIRMARY, Sublevel.REMINISCENCE));
         this.features = features;
         this.special = special;
     }
 
     /** Only the maze, without zones, doorways or the Manila Room. */
     static Level0Layout bare(long seed) {
-        return new Level0Layout(seed, Set.of(), false);
+        return new Level0Layout(seed, Set.of(), Placement.SEEDED, false);
+    }
+
+    /** Where this level's doorways are. Null for bare mazes. */
+    public @Nullable Sites sites() {
+        return sites;
     }
 
     /** Deterministic non-negative hash of a position. */
@@ -119,9 +140,14 @@ public final class Level0Layout {
     private Zone zoneNear(int cx, int cz) {
         if (!special) return Zone.NOTHING;
         int tx = Math.floorDiv(cx, ZONE_TILE), tz = Math.floorDiv(cz, ZONE_TILE);
-        int r = hash(tx, tz, 41) % 100;
-        ZoneType type = r < 15 ? ZoneType.RED : r < 38 ? ZoneType.REMODELED : r < 61 ? ZoneType.ICY : ZoneType.NONE;
-        if (type == ZoneType.NONE || !features.contains(type.feature)) return Zone.NOTHING;
+        int r = hash(tx, tz, 41);
+        ZoneType type = switch (r % 3) {
+            case 0 -> ZoneType.RED;
+            case 1 -> ZoneType.REMODELED;
+            default -> ZoneType.ICY;
+        };
+        double distance = Math.hypot(tx + 0.5, tz + 0.5) * ZONE_TILE * CELL;
+        if (!features.contains(type.feature) || !placement.exists(type.feature, tx, tz, r / 3 % 1000, distance)) return Zone.NOTHING;
         int x = tx * ZONE_TILE, z = tz * ZONE_TILE;
         if (type == ZoneType.RED) {
             // Even, so the zone starts on a chunk border like the maze expects.
@@ -175,7 +201,7 @@ public final class Level0Layout {
         };
     }
 
-    /** 6x6-cell zones without any working lights. The way down to Level 0.5 is only found here. */
+    /** 6x6-cell zones without any working lights. */
     public boolean isBlackout(int cx, int cz) {
         return chance(Math.floorDiv(cx, 6), Math.floorDiv(cz, 6), 32, 5);
     }
@@ -196,13 +222,11 @@ public final class Level0Layout {
         }
         if (zone.type == ZoneType.ICY) return r < 360 ? Room.CUBE : r < 620 ? Room.DRIFT : Room.PLAIN;
 
-        if (r >= 940 && r < 994) {
-            Room door = r < 980 ? isBlackout(cx, cz) ? Room.INFIRMARY_DOOR : Room.PLAIN
-                    : r >= 982 && r < 985 ? Room.ZENITH_DOOR
-                    : r >= 985 && r < 988 ? Room.HUB_DOOR
-                    : r >= 988 && r < 991 ? Room.LEVEL_1_DOOR
-                    : r >= 991 ? Room.REMINISCENCE_DOOR : Room.PLAIN;
-            return door.leadsTo != null && features.contains(door.leadsTo.feature) ? door : Room.PLAIN;
+        Sites.Exit exit = sites == null ? null : sites.at(cx, cz);
+        if (exit != null) {
+            for (Room room : Room.values()) {
+                if (room.leadsTo != null && room.leadsTo == exit.target()) return room;
+            }
         }
         if (r < 3) return Room.PLAIN;
         if (r < 23) return Room.PITFALL;
@@ -210,7 +234,13 @@ public final class Level0Layout {
         if (r < 173) return Room.NARROW;
         if (r < 203) return Room.TILTED;
         if (r < 283) return Room.PILLARS;
-        if (r < 483) return Room.STUB;
+        if (r < 403) return Room.STUB;
+        if (r < 483) return Room.SUNKEN;
+        if (r < 563) return Room.LOBBY;
+        if (r < 633) return Room.BLIND;
+        if (r < 658) return Room.SUMP;
+        if (r < 738) return Room.PARTITIONED;
+        if (r < 808) return Room.NICHES;
         return Room.PLAIN;
     }
 
@@ -244,7 +274,7 @@ public final class Level0Layout {
 
     /** Whether a player can walk through the column. */
     public boolean isWalkable(int x, int z) {
-        if (isWall(x, z) || isPit(x, z)) return false;
+        if (isWall(x, z) || isPit(x, z) || isPartition(x, z) || isSumpShaft(x, z)) return false;
         boolean manila = room(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL)) == Room.MANILA
                 && Math.floorMod(x, CELL * 2) != 0 && Math.floorMod(z, CELL * 2) != 0;
         if (!manila) return decor(x, z).walkable();
@@ -381,6 +411,11 @@ public final class Level0Layout {
             case HALLWAY, NARROW -> true;
             case TILTED -> lz <= lx / 3 || lz >= 6 + lx / 3;
             case PILLARS -> (lx == 2 || lx == 6) && (lz == 2 || lz == 6);
+            case LOBBY -> (lx == 2 || lx == 6) && (lz == 2 || lz == 6);
+            // Every corner holds a dead end, one block wide and two deep.
+            case BLIND -> lz != (lz < 3 ? 2 : 6);
+            // Alcoves between short pieces of wall.
+            case NICHES -> lx == 2 || lx == 6;
             case STUB -> lx == (hash(cx, cz, 10) % 2 == 0 ? 2 : 6) && (hash(cx, cz, 11) % 2 == 0 ? lz <= 2 : lz >= 6);
             default -> room.leadsTo != null && isThresholdFrame(lx, lz);
         };
@@ -392,6 +427,38 @@ public final class Level0Layout {
         int from = 1 + hash(cx, cz, salt + 20) % 3;  // 1..3
         int to = 5 + hash(cx, cz, salt + 40) % 3;    // 5..7
         return offset < from || offset > to;
+    }
+
+    /** Level 0 is not as flat as it looks: a pool of soaked carpet, half a block deep, with a step around it. */
+    public int sunken(int x, int z) {
+        if (isBorder(x, z) || room(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL)) != Room.SUNKEN) return 0;
+        int lx = Math.floorMod(x, CELL), lz = Math.floorMod(z, CELL);
+        return lx == 1 || lx == 7 || lz == 1 || lz == 7 ? 1 : 2;
+    }
+
+    /** The shaft down into a sump, in the north-west corner of its room. */
+    public boolean isSumpShaft(int x, int z) {
+        return Math.floorMod(x, CELL) == 1 && Math.floorMod(z, CELL) == 1 && isSump(x, z);
+    }
+
+    public boolean isSump(int x, int z) {
+        return room(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL)) == Room.SUMP;
+    }
+
+    /** Waist-high walls, which block the way but not the view. */
+    public boolean isPartition(int x, int z) {
+        int cx = Math.floorDiv(x, CELL), cz = Math.floorDiv(z, CELL), lx = Math.floorMod(x, CELL), lz = Math.floorMod(z, CELL);
+        if (room(cx, cz) != Room.PARTITIONED || lx == 0 || lz == 0 || lx >= 3 && lx <= 5 || lz >= 3 && lz <= 5) return false;
+        return hash(cx * 2 + lx / 4, cz * 2 + lz / 4, 55) % 2 == 0 ? lx == 2 || lx == 6 : lz == 2 || lz == 6;
+    }
+
+    /** Which neighbour of an open column is wall: 0 north, 1 east, 2 south, 3 west, or -1. */
+    public int wallSide(int x, int z) {
+        for (int i = 0; i < 4; i++) {
+            int side = (i + hash(x, z, 56)) % 4;
+            if (isWall(x + LevelLayout.SIDES[side][0], z + LevelLayout.SIDES[side][1])) return side;
+        }
+        return -1;
     }
 
     /** Holes in the floor of pitfall rooms, only in the corner quadrants. */

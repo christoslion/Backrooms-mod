@@ -11,7 +11,7 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class LevelLayoutTest {
-    private static final List<Sublevel> GRIDS = List.of(Sublevel.LEVEL_1, Sublevel.LEVEL_2, Sublevel.LEVEL_3, Sublevel.LEVEL_4, Sublevel.ELECTROPOLIS);
+    private static final List<Sublevel> GRIDS = List.of(Sublevel.LEVEL_2, Sublevel.LEVEL_3, Sublevel.LEVEL_4, Sublevel.ELECTROPOLIS);
     private static final List<Sublevel> HALLS = List.of(Sublevel.CORRIDOR, Sublevel.MALIGNANCE, Sublevel.INVERTED);
     private static final int MIN = -240, SIZE = 480;
 
@@ -47,6 +47,13 @@ class LevelLayoutTest {
                         boolean centre = Math.floorMod(x, layout.size) == layout.size / 2 && Math.floorMod(z, layout.size) == layout.size / 2;
                         boolean doorway = layout.spot(x, z) == LevelLayout.Spot.THRESHOLD;
                         if (doorway) doorways++;
+                        LevelLayout.Room room = layout.room(layout.cell(x), layout.cell(z));
+                        // Dead space has no floor, and meeting rooms have their table in the middle.
+                        if (centre && room == LevelLayout.Room.WELL) continue;
+                        if (centre && room == LevelLayout.Room.CONFERENCE) {
+                            assertTrue(seen[(x - 5 - MIN) * SIZE + z - 5 - MIN], "cut off: " + room + " " + x + "," + z + " seed " + seed);
+                            continue;
+                        }
                         if (doorway || centre) {
                             assertTrue(seen[(x - MIN) * SIZE + z - MIN], "cut off: " + level + " " + x + "," + z + " seed " + seed);
                         }
@@ -73,7 +80,8 @@ class LevelLayoutTest {
     void nothingLeaks() {
         for (Sublevel level : HALLS) {
             LevelLayout layout = new LevelLayout(level, 5, Feature.ALL);
-            for (int x = -40; x < 900; x++) {
+            // Level 1.1 comes apart on purpose after that: see theCorridorAlwaysHolds.
+            for (int x = -40; x < (level == Sublevel.CORRIDOR ? LevelLayout.HOLES_FROM : 900); x++) {
                 for (int z = -40; z < 40; z++) {
                     if (!layout.spot(x, z).walkable) continue;
                     for (int[] side : LevelLayout.SIDES) {
@@ -89,10 +97,11 @@ class LevelLayoutTest {
         Set<LevelLayout.Room> rooms = EnumSet.noneOf(LevelLayout.Room.class);
         Set<Sublevel> reached = new HashSet<>();
         boolean garden = false, locked = false;
-        for (Sublevel level : GRIDS) {
+        for (Sublevel level : Sublevel.values()) {
+            if (!level.isBeyondLevel0() || HALLS.contains(level)) continue;
             LevelLayout layout = new LevelLayout(level, 99, Feature.ALL);
-            for (int cx = -60; cx < 60; cx++) {
-                for (int cz = -60; cz < 60; cz++) {
+            for (int cx = -160; cx < 160; cx++) {
+                for (int cz = -160; cz < 160; cz++) {
                     rooms.add(layout.room(cx, cz));
                     garden |= layout.isGarden(cx, cz);
                     locked |= layout.isLocked(cx, cz);
@@ -107,6 +116,53 @@ class LevelLayoutTest {
         }
         LevelLayout alone = new LevelLayout(Sublevel.LEVEL_2, 99, EnumSet.of(Feature.LEVEL_2));
         for (int c = 0; c < 50; c++) assertTrue(alone.exit(c, c) == null, "exit to a level that is switched off");
+    }
+
+    /** However far down Level 1.1 somebody goes, there is always a strip of floor that leads on, and back. */
+    @Test
+    void theCorridorAlwaysHolds() {
+        for (long seed = 0; seed < 6; seed++) {
+            LevelLayout layout = new LevelLayout(Sublevel.CORRIDOR, seed * 31, Feature.ALL);
+            int length = 4000, width = 21, holes = 0;
+            boolean[] seen = new boolean[length * width];
+            ArrayDeque<int[]> queue = new ArrayDeque<>(List.of(new int[] {0, 0}));
+            int furthest = 0;
+            while (!queue.isEmpty()) {
+                int[] at = queue.poll();
+                furthest = Math.max(furthest, at[0]);
+                for (int[] step : LevelLayout.SIDES) {
+                    int x = at[0] + step[0], z = at[1] + step[1];
+                    if (x < 0 || x >= length || Math.abs(z) > width / 2) continue;
+                    if (layout.spot(x, z) == LevelLayout.Spot.VOID) holes++;
+                    int i = x * width + z + width / 2;
+                    if (seen[i] || !layout.spot(x, z).walkable) continue;
+                    seen[i] = true;
+                    queue.add(new int[] {x, z});
+                }
+            }
+            assertTrue(furthest == length - 1, "the floor ends at " + furthest + " seed " + seed);
+            assertTrue(holes > 200, "nothing is missing");
+        }
+    }
+
+    /** Windows of Level 4 are between an office and nothing, and the dangerous ones are the exception. */
+    @Test
+    void windowsLookOutOnNothing() {
+        LevelLayout layout = new LevelLayout(Sublevel.LEVEL_4, 4, Feature.ALL);
+        int safe = 0, haunted = 0, open = 0;
+        for (int x = -600; x < 600; x++) {
+            for (int z = -600; z < 600; z++) {
+                LevelLayout.Spot spot = layout.spot(x, z);
+                if (spot == LevelLayout.Spot.SAFE_WINDOW) safe++;
+                else if (spot == LevelLayout.Spot.HAUNTED_WINDOW) haunted++;
+                else if (spot == LevelLayout.Spot.OPEN_WINDOW) open++;
+                else continue;
+                boolean void_ = false;
+                for (int[] side : LevelLayout.SIDES) void_ |= layout.spot(x + side[0], z + side[1]) == LevelLayout.Spot.VOID;
+                assertTrue(void_, "a window onto a wall at " + x + "," + z);
+            }
+        }
+        assertTrue(haunted > 50 && open > 50 && safe > haunted, safe + " safe, " + haunted + " haunted, " + open + " open");
     }
 
     /** One door per level, each with a button spot and darkness behind it, and a clear way along the corridor. */

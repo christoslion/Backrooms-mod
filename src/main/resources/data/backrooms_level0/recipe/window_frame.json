@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "backrooms_level0:clear_window",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "backrooms_level0:window_frame"
+  }
+}

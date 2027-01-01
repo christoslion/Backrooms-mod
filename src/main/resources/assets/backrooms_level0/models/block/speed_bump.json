@@ -1,0 +1,75 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "bumpstripe": "backrooms_level0:block/mat_bumpstripe",
+    "rubber": "backrooms_level0:block/mat_rubber",
+    "particle": "backrooms_level0:block/mat_bumpstripe"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        4
+      ],
+      "to": [
+        16,
+        1,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rubber"
+        },
+        "south": {
+          "texture": "#rubber"
+        },
+        "east": {
+          "texture": "#rubber"
+        },
+        "west": {
+          "texture": "#rubber"
+        },
+        "up": {
+          "texture": "#rubber"
+        },
+        "down": {
+          "texture": "#rubber"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        1,
+        6
+      ],
+      "to": [
+        16,
+        2,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bumpstripe"
+        },
+        "south": {
+          "texture": "#bumpstripe"
+        },
+        "east": {
+          "texture": "#bumpstripe"
+        },
+        "west": {
+          "texture": "#bumpstripe"
+        },
+        "up": {
+          "texture": "#bumpstripe"
+        },
+        "down": {
+          "texture": "#bumpstripe"
+        }
+      }
+    }
+  ]
+}

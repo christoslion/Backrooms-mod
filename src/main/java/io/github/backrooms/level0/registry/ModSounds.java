@@ -16,6 +16,8 @@ public final class ModSounds {
     public static final SoundEvent STORM_WIND = sound("ambient.storm_wind");
     public static final SoundEvent VOID_HUM = sound("ambient.void_hum");
     public static final SoundEvent BLOWN_OUT = sound("ambient.blown_out");
+    public static final SoundEvent AMBIENT_DRAFT = sound("ambient.draft");
+    public static final SoundEvent ENTITY_WINDOW_SHATTER = sound("entity.window.shatter");
 
     // What people hear when they have been down here for too long.
     public static final SoundEvent PLAYER_WHISPER = sound("player.whisper");

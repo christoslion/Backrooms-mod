@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "backrooms_level0:block/photocopier"
+    },
+    "facing=east": {
+      "model": "backrooms_level0:block/photocopier",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "backrooms_level0:block/photocopier",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "backrooms_level0:block/photocopier",
+      "y": 270
+    }
+  }
+}

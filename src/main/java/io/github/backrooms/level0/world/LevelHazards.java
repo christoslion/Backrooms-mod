@@ -8,10 +8,10 @@ import java.util.WeakHashMap;
 import io.github.backrooms.level0.block.FixtureBlock;
 import io.github.backrooms.level0.block.LeakingPipeBlock;
 import io.github.backrooms.level0.block.LiveWireBlock;
+import io.github.backrooms.level0.entity.WindowFigure;
 import io.github.backrooms.level0.player.Journal;
 import io.github.backrooms.level0.player.Sanity;
 import io.github.backrooms.level0.registry.ModBlocks;
-import io.github.backrooms.level0.registry.ModGameRules;
 import io.github.backrooms.level0.registry.ModSounds;
 import io.github.backrooms.level0.registry.ModTriggers;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -22,6 +22,7 @@ import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -55,8 +56,7 @@ public final class LevelHazards {
         if (level.players().isEmpty() || !(level.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator)) return;
         Sublevel sublevel = generator.sublevel;
         if (!sublevel.isBeyondLevel0() && sublevel != Sublevel.HUB) return;
-        LevelLayout layout = sublevel == Sublevel.HUB ? null
-                : new LevelLayout(sublevel, level.getSeed(), ModGameRules.enabled(level.getGameRules()));
+        LevelLayout layout = sublevel == Sublevel.HUB ? null : generator.layout();
         long time = level.getGameTime();
         for (ServerPlayer player : List.copyOf(level.players())) {
             if (player.isSpectator() || player.isCreative() || !player.isAlive()) continue;
@@ -80,7 +80,10 @@ public final class LevelHazards {
                     if (time % 20 == 0) mother(level, player);
                 }
                 case LEVEL_4 -> {
-                    if (time % 10 == 0) windows(level, player);
+                    if (time % 20 == 0) WindowFigure.look(level, player);
+                }
+                case CORRIDOR -> {
+                    if (time % 20 == 0) unravel(level, player);
                 }
                 default -> { }
             }
@@ -114,8 +117,8 @@ public final class LevelHazards {
     /** Switches off every tube light around a place, and returns how many there were. */
     public static int blackout(ServerLevel level, BlockPos centre, int duration) {
         int count = 0;
-        for (BlockPos pos : BlockPos.betweenClosed(centre.getX() - BLACKOUT_RADIUS, STAND + 1, centre.getZ() - BLACKOUT_RADIUS,
-                centre.getX() + BLACKOUT_RADIUS, FLOOR_Y + 9, centre.getZ() + BLACKOUT_RADIUS)) {
+        for (BlockPos pos : BlockPos.betweenClosed(centre.getX() - BLACKOUT_RADIUS, centre.getY() - 1, centre.getZ() - BLACKOUT_RADIUS,
+                centre.getX() + BLACKOUT_RADIUS, centre.getY() + 8, centre.getZ() + BLACKOUT_RADIUS)) {
             if (!level.hasChunkAt(pos)) continue;
             BlockState state = level.getBlockState(pos);
             if (!(state.getBlock() instanceof FixtureBlock) || !state.getValue(FixtureBlock.LIT)) continue;
@@ -126,12 +129,32 @@ public final class LevelHazards {
         return count;
     }
 
+    // ------------------------------------------------------------------ Level 1.1
+
+    /** The further in, the more often a light or a sound is simply wrong. */
+    private static void unravel(ServerLevel level, ServerPlayer player) {
+        int corruption = LevelLayout.corruption(player.getBlockX());
+        RandomSource random = player.getRandom();
+        if (random.nextInt(900) < corruption) blackout(level, player.blockPosition(), 10 + random.nextInt(50));
+        if (random.nextInt(700) >= corruption) return;
+        SoundEvent sound = switch (random.nextInt(5)) {
+            case 0 -> ModSounds.PLAYER_FOOTSTEP;
+            case 1 -> ModSounds.PLAYER_TINNITUS;
+            case 2 -> ModSounds.ENTITY_WINDOW_KNOCK;
+            case 3 -> ModSounds.ENTITY_AUTOMATON_CLICK;
+            default -> ModSounds.AMBIENT_DRAFT;
+        };
+        BlockPos from = player.blockPosition().offset(random.nextInt(21) - 10, random.nextInt(5), random.nextInt(9) - 4);
+        // Much too low, or much too high.
+        level.playSound(null, from, sound, SoundSource.AMBIENT, 0.8F, random.nextBoolean() ? 0.5F : 1.8F);
+    }
+
     // ------------------------------------------------------------------ Levels 2 and 3
 
     private static void steam(ServerLevel level, ServerPlayer player, long time) {
         BlockPos feet = player.blockPosition();
         for (BlockPos pos : BlockPos.betweenClosed(feet.offset(-1, 1, -1), feet.offset(1, LeakingPipeBlock.REACH, 1))) {
-            if (!level.getBlockState(pos).is(ModBlocks.LEAKING_PIPE) || !LeakingPipeBlock.isVenting(pos, time)) continue;
+            if (!level.getBlockState(pos).is(ModBlocks.LEAKING_PIPE) || !LeakingPipeBlock.isVenting(level.getBlockState(pos), pos, time)) continue;
             double dx = pos.getX() + 0.5 - player.getX(), dz = pos.getZ() + 0.5 - player.getZ();
             if (dx * dx + dz * dz > 1.1) continue;
             player.hurtServer(level, level.damageSources().hotFloor(), 2.0F);
@@ -157,7 +180,7 @@ public final class LevelHazards {
 
     /** Level 1.2 has no creatures, but its pollen makes people slow, dazed and unwilling to leave. */
     private static void pollen(LevelLayout layout, ServerPlayer player) {
-        if (!layout.isGarden(layout.cell(player.getBlockX()), layout.cell(player.getBlockZ()))) return;
+        if (!layout.place(player.getBlockX(), player.getBlockY(), player.getBlockZ()).equals(Feature.CONCRETE_GARDEN)) return;
         Journal.hazard(player, "pollen");
         player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 140, 0, true, false));
         if (player.getRandom().nextInt(8) == 0) player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 160, 0, true, false));

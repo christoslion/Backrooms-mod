@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,kind=line": {
+      "model": "backrooms_level0:block/road_line"
+    },
+    "facing=north,kind=arrow": {
+      "model": "backrooms_level0:block/road_arrow"
+    },
+    "facing=north,kind=two_way": {
+      "model": "backrooms_level0:block/road_two_way"
+    },
+    "facing=north,kind=worn_arrow": {
+      "model": "backrooms_level0:block/road_worn_arrow"
+    },
+    "facing=east,kind=line": {
+      "model": "backrooms_level0:block/road_line",
+      "y": 90
+    },
+    "facing=east,kind=arrow": {
+      "model": "backrooms_level0:block/road_arrow",
+      "y": 90
+    },
+    "facing=east,kind=two_way": {
+      "model": "backrooms_level0:block/road_two_way",
+      "y": 90
+    },
+    "facing=east,kind=worn_arrow": {
+      "model": "backrooms_level0:block/road_worn_arrow",
+      "y": 90
+    },
+    "facing=south,kind=line": {
+      "model": "backrooms_level0:block/road_line",
+      "y": 180
+    },
+    "facing=south,kind=arrow": {
+      "model": "backrooms_level0:block/road_arrow",
+      "y": 180
+    },
+    "facing=south,kind=two_way": {
+      "model": "backrooms_level0:block/road_two_way",
+      "y": 180
+    },
+    "facing=south,kind=worn_arrow": {
+      "model": "backrooms_level0:block/road_worn_arrow",
+      "y": 180
+    },
+    "facing=west,kind=line": {
+      "model": "backrooms_level0:block/road_line",
+      "y": 270
+    },
+    "facing=west,kind=arrow": {
+      "model": "backrooms_level0:block/road_arrow",
+      "y": 270
+    },
+    "facing=west,kind=two_way": {
+      "model": "backrooms_level0:block/road_two_way",
+      "y": 270
+    },
+    "facing=west,kind=worn_arrow": {
+      "model": "backrooms_level0:block/road_worn_arrow",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "backrooms_level0:level_4",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "through_the_window"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:clear_window"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.window_seat.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.window_seat.description"
+    },
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

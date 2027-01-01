@@ -7,6 +7,7 @@ import java.util.WeakHashMap;
 
 import io.github.backrooms.level0.BackroomsMod;
 import io.github.backrooms.level0.block.ThresholdBlock;
+import io.github.backrooms.level0.entity.WindowFigure;
 import io.github.backrooms.level0.player.Journal;
 import io.github.backrooms.level0.registry.ModBlocks;
 import io.github.backrooms.level0.registry.ModGameRules;
@@ -28,7 +29,8 @@ import org.jspecify.annotations.Nullable;
  * Into Level 0 (if its game rule is on): suffocate inside Yellow Wallpaper, be unlucky while suffocating in anything else in
  * the Overworld, or fall out of the bottom of any dimension outside the Backrooms.
  * Between levels: step into a doorway ({@link ThresholdBlock}), turn a Level Key, or eat Warpberries.
- * Out: fall down a pitfall, or find the grate staircase in Level 0.5. Both lead to your respawn point.
+ * Nowhere: out of a window of Level 4.
+ * Out: fall down a pitfall, or through the floor of Level 1.1, or find the grate staircase in Level 0.5. Both lead to your respawn point.
  */
 public final class NoclipHandler {
     private static final int PIT_EXIT_Y = 12;
@@ -45,6 +47,8 @@ public final class NoclipHandler {
     private static final double STRAY_DISTANCE = 24.0;
     /** Ticks after an arrival during which doorways do nothing, so nobody bounces back and forth. */
     private static final int DOORWAY_COOLDOWN = 30;
+    /** How far from where they should arrive people are put if that place is blocked, in blocks. */
+    private static final int ARRIVAL_REACH = 12;
     private static final Map<ServerPlayer, Long> LAST_DOORWAY = new WeakHashMap<>();
 
     public static void register() {
@@ -68,6 +72,12 @@ public final class NoclipHandler {
             return;
         }
         if (player.getY() < PIT_EXIT_Y) {
+            if (sublevel == Sublevel.LEVEL_4 && !player.isCreative()) {
+                // There is no way out through the fog.
+                Journal.hazard(player, "fog");
+                WindowFigure.kill(level, player);
+                return;
+            }
             Journal.hazard(player, "pitfall");
             leave(player);
             return;
@@ -142,7 +152,7 @@ public final class NoclipHandler {
     }
 
     static Level0Layout layout(ServerLevel level) {
-        return new Level0Layout(level.getSeed(), ModGameRules.enabled(level.getGameRules()));
+        return ((Level0ChunkGenerator) level.getChunkSource().getGenerator()).layout();
     }
 
     /** Takes a player to a sublevel, or to Level 0 for null. Does nothing if that level is switched off. */
@@ -172,7 +182,7 @@ public final class NoclipHandler {
             int[] cell = layout(target).safeCell(cell(x), cell(z));
             send(player, target, centre(cell[0]), centre(cell[1]), player.getYRot());
         } else {
-            int[] column = SublevelLayout.arrival(sublevel, target.getSeed(), ModGameRules.enabled(target.getGameRules()), x, z);
+            int[] column = ((SublevelChunkGenerator) target.getChunkSource().getGenerator()).arrival(x, z);
             send(player, target, column[0] + 0.5, column[1] + 0.5, player.getYRot());
         }
         return true;
@@ -207,12 +217,32 @@ public final class NoclipHandler {
 
     private static void send(ServerPlayer player, ServerLevel target, double x, double z, float yRot) {
         // Half a block up, because Level 0.5's floor is half a block higher than the others.
-        Vec3 arrival = new Vec3(x, Level0ChunkGenerator.FLOOR_Y + 1.5, z);
+        Vec3 arrival = clear(player, target, new Vec3(x, Level0ChunkGenerator.FLOOR_Y + 1.5, z));
         player.resetFallDistance();
         LAST_DOORWAY.put(player, target.getGameTime());
         player.teleport(new TeleportTransition(target, arrival, Vec3.ZERO, yRot, player.getXRot(),
                 TeleportTransition.DO_NOTHING));
         Journal.arrive(player);
+    }
+
+    /**
+     * The layout only knows what an area looks like when it is new. If players, or an older version of
+     * the mod, have put something there, arrive at the nearest free spot instead of inside it.
+     */
+    private static Vec3 clear(ServerPlayer player, ServerLevel target, Vec3 arrival) {
+        for (int reach = 0; reach <= ARRIVAL_REACH; reach++) {
+            for (int dx = -reach; dx <= reach; dx++) {
+                for (int dz = -reach; dz <= reach; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != reach) continue;
+                    Vec3 at = arrival.add(dx, 0.0, dz);
+                    BlockPos floor = BlockPos.containing(at).below();
+                    target.getChunk(floor);
+                    boolean solid = !target.getBlockState(floor).getCollisionShape(target, floor).isEmpty();
+                    if (solid && target.noCollision(player, player.getDimensions(player.getPose()).makeBoundingBox(at))) return at;
+                }
+            }
+        }
+        return arrival;
     }
 
     private static int cell(int block) {

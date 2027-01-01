@@ -62,7 +62,7 @@ public class SearchableBlock extends PropBlock {
         LootParams params = new LootParams.Builder(server).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
                 .withOptionalParameter(LootContextParams.THIS_ENTITY, player).create(LootContextParamSets.CHEST);
         boolean found = false;
-        for (ItemStack stack : lootTable(server).getRandomItems(params)) {
+        for (ItemStack stack : lootTable(server, table(state)).getRandomItems(params)) {
             if (stack.isEmpty()) continue;
             if (player instanceof ServerPlayer finder) Journal.loot(finder, stack);
             Block.popResourceFromFace(level, pos, state.getValue(FACING), stack);
@@ -76,7 +76,12 @@ public class SearchableBlock extends PropBlock {
         level.setBlock(pos, state.setValue(SEARCHED, true), Block.UPDATE_ALL);
     }
 
-    private LootTable lootTable(ServerLevel level) {
+    /** Which loot table to use, for blocks that hold different things in different places. */
+    protected String table(BlockState state) {
+        return table;
+    }
+
+    private static LootTable lootTable(ServerLevel level, String table) {
         LootTable own = find(level, "search/" + table + "/" + level.dimension().identifier().getPath());
         return own != LootTable.EMPTY ? own : find(level, "search/" + table);
     }

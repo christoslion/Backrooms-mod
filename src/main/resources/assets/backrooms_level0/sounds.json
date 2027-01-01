@@ -79,6 +79,24 @@
       }
     ]
   },
+  "ambient.draft": {
+    "subtitle": "subtitles.backrooms_level0.ambient.draft",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/draft",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.window.shatter": {
+    "subtitle": "subtitles.backrooms_level0.entity.window.shatter",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/window_shatter",
+        "volume": 1
+      }
+    ]
+  },
   "player.whisper": {
     "subtitle": "subtitles.backrooms_level0.player.whisper",
     "sounds": [

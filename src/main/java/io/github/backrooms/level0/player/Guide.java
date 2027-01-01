@@ -22,7 +22,7 @@ public enum Guide {
     REMINISCENCE(Feature.REMINISCENCE, 2, 0, Tier.SAFE, "", ""),
     HUB(Feature.HUB, 0, 2, Tier.UNSAFE, "", "blackout"),
     LEVEL_1(Feature.LEVEL_1, 4, 2, Tier.UNSAFE, "smiler,hound,skin_stealer", "blackout"),
-    CORRUPTED_CORRIDOR(Feature.CORRUPTED_CORRIDOR, 6, 0, Tier.DANGEROUS, "smiler,hound,skin_stealer", "blackout"),
+    CORRUPTED_CORRIDOR(Feature.CORRUPTED_CORRIDOR, 6, 0, Tier.DANGEROUS, "smiler,hound,skin_stealer", "blackout,pitfall"),
     CONCRETE_GARDEN(Feature.CONCRETE_GARDEN, 4, 0, Tier.UNSAFE, "", "pollen"),
     MALIGNANCE(Feature.MALIGNANCE, 8, 0, Tier.DANGEROUS, "", "decay"),
     INVERTED(Feature.INVERTED, 8, 2, Tier.DEADLY, "window", "mother"),
@@ -30,7 +30,11 @@ public enum Guide {
     LOCKED(Feature.LOCKED, 2, 4, Tier.DANGEROUS, "hound,smiler,deathmoth,wretch", "steam,blackout"),
     LEVEL_3(Feature.LEVEL_3, 4, 6, Tier.DEADLY, "smiler,hound,clump,deathmoth,skin_stealer,wretch", "steam,shock,sludge,blackout"),
     ELECTROPOLIS(Feature.ELECTROPOLIS, 6, 6, Tier.DEADLY, "window", "lightning"),
-    LEVEL_4(Feature.LEVEL_4, 0, 6, Tier.UNSAFE, "hound,duller,window", "blackout");
+    LEVEL_4(Feature.LEVEL_4, 0, 6, Tier.DANGEROUS, "hound,duller,window", "blackout,fog"),
+    BASE_ALPHA(Feature.BASE_ALPHA, 8, 4, Tier.SAFE, "", ""),
+    TRADERS_VAULT(Feature.TRADERS_VAULT, 6, 4, Tier.SAFE, "", ""),
+    EL3A(Feature.EL3A, 8, 6, Tier.SAFE, "", ""),
+    OFFICE_MARKET(Feature.OFFICE_MARKET, 0, 8, Tier.SAFE, "", "");
 
     /** How likely it is that somebody who stays will regret it. Colours are RGB. */
     public enum Tier {

@@ -1,0 +1,126 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "c": "backrooms_level0:block/hub_concrete",
+    "particle": "backrooms_level0:block/hub_concrete"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        12
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#c"
+        },
+        "east": {
+          "texture": "#c",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#c",
+          "cullface": "west"
+        },
+        "south": {
+          "texture": "#c",
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        8
+      ],
+      "to": [
+        16,
+        2,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#c"
+        },
+        "east": {
+          "texture": "#c",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#c",
+          "cullface": "west"
+        },
+        "south": {
+          "texture": "#c"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        4
+      ],
+      "to": [
+        16,
+        3,
+        8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#c"
+        },
+        "east": {
+          "texture": "#c",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#c",
+          "cullface": "west"
+        },
+        "south": {
+          "texture": "#c"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        4,
+        4
+      ],
+      "faces": {
+        "up": {
+          "texture": "#c"
+        },
+        "east": {
+          "texture": "#c",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#c",
+          "cullface": "west"
+        },
+        "south": {
+          "texture": "#c"
+        },
+        "north": {
+          "texture": "#c",
+          "cullface": "north"
+        }
+      }
+    }
+  ]
+}

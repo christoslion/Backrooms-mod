@@ -3,6 +3,7 @@ package io.github.backrooms.level0.world;
 import static io.github.backrooms.level0.world.Furniture.*;
 
 import io.github.backrooms.level0.block.AxisPropBlock;
+import io.github.backrooms.level0.block.ClearWindowBlock;
 import io.github.backrooms.level0.block.FixtureBlock;
 import io.github.backrooms.level0.block.PropBlock;
 import io.github.backrooms.level0.block.SearchableBlock;
@@ -14,7 +15,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.PipeBlock;
-import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 /** Turns a {@link LevelLayout} into blocks. */
 final class LevelBuilder {
     /** In the order of {@link LevelLayout#SIDES}. */
-    private static final Direction[] SIDES = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+    static final Direction[] SIDES = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
     /** Walls continue this far above the floor, so that high rooms never look into the gap above low ones. */
     private static final int SHELL = 13;
     private static final int STOREY = 6;
@@ -44,9 +44,17 @@ final class LevelBuilder {
         this.roll = layout.hash(x, z, 40) % 100;
     }
 
+    /** One storey below Level 2's floor, where the drainage pits end. */
+    private static final int PIT_Y = FLOOR_Y - 8;
+    /** The floor above EL3A's shelves. */
+    private static final int MEZZANINE_Y = FLOOR_Y + 5;
+
     static void build(LevelLayout layout, BlockState[] column, int x, int z) {
         LevelBuilder builder = new LevelBuilder(layout, column, x, z);
-        if (builder.spot == LevelLayout.Spot.VOID) return;
+        if (builder.spot == LevelLayout.Spot.VOID || builder.spot == LevelLayout.Spot.FOG) {
+            builder.nothing();
+            return;
+        }
         if (layout.level == Sublevel.ELECTROPOLIS) builder.city();
         else builder.indoors();
     }
@@ -55,13 +63,11 @@ final class LevelBuilder {
 
     private BlockState floor() {
         return state(switch (layout.level) {
-            case LEVEL_1 -> layout.isGarden(cx, cz) ? Blocks.GRASS_BLOCK : spot == LevelLayout.Spot.PUDDLE ? ModBlocks.WET_CONCRETE
-                    : roll < 12 ? ModBlocks.CRACKED_CONCRETE : ModBlocks.HUB_CONCRETE;
-            case CORRIDOR -> LevelLayout.sector(x) == 4 ? (x + z & 1) == 0 ? Blocks.CONCRETE.black() : Blocks.CONCRETE.white() : ModBlocks.BLUE_TILE;
+            case CORRIDOR -> wrong(60) ? misplaced(61) : LevelLayout.sector(x) == 4 ? (x + z & 1) == 0 ? Blocks.CONCRETE.black() : Blocks.CONCRETE.white() : ModBlocks.BLUE_TILE;
             case MALIGNANCE -> layout.isDetoxLine(x, z) ? Blocks.CONCRETE.lime()
                     : layout.isDecayed(x, z) ? ModBlocks.DECAYED_TILE : ModBlocks.PRISTINE_TILE;
             case INVERTED -> LevelLayout.isDark(x) ? ModBlocks.SHADED_WALL : ModBlocks.DROP_CEILING_TILE;
-            case LEVEL_2 -> layout.isLocked(cx, cz) ? Blocks.CONCRETE.brown() : ModBlocks.CRACKED_CONCRETE;
+            case LEVEL_2 -> outpost() ? ModBlocks.HUB_CONCRETE : layout.isLocked(cx, cz) ? Blocks.CONCRETE.brown() : ModBlocks.CRACKED_CONCRETE;
             case LEVEL_3 -> sanctum() ? Blocks.QUARTZ_BRICKS : roll < 30 ? ModBlocks.CRACKED_CONCRETE : ModBlocks.HUB_CONCRETE;
             case LEVEL_4 -> ModBlocks.OFFICE_CARPET;
             default -> ModBlocks.BRUTALIST_CONCRETE;
@@ -70,15 +76,14 @@ final class LevelBuilder {
 
     private BlockState wall() {
         return state(switch (layout.level) {
-            case LEVEL_1 -> roll < 16 ? ModBlocks.REBAR_CONCRETE : roll < 50 ? ModBlocks.CRACKED_CONCRETE : ModBlocks.HUB_CONCRETE;
-            case CORRIDOR -> switch (LevelLayout.sector(x)) {
+            case CORRIDOR -> wrong(62) ? misplaced(63) : switch (LevelLayout.sector(x)) {
                 case 2 -> roll < 25 ? ModBlocks.WHITE_BRICK : ModBlocks.PAINTED_CINDER_BLOCK;
                 case 4 -> (x & 1) == 0 ? Blocks.CONCRETE.white() : Blocks.CONCRETE.black();
                 default -> ModBlocks.PAINTED_CINDER_BLOCK;
             };
             case MALIGNANCE -> layout.isDecayed(x, z) ? ModBlocks.DECAYED_TILE : ModBlocks.PRISTINE_TILE;
             case INVERTED -> LevelLayout.isDark(x) ? ModBlocks.SHADED_WALL : ModBlocks.PALE_WALL;
-            case LEVEL_2 -> layout.isLocked(cx, cz) ? ModBlocks.WHITE_BRICK : ModBlocks.CHALKY_CONCRETE;
+            case LEVEL_2 -> outpost() ? ModBlocks.PAINTED_CINDER_BLOCK : layout.isLocked(cx, cz) ? ModBlocks.WHITE_BRICK : ModBlocks.CHALKY_CONCRETE;
             case LEVEL_3 -> layout.hash(x >> 3, z >> 3, 41) % 100 < 6 ? Blocks.PURPUR_BLOCK
                     : layout.hash(cx >> 1, cz >> 1, 42) % 2 == 0 ? ModBlocks.STATION_BRICKS : ModBlocks.GRAY_STATION_BRICKS;
             case LEVEL_4 -> ModBlocks.OFFICE_WALL;
@@ -90,7 +95,7 @@ final class LevelBuilder {
         return state(switch (layout.level) {
             case LEVEL_4 -> ModBlocks.DROP_CEILING_TILE;
             case MALIGNANCE -> layout.isDecayed(x, z) ? ModBlocks.DECAYED_TILE : ModBlocks.PRISTINE_TILE;
-            case CORRIDOR -> ModBlocks.PAINTED_CINDER_BLOCK;
+            case CORRIDOR -> wrong(64) ? misplaced(65) : ModBlocks.PAINTED_CINDER_BLOCK;
             // Upside down: what should be the floor is overhead.
             case INVERTED -> LevelLayout.isDark(x) ? ModBlocks.SHADED_WALL : ModBlocks.FADED_CARPET;
             case LEVEL_2 -> ModBlocks.CHALKY_CONCRETE;
@@ -99,11 +104,53 @@ final class LevelBuilder {
         });
     }
 
+    private boolean outpost() {
+        return layout.room(cx, cz) == LevelLayout.Room.OUTPOST;
+    }
+
+    /** Level 1.1: whether this block belongs somewhere else, or nowhere. Comes in streaks. */
+    private boolean wrong(int salt) {
+        int corruption = LevelLayout.corruption(x);
+        return layout.hash(x >> 1, z, salt) % 100 < corruption / 2 && layout.hash(x, z, salt + 10) % 100 < 70;
+    }
+
+    private Block misplaced(int salt) {
+        return switch (layout.hash(x >> 2, z >> 1, salt) % 7) {
+            case 0 -> ModBlocks.DAMP_CARPET;
+            case 1 -> ModBlocks.YELLOW_WALLPAPER;
+            case 2 -> ModBlocks.OFFICE_WALL;
+            case 3 -> ModBlocks.HUB_CONCRETE;
+            default -> ModBlocks.CORRUPTED_TILE;
+        };
+    }
+
     private boolean sanctum() {
         return layout.level == Sublevel.LEVEL_3 && layout.room(cx, cz) == LevelLayout.Room.SANCTUM;
     }
 
     // ------------------------------------------------------------------ columns
+
+    /** Columns without a floor: gaps in Level 1.1, and the dead space between Level 4's offices. */
+    private void nothing() {
+        if (layout.level == Sublevel.LEVEL_4) {
+            int ceiling = FLOOR_Y + layout.ceiling(x, z);
+            BlockState fog = state(ModBlocks.FOG_BANK);
+            if (spot == LevelLayout.Spot.FOG) {
+                fill(column, 4, ceiling + 1, fog);
+            } else {
+                column[4] = fog;
+                column[ceiling] = fog;
+            }
+            column[FLOOR_Y + SHELL] = BEDROCK;
+            return;
+        }
+        if (layout.level != Sublevel.CORRIDOR || x < 0 || Math.abs(z) > 7) return;
+        int ceiling = FLOOR_Y + layout.ceiling(x, z);
+        if (!layout.isMissing(x, z, 1)) fill(column, ceiling, ceiling + 2, top());
+        // Pieces of the floor that have not finished falling.
+        int slab = layout.hash(x >> 2, z >> 1, 66);
+        if (slab % 100 < 30) column[FLOOR_Y - 5 + slab / 100 % (ceiling - FLOOR_Y + 2)] = floor();
+    }
 
     private void indoors() {
         int ceiling = FLOOR_Y + layout.ceiling(x, z);
@@ -114,12 +161,51 @@ final class LevelBuilder {
         column[ceiling] = top();
         column[FLOOR_Y + SHELL] = BEDROCK;
         contents(ceiling, wall);
+        // Seen from the side, a broken floor should not show bedrock.
+        if (layout.level == Sublevel.CORRIDOR && x >= LevelLayout.HOLES_FROM) column[FLOOR_Y - 1] = column[FLOOR_Y];
+        if (layout.level == Sublevel.CORRIDOR && layout.isMissing(x, z, 1)) {
+            // Nothing above, either.
+            fill(column, ceiling, FLOOR_Y + SHELL + 1, AIR);
+            return;
+        }
+        if (layout.room(cx, cz) == LevelLayout.Room.SHAFT) fill(column, PIT_Y, FLOOR_Y, wall);
+        if (spot == LevelLayout.Spot.PIT || spot == LevelLayout.Spot.CATWALK || spot == LevelLayout.Spot.PIT_LADDER || spot == LevelLayout.Spot.SHAFT_PIPE) pit(ceiling);
         overhead(ceiling);
+        int mezzanine = layout.mezzanine(x, z);
+        if (mezzanine > 0) {
+            column[MEZZANINE_Y] = state(ModBlocks.CATWALK_GRATE);
+            if (mezzanine == 2) column[MEZZANINE_Y + 1] = ModBlocks.CONCRETE_BARRIER.defaultBlockState().setValue(AxisPropBlock.AXIS, Direction.Axis.Z);
+            else if (mezzanine == 3) column[MEZZANINE_Y + 1] = ModBlocks.CONTROL_DESK.defaultBlockState().setValue(PropBlock.FACING, Direction.EAST);
+            else if (mezzanine == 4) column[MEZZANINE_Y + 1] = ModBlocks.CAMP_COT.defaultBlockState().setValue(PropBlock.FACING, Direction.EAST);
+        }
+    }
+
+    /** Level 2: a drainage pit, its catwalks, and the pipes that come up out of it. */
+    private void pit(int ceiling) {
+        fill(column, PIT_Y, FLOOR_Y + 1, AIR);
+        column[PIT_Y - 1] = BEDROCK;
+        column[PIT_Y] = state(ModBlocks.CHALKY_CONCRETE);
+        column[PIT_Y + 1] = state(Blocks.WATER);
+        switch (spot) {
+            case CATWALK -> column[FLOOR_Y] = state(ModBlocks.CATWALK_GRATE);
+            case PIT_LADDER -> fill(column, PIT_Y + 1, FLOOR_Y + 1, Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.EAST));
+            case SHAFT_PIPE -> {
+                for (int y = PIT_Y + 1; y < ceiling; y++) {
+                    Block pipe = y % 5 == 0 ? ModBlocks.FLANGED_PIPE : ModBlocks.PIPE;
+                    column[y] = pipe.defaultBlockState().setValue(PipeBlock.UP, true).setValue(PipeBlock.DOWN, true);
+                }
+            }
+            default -> { }
+        }
     }
 
     private void contents(int ceiling, BlockState wall) {
         switch (spot) {
-            case WALL, FRAME -> fill(column, STAND, ceiling, wall);
+            case WALL, FRAME -> {
+                fill(column, STAND, ceiling, wall);
+                // The outposts paint the bottom of their walls, so that people find them.
+                if (outpost()) column[STAND] = state(layout.level == Sublevel.LEVEL_2 ? Blocks.CONCRETE.orange() : Blocks.CONCRETE.green());
+            }
             case PILLAR -> fill(column, STAND, ceiling, sanctum() ? state(Blocks.QUARTZ_PILLAR) : wall);
             case THRESHOLD -> {
                 fill(column, STAND + 2, ceiling, wall);
@@ -140,7 +226,7 @@ final class LevelBuilder {
             }
             case WINDOW -> {
                 fill(column, STAND, ceiling, wall);
-                Block window = layout.hash(cx, cz, 43) % 100 < (layout.level == Sublevel.INVERTED ? 45 : 8)
+                Block window = layout.hash(cx, cz, 43) % 100 < (layout.level == Sublevel.INVERTED ? 45 : 0)
                         ? ModBlocks.WATCHING_WINDOW : ModBlocks.BLACKED_OUT_WINDOW;
                 boolean alongX = layout.spot(x + 1, z) == LevelLayout.Spot.WINDOW || layout.spot(x - 1, z) == LevelLayout.Spot.WINDOW;
                 fill(column, STAND + 1, STAND + 3, window.defaultBlockState()
@@ -170,9 +256,6 @@ final class LevelBuilder {
             }
             case CRATE -> {
                 column[STAND] = search(ModBlocks.SUPPLY_CRATE, 55);
-                if (layout.level == Sublevel.LEVEL_1 && roll % 4 == 0) {
-                    column[STAND + 1] = facing(ModBlocks.SUPPLY_CRATE).setValue(SearchableBlock.SEARCHED, roll < 50);
-                }
             }
             case LOCKER -> {
                 column[STAND] = search(ModBlocks.STEEL_LOCKER, 75);
@@ -181,7 +264,7 @@ final class LevelBuilder {
             case CABINET -> column[STAND] = search(ModBlocks.FILING_CABINET, 80);
             case WATER_COOLER -> column[STAND] = search(ModBlocks.WATER_COOLER, 45);
             case PUDDLE -> {
-                if (!layout.isGarden(cx, cz)) column[STAND] = state(ModBlocks.PUDDLE);
+                column[STAND] = state(ModBlocks.PUDDLE);
             }
             case PLANT -> plant();
             case SLUDGE -> column[STAND] = state(ModBlocks.BLACK_SLUDGE);
@@ -196,7 +279,31 @@ final class LevelBuilder {
             case FALLEN_CHAIR -> column[STAND] = ModBlocks.OVERTURNED_CHAIR.defaultBlockState().setValue(PropBlock.FACING, SIDES[roll % 4]);
             case PARTITION_X, PARTITION_Z -> column[STAND] = ModBlocks.CUBICLE_PARTITION.defaultBlockState()
                     .setValue(AxisPropBlock.AXIS, spot == LevelLayout.Spot.PARTITION_X ? Direction.Axis.X : Direction.Axis.Z);
-            case FLOOR -> wallFixture();
+            case SAFE_WINDOW, HAUNTED_WINDOW, OPEN_WINDOW -> {
+                fill(column, STAND, ceiling, wall);
+                boolean alongX = Math.floorMod(z, layout.size) == 0;
+                BlockState pane = (spot == LevelLayout.Spot.OPEN_WINDOW ? ModBlocks.WINDOW_FRAME : ModBlocks.CLEAR_WINDOW).defaultBlockState()
+                        .setValue(AxisPropBlock.AXIS, alongX ? Direction.Axis.X : Direction.Axis.Z);
+                if (spot == LevelLayout.Spot.HAUNTED_WINDOW) pane = pane.setValue(ClearWindowBlock.GLARE, false);
+                fill(column, STAND + 1, STAND + 3, pane);
+            }
+            case TRANSFORMER -> column[STAND] = facing(ModBlocks.TRANSFORMER);
+            case CONTROL_DESK -> {
+                column[STAND] = facing(ModBlocks.CONTROL_DESK);
+                if (roll < 30) column[STAND + 2] = facing(roll < 15 ? ModBlocks.BREAKER_PANEL : ModBlocks.FUSE_BOX);
+            }
+            case TABLE -> column[STAND] = state(ModBlocks.LONG_TABLE);
+            case RACK -> fill(column, STAND, STAND + 2 + roll % 2, facing(ModBlocks.SERVER_RACK));
+            case SHELF -> fill(column, STAND, STAND + 2 + roll % 2, facing(ModBlocks.ARCHIVE_SHELF));
+            case COPIER -> column[STAND] = facing(ModBlocks.PHOTOCOPIER);
+            case COUNTER -> column[STAND] = state(ModBlocks.TRADE_COUNTER);
+            case COT -> column[STAND] = facing(ModBlocks.CAMP_COT);
+            case LADDER -> fill(column, STAND, MEZZANINE_Y + 1, Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.EAST));
+            case FLOOR -> {
+                ExitClues.Mark mark = ExitClues.mark(layout.sites(), x, z, layout.size);
+                if (mark != null) column[STAND] = ExitClues.state(mark);
+                else if (!outpost()) wallFixture();
+            }
             default -> { }
         }
     }
@@ -219,7 +326,11 @@ final class LevelBuilder {
 
     /** Level 1.2's flowers. */
     private void plant() {
-        column[STAND] = state(switch (layout.hash(x, z, 45) % 12) {
+        column[STAND] = flower(layout.hash(x, z, 45));
+    }
+
+    static BlockState flower(int roll) {
+        return state(switch (roll % 12) {
             case 0 -> Blocks.POPPY;
             case 1 -> Blocks.DANDELION;
             case 2 -> Blocks.CORNFLOWER;
@@ -236,14 +347,7 @@ final class LevelBuilder {
         if (side < 0) return;
         Direction out = SIDES[side].getOpposite();
         boolean level2 = layout.level == Sublevel.LEVEL_2, level3 = layout.level == Sublevel.LEVEL_3;
-        if (layout.isGarden(cx, cz)) {
-            if (roll < 45) {
-                fill(column, STAND + 1, STAND + 2 + roll % 5, Blocks.VINE.defaultBlockState()
-                        .setValue(VineBlock.PROPERTY_BY_DIRECTION.get(SIDES[side]), true));
-            }
-            return;
-        }
-        int panels = level3 ? 14 : level2 ? 5 : layout.level == Sublevel.LEVEL_1 ? 2 : 0;
+        int panels = level3 ? 14 : level2 ? 3 : 0;
         if (roll >= panels || sanctum()) return;
         Block panel = roll % 3 == 0 ? ModBlocks.BREAKER_PANEL : roll % 3 == 1 ? ModBlocks.FUSE_BOX : ModBlocks.LOCKED_SERVICE_PANEL;
         column[STAND + 1] = panel.defaultBlockState().setValue(PropBlock.FACING, out);

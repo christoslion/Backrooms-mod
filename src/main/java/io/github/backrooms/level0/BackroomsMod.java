@@ -13,7 +13,9 @@ import io.github.backrooms.level0.registry.ModItems;
 import io.github.backrooms.level0.registry.ModSounds;
 import io.github.backrooms.level0.registry.ModTriggers;
 import io.github.backrooms.level0.world.Level0ChunkGenerator;
+import io.github.backrooms.level0.world.ExitClues;
 import io.github.backrooms.level0.world.LevelHazards;
+import io.github.backrooms.level0.world.Outposts;
 import io.github.backrooms.level0.world.NoclipHandler;
 import io.github.backrooms.level0.world.Sublevel;
 import io.github.backrooms.level0.world.SublevelChunkGenerator;
@@ -55,6 +57,8 @@ public final class BackroomsMod implements ModInitializer {
         SublevelEffects.register();
         LevelHazards.register();
         EntitySpawner.register();
+        ExitClues.register();
+        Outposts.register();
         Sanity.register();
         Journal.register();
     }

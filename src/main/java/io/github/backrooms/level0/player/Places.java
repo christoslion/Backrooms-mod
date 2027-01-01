@@ -1,12 +1,11 @@
 package io.github.backrooms.level0.player;
 
 import io.github.backrooms.level0.BackroomsMod;
-import io.github.backrooms.level0.registry.ModGameRules;
 import io.github.backrooms.level0.world.BackroomsChunkGenerator;
 import io.github.backrooms.level0.world.Feature;
+import io.github.backrooms.level0.world.Level0ChunkGenerator;
 import io.github.backrooms.level0.world.Level0Layout;
-import io.github.backrooms.level0.world.LevelLayout;
-import io.github.backrooms.level0.world.Sublevel;
+import io.github.backrooms.level0.world.Outpost;
 import io.github.backrooms.level0.world.SublevelChunkGenerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -21,13 +20,19 @@ public final class Places {
     /** Null outside the Backrooms. */
     public static @Nullable Feature at(ServerLevel level, BlockPos pos) {
         if (level.dimension().equals(BackroomsMod.LEVEL_0)) {
-            Level0Layout layout = new Level0Layout(level.getSeed(), ModGameRules.enabled(level.getGameRules()));
+            Level0Layout layout = ((Level0ChunkGenerator) level.getChunkSource().getGenerator()).layout();
             return layout.place(Math.floorDiv(pos.getX(), Level0Layout.CELL), Math.floorDiv(pos.getZ(), Level0Layout.CELL));
         }
         if (!(level.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator)) return null;
-        Sublevel sublevel = generator.sublevel;
-        if (sublevel != Sublevel.LEVEL_1 && sublevel != Sublevel.LEVEL_2) return sublevel.feature;
-        return new LevelLayout(sublevel, level.getSeed(), ModGameRules.enabled(level.getGameRules())).place(pos.getX(), pos.getZ());
+        return generator.sublevel.isBeyondLevel0() ? generator.layout().place(pos.getX(), pos.getY(), pos.getZ()) : generator.sublevel.feature;
+    }
+
+    /** The one place in each of four levels where other people live. */
+    public static boolean isOutpost(@Nullable Feature place) {
+        for (Outpost outpost : Outpost.values()) {
+            if (outpost.feature == place) return true;
+        }
+        return false;
     }
 
     private Places() {}

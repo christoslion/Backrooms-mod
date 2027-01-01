@@ -7,6 +7,7 @@ import io.github.backrooms.level0.world.Feature;
 import io.github.backrooms.level0.world.HubLayout;
 import io.github.backrooms.level0.world.Level0Layout;
 import io.github.backrooms.level0.world.LevelLayout;
+import io.github.backrooms.level0.world.Outpost;
 import io.github.backrooms.level0.world.Sublevel;
 import org.jspecify.annotations.Nullable;
 
@@ -26,6 +27,7 @@ public final class Connections {
         }
         both(ways, Feature.LEVEL_1, Feature.CONCRETE_GARDEN);
         both(ways, Feature.LEVEL_2, Feature.LOCKED);
+        for (Outpost outpost : Outpost.values()) both(ways, outpost.level.feature, outpost.feature);
         for (Sublevel sublevel : Sublevel.values()) {
             if (sublevel == Sublevel.HUB) continue;
             if (!sublevel.isBeyondLevel0()) ways.add(new Way(sublevel.feature, Feature.LEVEL_0));

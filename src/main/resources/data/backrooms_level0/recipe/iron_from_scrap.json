@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "backrooms_level0:scrap_metal",
+  "result": {
+    "id": "minecraft:iron_nugget",
+    "count": 3
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

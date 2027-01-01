@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "CCC"
+  ],
+  "key": {
+    "C": "minecraft:gray_concrete"
+  },
+  "result": {
+    "id": "backrooms_level0:concrete_barrier",
+    "count": 4
+  }
+}

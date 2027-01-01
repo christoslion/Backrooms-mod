@@ -1,0 +1,48 @@
+{
+  "parent": "backrooms_level0:base_alpha",
+  "criteria": {
+    "base_alpha": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "traded_base_alpha"
+      }
+    },
+    "traders_vault": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "traded_traders_vault"
+      }
+    },
+    "el3a": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "traded_el3a"
+      }
+    },
+    "office_market": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "traded_office_market"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:scrap_metal"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.open_for_business.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.open_for_business.description"
+    }
+  },
+  "requirements": [
+    [
+      "base_alpha",
+      "traders_vault",
+      "el3a",
+      "office_market"
+    ]
+  ]
+}

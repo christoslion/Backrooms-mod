@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:lever",
+    "minecraft:quartz"
+  ],
+  "result": {
+    "id": "backrooms_level0:light_switch",
+    "count": 2
+  }
+}

@@ -82,14 +82,6 @@ public final class SublevelLayout {
         };
     }
 
-    /** The block column where someone who enters a sublevel near (x, z) should arrive. */
-    public static int[] arrival(Sublevel sublevel, long seed, Set<Feature> features, int x, int z) {
-        if (sublevel == Sublevel.HUB) return new int[] {0, 0};
-        if (sublevel.isBeyondLevel0()) return new LevelLayout(sublevel, seed, features).arrival(x, z);
-        int[] cell = new SublevelLayout(sublevel, seed).arrivalCell(cell(x), cell(z));
-        return new int[] {cell[0] * CELL + CELL / 2, cell[1] * CELL + CELL / 2};
-    }
-
     /** Where someone who enters near this cell should arrive: always next to a way back out. */
     public int[] arrivalCell(int cx, int cz) {
         if (sublevel == Sublevel.REMINISCENCE) {

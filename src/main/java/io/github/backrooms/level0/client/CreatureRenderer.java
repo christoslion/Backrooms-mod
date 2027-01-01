@@ -2,7 +2,7 @@ package io.github.backrooms.level0.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.backrooms.level0.BackroomsMod;
-import io.github.backrooms.level0.entity.BackroomsMonster;
+import io.github.backrooms.level0.entity.Creature;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -11,9 +11,10 @@ import net.minecraft.client.renderer.entity.layers.EyesLayer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.Mob;
 
 /** Draws any creature. Textures are "(name).png", plus "(name)_glow.png" for the parts that shine in the dark. */
-final class CreatureRenderer extends MobRenderer<BackroomsMonster, CreatureState, CreatureModel> {
+final class CreatureRenderer extends MobRenderer<Mob, CreatureState, CreatureModel> {
     private final Identifier[] textures;
 
     /** One name per variant. The flags say which of them have a glowing layer. */
@@ -36,10 +37,10 @@ final class CreatureRenderer extends MobRenderer<BackroomsMonster, CreatureState
     }
 
     @Override
-    public void extractRenderState(BackroomsMonster monster, CreatureState state, float partialTick) {
-        super.extractRenderState(monster, state, partialTick);
-        state.variant = monster.variant();
-        state.aggressive = monster.isAggressive();
+    public void extractRenderState(Mob mob, CreatureState state, float partialTick) {
+        super.extractRenderState(mob, state, partialTick);
+        state.variant = ((Creature) mob).variant();
+        state.aggressive = mob.isAggressive();
     }
 
     @Override

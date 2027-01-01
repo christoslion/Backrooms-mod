@@ -29,6 +29,8 @@ import net.minecraft.world.phys.Vec3;
  * Sounds caused by it are only sent to the player who imagines them.
  */
 public final class Sanity {
+    /** How close a creature has to be for the ambient sound to drop out. Further than most of them can see. */
+    private static final double HUSH = 20.0;
     private static final int UNEASY = 60, AFRAID = 35, BREAKING = 12;
 
     /** When each player last had a clear head, for the advancement about keeping going regardless. */
@@ -36,11 +38,21 @@ public final class Sanity {
 
     public static void register() {
         ServerTickEvents.END_LEVEL_TICK.register(level -> {
+            if (level.getGameTime() % 10 == 0) hush(level);
             if (level.getGameTime() % 20 != 0) return;
             for (ServerPlayer player : List.copyOf(level.players())) {
                 if (player.isAlive() && !player.isSpectator()) update(level, player);
             }
         });
+    }
+
+    /** The hum stops before anything else happens. People who know that live longer. */
+    private static void hush(ServerLevel level) {
+        boolean backrooms = Places.isBackrooms(level);
+        for (ServerPlayer player : List.copyOf(level.players())) {
+            PlayerData.setHushed(player, backrooms && !level.getEntitiesOfClass(BackroomsMonster.class,
+                    player.getBoundingBox().inflate(HUSH, 4.0, HUSH), BackroomsMonster::isUnsettling).isEmpty());
+        }
     }
 
     private static void update(ServerLevel level, ServerPlayer player) {
@@ -68,9 +80,13 @@ public final class Sanity {
     static float perSecond(ServerLevel level, ServerPlayer player) {
         Feature place = Places.at(level, player.blockPosition());
         if (place == Feature.MANILA_ROOM || place == Feature.REMINISCENCE) return 0.4F;
+        // Other people, and a door that closes.
+        if (Places.isOutpost(place)) return 0.8F;
         int light = level.getBrightness(LightLayer.BLOCK, BlockPos.containing(player.getEyePosition()));
         boolean overexposed = place == Feature.INVERTED || place == Feature.MALIGNANCE;
         float change = overexposed ? -0.1F : light <= 3 ? -0.2F : light <= 7 ? -0.06F : 0.04F;
+        // The further down Level 1.1, the less there is left to hold on to.
+        if (place == Feature.CORRUPTED_CORRIDOR) change = Math.min(change, 0.0F) - 0.03F - (float) Math.clamp(player.getX() / 3000.0, 0.0, 0.35);
         boolean alone = level.getNearestPlayer(player.getX(), player.getY(), player.getZ(), 24.0,
                 other -> other != player && !other.isSpectator()) == null;
         if (alone && light <= 7) change -= 0.04F;

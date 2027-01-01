@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
 class SurvivalTest {
     private static final String PREFIX = "backrooms_level0:";
     /** Portals, the Hub's signs, and marks left by the Sticky Tape item. */
-    private static final Set<String> NO_ITEM = Set.of("threshold", "level_sign", "tape", "glow");
+    private static final Set<String> NO_ITEM = Set.of("threshold", "level_sign", "tape", "glow", "rusted_car", "blue_car", "white_van");
     private static final Path RESOURCES = Path.of("src/main/resources");
     private static final Path DATA = RESOURCES.resolve("data/backrooms_level0");
 

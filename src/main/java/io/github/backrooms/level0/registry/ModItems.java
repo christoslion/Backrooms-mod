@@ -104,6 +104,10 @@ public final class ModItems {
     public static final Item FLASHLIGHT = item("flashlight", p -> new TorchItem(p, false, 16.0, 13), p -> described(p, "flashlight").durability(600));
     public static final Item CRANK_TORCH = item("crank_torch", p -> new TorchItem(p, true, 9.0, 10), p -> described(p, "crank_torch").durability(120));
 
+    // What people find in old cars, and pay with.
+    public static final Item SCRAP_METAL = item("scrap_metal", p -> described(p, "scrap_metal"));
+    public static final Item DEAD_BATTERY = item("dead_battery", p -> described(p, "dead_battery").stacksTo(16));
+
     // Things that were left behind.
     public static final Item FIELD_JOURNAL = item("field_journal", FieldJournalItem::new, p -> described(p, "field_journal").stacksTo(1));
     public static final Item TORN_SCHEMATIC = action("torn_schematic", Objects::readSchematic, Cost.ONE_ITEM, 20, null, p -> p.stacksTo(16));

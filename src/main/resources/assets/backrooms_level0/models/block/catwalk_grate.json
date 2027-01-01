@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "grate": "backrooms_level0:block/grate",
+    "mat_edge": "backrooms_level0:block/mat_edge",
+    "particle": "backrooms_level0:block/grate"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        13,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#grate"
+        },
+        "down": {
+          "texture": "#grate"
+        },
+        "north": {
+          "texture": "#mat_edge"
+        },
+        "south": {
+          "texture": "#mat_edge"
+        },
+        "east": {
+          "texture": "#mat_edge"
+        },
+        "west": {
+          "texture": "#mat_edge"
+        }
+      }
+    }
+  ]
+}

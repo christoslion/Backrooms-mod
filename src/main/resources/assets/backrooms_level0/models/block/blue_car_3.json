@@ -1,0 +1,713 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "black": "backrooms_level0:block/mat_black",
+    "carpaint_blue": "backrooms_level0:block/mat_carpaint_blue",
+    "glassdark": "backrooms_level0:block/mat_glassdark",
+    "rubber": "backrooms_level0:block/mat_rubber",
+    "particle": "backrooms_level0:block/mat_black"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        4,
+        0
+      ],
+      "to": [
+        13,
+        12,
+        16
+      ],
+      "faces": {
+        "east": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            4,
+            16,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            0,
+            13,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            0,
+            13,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        5,
+        0
+      ],
+      "to": [
+        14,
+        11,
+        16
+      ],
+      "faces": {
+        "east": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            5,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            0,
+            14,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            0,
+            14,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        0,
+        0
+      ],
+      "to": [
+        14,
+        9,
+        1
+      ],
+      "faces": {
+        "south": {
+          "texture": "#rubber",
+          "uv": [
+            10,
+            7,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#rubber",
+          "uv": [
+            0,
+            7,
+            1,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#rubber",
+          "uv": [
+            15,
+            7,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#rubber",
+          "uv": [
+            10,
+            0,
+            14,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#rubber",
+          "uv": [
+            10,
+            15,
+            14,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        12,
+        0
+      ],
+      "to": [
+        12,
+        13,
+        2
+      ],
+      "faces": {
+        "south": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            3,
+            12,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            14,
+            3,
+            16,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            0,
+            12,
+            2
+          ]
+        },
+        "down": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            14,
+            12,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        12,
+        2
+      ],
+      "to": [
+        12,
+        15,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            4,
+            1,
+            16,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            1,
+            14,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            2,
+            12,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            0,
+            12,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        15,
+        5
+      ],
+      "to": [
+        11,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glassdark",
+          "uv": [
+            5,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#glassdark",
+          "uv": [
+            0,
+            0,
+            11,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#glassdark",
+          "uv": [
+            0,
+            0,
+            11,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        16,
+        5
+      ],
+      "to": [
+        11,
+        18,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glassdark",
+          "uv": [
+            5,
+            14,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#glassdark",
+          "uv": [
+            0,
+            14,
+            11,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#glassdark",
+          "uv": [
+            0,
+            5,
+            11,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        18,
+        8
+      ],
+      "to": [
+        10,
+        21,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glassdark",
+          "uv": [
+            6,
+            11,
+            16,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#glassdark",
+          "uv": [
+            0,
+            11,
+            8,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#glassdark",
+          "uv": [
+            0,
+            8,
+            10,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#glassdark",
+          "uv": [
+            0,
+            0,
+            10,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        21,
+        9
+      ],
+      "to": [
+        10.5,
+        22.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            5.5,
+            9.5,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            9.5,
+            7,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            9,
+            10.5,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            0,
+            10.5,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        15,
+        5
+      ],
+      "to": [
+        11.2,
+        16,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            4.800000000000001,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            0,
+            11.2,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            9.5,
+            0,
+            11,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            9.5,
+            11.2,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        16,
+        5
+      ],
+      "to": [
+        11.2,
+        18,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            4.800000000000001,
+            14,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            14,
+            11.2,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            9.5,
+            14,
+            11,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            5,
+            11.2,
+            6.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        18,
+        8
+      ],
+      "to": [
+        10.2,
+        21,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            5.800000000000001,
+            11,
+            16,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            11,
+            10.2,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            6.5,
+            11,
+            8,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            8,
+            10.2,
+            9.5
+          ]
+        },
+        "down": {
+          "texture": "#carpaint_blue",
+          "uv": [
+            0,
+            6.5,
+            10.2,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        15,
+        6
+      ],
+      "to": [
+        14,
+        16,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#black",
+          "uv": [
+            2,
+            0,
+            5,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#black",
+          "uv": [
+            11,
+            0,
+            14,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#black",
+          "uv": [
+            6,
+            0,
+            8,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#black",
+          "uv": [
+            8,
+            0,
+            10,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#black",
+          "uv": [
+            11,
+            8,
+            14,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        16,
+        6
+      ],
+      "to": [
+        14,
+        17,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#black",
+          "uv": [
+            2,
+            15,
+            5,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#black",
+          "uv": [
+            11,
+            15,
+            14,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#black",
+          "uv": [
+            6,
+            15,
+            8,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#black",
+          "uv": [
+            8,
+            15,
+            10,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#black",
+          "uv": [
+            11,
+            6,
+            14,
+            8
+          ]
+        }
+      }
+    }
+  ]
+}

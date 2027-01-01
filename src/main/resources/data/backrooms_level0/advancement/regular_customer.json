@@ -1,0 +1,58 @@
+{
+  "parent": "backrooms_level0:open_for_business",
+  "criteria": {
+    "base_alpha": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_base_alpha"
+      }
+    },
+    "traders_vault": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_traders_vault"
+      }
+    },
+    "el3a": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_el3a"
+      }
+    },
+    "office_market": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_office_market"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:trade_counter"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.regular_customer.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.regular_customer.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "base_alpha"
+    ],
+    [
+      "traders_vault"
+    ],
+    [
+      "el3a"
+    ],
+    [
+      "office_market"
+    ]
+  ],
+  "rewards": {
+    "experience": 300
+  }
+}

@@ -6,6 +6,10 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -14,6 +18,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@link io.github.backrooms.level0.world.LevelHazards} does the burning.
  */
 public class LeakingPipeBlock extends ConnectingPipeBlock {
+    /** Shut off at a valve, until the scheduled tick. */
+    public static final BooleanProperty CLOSED = BooleanProperty.create("closed");
+
     private static final int PERIOD = 180;
     private static final int WARNING = 30;
     private static final int BURST = 50;
@@ -22,13 +29,26 @@ public class LeakingPipeBlock extends ConnectingPipeBlock {
 
     public LeakingPipeBlock(float width, Properties properties) {
         super(width, PIPES, properties);
+        registerDefaultState(defaultBlockState().setValue(CLOSED, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(CLOSED);
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (state.getValue(CLOSED)) level.setBlock(pos, state.setValue(CLOSED, false), Block.UPDATE_CLIENTS);
     }
 
     private static int phase(BlockPos pos, long time) {
         return (int) Math.floorMod(time + pos.hashCode() * 31L, (long) PERIOD);
     }
 
-    public static boolean isVenting(BlockPos pos, long time) {
+    public static boolean isVenting(BlockState state, BlockPos pos, long time) {
+        if (state.getValue(CLOSED)) return false;
         int phase = phase(pos, time);
         return phase >= WARNING && phase < WARNING + BURST;
     }
@@ -36,6 +56,7 @@ public class LeakingPipeBlock extends ConnectingPipeBlock {
     /** Thin wisps and a hiss first, then the burst. */
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (state.getValue(CLOSED)) return;
         int phase = phase(pos, level.getGameTime());
         if (phase >= WARNING + BURST) return;
         boolean burst = phase >= WARNING;

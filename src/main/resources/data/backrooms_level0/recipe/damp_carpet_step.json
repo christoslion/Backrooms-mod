@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DDD"
+  ],
+  "key": {
+    "D": "backrooms_level0:damp_carpet"
+  },
+  "result": {
+    "id": "backrooms_level0:damp_carpet_step",
+    "count": 6
+  }
+}

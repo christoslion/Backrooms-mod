@@ -53,22 +53,23 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
 
     private static RoomBiomeSource createBiomes(Sublevel sublevel, HolderGetter<Biome> biomes) {
         return switch (sublevel) {
-            case ZENITH -> new RoomBiomeSource(biomes, (seed, features) -> {
-                SublevelLayout layout = new SublevelLayout(Sublevel.ZENITH, seed);
+            case ZENITH -> new RoomBiomeSource(biomes, generator -> {
+                SublevelLayout layout = new SublevelLayout(Sublevel.ZENITH, generator.seed());
                 return (cx, cz) -> layout.climate(cx, cz).ordinal();
             }, "zenith_station", "zenith_station_scorched", "zenith_station_frozen");
             case INFIRMARY -> single(biomes, "aquaclaustrophobic_infirmary");
             case REMINISCENCE -> single(biomes, "the_reminiscence_district");
             case HUB -> single(biomes, "the_hub");
-            case LEVEL_1 -> new RoomBiomeSource(biomes, (seed, features) -> {
-                LevelLayout layout = new LevelLayout(Sublevel.LEVEL_1, seed, features);
+            case LEVEL_1 -> new RoomBiomeSource(biomes, generator -> {
+                LevelLayout layout = ((SublevelChunkGenerator) generator).layout();
                 return (cx, cz) -> layout.isGarden(layout.cell(cx * CELL + 4), layout.cell(cz * CELL + 4)) ? 1 : 0;
             }, "habitable_zone", "concrete_garden");
-            case CORRIDOR -> single(biomes, "corrupted_corridor");
+            case CORRIDOR -> new RoomBiomeSource(biomes, generator -> (cx, cz) -> cx * CELL < LevelLayout.HOLES_FROM ? 0
+                    : cx * CELL < LevelLayout.SECTORS[3] ? 1 : 2, "corrupted_corridor", "corrupted_corridor_torn", "corrupted_corridor_unmade");
             case MALIGNANCE -> single(biomes, "malignance");
             case INVERTED -> single(biomes, "inverted");
-            case LEVEL_2 -> new RoomBiomeSource(biomes, (seed, features) -> {
-                LevelLayout layout = new LevelLayout(Sublevel.LEVEL_2, seed, features);
+            case LEVEL_2 -> new RoomBiomeSource(biomes, generator -> {
+                LevelLayout layout = ((SublevelChunkGenerator) generator).layout();
                 return (cx, cz) -> layout.isLocked(layout.cell(cx * CELL + 4), layout.cell(cz * CELL + 4)) ? 1 : 0;
             }, "abandoned_utility_halls", "locked");
             case LEVEL_3 -> single(biomes, "electrical_station");
@@ -78,7 +79,7 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
     }
 
     private static RoomBiomeSource single(HolderGetter<Biome> biomes, String name) {
-        return new RoomBiomeSource(biomes, (seed, features) -> (cx, cz) -> 0, name);
+        return new RoomBiomeSource(biomes, generator -> (cx, cz) -> 0, name);
     }
 
     @Override
@@ -130,6 +131,30 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
         }
     }
 
+    private record Cached(Set<Feature> features, int exitWindow, LevelLayout layout) {}
+
+    private volatile @Nullable Cached cached;
+
+    /** The layout of Level 1 or anything after it. Kept until a game rule changes it, like Level 0's. */
+    public LevelLayout layout() {
+        Cached last = cached;
+        Set<Feature> features = features();
+        int window = placement().exitWindow();
+        if (last == null || last.exitWindow != window || !last.features.equals(features)) {
+            last = new Cached(features, window, new LevelLayout(sublevel, seed(), features, placement()));
+            cached = last;
+        }
+        return last.layout;
+    }
+
+    /** The block column where someone who enters near (x, z) should arrive. */
+    public int[] arrival(int x, int z) {
+        if (sublevel == Sublevel.HUB) return new int[] {0, 0};
+        if (sublevel.isBeyondLevel0()) return layout().arrival(x, z);
+        int[] cell = new SublevelLayout(sublevel, seed()).arrivalCell(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL));
+        return new int[] {cell[0] * CELL + CELL / 2, cell[1] * CELL + CELL / 2};
+    }
+
     /** Works out one column of the level, as block states indexed by y. */
     private interface Columns {
         BlockState[] at(int x, int z);
@@ -138,10 +163,11 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
     private Columns columns(long seed, Set<Feature> features) {
         int height = getGenDepth();
         if (sublevel.isBeyondLevel0()) {
-            LevelLayout layout = new LevelLayout(sublevel, seed, features);
+            LevelLayout layout = layout();
             return (x, z) -> {
                 BlockState[] column = air(height);
-                LevelBuilder.build(layout, column, x, z);
+                if (layout.garage != null) GarageBuilder.build(layout.garage, column, x, z);
+                else LevelBuilder.build(layout, column, x, z);
                 return column;
             };
         }

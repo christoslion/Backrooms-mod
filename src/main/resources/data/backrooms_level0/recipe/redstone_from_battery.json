@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "backrooms_level0:dead_battery",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "minecraft:redstone",
+    "count": 2
+  }
+}

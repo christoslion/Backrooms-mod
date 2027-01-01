@@ -10,6 +10,8 @@ import io.github.backrooms.level0.entity.Hound;
 import io.github.backrooms.level0.entity.SkinStealer;
 import io.github.backrooms.level0.entity.Smiler;
 import io.github.backrooms.level0.entity.TheDrowned;
+import io.github.backrooms.level0.entity.Survivor;
+import io.github.backrooms.level0.entity.WindowFigure;
 import io.github.backrooms.level0.entity.Wretch;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
@@ -31,6 +33,19 @@ public final class ModEntities {
     public static final EntityType<Duller> DULLER = entity("duller", Duller::new, 0.6F, 2.6F, Duller.attributes());
     public static final EntityType<TheDrowned> THE_DROWNED = entity("the_drowned", TheDrowned::new, 0.7F, 1.9F, TheDrowned.attributes());
     public static final EntityType<Automaton> AUTOMATON = entity("automaton", Automaton::new, 0.8F, 1.7F, Automaton.attributes());
+
+    /** Found behind some of the windows of Level 4. The journal knows it as "entity.window". */
+    public static final EntityType<WindowFigure> WINDOW = entity("window", WindowFigure::new, 0.6F, 2.2F, WindowFigure.attributes());
+
+    public static final EntityType<Survivor> SURVIVOR = survivor();
+
+    private static EntityType<Survivor> survivor() {
+        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, BackroomsMod.id("survivor"));
+        EntityType<Survivor> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key, EntityType.Builder.of(Survivor::new, MobCategory.MISC)
+                .sized(0.6F, 1.9F).eyeHeight(1.65F).clientTrackingRange(8).build(key));
+        FabricDefaultAttributeRegistry.register(type, Survivor.attributes());
+        return type;
+    }
 
     private static <T extends BackroomsMonster> EntityType<T> entity(String name, EntityType.EntityFactory<T> factory,
             float width, float height, AttributeSupplier.Builder attributes) {

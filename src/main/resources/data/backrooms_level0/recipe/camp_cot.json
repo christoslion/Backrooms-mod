@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "S S"
+  ],
+  "key": {
+    "W": "minecraft:green_wool",
+    "S": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "backrooms_level0:camp_cot"
+  }
+}

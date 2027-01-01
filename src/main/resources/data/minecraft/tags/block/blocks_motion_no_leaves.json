@@ -75,6 +75,27 @@
     "backrooms_level0:valve_pipe",
     "backrooms_level0:leaking_pipe",
     "backrooms_level0:conduit",
-    "backrooms_level0:rusty_barrier_bars"
+    "backrooms_level0:rusty_barrier_bars",
+    "backrooms_level0:hazard_concrete",
+    "backrooms_level0:stained_ceiling_tile",
+    "backrooms_level0:corrupted_tile",
+    "backrooms_level0:roller_shutter",
+    "backrooms_level0:shopping_cart",
+    "backrooms_level0:camp_cot",
+    "backrooms_level0:archive_shelf",
+    "backrooms_level0:server_rack",
+    "backrooms_level0:transformer",
+    "backrooms_level0:control_desk",
+    "backrooms_level0:photocopier",
+    "backrooms_level0:concrete_barrier",
+    "backrooms_level0:clear_window",
+    "backrooms_level0:bollard",
+    "backrooms_level0:long_table",
+    "backrooms_level0:trade_counter",
+    "backrooms_level0:garage_ramp",
+    "backrooms_level0:sector_stencil",
+    "backrooms_level0:rusted_car",
+    "backrooms_level0:blue_car",
+    "backrooms_level0:white_van"
   ]
 }

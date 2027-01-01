@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NQN"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "Q": "minecraft:quartz"
+  },
+  "result": {
+    "id": "backrooms_level0:wall_outlet",
+    "count": 4
+  }
+}

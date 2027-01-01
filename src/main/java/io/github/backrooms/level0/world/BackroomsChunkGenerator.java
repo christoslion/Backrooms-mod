@@ -20,6 +20,7 @@ public abstract class BackroomsChunkGenerator extends ChunkGenerator {
     protected static final int HEIGHT = 64;
 
     private volatile @Nullable ServerLevel level;
+    private volatile Placement records = Placement.SEEDED;
 
     protected BackroomsChunkGenerator(RoomBiomeSource biomes) {
         super(biomes);
@@ -28,6 +29,7 @@ public abstract class BackroomsChunkGenerator extends ChunkGenerator {
 
     /** Called from ServerLevelMixin while the level is being created, before it has any chunks. */
     public final void bind(ServerLevel level) {
+        this.records = WorldRecords.of(level.getServer());
         this.level = level;
     }
 
@@ -44,6 +46,11 @@ public abstract class BackroomsChunkGenerator extends ChunkGenerator {
     /** Read again for every chunk, so changing a rule affects every chunk that is still unexplored. */
     protected final Set<Feature> features() {
         return ModGameRules.enabled(level().getGameRules());
+    }
+
+    /** Where this world keeps its rare places. */
+    protected final Placement placement() {
+        return records;
     }
 
     @Override

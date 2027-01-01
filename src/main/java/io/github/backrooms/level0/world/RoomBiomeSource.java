@@ -2,7 +2,6 @@ package io.github.backrooms.level0.world;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Set;
 import java.util.stream.Stream;
 
 import com.mojang.serialization.MapCodec;
@@ -27,7 +26,7 @@ final class RoomBiomeSource extends BiomeSource {
     }
 
     interface PickerFactory {
-        Picker create(long seed, Set<Feature> features);
+        Picker create(BackroomsChunkGenerator generator);
     }
 
     private final List<Holder<Biome>> biomes;
@@ -61,6 +60,6 @@ final class RoomBiomeSource extends BiomeSource {
         // Minecraft asks for this once, before the level is ready, and keeps it. So look everything up late.
         // A cell is two biome samples wide.
         return (quartX, quartY, quartZ) ->
-                biomes.get(factory.create(generator.seed(), generator.features()).pick(quartX >> 1, quartZ >> 1));
+                biomes.get(factory.create(generator).pick(quartX >> 1, quartZ >> 1));
     }
 }

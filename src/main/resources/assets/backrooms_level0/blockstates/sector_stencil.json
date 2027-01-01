@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "letter=0,number=1": {
+      "model": "backrooms_level0:block/stencil_a1"
+    },
+    "letter=0,number=2": {
+      "model": "backrooms_level0:block/stencil_a2"
+    },
+    "letter=0,number=3": {
+      "model": "backrooms_level0:block/stencil_a3"
+    },
+    "letter=0,number=4": {
+      "model": "backrooms_level0:block/stencil_a4"
+    },
+    "letter=0,number=5": {
+      "model": "backrooms_level0:block/stencil_a5"
+    },
+    "letter=1,number=1": {
+      "model": "backrooms_level0:block/stencil_b1"
+    },
+    "letter=1,number=2": {
+      "model": "backrooms_level0:block/stencil_b2"
+    },
+    "letter=1,number=3": {
+      "model": "backrooms_level0:block/stencil_b3"
+    },
+    "letter=1,number=4": {
+      "model": "backrooms_level0:block/stencil_b4"
+    },
+    "letter=1,number=5": {
+      "model": "backrooms_level0:block/stencil_b5"
+    },
+    "letter=2,number=1": {
+      "model": "backrooms_level0:block/stencil_c1"
+    },
+    "letter=2,number=2": {
+      "model": "backrooms_level0:block/stencil_c2"
+    },
+    "letter=2,number=3": {
+      "model": "backrooms_level0:block/stencil_c3"
+    },
+    "letter=2,number=4": {
+      "model": "backrooms_level0:block/stencil_c4"
+    },
+    "letter=2,number=5": {
+      "model": "backrooms_level0:block/stencil_c5"
+    },
+    "letter=3,number=1": {
+      "model": "backrooms_level0:block/stencil_d1"
+    },
+    "letter=3,number=2": {
+      "model": "backrooms_level0:block/stencil_d2"
+    },
+    "letter=3,number=3": {
+      "model": "backrooms_level0:block/stencil_d3"
+    },
+    "letter=3,number=4": {
+      "model": "backrooms_level0:block/stencil_d4"
+    },
+    "letter=3,number=5": {
+      "model": "backrooms_level0:block/stencil_d5"
+    }
+  }
+}

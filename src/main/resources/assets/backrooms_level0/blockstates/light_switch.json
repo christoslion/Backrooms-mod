@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "backrooms_level0:block/light_switch"
+    },
+    "facing=east": {
+      "model": "backrooms_level0:block/light_switch",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "backrooms_level0:block/light_switch",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "backrooms_level0:block/light_switch",
+      "y": 270
+    }
+  }
+}

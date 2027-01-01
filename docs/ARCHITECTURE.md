@@ -4,24 +4,50 @@
 
 | Place | Kind | Walls, floor and light | Threats |
 | --- | --- | --- | --- |
-| **1 Habitable Zone** | Dimension `level_1` | Concrete with rebar, puddles, fog, hanging tubes | Smiler, Hound, Skin-Stealer. Power cuts, slippery floor |
-| **1.1 Corrupted Corridor** | Dimension `level_1_1` | White cinder block, blue tile, four sectors | Smiler, Hound, Skin-Stealer. Power cuts |
-| **1.2 Concrete Garden** | Region of Level 1 | Grass, flowers, vines, ruined walls | Pollen. No creatures |
+| **1 Habitable Zone** | Dimension `level_1` | Parking garage, five floors, ramps, cars, puddles, fog | Smiler, Hound, Skin-Stealer. Power cuts, slippery floor |
+| **1.1 Corrupted Corridor** | Dimension `level_1_1` | White cinder block, blue tile, five sectors that fall apart | Smiler, Hound, Skin-Stealer. Power cuts, gaps, faster loss of sanity |
+| **1.2 Concrete Garden** | Region of Level 1 | Meadow, ruined walls, open up to a bright fog | Pollen. No creatures |
 | **1.3 Malignance** | Dimension `level_1_3` | White tile, black decay, recessed tubes | Overhealing in the Decay. No creatures |
 | **1.5 Inverted** | Dimension `level_1_5` | Ceiling tiles underfoot, carpet overhead, bright | Windows. The pressure in the dark parts |
 | **2 Abandoned Utility Halls** | Dimension `level_2` | Brown concrete, pipes, machines, few lights | Smiler, Hound, Clump, Deathmoth, Wretch. Steam, power cuts |
 | **2.1 Locked** | Region of Level 2 | White brick, lockers, lounges | Hound, Smiler, Deathmoth, Wretch. Steam, power cuts |
 | **3 Electrical Station** | Dimension `level_3` | Brick, cables, panels, very dark | All of Level 2's, plus Skin-Stealer. Shocks, sludge, steam, power cuts |
 | **3.5 Electropolis** | Dimension `level_3_5`, 128 high | Bare concrete towers, floodlights | Lightning outdoors, Windows |
-| **4 Abandoned Office** | Dimension `level_4` | Plain walls, carpet, drop ceiling | Hound, Duller, Windows. Power cuts |
+| **4 Abandoned Office** | Dimension `level_4` | Room types by department, wells of fog behind windows | Hound, Duller, Window figures. Power cuts |
 
 **Why a region or a dimension:** 1.2 and 2.1 follow the same rules as the level around them and are entered on foot, so
 they are regions. The others differ in size, light or rules.
 
-**Left out on purpose:** Base Alpha, Trader's Vault, the Office Market and EL3A, because they are settlements.
+**Outposts:** Base Alpha and the Traders' Vault (Level 1), EL3A (Level 2) and the Office Market (Level 4). One of each.
 
 **Solid geometry:** every cell is connected through a maze with a guarantee, and nothing loops or moves players. The loop in
 the Red Rooms belongs to Level 0 and stays. The unit tests flood-fill every level from its arrival point.
+
+## Where things are
+
+`Sites` divides a level into tiles. Each kind of doorway has at most one spot per tile.
+
+| Kind | Tile | Rule |
+| --- | --- | --- |
+| **Main**, to the next level | Half of `main_exit_distance` | Always. Any square as wide as the full distance holds a whole tile, and so an exit |
+| **Return** | 192 blocks | Always. Arrivals are next to one |
+| **Rare**, to a sub-level | 320 blocks | 5% at the origin, growing to 60% at 6000 blocks. 1.5% once found |
+| **Regions** 1.2 and 2.1 | 640 blocks | As rare doorways. The zones of Level 0 follow the same rule in their own tiles |
+
+"Found" means that somebody has been there or has stood within 32 blocks of a doorway to it. Only the main exits of Level 0 can be
+further apart than a *reduced* distance, because a Red Rooms zone can cover a whole tile then.
+
+**`WorldRecords`** is the `SavedData` behind this, in `data/backrooms_level0/records.dat`. It keeps every answer it has ever given, so that
+finding a sub-level never moves a doorway in a half-generated area. It also keeps the position of each outpost, which is why there can
+only be one, and the day of its last delivery. It is read from world generation threads and therefore uses concurrent maps.
+
+**Layouts are cached** in their chunk generator and rebuilt when a game rule changes.
+
+## Level 1
+
+`GarageLayout` is made of modules of 48 by 48 blocks. Aisles and a lane are always free, so each floor is connected. Every module has a
+ramp up from every second floor and its neighbours have the others, so the floors are too. A ramp climbs a quarter of a block per block.
+A car is 2 by 4 blocks: the roof belongs to the model of the block below it, and each part has one simple collision box.
 
 ## Assumptions where the wiki is vague
 
@@ -31,6 +57,9 @@ the Red Rooms belongs to Level 0 and stays. The unit tests flood-fill every leve
 - **Dullers** drag people through walls. That would be a teleport, so they take an item instead.
 - **Male and female Deathmoths** differ in colour, so that players can tell them apart.
 - **Level 0.1's automatons** and **0.5's Drowned** replace the copper golems and Drowned of earlier versions.
+
+- **The Window in Level 4** is not fair without signs, so it has three: clear glass, knocking, and the figure itself.
+- **Trading** uses scrap, batteries and Almond Water. The wiki does not give prices.
 
 ## How the parts talk to each other
 
@@ -43,6 +72,8 @@ the Red Rooms belongs to Level 0 and stays. The unit tests flood-fill every leve
 | **Advancements** | Trigger `backrooms_level0:event` with an event name, fired by `ModTriggers.fire(player, "name")` |
 | **Creatures** | `EntitySpawner` is the only source. It also refuses every vanilla mob that is not a pet or summoned |
 | **Hub doors** | One line each in `HubLayout.Door`. Real iron doors, opened by a button for 3.5 seconds |
+| **Silence** | `Sanity` sets a synced flag while a creature is within 20 blocks. `LoopSoundInstanceMixin` fades the ambient loop on the client |
+| **Outposts** | `Outposts` moves people in when a player first comes near, and restocks once per day |
 | **Searching** | `SearchableBlock` uses the loot table `search/(block)/(dimension)`, or `search/(block)` |
 
 ## Testing by hand
@@ -55,3 +86,6 @@ the Red Rooms belongs to Level 0 and stays. The unit tests flood-fill every leve
 6. **Creatures:** `/summon backrooms_level0:hound`, then look at it without moving.
 7. **Vanilla mobs:** wait in the dark anywhere. Nothing vanilla should appear.
 8. **Two players:** each has a journal of their own, and only one of them hears the steps.
+9. **Exits:** `/gamerule backrooms_level0:main_exit_distance 200`, then explore a new part of a level and follow the yellow arrows.
+10. **Windows:** in Level 4, find clear glass without glare. Stay five blocks away and listen, then go closer.
+11. **Outposts:** their cells are in `records.dat`. Multiply by 48 (Level 1), 10 (Level 2) or 12 (Level 4) to get blocks.

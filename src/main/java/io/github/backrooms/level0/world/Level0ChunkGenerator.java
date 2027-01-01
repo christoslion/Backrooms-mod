@@ -8,6 +8,8 @@ import java.util.concurrent.CompletableFuture;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.backrooms.level0.block.PropBlock;
+import io.github.backrooms.level0.block.SearchableBlock;
 import io.github.backrooms.level0.block.ThresholdBlock;
 import io.github.backrooms.level0.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -46,8 +48,8 @@ public class Level0ChunkGenerator extends BackroomsChunkGenerator {
                     .apply(instance, instance.stable(Level0ChunkGenerator::new)));
 
     public Level0ChunkGenerator(HolderGetter<Biome> biomes) {
-        super(new RoomBiomeSource(biomes, (seed, features) -> {
-            Level0Layout layout = new Level0Layout(seed, features);
+        super(new RoomBiomeSource(biomes, generator -> {
+            Level0Layout layout = ((Level0ChunkGenerator) generator).layout();
             return (cx, cz) -> switch (layout.zone(cx, cz).type()) {
                 case NONE -> layout.isManila(cx, cz) ? 1 : 0;
                 case RED -> 2;
@@ -55,6 +57,22 @@ public class Level0ChunkGenerator extends BackroomsChunkGenerator {
                 case ICY -> 4;
             };
         }, "the_lobby", "manila_room", "the_red_rooms", "remodeled_mess", "the_icy_rooms"));
+    }
+
+    private record Cached(Set<Feature> features, int exitWindow, Level0Layout layout) {}
+
+    private volatile @Nullable Cached cached;
+
+    /** The layout of this world. Kept until a game rule changes it, because it remembers what it has worked out. */
+    public Level0Layout layout() {
+        Cached last = cached;
+        Set<Feature> features = features();
+        int window = placement().exitWindow();
+        if (last == null || last.exitWindow != window || !last.features.equals(features)) {
+            last = new Cached(features, window, new Level0Layout(seed(), features, placement()));
+            cached = last;
+        }
+        return last.layout;
     }
 
     @Override
@@ -66,7 +84,7 @@ public class Level0ChunkGenerator extends BackroomsChunkGenerator {
     public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState randomState,
             StructureManager structureManager, @Nullable WorldGenRegion carverBiomeRegion,
             Set<Holder<Biome>> possibleBiomes) {
-        Level0Layout layout = new Level0Layout(seed(), features());
+        Level0Layout layout = layout();
         int minX = chunk.getPos().getMinBlockX();
         int minZ = chunk.getPos().getMinBlockZ();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -107,7 +125,9 @@ public class Level0ChunkGenerator extends BackroomsChunkGenerator {
     private static void lobby(Level0Layout layout, BlockState[] column, int x, int z) {
         Level0Layout.Room room = layout.room(Math.floorDiv(x, Level0Layout.CELL), Math.floorDiv(z, Level0Layout.CELL));
         Sublevel leadsTo = room.leadsTo;
-        box(column, state(ModBlocks.DAMP_CARPET), CEILING_Y, state(ModBlocks.DROP_CEILING_TILE));
+        // Ceiling tiles soak up whatever is above them, a few neighbouring ones at a time.
+        boolean stained = layout.hash(x >> 1, z >> 1, 57) % 100 < 7 && layout.hash(x, z, 58) % 3 > 0;
+        box(column, state(ModBlocks.DAMP_CARPET), CEILING_Y, state(stained ? ModBlocks.STAINED_CEILING_TILE : ModBlocks.DROP_CEILING_TILE));
         if (layout.isPit(x, z)) {
             column[FLOOR_Y - 1] = AIR;
             column[FLOOR_Y] = AIR;
@@ -130,17 +150,71 @@ public class Level0ChunkGenerator extends BackroomsChunkGenerator {
             switch (layout.decor(x, z)) {
                 case THRESHOLD -> threshold(column, ThresholdBlock.Target.to(leadsTo), state(wallHint(leadsTo)));
                 case BARREL -> column[STAND] = barrel();
-                default -> { }
+                default -> details(layout, column, x, z, leadsTo != null || room == Level0Layout.Room.MANILA);
             }
         }
+        if (layout.isSump(x, z)) sump(layout, column, x, z);
 
-        if (layout.isLight(x, z)) {
+        boolean special = leadsTo == Sublevel.INFIRMARY || leadsTo == Sublevel.HUB || room == Level0Layout.Room.MANILA;
+        if (layout.isLight(x, z) && !special) {
+            column[CEILING_Y - 1] = (layout.isFlickerZone(x, z) ? ModBlocks.FLICKERING_RECESSED_LIGHT : ModBlocks.RECESSED_LIGHT).defaultBlockState();
+        } else if (layout.isLight(x, z)) {
             column[CEILING_Y] = state(leadsTo == Sublevel.INFIRMARY ? ModBlocks.BLUE_FLUORESCENT_LIGHT
                     : leadsTo == Sublevel.HUB ? ModBlocks.INDUSTRIAL_LIGHT
-                    : room != Level0Layout.Room.MANILA && layout.isFlickerZone(x, z) ? ModBlocks.FLICKERING_FLUORESCENT_LIGHT
                     : ModBlocks.FLUORESCENT_LIGHT);
         } else if (layout.isVent(x, z)) {
             column[CEILING_Y] = state(ModBlocks.VENT_GRATE);
+        }
+    }
+
+    /** Sunken floors, half-height walls, and the small things on the walls. */
+    private static void details(Level0Layout layout, BlockState[] column, int x, int z, boolean special) {
+        int depth = layout.sunken(x, z);
+        if (depth > 0) {
+            column[FLOOR_Y - 2] = BEDROCK;
+            column[FLOOR_Y - 1] = state(ModBlocks.DAMP_CARPET);
+            column[FLOOR_Y] = depth == 1 ? state(ModBlocks.DAMP_CARPET_STEP)
+                    : layout.hash(x, z, 60) % 100 < 45 ? state(ModBlocks.PUDDLE) : AIR;
+            return;
+        }
+        if (layout.isPartition(x, z)) {
+            column[STAND] = state(ModBlocks.WALLPAPER_BASEBOARD);
+            column[STAND + 1] = state(ModBlocks.DAMP_CARPET_STEP);
+            return;
+        }
+        if (special) return;
+        // Worn arrows on the carpet, close to the way down to Level 1.
+        ExitClues.Mark mark = ExitClues.mark(layout.sites(), x, z, Level0Layout.CELL);
+        if (mark != null) {
+            column[STAND] = ExitClues.state(mark);
+            return;
+        }
+        int roll = layout.hash(x, z, 61) % 1000, side = roll < 26 ? layout.wallSide(x, z) : -1;
+        if (side < 0) return;
+        Direction out = LevelBuilder.SIDES[side].getOpposite();
+        if (roll < 18) column[STAND] = ModBlocks.WALL_OUTLET.defaultBlockState().setValue(PropBlock.FACING, out);
+        else column[STAND + 1] = ModBlocks.LIGHT_SWITCH.defaultBlockState().setValue(PropBlock.FACING, out);
+    }
+
+    /** A low chamber under the room, where the water goes. There is a ladder, for once. */
+    private static void sump(Level0Layout layout, BlockState[] column, int x, int z) {
+        int lx = Math.floorMod(x, Level0Layout.CELL), lz = Math.floorMod(z, Level0Layout.CELL), bottom = FLOOR_Y - 5;
+        column[bottom - 1] = BEDROCK;
+        column[FLOOR_Y - 1] = state(ModBlocks.DAMP_CARPET);
+        if (lx == 0 || lz == 0 || lx == 7 || lz == 7) {
+            fill(column, bottom, FLOOR_Y, state(ModBlocks.YELLOW_WALLPAPER));
+            return;
+        }
+        column[bottom] = state(ModBlocks.DAMP_CARPET);
+        int roll = layout.hash(x, z, 62) % 100;
+        if (layout.isSumpShaft(x, z)) {
+            fill(column, bottom + 1, FLOOR_Y + 1, state(Blocks.LADDER).setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.EAST));
+        } else if (lx == 4 && lz == 4) {
+            column[FLOOR_Y - 2] = ModBlocks.FLICKERING_RECESSED_LIGHT.defaultBlockState();
+        } else if (roll < 9) {
+            column[bottom + 1] = ModBlocks.SUPPLY_CRATE.defaultBlockState().setValue(SearchableBlock.SEARCHED, roll > 4);
+        } else if (roll < 50) {
+            column[bottom + 1] = state(ModBlocks.PUDDLE);
         }
     }
 
@@ -300,7 +374,7 @@ public class Level0ChunkGenerator extends BackroomsChunkGenerator {
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
         super.applyBiomeDecoration(level, chunk, structureManager);
         int minX = chunk.getPos().getMinBlockX(), minZ = chunk.getPos().getMinBlockZ();
-        Level0Layout layout = new Level0Layout(seed(), features());
+        Level0Layout layout = layout();
 
         if (layout.isManila(Math.floorDiv(minX, Level0Layout.CELL), Math.floorDiv(minZ, Level0Layout.CELL))) {
             BlockPos notes = new BlockPos(minX + 7, STAND, minZ + 7);

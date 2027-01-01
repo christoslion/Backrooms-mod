@@ -8,7 +8,10 @@ import java.util.Set;
 import com.mojang.serialization.Codec;
 import io.github.backrooms.level0.BackroomsMod;
 import io.github.backrooms.level0.world.Feature;
+import io.github.backrooms.level0.world.Placement;
 import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.advancements.predicates.MinMaxBounds;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.flag.FeatureFlagSet;
@@ -26,6 +29,12 @@ public final class ModGameRules {
 
     /** On: compasses spin and the debug screen hides coordinates anywhere in the Backrooms. */
     public static final GameRule<Boolean> NAVIGATION = register("diegetic_navigation");
+
+    /** How wide a square has to be to be sure to hold a doorway to the next level. Smaller is easier to test. */
+    public static final GameRule<Integer> EXIT_WINDOW = Registry.register(BuiltInRegistries.GAME_RULE, BackroomsMod.id("main_exit_distance"),
+            new GameRule<>(CATEGORY, GameRuleType.INT, new IntegerArgument(MinMaxBounds.Bounds.between(Placement.MIN_EXIT_WINDOW, 10000)),
+                    GameRuleTypeVisitor::visitInteger, Codec.intRange(Placement.MIN_EXIT_WINDOW, 10000), value -> value,
+                    Placement.DEFAULT_EXIT_WINDOW, FeatureFlagSet.of()));
 
     public static void register() {
         for (Feature feature : Feature.values()) RULES.put(feature, register("generate_" + feature.id));

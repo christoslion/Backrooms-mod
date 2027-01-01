@@ -24,7 +24,11 @@ public enum Feature {
     LOCKED("level_2_1"),
     LEVEL_3("level_3"),
     ELECTROPOLIS("level_3_5"),
-    LEVEL_4("level_4");
+    LEVEL_4("level_4"),
+    BASE_ALPHA("base_alpha"),
+    TRADERS_VAULT("traders_vault"),
+    EL3A("el3a"),
+    OFFICE_MARKET("office_market");
 
     public static final Set<Feature> ALL = Collections.unmodifiableSet(EnumSet.allOf(Feature.class));
 

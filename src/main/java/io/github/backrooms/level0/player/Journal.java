@@ -11,6 +11,7 @@ import io.github.backrooms.level0.registry.ModGameRules;
 import io.github.backrooms.level0.registry.ModItems;
 import io.github.backrooms.level0.registry.ModTriggers;
 import io.github.backrooms.level0.world.Feature;
+import io.github.backrooms.level0.world.WorldRecords;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -62,6 +63,7 @@ public final class Journal {
             player.getInventory().placeItemBackInInventory(new ItemStack(ModItems.FIELD_JOURNAL), Prediction.SERVER_ONLY);
         }
         ModTriggers.fire(player, "entered_" + place.id);
+        WorldRecords.of(level.getServer()).find(place);
         if (journal == old) return;
         PlayerData.setJournal(player, journal);
         if (!old.nodes().contains(place.id)) {

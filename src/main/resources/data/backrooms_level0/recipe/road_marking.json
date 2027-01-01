@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:white_dye",
+    "minecraft:gray_dye"
+  ],
+  "result": {
+    "id": "backrooms_level0:road_marking",
+    "count": 8
+  }
+}

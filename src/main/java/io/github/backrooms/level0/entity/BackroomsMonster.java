@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
  * Everything that lives in the Backrooms. Creatures are placed by {@link EntitySpawner}, never by the
  * vanilla spawner, and wander off for good once nobody is near or they have been ignored for a while.
  */
-public abstract class BackroomsMonster extends Monster {
+public abstract class BackroomsMonster extends Monster implements Creature {
     /** Which of its textures a creature uses, and for some whether it is awake. Zero is the usual look. */
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(BackroomsMonster.class, EntityDataSerializers.INT);
 
@@ -41,6 +41,7 @@ public abstract class BackroomsMonster extends Monster {
         builder.define(VARIANT, 0);
     }
 
+    @Override
     public final int variant() {
         return entityData.get(VARIANT);
     }

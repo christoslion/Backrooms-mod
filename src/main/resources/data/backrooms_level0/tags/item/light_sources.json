@@ -17,6 +17,9 @@
     "backrooms_level0:lightning_in_a_bottle",
     "backrooms_level0:hanging_light",
     "backrooms_level0:fluorescent_light",
-    "backrooms_level0:industrial_light"
+    "backrooms_level0:industrial_light",
+    "backrooms_level0:recessed_light",
+    "backrooms_level0:flickering_recessed_light",
+    "backrooms_level0:fog_bank"
   ]
 }

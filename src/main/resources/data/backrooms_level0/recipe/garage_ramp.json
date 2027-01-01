@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  C",
+    " CC"
+  ],
+  "key": {
+    "C": "minecraft:gray_concrete"
+  },
+  "result": {
+    "id": "backrooms_level0:garage_ramp",
+    "count": 4
+  }
+}

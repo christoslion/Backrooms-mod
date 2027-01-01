@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "axis=x,glare=true": {
+      "model": "backrooms_level0:block/clear_window"
+    },
+    "axis=x,glare=false": {
+      "model": "backrooms_level0:block/clear_window_bare"
+    },
+    "axis=z,glare=true": {
+      "model": "backrooms_level0:block/clear_window",
+      "y": 90
+    },
+    "axis=z,glare=false": {
+      "model": "backrooms_level0:block/clear_window_bare",
+      "y": 90
+    }
+  }
+}

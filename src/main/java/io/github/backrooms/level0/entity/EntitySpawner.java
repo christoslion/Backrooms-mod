@@ -7,6 +7,8 @@ import io.github.backrooms.level0.player.Places;
 import io.github.backrooms.level0.registry.ModEntities;
 import io.github.backrooms.level0.world.BackroomsChunkGenerator;
 import io.github.backrooms.level0.world.Feature;
+import io.github.backrooms.level0.world.GarageLayout;
+import io.github.backrooms.level0.world.Sublevel;
 import io.github.backrooms.level0.world.LevelHazards;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -131,12 +133,15 @@ public final class EntitySpawner {
     private static @Nullable BlockPos findSpot(ServerLevel level, ServerPlayer player, Entry entry) {
         RandomSource random = level.getRandom();
         Feature place = Places.at(level, player.blockPosition());
+        // Level 1 has several floors. Company comes from the one the player is on.
+        int above = Math.floorDiv(player.getBlockY() - BackroomsChunkGenerator.FLOOR_Y, GarageLayout.STOREY) * GarageLayout.STOREY;
+        int y = BackroomsChunkGenerator.FLOOR_Y + 1 + (level.dimension().equals(BackroomsMod.dimension(Sublevel.LEVEL_1)) ? above : 0);
         for (int i = 0; i < TRIES; i++) {
             double angle = random.nextDouble() * Math.PI * 2.0;
             double distance = MIN_DISTANCE + random.nextInt(MAX_DISTANCE - MIN_DISTANCE);
-            BlockPos pos = new BlockPos(player.getBlockX() + (int) (Math.cos(angle) * distance), BackroomsChunkGenerator.FLOOR_Y + 1,
+            BlockPos pos = new BlockPos(player.getBlockX() + (int) (Math.cos(angle) * distance), y,
                     player.getBlockZ() + (int) (Math.sin(angle) * distance));
-            if (!level.hasChunkAt(pos) || level.getBlockState(pos.below()).isAir()) continue;
+            if (!level.hasChunkAt(pos) || level.getBlockState(pos.below()).getCollisionShape(level, pos.below()).isEmpty()) continue;
             if (level.getBrightness(LightLayer.BLOCK, pos.above()) > entry.maxLight || Places.at(level, pos) != place) continue;
             if (!level.noCollision(entry.type.getSpawnAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5))) continue;
             Vec3 eye = player.getEyePosition();

@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "damp_carpet": "backrooms_level0:block/damp_carpet",
+    "particle": "backrooms_level0:block/damp_carpet"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#damp_carpet"
+        },
+        "south": {
+          "texture": "#damp_carpet"
+        },
+        "east": {
+          "texture": "#damp_carpet"
+        },
+        "west": {
+          "texture": "#damp_carpet"
+        },
+        "up": {
+          "texture": "#damp_carpet"
+        },
+        "down": {
+          "texture": "#damp_carpet"
+        }
+      }
+    }
+  ]
+}

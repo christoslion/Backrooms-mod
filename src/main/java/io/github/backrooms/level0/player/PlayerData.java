@@ -28,6 +28,10 @@ public final class PlayerData {
     private static final AttachmentType<Boolean> LOST = AttachmentRegistry.create(BackroomsMod.id("lost"), builder -> builder
             .syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.targetOnly()));
 
+    /** Whether something is close enough for the level itself to go quiet. Not saved either. */
+    private static final AttachmentType<Boolean> HUSHED = AttachmentRegistry.create(BackroomsMod.id("hushed"), builder -> builder
+            .syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.targetOnly()));
+
     private static AttachmentTarget of(Player player) {
         return (AttachmentTarget) player;
     }
@@ -57,6 +61,14 @@ public final class PlayerData {
 
     static void setLost(Player player, boolean lost) {
         if (lost != isLost(player)) of(player).setAttached(LOST, lost);
+    }
+
+    public static boolean isHushed(Player player) {
+        return of(player).getAttachedOrElse(HUSHED, false);
+    }
+
+    static void setHushed(Player player, boolean hushed) {
+        if (hushed != isHushed(player)) of(player).setAttached(HUSHED, hushed);
     }
 
     /** Calling this loads the class, which registers everything above. */

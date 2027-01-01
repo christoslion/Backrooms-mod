@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GPN",
+    "IRI"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "P": "minecraft:paper",
+    "N": "minecraft:iron_nugget",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "backrooms_level0:photocopier"
+  }
+}

@@ -97,8 +97,7 @@ public final class Objects {
                 return room == Level0Layout.Room.PITFALL || room.leadsTo != null;
             });
         } else if (level.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator && generator.sublevel != Sublevel.HUB) {
-            int[] column = SublevelLayout.arrival(generator.sublevel, level.getSeed(), ModGameRules.enabled(level.getGameRules()),
-                    player.getBlockX(), player.getBlockZ());
+            int[] column = generator.arrival(player.getBlockX(), player.getBlockZ());
             return new BlockPos(column[0], Level0ChunkGenerator.FLOOR_Y + 1, column[1]);
         } else {
             return null;

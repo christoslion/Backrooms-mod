@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "KYK"
+  ],
+  "key": {
+    "K": "minecraft:dried_kelp",
+    "Y": "minecraft:yellow_dye"
+  },
+  "result": {
+    "id": "backrooms_level0:speed_bump",
+    "count": 3
+  }
+}

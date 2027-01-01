@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:level_2",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "closed_valve"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:valve_pipe"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.righty_tighty.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.righty_tighty.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

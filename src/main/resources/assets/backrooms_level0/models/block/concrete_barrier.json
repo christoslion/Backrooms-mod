@@ -1,0 +1,106 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "concrete_side": "backrooms_level0:block/mat_concrete_side",
+    "particle": "backrooms_level0:block/mat_concrete_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        3
+      ],
+      "to": [
+        16,
+        3,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#concrete_side"
+        },
+        "south": {
+          "texture": "#concrete_side"
+        },
+        "east": {
+          "texture": "#concrete_side"
+        },
+        "west": {
+          "texture": "#concrete_side"
+        },
+        "up": {
+          "texture": "#concrete_side"
+        },
+        "down": {
+          "texture": "#concrete_side"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        3,
+        5
+      ],
+      "to": [
+        16,
+        7,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#concrete_side"
+        },
+        "south": {
+          "texture": "#concrete_side"
+        },
+        "east": {
+          "texture": "#concrete_side"
+        },
+        "west": {
+          "texture": "#concrete_side"
+        },
+        "up": {
+          "texture": "#concrete_side"
+        },
+        "down": {
+          "texture": "#concrete_side"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        7,
+        6
+      ],
+      "to": [
+        16,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#concrete_side"
+        },
+        "south": {
+          "texture": "#concrete_side"
+        },
+        "east": {
+          "texture": "#concrete_side"
+        },
+        "west": {
+          "texture": "#concrete_side"
+        },
+        "up": {
+          "texture": "#concrete_side"
+        },
+        "down": {
+          "texture": "#concrete_side"
+        }
+      }
+    }
+  ]
+}

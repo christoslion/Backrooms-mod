@@ -10,6 +10,11 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "backrooms_level0:scrap_metal",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
           "name": "backrooms_level0:flashlight",
           "weight": 2
         },

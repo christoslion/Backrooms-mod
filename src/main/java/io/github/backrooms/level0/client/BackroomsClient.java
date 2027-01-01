@@ -1,7 +1,6 @@
 package io.github.backrooms.level0.client;
 
 import io.github.backrooms.level0.BackroomsMod;
-import io.github.backrooms.level0.entity.BackroomsMonster;
 import io.github.backrooms.level0.item.FieldJournalItem;
 import io.github.backrooms.level0.registry.ModEntities;
 import net.fabricmc.api.ClientModInitializer;
@@ -18,6 +17,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 
 /** Everything that only exists where there is a screen. */
 public final class BackroomsClient implements ClientModInitializer {
@@ -32,6 +32,8 @@ public final class BackroomsClient implements ClientModInitializer {
         creature(ModEntities.SKIN_STEALER, CreatureShapes::skinStealer, 0.5F, new boolean[] {false, true}, "skin_stealer", "skin_stealer_revealed");
         creature(ModEntities.WRETCH, CreatureShapes::wretch, 0.5F, PLAIN, "wretch");
         creature(ModEntities.DULLER, CreatureShapes::duller, 0.4F, PLAIN, "duller");
+        creature(ModEntities.WINDOW, CreatureShapes::window, 0.0F, PLAIN, "window");
+        creature(ModEntities.SURVIVOR, CreatureShapes::survivor, 0.5F, new boolean[5], "survivor", "survivor_1", "survivor_2", "survivor_3", "survivor_4");
         creature(ModEntities.THE_DROWNED, CreatureShapes::theDrowned, 0.6F, PLAIN, "the_drowned");
         creature(ModEntities.AUTOMATON, CreatureShapes::automaton, 0.5F, GLOWING, "automaton");
 
@@ -40,12 +42,12 @@ public final class BackroomsClient implements ClientModInitializer {
         FieldJournalItem.openScreen = () -> Minecraft.getInstance().gui.setScreen(new JournalScreen());
     }
 
-    private static void creature(EntityType<? extends BackroomsMonster> type, ModelLayerRegistry.TexturedLayerDefinitionProvider shape,
+    private static void creature(EntityType<? extends Mob> type, ModelLayerRegistry.TexturedLayerDefinitionProvider shape,
             float shadow, boolean[] glows, String... textures) {
         Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
         ModelLayerLocation layer = new ModelLayerLocation(id, "main");
         ModelLayerRegistry.registerModelLayer(layer, shape);
-        EntityRendererProvider<BackroomsMonster> provider = context -> new CreatureRenderer(context, layer, shadow, textures, glows);
+        EntityRendererProvider<Mob> provider = context -> new CreatureRenderer(context, layer, shadow, textures, glows);
         Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ResourceKey.create(ClientRegistries.ENTITY_RENDERER, id), provider);
     }
 }
