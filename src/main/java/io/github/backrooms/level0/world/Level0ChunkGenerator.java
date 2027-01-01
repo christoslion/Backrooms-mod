@@ -87,7 +87,7 @@ public class Level0ChunkGenerator extends ChunkGenerator {
 
         if (layout.isWall(x, z)) {
             BlockState wall = switch (room) {
-                case RED -> Blocks.RED_TERRACOTTA.defaultBlockState();
+                case RED -> Blocks.DYED_TERRACOTTA.red().defaultBlockState();
                 case MANILA -> Blocks.SMOOTH_SANDSTONE.defaultBlockState();
                 default -> ModBlocks.YELLOW_WALLPAPER.defaultBlockState();
             };
@@ -112,7 +112,7 @@ public class Level0ChunkGenerator extends ChunkGenerator {
     @Override
     public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor heightAccessor, RandomState randomState) {
         Level0Layout layout = new Level0Layout(((RandomStateAccessor) (Object) randomState).backrooms$getSeed());
-        return new NoiseColumn(0, column(layout, x, z));
+        return new NoiseColumn(0, 0);
     }
 
     @Override
