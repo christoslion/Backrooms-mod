@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "GLG"
+  ],
+  "key": {
+    "I": "minecraft:iron_nugget",
+    "G": "minecraft:glass",
+    "L": "minecraft:glowstone_dust"
+  },
+  "result": {
+    "id": "backrooms_level0:fluorescent_light",
+    "count": 2
+  }
+}

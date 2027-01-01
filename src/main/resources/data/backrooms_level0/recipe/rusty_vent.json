@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "backrooms_level0:vent_grate",
+    "minecraft:snowball"
+  ],
+  "result": {
+    "id": "backrooms_level0:rusty_vent"
+  }
+}

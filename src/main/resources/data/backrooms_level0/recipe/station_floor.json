@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": "backrooms_level0:station_panel"
+  },
+  "result": {
+    "id": "backrooms_level0:station_floor",
+    "count": 4
+  }
+}

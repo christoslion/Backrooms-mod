@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "backrooms_level0:damp_carpet",
+    "minecraft:red_dye",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "id": "backrooms_level0:sticky_red_carpet"
+  }
+}

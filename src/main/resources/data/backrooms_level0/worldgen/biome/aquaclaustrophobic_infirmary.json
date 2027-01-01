@@ -1,0 +1,19 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "minecraft:ambient.underwater.loop"
+    },
+    "minecraft:visual/fog_color": "#2f3a40",
+    "minecraft:visual/fog_start_distance": 4.0,
+    "minecraft:visual/fog_end_distance": 28.0,
+    "minecraft:visual/ambient_light_color": "#20282c"
+  },
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#5c4a24"
+  },
+  "carvers": [],
+  "features": []
+}

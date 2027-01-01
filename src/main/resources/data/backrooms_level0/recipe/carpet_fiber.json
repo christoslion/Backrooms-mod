@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:yellow_wool",
+    "minecraft:brown_dye"
+  ],
+  "result": {
+    "id": "backrooms_level0:carpet_fiber",
+    "count": 4
+  }
+}

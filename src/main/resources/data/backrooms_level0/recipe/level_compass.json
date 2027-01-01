@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "SCS",
+    " S "
+  ],
+  "key": {
+    "S": "backrooms_level0:wallpaper_scrap",
+    "C": "minecraft:compass"
+  },
+  "result": {
+    "id": "backrooms_level0:level_compass"
+  }
+}

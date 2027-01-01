@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "backrooms_level0:block/blue_fluorescent_light"
+    },
+    "lit=false": {
+      "model": "backrooms_level0:block/blue_fluorescent_light_off"
+    }
+  }
+}

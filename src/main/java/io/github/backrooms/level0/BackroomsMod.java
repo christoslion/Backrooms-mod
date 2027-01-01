@@ -5,6 +5,9 @@ import io.github.backrooms.level0.registry.ModItems;
 import io.github.backrooms.level0.registry.ModSounds;
 import io.github.backrooms.level0.world.Level0ChunkGenerator;
 import io.github.backrooms.level0.world.NoclipHandler;
+import io.github.backrooms.level0.world.Sublevel;
+import io.github.backrooms.level0.world.SublevelChunkGenerator;
+import io.github.backrooms.level0.world.SublevelEffects;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -17,6 +20,10 @@ public final class BackroomsMod implements ModInitializer {
     public static final String MOD_ID = "backrooms_level0";
     public static final ResourceKey<Level> LEVEL_0 = ResourceKey.create(Registries.DIMENSION, id("level_0"));
 
+    public static ResourceKey<Level> dimension(Sublevel sublevel) {
+        return ResourceKey.create(Registries.DIMENSION, id(sublevel.id));
+    }
+
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
@@ -27,6 +34,8 @@ public final class BackroomsMod implements ModInitializer {
         ModBlocks.register();
         ModItems.register();
         Registry.register(BuiltInRegistries.CHUNK_GENERATOR, id("level_0"), Level0ChunkGenerator.CODEC);
+        Registry.register(BuiltInRegistries.CHUNK_GENERATOR, id("sublevel"), SublevelChunkGenerator.CODEC);
         NoclipHandler.register();
+        SublevelEffects.register();
     }
 }

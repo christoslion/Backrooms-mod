@@ -1,0 +1,80 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:written_book_content": {
+                "title": "Read This First",
+                "author": "A volunteer",
+                "pages": [
+                  "You are not the first to find this room. Sit down. Eat something.\n\nThis is the only place on Level 0 where you will ever see another person.",
+                  "If you fell in, you can fall out. Look for dark rooms with holes in the floor. Jump. You will wake up where you last slept.",
+                  "Some rooms do not match. Metal walls, fresh paint, frost, black water, faded paper: each has a doorway in the corner, and each doorway is a place.",
+                  "The metal place and the flooded place have inhabitants. The painted place is not finished: do not stay long. Leather keeps the cold out.",
+                  "The faded place has no doors. Walk far, then turn around and go back to exactly where you started.",
+                  "If the wallpaper is peeling and it is RED underneath, turn back. Do not go to the middle of that room. It goes in circles. Most people never got out. Keep walking."
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread",
+          "weight": 4,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 4
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 6
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:almond_water",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "random_sequence": "backrooms_level0:chests/manila_room_notes"
+}

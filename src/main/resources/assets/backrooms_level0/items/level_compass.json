@@ -4,7 +4,15 @@
     "property": "minecraft:context_dimension",
     "cases": [
       {
-        "when": "backrooms_level0:level_0",
+        "when": [
+          "backrooms_level0:level_0",
+          "backrooms_level0:level_0_1",
+          "backrooms_level0:level_0_2",
+          "backrooms_level0:level_0_3",
+          "backrooms_level0:level_0_5",
+          "backrooms_level0:level_0_7",
+          "backrooms_level0:red_rooms"
+        ],
         "model": {
           "type": "minecraft:range_dispatch",
           "property": "minecraft:compass",

@@ -1,0 +1,25 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {},
+    "minecraft:visual/fog_color": "#c9b88a",
+    "minecraft:visual/fog_start_distance": 4.0,
+    "minecraft:visual/fog_end_distance": 64.0,
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "minecraft:music.creative",
+        "min_delay": 20,
+        "max_delay": 100,
+        "replace_current_music": true
+      }
+    },
+    "minecraft:visual/ambient_light_color": "#5a4e36"
+  },
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#6b6330"
+  },
+  "carvers": [],
+  "features": []
+}

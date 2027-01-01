@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NBN",
+    "BNB",
+    "NBN"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "B": "minecraft:iron_bars"
+  },
+  "result": {
+    "id": "backrooms_level0:vent_grate",
+    "count": 2
+  }
+}

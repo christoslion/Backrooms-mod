@@ -5,11 +5,21 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
-          "name": "backrooms_level0:fluorescent_light",
-          "condition": {
-            "type": "minecraft:survives_explosion"
-          }
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "backrooms_level0:flickering_fluorescent_light",
+              "condition": "minecraft:tool/can_silk_touch"
+            },
+            {
+              "type": "minecraft:item",
+              "name": "backrooms_level0:fluorescent_light",
+              "condition": {
+                "type": "minecraft:survives_explosion"
+              }
+            }
+          ]
         }
       ]
     }

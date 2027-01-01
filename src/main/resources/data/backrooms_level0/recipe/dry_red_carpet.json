@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": "backrooms_level0:damp_carpet",
+    "D": "minecraft:red_dye"
+  },
+  "result": {
+    "id": "backrooms_level0:dry_red_carpet",
+    "count": 8
+  }
+}
