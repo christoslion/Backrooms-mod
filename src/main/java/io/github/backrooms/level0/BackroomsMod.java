@@ -1,6 +1,7 @@
 package io.github.backrooms.level0;
 
 import io.github.backrooms.level0.registry.ModBlocks;
+import io.github.backrooms.level0.registry.ModGameRules;
 import io.github.backrooms.level0.registry.ModItems;
 import io.github.backrooms.level0.registry.ModSounds;
 import io.github.backrooms.level0.world.Level0ChunkGenerator;
@@ -30,6 +31,7 @@ public final class BackroomsMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ModGameRules.register();
         ModSounds.register();
         ModBlocks.register();
         ModItems.register();

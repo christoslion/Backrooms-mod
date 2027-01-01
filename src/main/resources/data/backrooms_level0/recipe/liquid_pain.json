@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "backrooms_level0:almond_water",
+    "minecraft:spider_eye",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "backrooms_level0:liquid_pain"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "backrooms_level0:almond_water",
+    "backrooms_level0:almond_water",
+    "minecraft:golden_apple"
+  ],
+  "result": {
+    "id": "backrooms_level0:super_almond_water"
+  }
+}

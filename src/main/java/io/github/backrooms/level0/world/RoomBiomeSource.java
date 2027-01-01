@@ -2,14 +2,15 @@ package io.github.backrooms.level0.world;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Stream;
 
 import com.mojang.serialization.MapCodec;
+import io.github.backrooms.level0.BackroomsMod;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import io.github.backrooms.level0.BackroomsMod;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
@@ -17,26 +18,30 @@ import net.minecraft.world.level.biome.NoiseBiomeResolver;
 
 /**
  * Gives individual rooms a biome, and with it their own fog, hum and music. Always created by one of
- * this mod's chunk generators, which tells it the world seed before the first chunk is generated.
+ * this mod's chunk generators.
  */
 final class RoomBiomeSource extends BiomeSource {
-    /** Returns an index into the list of biomes for the block column (x, z). */
+    /** Returns an index into the list of biomes for the cell (cx, cz). */
     interface Picker {
-        int pick(long seed, int x, int z);
+        int pick(int cx, int cz);
+    }
+
+    interface PickerFactory {
+        Picker create(long seed, Set<Feature> features);
     }
 
     private final List<Holder<Biome>> biomes;
-    private final Picker picker;
-    private volatile long seed;
+    private final PickerFactory factory;
+    private BackroomsChunkGenerator generator;
 
-    RoomBiomeSource(HolderGetter<Biome> lookup, Picker picker, String... names) {
+    RoomBiomeSource(HolderGetter<Biome> lookup, PickerFactory factory, String... names) {
         this.biomes = Arrays.stream(names).<Holder<Biome>>map(name ->
                 lookup.getOrThrow(ResourceKey.create(Registries.BIOME, BackroomsMod.id(name)))).toList();
-        this.picker = picker;
+        this.factory = factory;
     }
 
-    void setSeed(long seed) {
-        this.seed = seed;
+    void setGenerator(BackroomsChunkGenerator generator) {
+        this.generator = generator;
     }
 
     /** Never saved: the generators rebuild this source from their own settings. */
@@ -52,6 +57,10 @@ final class RoomBiomeSource extends BiomeSource {
 
     @Override
     public NoiseBiomeResolver createResolver(Climate.Sampler sampler) {
-        return (quartX, quartY, quartZ) -> biomes.get(picker.pick(seed, quartX << 2, quartZ << 2));
+        if (biomes.size() == 1) return (quartX, quartY, quartZ) -> biomes.getFirst();
+        // Minecraft asks for this once, before the level is ready, and keeps it. So look everything up late.
+        // A cell is two biome samples wide.
+        return (quartX, quartY, quartZ) ->
+                biomes.get(factory.create(generator.seed(), generator.features()).pick(quartX >> 1, quartZ >> 1));
     }
 }

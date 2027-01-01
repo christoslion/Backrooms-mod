@@ -19,10 +19,13 @@ import org.junit.jupiter.api.Test;
 /** Every item needs a survival source. This reads the JSON only, so it runs without starting the game. */
 class SurvivalTest {
     private static final String PREFIX = "backrooms_level0:";
+    /** Portals, the Hub's signs, and marks left by the Sticky Tape item. */
+    private static final Set<String> NO_ITEM = Set.of("threshold", "level_sign", "tape");
     private static final Path RESOURCES = Path.of("src/main/resources");
     private static final Path DATA = RESOURCES.resolve("data/backrooms_level0");
 
-    private record Recipe(Set<String> ingredients, String result) {}
+    /** Each ingredient is a set of alternatives. */
+    private record Recipe(List<Set<String>> ingredients, String result) {}
 
     private static List<Path> json(Path folder) throws IOException {
         try (Stream<Path> files = Files.walk(folder)) {
@@ -38,6 +41,13 @@ class SurvivalTest {
         return JsonParser.parseString(Files.readString(file)).getAsJsonObject();
     }
 
+    private static Set<String> alternatives(JsonElement ingredient) {
+        Set<String> options = new TreeSet<>();
+        if (ingredient.isJsonArray()) ingredient.getAsJsonArray().forEach(option -> options.add(option.getAsString()));
+        else options.add(ingredient.getAsString());
+        return options;
+    }
+
     private static Set<String> items() throws IOException {
         Set<String> items = new TreeSet<>();
         for (Path file : json(RESOURCES.resolve("assets/backrooms_level0/items"))) items.add(PREFIX + name(file));
@@ -50,11 +60,13 @@ class SurvivalTest {
         List<Recipe> recipes = new ArrayList<>();
         for (Path file : json(DATA.resolve("recipe"))) {
             JsonObject recipe = read(file);
-            Set<String> ingredients = new TreeSet<>();
+            List<Set<String>> ingredients = new ArrayList<>();
             if (recipe.has("key")) {
-                for (var entry : recipe.getAsJsonObject("key").entrySet()) ingredients.add(entry.getValue().getAsString());
+                for (var entry : recipe.getAsJsonObject("key").entrySet()) ingredients.add(alternatives(entry.getValue()));
+            } else if (recipe.has("ingredient")) {
+                ingredients.add(alternatives(recipe.get("ingredient")));
             } else {
-                for (JsonElement element : recipe.getAsJsonArray("ingredients")) ingredients.add(element.getAsString());
+                for (JsonElement element : recipe.getAsJsonArray("ingredients")) ingredients.add(alternatives(element));
             }
             recipes.add(new Recipe(ingredients, recipe.getAsJsonObject("result").get("id").getAsString()));
         }
@@ -64,7 +76,8 @@ class SurvivalTest {
         while (progress) {
             progress = false;
             for (Recipe recipe : recipes) {
-                boolean craftable = recipe.ingredients.stream().allMatch(id -> !id.startsWith(PREFIX) || owned.contains(id));
+                boolean craftable = recipe.ingredients.stream().allMatch(options ->
+                        options.stream().anyMatch(id -> !id.startsWith(PREFIX) || owned.contains(id)));
                 if (craftable && owned.add(recipe.result)) progress = true;
             }
         }
@@ -81,7 +94,7 @@ class SurvivalTest {
         String solid = Files.readString(tags.resolve("blocks_motion_no_leaves.json"));
         for (Path file : json(RESOURCES.resolve("assets/backrooms_level0/blockstates"))) {
             String block = name(file);
-            if (block.equals("threshold")) continue; // a portal
+            if (NO_ITEM.contains(block)) continue;
             assertTrue(Files.exists(DATA.resolve("loot_table/blocks/" + block + ".json")), block + " drops nothing");
             assertTrue(mineable.contains('"' + PREFIX + block + '"'), block + " is not mineable");
             assertTrue(solid.contains('"' + PREFIX + block + '"'), block + " is not solid");

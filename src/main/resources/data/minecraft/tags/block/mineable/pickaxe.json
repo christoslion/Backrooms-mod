@@ -25,6 +25,11 @@
     "backrooms_level0:rotten_wall",
     "backrooms_level0:blue_fluorescent_light",
     "backrooms_level0:faded_wallpaper",
-    "backrooms_level0:faded_carpet"
+    "backrooms_level0:faded_carpet",
+    "backrooms_level0:hub_concrete",
+    "backrooms_level0:asphalt",
+    "backrooms_level0:marked_asphalt",
+    "backrooms_level0:industrial_light",
+    "backrooms_level0:voidstone"
   ]
 }

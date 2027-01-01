@@ -105,6 +105,26 @@
               "max": 8
             }
           }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:sticky_tape",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:ariadnes_string",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:super_almond_water",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:hub_key",
+          "weight": 1
         }
       ]
     }

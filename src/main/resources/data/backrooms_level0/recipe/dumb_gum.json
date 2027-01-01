@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:sand",
+    "minecraft:sugar",
+    "minecraft:orange_dye"
+  ],
+  "result": {
+    "id": "backrooms_level0:dumb_gum",
+    "count": 2
+  }
+}

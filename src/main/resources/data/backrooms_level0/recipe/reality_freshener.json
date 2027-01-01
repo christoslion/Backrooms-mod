@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:iron_nugget",
+    "minecraft:orange_dye",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "backrooms_level0:reality_freshener"
+  }
+}

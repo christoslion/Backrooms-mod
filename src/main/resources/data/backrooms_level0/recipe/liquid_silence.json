@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:ink_sac",
+    "minecraft:charcoal",
+    "minecraft:white_wool"
+  ],
+  "result": {
+    "id": "backrooms_level0:liquid_silence"
+  }
+}

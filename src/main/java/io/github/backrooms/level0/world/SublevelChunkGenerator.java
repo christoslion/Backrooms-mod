@@ -1,21 +1,21 @@
 package io.github.backrooms.level0.world;
 
+import static io.github.backrooms.level0.world.Furniture.*;
+
 import java.util.Arrays;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
-import java.util.function.BiConsumer;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.backrooms.level0.block.LevelSignBlock;
 import io.github.backrooms.level0.block.ThresholdBlock;
-import io.github.backrooms.level0.mixin.RandomStateAccessor;
 import io.github.backrooms.level0.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.RegistryOps;
@@ -25,35 +25,21 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
-import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
-import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
-import net.minecraft.world.level.levelgen.structure.StructureSet;
 import org.jspecify.annotations.Nullable;
 
 /** Builds every dimension listed in {@link Sublevel}. {@link SublevelLayout} decides what goes where. */
-public class SublevelChunkGenerator extends ChunkGenerator {
-    /** The same floor height as Level 0. */
-    public static final int FLOOR_Y = Level0ChunkGenerator.FLOOR_Y;
-    /** Level 0.2 hides an unfinished storey under its floor. */
-    public static final int BASEMENT_Y = FLOOR_Y - 7;
-    private static final int HEIGHT = 64;
-    private static final int STAND = FLOOR_Y + 1;
-
+public class SublevelChunkGenerator extends BackroomsChunkGenerator {
     /** Marks the creature that dissolves in Level 0.5's water. */
     public static final String DROWNED_TAG = "backrooms_level0.the_drowned";
 
@@ -65,9 +51,6 @@ public class SublevelChunkGenerator extends ChunkGenerator {
                     RegistryOps.retrieveGetter(Registries.BIOME))
                     .apply(instance, instance.stable(SublevelChunkGenerator::new)));
 
-    private static final BlockState AIR = Blocks.AIR.defaultBlockState();
-    private static final BlockState BEDROCK = Blocks.BEDROCK.defaultBlockState();
-
     public final Sublevel sublevel;
 
     public SublevelChunkGenerator(Sublevel sublevel, HolderGetter<Biome> biomes) {
@@ -77,15 +60,18 @@ public class SublevelChunkGenerator extends ChunkGenerator {
 
     private static RoomBiomeSource createBiomes(Sublevel sublevel, HolderGetter<Biome> biomes) {
         return switch (sublevel) {
-            case ZENITH -> new RoomBiomeSource(biomes, (seed, x, z) -> new SublevelLayout(Sublevel.ZENITH, seed)
-                    .climate(Math.floorDiv(x, Level0Layout.CELL), Math.floorDiv(z, Level0Layout.CELL)).ordinal(),
-                    "zenith_station", "zenith_station_scorched", "zenith_station_frozen");
-            case REMODELED -> new RoomBiomeSource(biomes, (seed, x, z) -> 0, "remodeled_mess");
-            case ICY -> new RoomBiomeSource(biomes, (seed, x, z) -> 0, "the_icy_rooms");
-            case INFIRMARY -> new RoomBiomeSource(biomes, (seed, x, z) -> 0, "aquaclaustrophobic_infirmary");
-            case REMINISCENCE -> new RoomBiomeSource(biomes, (seed, x, z) -> 0, "the_reminiscence_district");
-            case RED_ROOMS -> new RoomBiomeSource(biomes, (seed, x, z) -> 0, "the_red_rooms");
+            case ZENITH -> new RoomBiomeSource(biomes, (seed, features) -> {
+                SublevelLayout layout = new SublevelLayout(Sublevel.ZENITH, seed);
+                return (cx, cz) -> layout.climate(cx, cz).ordinal();
+            }, "zenith_station", "zenith_station_scorched", "zenith_station_frozen");
+            case INFIRMARY -> single(biomes, "aquaclaustrophobic_infirmary");
+            case REMINISCENCE -> single(biomes, "the_reminiscence_district");
+            case HUB -> single(biomes, "the_hub");
         };
+    }
+
+    private static RoomBiomeSource single(HolderGetter<Biome> biomes, String name) {
+        return new RoomBiomeSource(biomes, (seed, features) -> (cx, cz) -> 0, name);
     }
 
     @Override
@@ -93,24 +79,17 @@ public class SublevelChunkGenerator extends ChunkGenerator {
         return CODEC;
     }
 
-    /** Called once per world, before any chunk is generated. */
-    @Override
-    public ChunkGeneratorStructureState createState(HolderLookup<StructureSet> structureSets, RandomState randomState,
-            long levelSeed) {
-        ((RoomBiomeSource) biomeSource).setSeed(levelSeed);
-        return super.createState(structureSets, randomState, levelSeed);
-    }
-
     @Override
     public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState randomState,
             StructureManager structureManager, @Nullable WorldGenRegion carverBiomeRegion,
             Set<Holder<Biome>> possibleBiomes) {
-        SublevelLayout layout = new SublevelLayout(sublevel, ((RandomStateAccessor) (Object) randomState).backrooms$getSeed());
+        SublevelLayout layout = new SublevelLayout(sublevel, seed());
+        Set<Feature> features = features();
         int minX = chunk.getPos().getMinBlockX(), minZ = chunk.getPos().getMinBlockZ();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int x = minX; x < minX + 16; x++) {
             for (int z = minZ; z < minZ + 16; z++) {
-                BlockState[] column = column(layout, x, z);
+                BlockState[] column = column(layout, features, x, z);
                 for (int y = 0; y < HEIGHT; y++) {
                     // Block entities have to wait for applyBiomeDecoration.
                     if (!column[y].isAir() && !column[y].hasBlockEntity()) {
@@ -125,12 +104,12 @@ public class SublevelChunkGenerator extends ChunkGenerator {
     @Override
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
         super.applyBiomeDecoration(level, chunk, structureManager);
-        if (sublevel == Sublevel.RED_ROOMS) return;
         SublevelLayout layout = new SublevelLayout(sublevel, level.getSeed());
+        Set<Feature> features = features();
         int minX = chunk.getPos().getMinBlockX(), minZ = chunk.getPos().getMinBlockZ();
         for (int x = minX; x < minX + 16; x++) {
             for (int z = minZ; z < minZ + 16; z++) {
-                BlockState[] column = column(layout, x, z);
+                BlockState[] column = column(layout, features, x, z);
                 for (int y = STAND; y <= STAND + 1; y++) {
                     if (!column[y].hasBlockEntity()) continue;
                     BlockPos pos = new BlockPos(x, y, z);
@@ -144,16 +123,14 @@ public class SublevelChunkGenerator extends ChunkGenerator {
         }
     }
 
-    private BlockState[] column(SublevelLayout layout, int x, int z) {
+    private BlockState[] column(SublevelLayout layout, Set<Feature> features, int x, int z) {
         BlockState[] column = new BlockState[HEIGHT];
         Arrays.fill(column, AIR);
         switch (sublevel) {
             case ZENITH -> zenith(layout, column, x, z);
-            case REMODELED -> remodeled(layout, column, x, z);
-            case ICY -> icy(layout, column, x, z);
             case INFIRMARY -> infirmary(layout, column, x, z);
             case REMINISCENCE -> reminiscence(layout, column, x, z);
-            case RED_ROOMS -> redRooms(column, x, z);
+            case HUB -> hub(features, column, x, z);
         }
         return column;
     }
@@ -179,7 +156,7 @@ public class SublevelChunkGenerator extends ChunkGenerator {
             ceiling = FLOOR_Y + 6;
         }
 
-        SublevelLayout.Tile tile = layout.tile(x, z);
+        Tile tile = layout.tile(x, z);
         BlockState wall = state(ModBlocks.STATION_PANEL);
         switch (tile) {
             case WINDOW -> {
@@ -201,7 +178,7 @@ public class SublevelChunkGenerator extends ChunkGenerator {
                 column[STAND] = crop.defaultBlockState().setValue(BlockStateProperties.AGE_7, 3 + layout.hash(x, z, 22) % 5);
             }
             case WATER -> column[FLOOR_Y] = state(Blocks.WATER);
-            default -> furnish(layout, column, tile, x, z, ceiling, wall, state(Blocks.SMOOTH_QUARTZ));
+            default -> furnish(column, tile, false, ceiling, wall, state(Blocks.SMOOTH_QUARTZ));
         }
     }
 
@@ -217,58 +194,6 @@ public class SublevelChunkGenerator extends ChunkGenerator {
         return hall && other;
     }
 
-    private static void remodeled(SublevelLayout layout, BlockState[] column, int x, int z) {
-        int ceiling = FLOOR_Y + 5;
-        box(column, state(ModBlocks.DRY_RED_CARPET), ceiling, state(ModBlocks.DROP_CEILING_TILE));
-        if (layout.isLight(x, z)) column[ceiling] = state(ModBlocks.FLUORESCENT_LIGHT);
-
-        // Underneath, somebody never finished building a house.
-        column[FLOOR_Y - 1] = AIR;
-        column[BASEMENT_Y - 1] = BEDROCK;
-        column[BASEMENT_Y] = state(Blocks.SPRUCE_PLANKS);
-        boolean beamX = Math.floorMod(x, Level0Layout.CELL) == 0, beamZ = Math.floorMod(z, Level0Layout.CELL) == 0;
-        if (beamX && beamZ) {
-            fill(column, BASEMENT_Y + 1, FLOOR_Y, state(Blocks.STRIPPED_SPRUCE_LOG));
-        } else if (beamX || beamZ) {
-            column[FLOOR_Y - 1] = Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState()
-                    .setValue(BlockStateProperties.AXIS, beamX ? Direction.Axis.Z : Direction.Axis.X);
-        } else if (Math.floorMod(x, Level0Layout.CELL) == 4 && Math.floorMod(z, Level0Layout.CELL) == 4) {
-            column[BASEMENT_Y + 1] = Blocks.LANTERN.defaultBlockState();
-        }
-
-        SublevelLayout.Tile tile = layout.tile(x, z);
-        switch (tile) {
-            case LADDER -> fill(column, BASEMENT_Y + 1, FLOOR_Y + 1, Blocks.LADDER.defaultBlockState()
-                    .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
-            case LADDER_POST -> {
-                fill(column, BASEMENT_Y + 1, FLOOR_Y + 1, state(Blocks.STRIPPED_SPRUCE_LOG));
-                column[STAND] = state(Blocks.OAK_FENCE);
-            }
-            case BROKEN_WALL -> {
-                column[STAND] = state(ModBlocks.PAINTED_WALL);
-                fill(column, STAND + 1, ceiling, state(Blocks.OAK_PLANKS));
-            }
-            case LUMBER -> fill(column, STAND, STAND + 1 + layout.hash(x, z, 20) % 2, state(Blocks.OAK_PLANKS));
-            default -> furnish(layout, column, tile, x, z, ceiling, state(ModBlocks.PAINTED_WALL), state(Blocks.SMOOTH_QUARTZ));
-        }
-    }
-
-    private static void icy(SublevelLayout layout, BlockState[] column, int x, int z) {
-        int ceiling = FLOOR_Y + 5;
-        box(column, state(ModBlocks.FROSTED_CARPET), ceiling, state(ModBlocks.DROP_CEILING_TILE));
-        if (layout.isLight(x, z)) column[ceiling] = state(ModBlocks.FLUORESCENT_LIGHT);
-        else if (layout.isVent(x, z)) column[ceiling] = state(ModBlocks.RUSTY_VENT);
-
-        SublevelLayout.Tile tile = layout.tile(x, z);
-        switch (tile) {
-            // Barely fits under the ceiling.
-            case ICE -> fill(column, STAND, ceiling, state(layout.hash(x, z, 20) % 6 == 0 ? Blocks.BLUE_ICE : Blocks.PACKED_ICE));
-            case SNOW -> column[STAND] = Blocks.SNOW.defaultBlockState()
-                    .setValue(BlockStateProperties.LAYERS, 1 + layout.hash(x, z, 20) % 4);
-            default -> furnish(layout, column, tile, x, z, ceiling, state(ModBlocks.FROZEN_WALLPAPER), state(Blocks.PACKED_ICE));
-        }
-    }
-
     private static void infirmary(SublevelLayout layout, BlockState[] column, int x, int z) {
         int cx = Math.floorDiv(x, Level0Layout.CELL), cz = Math.floorDiv(z, Level0Layout.CELL);
         boolean hospital = layout.isHospital(cx, cz);
@@ -278,7 +203,7 @@ public class SublevelChunkGenerator extends ChunkGenerator {
         // Some of the hospital's ceiling tiles are out of place.
         else if (hospital && layout.hash(x, z, 23) % 12 == 0) column[ceiling] = AIR;
 
-        SublevelLayout.Tile tile = layout.tile(x, z);
+        Tile tile = layout.tile(x, z);
         BlockState wall = state(hospital ? ModBlocks.ROTTEN_WALL : ModBlocks.WATERLOGGED_WALLPAPER);
         switch (tile) {
             case BROKEN_WALL -> {
@@ -290,7 +215,7 @@ public class SublevelChunkGenerator extends ChunkGenerator {
                 threshold(column, ThresholdBlock.Target.OUTSIDE, state(Blocks.IRON_BARS));
                 column[FLOOR_Y] = state(Blocks.IRON_BLOCK);
             }
-            default -> furnish(layout, column, tile, x, z, ceiling, wall, wall);
+            default -> furnish(column, tile, true, ceiling, wall, wall);
         }
         // A flooded slab holds water only as deep as a player's knees.
         if (!hospital && column[STAND].isAir()) {
@@ -336,106 +261,58 @@ public class SublevelChunkGenerator extends ChunkGenerator {
         box(column, state(floor), ceiling, state(top));
         if (layout.isLight(x, z)) column[ceiling] = state(light);
         else if (layout.isVent(x, z)) column[ceiling] = state(ModBlocks.VENT_GRATE);
-        furnish(layout, column, layout.tile(x, z), x, z, ceiling, state(wall), state(wall));
+        furnish(column, layout.tile(x, z), false, ceiling, state(wall), state(wall));
     }
 
-    private static void redRooms(BlockState[] column, int x, int z) {
-        int ceiling = FLOOR_Y + 5;
-        int depth = RedRoomsLayout.depth(x, z);
-        if (depth == 3) {
-            fill(column, FLOOR_Y - 1, ceiling + 2, BEDROCK);
+    private static void hub(Set<Feature> features, BlockState[] column, int x, int z) {
+        if (!HubLayout.isInside(x, z)) return;
+        BlockState concrete = state(ModBlocks.HUB_CONCRETE);
+        int ceiling = FLOOR_Y + HubLayout.ceiling(z);
+        column[FLOOR_Y - 1] = BEDROCK;
+        fill(column, FLOOR_Y, FLOOR_Y + 12, concrete);
+        int door = HubLayout.doorOffset(x), side = Math.abs(z);
+
+        if (HubLayout.isOpen(x, z)) {
+            fill(column, STAND, ceiling, AIR);
+            if (side <= 3) column[FLOOR_Y] = state(z == 0 && Math.floorMod(x, 4) < 2 ? ModBlocks.MARKED_ASPHALT : ModBlocks.ASPHALT);
+            if (z == 0 && door == HubLayout.SPACING / 2) column[ceiling] = state(ModBlocks.INDUSTRIAL_LIGHT);
+            // What the M.E.G. left behind at both ends of the tunnel.
+            if (Math.abs(x) == HubLayout.HALF_LENGTH - 1) {
+                if (side == 6) column[STAND] = barrel();
+                if (z == -5) column[STAND] = state(Blocks.CRAFTING_TABLE);
+                if (z == 5) column[STAND] = state(Blocks.LANTERN);
+            }
             return;
         }
-        box(column, state(ModBlocks.STICKY_RED_CARPET), ceiling, state(ModBlocks.CRIMSON_WALLPAPER));
-        int r = RedRoomsLayout.hash(x, z, 1) % 100;
-        if (depth == 2) {
-            // The wooden foundation behind the drywall.
-            fill(column, STAND, ceiling, state(Blocks.STRIPPED_OAK_LOG));
-        } else if (depth == 1) {
-            fill(column, STAND, ceiling, state(ModBlocks.CRIMSON_WALLPAPER));
-            if (RedRoomsLayout.isTally(x, z)) {
-                column[STAND + 1] = state(ModBlocks.TALLIED_CRIMSON_WALLPAPER);
-            } else if (r < 8 && Math.floorMod(z, RedRoomsLayout.LANE) != RedRoomsLayout.LANE - 1) {
-                column[STAND + 1] = AIR;
-            }
+
+        int depth = side - HubLayout.HALF_WIDTH;
+        if (depth < 1 || Math.abs(x) > HubLayout.HALF_LENGTH) return;
+        if (door == HubLayout.SPACING / 2 && depth == 1) column[STAND + 3] = state(ModBlocks.INDUSTRIAL_LIGHT);
+        if (door > 2 || depth > 2) return;
+
+        HubLayout.Door leadsTo = openDoor(features, HubLayout.door(x, z < 0));
+        if (door == 2) {
+            if (depth == 1) fill(column, STAND, STAND + 4, state(ModBlocks.VOIDSTONE));
+            return;
+        }
+        if (depth == 1) {
+            fill(column, STAND, STAND + 3, AIR);
+            column[STAND + 3] = state(ModBlocks.VOIDSTONE);
+            if (door == 0) column[STAND + 4] = ModBlocks.LEVEL_SIGN.defaultBlockState().setValue(
+                    LevelSignBlock.LEVEL, LevelSignBlock.Symbol.of(leadsTo));
+        } else if (leadsTo == HubLayout.Door.SEALED) {
+            fill(column, STAND, STAND + 3, state(Blocks.SMOOTH_STONE));
         } else {
-            if (RedRoomsLayout.isLight(x, z)) column[ceiling] = state(ModBlocks.DARKROOM_LIGHT);
-            else if (r < 3) column[STAND] = state(Blocks.RED_MUSHROOM);
-            else if (r < 5) column[STAND] = state(Blocks.BROWN_MUSHROOM);
+            fill(column, STAND, STAND + 3, ModBlocks.THRESHOLD.defaultBlockState()
+                    .setValue(ThresholdBlock.TARGET, ThresholdBlock.Target.of(leadsTo)));
         }
     }
 
-    // ------------------------------------------------------------------ shared pieces
-
-    private static BlockState state(Block block) {
-        return block.defaultBlockState();
-    }
-
-    /** Fills y = from (inclusive) to y = to (exclusive). */
-    private static void fill(BlockState[] column, int from, int to, BlockState state) {
-        Arrays.fill(column, from, to, state);
-    }
-
-    private static void box(BlockState[] column, BlockState floor, int ceilingY, BlockState ceiling) {
-        column[FLOOR_Y - 1] = BEDROCK;
-        column[FLOOR_Y] = floor;
-        column[ceilingY] = ceiling;
-        column[ceilingY + 1] = BEDROCK;
-    }
-
-    private static void threshold(BlockState[] column, ThresholdBlock.Target target, BlockState frame) {
-        BlockState threshold = ModBlocks.THRESHOLD.defaultBlockState().setValue(ThresholdBlock.TARGET, target);
-        column[STAND] = threshold;
-        column[STAND + 1] = threshold;
-        column[STAND + 2] = frame;
-        column[STAND + 3] = frame;
-    }
-
-    private static BlockState door(Direction facing, DoubleBlockHalf half) {
-        return Blocks.IRON_DOOR.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, facing)
-                .setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, half);
-    }
-
-    private static BlockState bed(SublevelLayout layout, Direction facing, BedPart part) {
-        return (layout.sublevel == Sublevel.INFIRMARY ? Blocks.BED.white() : Blocks.BED.lightBlue()).defaultBlockState()
-                .setValue(BlockStateProperties.HORIZONTAL_FACING, facing).setValue(BlockStateProperties.BED_PART, part);
-    }
-
-    /** Everything that looks the same wherever it turns up. Return doorways are framed like Level 0. */
-    private static void furnish(SublevelLayout layout, BlockState[] column, SublevelLayout.Tile tile, int x, int z,
-            int ceiling, BlockState wall, BlockState counter) {
-        switch (tile) {
-            case WALL, WINDOW, BROKEN_WALL -> fill(column, STAND, ceiling, wall);
-            case FRAME -> fill(column, STAND, FLOOR_Y + 5, state(ModBlocks.YELLOW_WALLPAPER));
-            case THRESHOLD -> threshold(column, ThresholdBlock.Target.LEVEL_0, state(ModBlocks.YELLOW_WALLPAPER));
-            case DOOR_NORTH_SOUTH, DOOR_EAST_WEST -> {
-                Direction facing = tile == SublevelLayout.Tile.DOOR_NORTH_SOUTH ? Direction.NORTH : Direction.EAST;
-                column[STAND] = door(facing, DoubleBlockHalf.LOWER);
-                column[STAND + 1] = door(facing, DoubleBlockHalf.UPPER);
-                fill(column, STAND + 2, ceiling, wall);
-            }
-            case PLATE -> column[STAND] = state(Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE);
-            case BARREL -> column[STAND] = Blocks.BARREL.defaultBlockState()
-                    .setValue(BlockStateProperties.FACING, Direction.UP);
-            case BED_FOOT_WEST -> column[STAND] = bed(layout, Direction.WEST, BedPart.FOOT);
-            case BED_HEAD_WEST -> column[STAND] = bed(layout, Direction.WEST, BedPart.HEAD);
-            case BED_FOOT_EAST -> column[STAND] = bed(layout, Direction.EAST, BedPart.FOOT);
-            case BED_HEAD_EAST -> column[STAND] = bed(layout, Direction.EAST, BedPart.HEAD);
-            case COUNTER, RUBBLE -> column[STAND] = counter;
-            case STOVE -> column[STAND] = Blocks.SMOKER.defaultBlockState()
-                    .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH);
-            case SINK -> column[STAND] = Blocks.WATER_CAULDRON.defaultBlockState()
-                    .setValue(BlockStateProperties.LEVEL_CAULDRON, 3);
-            case TOILET -> column[STAND] = Blocks.QUARTZ_STAIRS.defaultBlockState()
-                    .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH);
-            case BARS -> {
-                column[STAND] = state(Blocks.IRON_BARS);
-                column[STAND + 1] = state(Blocks.IRON_BARS);
-            }
-            case HAY -> column[STAND] = state(Blocks.CARPET.blue());
-            case COBWEB -> column[ceiling - 1] = state(Blocks.COBWEB);
-            default -> { }
-        }
+    /** A door to a level that is switched off looks like any other sealed door. */
+    private static HubLayout.Door openDoor(Set<Feature> features, HubLayout.Door door) {
+        if (door == HubLayout.Door.SEALED) return door;
+        Sublevel sublevel = ThresholdBlock.Target.of(door).sublevel;
+        return features.contains(sublevel == null ? Feature.LEVEL_0 : sublevel.feature) ? door : HubLayout.Door.SEALED;
     }
 
     // ------------------------------------------------------------------ inhabitants
@@ -471,32 +348,5 @@ public class SublevelChunkGenerator extends ChunkGenerator {
         if (type == EntityTypes.DROWNED) mob.addTag(DROWNED_TAG);
         region.addFreshEntity(mob);
         return mob;
-    }
-
-    // ------------------------------------------------------------------ boilerplate
-
-    @Override
-    public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor heightAccessor, RandomState randomState) {
-        return new NoiseColumn(0, 0);
-    }
-
-    @Override
-    public int getGenDepth() {
-        return HEIGHT;
-    }
-
-    @Override
-    public int getSeaLevel() {
-        return 0;
-    }
-
-    @Override
-    public int getMinY() {
-        return 0;
-    }
-
-    @Override
-    public void addDebugScreenInfo(BiConsumer<String, String> addFact, RandomState randomState, BlockPos blockPos,
-            SamplerContext samplerContext) {
     }
 }

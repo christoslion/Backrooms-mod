@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:sugar",
+    "minecraft:pumpkin_seeds"
+  ],
+  "result": {
+    "id": "backrooms_level0:cashew_water"
+  }
+}

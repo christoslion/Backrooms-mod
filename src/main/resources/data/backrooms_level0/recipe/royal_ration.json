@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:honeycomb",
+    "minecraft:golden_carrot",
+    "minecraft:bread",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "backrooms_level0:royal_ration"
+  }
+}

@@ -95,6 +95,29 @@
           "type": "minecraft:item",
           "name": "backrooms_level0:almond_water",
           "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:reality_freshener",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:sticky_tape",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:dumb_gum",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
+          }
         }
       ]
     }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "level=level_0": {
+      "model": "backrooms_level0:block/level_sign_level_0"
+    },
+    "level=level_0_1": {
+      "model": "backrooms_level0:block/level_sign_level_0_1"
+    },
+    "level=level_0_5": {
+      "model": "backrooms_level0:block/level_sign_level_0_5"
+    },
+    "level=level_0_7": {
+      "model": "backrooms_level0:block/level_sign_level_0_7"
+    },
+    "level=sealed": {
+      "model": "backrooms_level0:block/level_sign_sealed"
+    }
+  }
+}

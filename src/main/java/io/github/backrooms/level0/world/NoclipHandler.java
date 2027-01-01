@@ -1,36 +1,41 @@
 package io.github.backrooms.level0.world;
 
+import java.util.Arrays;
 import java.util.List;
 
 import io.github.backrooms.level0.BackroomsMod;
 import io.github.backrooms.level0.block.ThresholdBlock;
 import io.github.backrooms.level0.registry.ModBlocks;
+import io.github.backrooms.level0.registry.ModGameRules;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Every way of moving between levels.
  *
- * Into Level 0: suffocate inside Yellow Wallpaper, be unlucky while suffocating in anything else in
+ * Into Level 0 (if its game rule is on): suffocate inside Yellow Wallpaper, be unlucky while suffocating in anything else in
  * the Overworld, or fall out of the bottom of any dimension outside the Backrooms.
- * Between levels: step into a doorway ({@link ThresholdBlock}), or into the middle of a red room.
+ * Between levels: step into a doorway ({@link ThresholdBlock}), turn a Level Key, or eat Warpberries.
  * Out: fall down a pitfall, or find the grate staircase in Level 0.5. Both lead to your respawn point.
  */
 public final class NoclipHandler {
     private static final int PIT_EXIT_Y = 12;
     /** Checked once a second while suffocating, so most people slip through before they die. */
     private static final int NOCLIP_ODDS = 5;
-    /** Chance of being let out of the Red Rooms, rolled when the loop closes. */
-    private static final int RED_EXIT_ODDS = 6;
-    /** Level 0.2 is pristine on every visit because every visit is this far from the last one. */
-    private static final int REMODEL_SPACING = 1 << 16;
-    private static final int REMODEL_VISITS = 64;
+    /** Chance of being let out of the Red Rooms, rolled whenever the loop closes. */
+    private static final int RED_EXIT_ODDS = 8;
+    /** Given to players who have reached the middle of a red zone, until it lets them go. */
+    private static final String TRAPPED_TAG = "backrooms_level0.trapped";
+    /** Followed by ":x:z", where the player was before entering the Hub. */
+    private static final String HUB_TAG = "backrooms_level0.hub";
     /** Given to players who have gone far enough into Level 0.7 to be able to retrace their steps. */
     private static final String STRAYED_TAG = "backrooms_level0.strayed";
     private static final double STRAY_DISTANCE = 24.0;
@@ -63,50 +68,48 @@ public final class NoclipHandler {
         BlockState feet = level.getBlockState(player.blockPosition());
         if (feet.is(ModBlocks.THRESHOLD)) {
             ThresholdBlock.Target target = feet.getValue(ThresholdBlock.TARGET);
-            if (target == ThresholdBlock.Target.OUTSIDE) {
-                leave(player);
-            } else if (target.sublevel != null) {
-                enterSublevel(level, player, target.sublevel);
-            } else {
-                enterLevel0(level, player);
-            }
+            if (target == ThresholdBlock.Target.OUTSIDE) leave(player);
+            else travel(level, player, target.sublevel);
         } else if (level0) {
-            checkRedRoom(level, player);
-        } else if (sublevel == Sublevel.RED_ROOMS) {
-            closeLoop(level, player);
+            checkRedRooms(level, player);
         } else if (sublevel == Sublevel.REMINISCENCE) {
             checkRetraced(level, player);
         }
     }
 
     private static void checkOutside(ServerLevel level, ServerPlayer player) {
+        if (!isOn(level, null)) return;
         boolean noclip = player.getY() < level.getMinY() - 16;
         if (!noclip && player.isInWall()) {
             noclip = level.getBlockState(BlockPos.containing(player.getEyePosition())).is(ModBlocks.YELLOW_WALLPAPER)
                     || level.dimension().equals(Level.OVERWORLD) && player.tickCount % 20 == 0
                             && player.getRandom().nextInt(NOCLIP_ODDS) == 0;
         }
-        if (noclip) enterLevel0(level, player);
+        if (noclip) travel(level, player, null);
     }
 
-    private static void checkRedRoom(ServerLevel level, ServerPlayer player) {
-        int x = player.getBlockX(), z = player.getBlockZ();
-        int lx = Math.floorMod(x, Level0Layout.CELL), lz = Math.floorMod(z, Level0Layout.CELL);
-        // The doorways still show yellow; only going right inside is a mistake.
-        if (lx < 3 || lx > 5 || lz < 3 || lz > 5) return;
-        Level0Layout layout = new Level0Layout(level.getSeed());
-        if (layout.room(cell(x), cell(z)) == Level0Layout.Room.RED) {
-            enterSublevel(level, player, Sublevel.RED_ROOMS);
+    /** Anyone who has reached the middle of a red zone is moved back, unseen, when they try to leave. */
+    private static void checkRedRooms(ServerLevel level, ServerPlayer player) {
+        boolean trapped = player.entityTags().contains(TRAPPED_TAG);
+        Level0Layout.Zone zone = layout(level).zone(cell(player.getBlockX()), cell(player.getBlockZ()));
+        if (zone.type() != Level0Layout.ZoneType.RED) {
+            if (trapped) player.removeTag(TRAPPED_TAG);
+            return;
         }
-    }
-
-    private static void closeLoop(ServerLevel level, ServerPlayer player) {
-        int shift = RedRoomsLayout.wrap(player.getX());
-        if (shift == 0) return;
-        if (player.getRandom().nextInt(RED_EXIT_ODDS) == 0) {
-            enterLevel0(level, player);
+        int x = player.getBlockX() - zone.cx() * Level0Layout.CELL, z = player.getBlockZ() - zone.cz() * Level0Layout.CELL;
+        if (SublevelEffects.isStabilised(level, player)) {
+            player.removeTag(TRAPPED_TAG);
+        } else if (!trapped) {
+            if (RedRoomsLayout.isCore(x) && RedRoomsLayout.isCore(z)) player.addTag(TRAPPED_TAG);
         } else {
-            player.teleportRelative(shift, 0.0, 0.0);
+            int dx = RedRoomsLayout.wrap(x), dz = RedRoomsLayout.wrap(z);
+            if (dx == 0 && dz == 0) return;
+            if (player.getRandom().nextInt(RED_EXIT_ODDS) == 0) {
+                // Nothing tells them. From here on, walking away simply works.
+                player.removeTag(TRAPPED_TAG);
+            } else {
+                player.teleportRelative(dx, 0.0, dz);
+            }
         }
     }
 
@@ -118,42 +121,67 @@ public final class NoclipHandler {
         if (distance > STRAY_DISTANCE) {
             player.addTag(STRAYED_TAG);
         } else if (distance < 1.5 && player.removeTag(STRAYED_TAG)) {
-            enterLevel0(level, player);
+            travel(level, player, null);
         }
     }
 
-    /** Puts the player in a safe Level 0 room at their current x and z. */
-    private static void enterLevel0(ServerLevel from, ServerPlayer player) {
-        ServerLevel target = from.getServer().getLevel(BackroomsMod.LEVEL_0);
-        if (target == null) return;
-        int x = player.getBlockX(), z = player.getBlockZ();
-        if (from.dimension().equals(BackroomsMod.dimension(Sublevel.REMODELED))) {
-            z = Math.floorMod(z + REMODEL_SPACING / 2, REMODEL_SPACING) - REMODEL_SPACING / 2;
-        }
-        int[] cell = new Level0Layout(target.getSeed()).safeCell(cell(x), cell(z));
-        send(player, target, centre(cell[0]), centre(cell[1]), player.getYRot());
+    private static boolean isOn(ServerLevel level, @Nullable Sublevel sublevel) {
+        return level.getGameRules().get(ModGameRules.rule(sublevel == null ? Feature.LEVEL_0 : sublevel.feature));
     }
 
-    private static void enterSublevel(ServerLevel from, ServerPlayer player, Sublevel sublevel) {
-        ServerLevel target = from.getServer().getLevel(BackroomsMod.dimension(sublevel));
-        if (target == null) return;
-        int x = player.getBlockX(), z = player.getBlockZ();
+    static Level0Layout layout(ServerLevel level) {
+        return new Level0Layout(level.getSeed(), ModGameRules.enabled(level.getGameRules()));
+    }
 
-        if (sublevel == Sublevel.RED_ROOMS) {
-            int pocket = Math.floorDiv(x, RedRoomsLayout.POCKET) * RedRoomsLayout.POCKET;
-            int lane = Math.floorDiv(z, RedRoomsLayout.LANE) * RedRoomsLayout.LANE;
-            send(player, target, pocket + RedRoomsLayout.PERIOD * 2 + RedRoomsLayout.START_U + 0.5,
-                    lane + RedRoomsLayout.START_V + 0.5, player.getYRot());
-            return;
+    /** Takes a player to a sublevel, or to Level 0 for null. Does nothing if that level is switched off. */
+    public static boolean travel(ServerLevel from, ServerPlayer player, @Nullable Sublevel sublevel) {
+        ServerLevel target = from.getServer().getLevel(sublevel == null ? BackroomsMod.LEVEL_0 : BackroomsMod.dimension(sublevel));
+        if (target == null || target == from) return false;
+        if (!isOn(from, sublevel)) {
+            player.sendOverlayMessage(Component.translatable("message.backrooms_level0.sealed"));
+            return false;
         }
 
-        if (sublevel == Sublevel.REMODELED) {
-            z += REMODEL_SPACING * (1 + player.getRandom().nextInt(REMODEL_VISITS));
-            SublevelEffects.arriveInRemodeled(player);
+        int x = player.getBlockX(), z = player.getBlockZ();
+        if (sublevel == Sublevel.HUB) {
+            forgetWayBack(player);
+            player.addTag(HUB_TAG + ":" + x + ":" + z);
+            send(player, target, 0.5, 0.5, player.getYRot());
+            return true;
+        }
+        int[] before = forgetWayBack(player);
+        if (from.dimension().equals(BackroomsMod.dimension(Sublevel.HUB)) && before != null) {
+            x = before[0];
+            z = before[1];
         }
         player.removeTag(STRAYED_TAG);
-        int[] cell = new SublevelLayout(sublevel, target.getSeed()).arrivalCell(cell(x), cell(z));
+        player.removeTag(TRAPPED_TAG);
+        int[] cell = sublevel == null ? layout(target).safeCell(cell(x), cell(z))
+                : new SublevelLayout(sublevel, target.getSeed()).arrivalCell(cell(x), cell(z));
         send(player, target, centre(cell[0]), centre(cell[1]), player.getYRot());
+        return true;
+    }
+
+    /** Returns where the player entered the Hub from, if they did, and removes the note. */
+    private static int @Nullable [] forgetWayBack(ServerPlayer player) {
+        for (String tag : List.copyOf(player.entityTags())) {
+            if (!tag.startsWith(HUB_TAG + ":")) continue;
+            player.removeTag(tag);
+            String[] parts = tag.split(":");
+            return new int[] {Integer.parseInt(parts[1]), Integer.parseInt(parts[2])};
+        }
+        return null;
+    }
+
+    /** What Warpberries do: into Level 0 from anywhere, and from there into one of its sublevels. */
+    public static void warp(ServerLevel from, ServerPlayer player) {
+        if (!from.dimension().equals(BackroomsMod.LEVEL_0)) {
+            travel(from, player, null);
+            return;
+        }
+        List<Sublevel> choices = Arrays.stream(Sublevel.values())
+                .filter(sublevel -> sublevel != Sublevel.HUB && isOn(from, sublevel)).toList();
+        if (!choices.isEmpty()) travel(from, player, choices.get(player.getRandom().nextInt(choices.size())));
     }
 
     private static void leave(ServerPlayer player) {

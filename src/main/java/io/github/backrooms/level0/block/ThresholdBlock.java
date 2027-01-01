@@ -1,5 +1,6 @@
 package io.github.backrooms.level0.block;
 
+import io.github.backrooms.level0.world.HubLayout;
 import io.github.backrooms.level0.world.Sublevel;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Block;
@@ -15,10 +16,9 @@ public class ThresholdBlock extends Block {
     public enum Target implements StringRepresentable {
         LEVEL_0("level_0", null),
         LEVEL_0_1("level_0_1", Sublevel.ZENITH),
-        LEVEL_0_2("level_0_2", Sublevel.REMODELED),
-        LEVEL_0_3("level_0_3", Sublevel.ICY),
         LEVEL_0_5("level_0_5", Sublevel.INFIRMARY),
         LEVEL_0_7("level_0_7", Sublevel.REMINISCENCE),
+        THE_HUB("the_hub", Sublevel.HUB),
         /** Out of the Backrooms, to the player's respawn point. */
         OUTSIDE("outside", null);
 
@@ -33,6 +33,15 @@ public class ThresholdBlock extends Block {
         @Override
         public String getSerializedName() {
             return name;
+        }
+
+        public static Target of(HubLayout.Door door) {
+            return switch (door) {
+                case LEVEL_0_1 -> LEVEL_0_1;
+                case LEVEL_0_5 -> LEVEL_0_5;
+                case LEVEL_0_7 -> LEVEL_0_7;
+                default -> LEVEL_0;
+            };
         }
 
         public static Target to(Sublevel sublevel) {

@@ -7,11 +7,9 @@
         "when": [
           "backrooms_level0:level_0",
           "backrooms_level0:level_0_1",
-          "backrooms_level0:level_0_2",
-          "backrooms_level0:level_0_3",
           "backrooms_level0:level_0_5",
           "backrooms_level0:level_0_7",
-          "backrooms_level0:red_rooms"
+          "backrooms_level0:the_hub"
         ],
         "model": {
           "type": "minecraft:range_dispatch",

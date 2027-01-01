@@ -12,10 +12,9 @@ import org.junit.jupiter.api.Test;
 
 class SublevelLayoutTest {
     private static final int CELL = Level0Layout.CELL;
-    private static final List<Sublevel> MAZES = List.of(Sublevel.ZENITH, Sublevel.REMODELED, Sublevel.ICY,
-            Sublevel.INFIRMARY, Sublevel.REMINISCENCE);
+    private static final List<Sublevel> MAZES = List.of(Sublevel.ZENITH, Sublevel.INFIRMARY, Sublevel.REMINISCENCE);
 
-    /** Walls, ice cubes and furniture must never cut anything off, including the doorways out. */
+    /** Walls and furniture must never cut anything off, including the doorways out. */
     @Test
     void everythingIsReachable() {
         for (Sublevel sublevel : MAZES) {
@@ -44,8 +43,7 @@ class SublevelLayoutTest {
                     for (int z = 0; z < size; z += CELL) {
                         SublevelLayout.Room room = layout.room((x + min) / CELL, (z + min) / CELL);
                         String where = sublevel + " " + room + " at " + (x + min) + "," + (z + min) + " seed " + seed;
-                        boolean cube = room == SublevelLayout.Room.CUBE;
-                        assertTrue(seen[(x + (cube ? 1 : 4)) * size + z + (cube ? 1 : 4)], "sealed " + where);
+                        assertTrue(seen[(x + 4) * size + z + 4], "sealed " + where);
                         if (room == SublevelLayout.Room.EXIT || room == SublevelLayout.Room.STAIRS) {
                             assertTrue(seen[(x + 6) * size + z + 6], "unreachable doorway: " + where);
                             assertTrue(!layout.tile(x + min + 6, z + min + 7).walkable(), "no doorway: " + where);
@@ -72,38 +70,19 @@ class SublevelLayoutTest {
         assertTrue(all.equals(EnumSet.allOf(SublevelLayout.Room.class)), "missing rooms, only found " + found);
     }
 
-    /** Walks the Red Rooms from the start and expects to come out at the next copy of the start. */
+    /** Each level has one door in the Hub, each door is wide enough, and the arrival point is clear. */
     @Test
-    void redRoomsAreOneSeamlessLoop() {
-        int width = RedRoomsLayout.PERIOD * 3;
-        boolean[] seen = new boolean[width * RedRoomsLayout.LANE * 3];
-        ArrayDeque<int[]> queue = new ArrayDeque<>();
-        queue.add(new int[] {RedRoomsLayout.START_U, RedRoomsLayout.LANE + RedRoomsLayout.START_V});
-        int[][] steps = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-        boolean around = false;
-        while (!queue.isEmpty()) {
-            int[] at = queue.poll();
-            for (int[] step : steps) {
-                int x = at[0] + step[0], z = at[1] + step[1];
-                if (x < 0 || x >= width || !RedRoomsLayout.isOpen(x, z)) continue;
-                assertTrue(z >= RedRoomsLayout.LANE && z < RedRoomsLayout.LANE * 2, "leaked into another lane");
-                int index = x * RedRoomsLayout.LANE * 3 + z;
-                if (seen[index]) continue;
-                seen[index] = true;
-                queue.add(new int[] {x, z});
-                around |= x == RedRoomsLayout.START_U + RedRoomsLayout.PERIOD;
+    void theHubHasEveryDoorOnce() {
+        EnumSet<HubLayout.Door> found = EnumSet.noneOf(HubLayout.Door.class);
+        for (int index = -3; index <= 3; index++) {
+            for (boolean north : new boolean[] {true, false}) {
+                int x = index * HubLayout.SPACING;
+                HubLayout.Door door = HubLayout.door(x, north);
+                assertTrue(found.add(door) || door == HubLayout.Door.SEALED, door + " appears twice");
+                assertTrue(HubLayout.doorOffset(x) == 0 && HubLayout.isOpen(x + 2, 0), "door outside the tunnel");
             }
         }
-        assertTrue(around, "the last room does not lead back to the first");
-
-        for (int x = -500; x < 900; x++) {
-            int shift = RedRoomsLayout.wrap(x + 0.5);
-            assertTrue(RedRoomsLayout.wrap(x + shift + 0.5) == 0, "moved into another wrap at " + x);
-            assertTrue(Math.floorDiv(x + shift, RedRoomsLayout.POCKET) == Math.floorDiv(x, RedRoomsLayout.POCKET), "left the pocket at " + x);
-            for (int z = 0; z < RedRoomsLayout.LANE; z++) {
-                assertTrue(RedRoomsLayout.depth(x, z) == RedRoomsLayout.depth(x + shift, z)
-                        && RedRoomsLayout.hash(x, z, 1) == RedRoomsLayout.hash(x + shift, z, 1), "visible seam at " + x);
-            }
-        }
+        assertTrue(found.equals(EnumSet.allOf(HubLayout.Door.class)), "missing doors, only found " + found);
+        assertTrue(HubLayout.isOpen(0, 0) && HubLayout.ceiling(HubLayout.HALF_WIDTH) >= 8, "no room to arrive");
     }
 }

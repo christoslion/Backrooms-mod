@@ -95,6 +95,31 @@
               "max": 2
             }
           }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:liquid_pain",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:cashew_water",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:liquid_silence",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:super_almond_water",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:level_key_0_5",
+          "weight": 1
         }
       ]
     }

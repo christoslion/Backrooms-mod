@@ -1,27 +1,50 @@
 package io.github.backrooms.level0.registry;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 import io.github.backrooms.level0.BackroomsMod;
+import io.github.backrooms.level0.item.ActionItem;
+import io.github.backrooms.level0.item.ActionItem.Cost;
+import io.github.backrooms.level0.item.StickyTapeItem;
+import io.github.backrooms.level0.item.WarpberriesItem;
+import io.github.backrooms.level0.world.NoclipHandler;
+import io.github.backrooms.level0.world.Objects;
+import io.github.backrooms.level0.world.Sublevel;
+import io.github.backrooms.level0.world.SublevelEffects;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.consume_effects.ClearAllStatusEffectsConsumeEffect;
+import net.minecraft.world.item.consume_effects.ConsumeEffect;
 import net.minecraft.world.item.consume_effects.RemoveStatusEffectsConsumeEffect;
+import org.jspecify.annotations.Nullable;
 
 public final class ModItems {
+    /** Every item that is not a block, in creative-tab order. */
+    public static final List<Item> ITEMS = new ArrayList<>();
+
     private static final Consumable DRINK_ALMOND_WATER = Consumables.defaultDrink()
             .onConsume(new RemoveStatusEffectsConsumeEffect(HolderSet.direct(
                     MobEffects.POISON, MobEffects.WITHER, MobEffects.HUNGER, MobEffects.WEAKNESS,
@@ -40,9 +63,97 @@ public final class ModItems {
     /** The spinning is done entirely by its item model definition. */
     public static final Item LEVEL_COMPASS = item("level_compass", p -> p.stacksTo(1));
 
+    public static final Item STICKY_TAPE = item("sticky_tape", StickyTapeItem::new, p -> described(p, "sticky_tape").durability(128));
+
+    // Drinks. Most of them look like Almond Water, which is the problem.
+    public static final Item SUPER_ALMOND_WATER = item("super_almond_water", p -> drink(p, "super_almond_water", 8, 1.0F,
+            clear(), effect(MobEffects.INSTANT_HEALTH, 0, 1), effect(MobEffects.REGENERATION, 20, 1), effect(MobEffects.ABSORPTION, 120, 1))
+            .rarity(Rarity.RARE));
+    public static final Item CASHEW_WATER = item("cashew_water", p -> drink(p, "cashew_water", 0, 0.0F,
+            effect(MobEffects.HUNGER, 10, 49), effect(MobEffects.POISON, 6, 0)));
+    public static final Item LIQUID_PAIN = item("liquid_pain", p -> drink(p, "liquid_pain", 0, 0.0F,
+            effect(MobEffects.INSTANT_DAMAGE, 0, 1), effect(MobEffects.WITHER, 12, 1), effect(MobEffects.NAUSEA, 15, 0)));
+    public static final Item LUCKY_MILK = item("lucky_milk", p -> drink(p, "lucky_milk", 3, 0.4F,
+            effect(MobEffects.SPEED, 90, 0), effect(MobEffects.HASTE, 90, 0), effect(MobEffects.LUCK, 90, 0)));
+
+    // Food
+    public static final Item ROYAL_RATION = item("royal_ration", p -> eat(p, "royal_ration", 20, 1.0F,
+            effect(MobEffects.SATURATION, 1, 0), effect(MobEffects.NAUSEA, 5, 0)).rarity(Rarity.RARE));
+    public static final Item WARPBERRIES = item("warpberries", WarpberriesItem::new, p -> eat(p, "warpberries", 2, 0.1F));
+    public static final Item GREASY_MARSHMALLOW = item("greasy_marshmallow", p -> eat(p, "greasy_marshmallow", 2, 0.1F,
+            effect(MobEffects.SLOWNESS, 20, 1), effect(MobEffects.MINING_FATIGUE, 20, 0)));
+    public static final Item MELTED_MARSHMALLOW = item("melted_marshmallow", p -> eat(p, "melted_marshmallow", 5, 0.5F,
+            effect(MobEffects.STRENGTH, 45, 0), effect(MobEffects.SPEED, 45, 0)));
+    public static final Item DUMB_GUM = item("dumb_gum", p -> eat(p, "dumb_gum", 1, 0.0F,
+            effect(MobEffects.SLOWNESS, 15, 4), effect(MobEffects.BLINDNESS, 15, 0), effect(MobEffects.NAUSEA, 20, 0)));
+
+    // Tools
+    public static final Item LIQUID_SILENCE = action("liquid_silence", Objects::liquidSilence, Cost.ONE_ITEM, 20, Items.GLASS_BOTTLE, p -> p.stacksTo(16));
+    public static final Item FIRESALT = action("firesalt", Objects::firesalt, Cost.ONE_ITEM, 10, null, p -> p);
+    public static final Item LIGHTNING_IN_A_BOTTLE = action("lightning_in_a_bottle", Objects::lightning, Cost.ONE_ITEM, 20, Items.GLASS_BOTTLE,
+            p -> p.stacksTo(16).rarity(Rarity.RARE));
+    public static final Item ARIADNES_STRING = action("ariadnes_string", Objects::ariadnesString, Cost.NOTHING, 40, null,
+            p -> p.stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final Item REALITY_FRESHENER = action("reality_freshener", SublevelEffects::stabilise, Cost.DURABILITY, 40, null, p -> p.durability(8));
+
+    // Object 2. A key is gone once the door behind you has closed.
+    public static final Item LEVEL_KEY_0 = key("level_key_0", null);
+    public static final Item LEVEL_KEY_0_1 = key("level_key_0_1", Sublevel.ZENITH);
+    public static final Item LEVEL_KEY_0_5 = key("level_key_0_5", Sublevel.INFIRMARY);
+    public static final Item LEVEL_KEY_0_7 = key("level_key_0_7", Sublevel.REMINISCENCE);
+    public static final Item HUB_KEY = key("hub_key", Sublevel.HUB);
+
+    /** A line of grey text under the item's name. */
+    private static Item.Properties described(Item.Properties properties, String name) {
+        Component line = Component.translatable("item.backrooms_level0." + name + ".desc")
+                .withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(false));
+        return properties.component(DataComponents.LORE, new ItemLore(List.of(line)));
+    }
+
+    /** Seconds and level, where level 0 is the first. Instant effects last 0 seconds. */
+    private static ConsumeEffect effect(Holder<MobEffect> effect, int seconds, int level) {
+        return new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(effect, Math.max(1, seconds * 20), level));
+    }
+
+    private static ConsumeEffect clear() {
+        return ClearAllStatusEffectsConsumeEffect.INSTANCE;
+    }
+
+    private static Item.Properties consumable(Item.Properties properties, String name, int nutrition, float saturation,
+            Consumable.Builder consumable, ConsumeEffect... effects) {
+        for (ConsumeEffect effect : effects) consumable.onConsume(effect);
+        return described(properties, name).food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation)
+                .alwaysEdible().build(), consumable.build());
+    }
+
+    private static Item.Properties drink(Item.Properties properties, String name, int nutrition, float saturation, ConsumeEffect... effects) {
+        return consumable(properties, name, nutrition, saturation, Consumables.defaultDrink(), effects)
+                .stacksTo(16).usingConvertsTo(Items.GLASS_BOTTLE);
+    }
+
+    private static Item.Properties eat(Item.Properties properties, String name, int nutrition, float saturation, ConsumeEffect... effects) {
+        return consumable(properties, name, nutrition, saturation, Consumables.defaultFood(), effects);
+    }
+
+    private static Item action(String name, ActionItem.Action action, Cost cost, int cooldown, @Nullable Item leftover,
+            UnaryOperator<Item.Properties> settings) {
+        return item(name, p -> new ActionItem(p, action, cost, cooldown, leftover), p -> settings.apply(described(p, name)));
+    }
+
+    private static Item key(String name, @Nullable Sublevel destination) {
+        return action(name, (level, player) -> NoclipHandler.travel(level, player, destination), Cost.ONE_ITEM, 40, null,
+                p -> p.stacksTo(16).rarity(Rarity.UNCOMMON));
+    }
+
     private static Item item(String name, UnaryOperator<Item.Properties> settings) {
+        return item(name, Item::new, settings);
+    }
+
+    private static Item item(String name, Function<Item.Properties, Item> factory, UnaryOperator<Item.Properties> settings) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, BackroomsMod.id(name));
-        return Registry.register(BuiltInRegistries.ITEM, key, new Item(settings.apply(new Item.Properties().setId(key))));
+        Item item = factory.apply(settings.apply(new Item.Properties().setId(key)));
+        ITEMS.add(item);
+        return Registry.register(BuiltInRegistries.ITEM, key, item);
     }
 
     public static void register() {
@@ -51,10 +162,7 @@ public final class ModItems {
                 .icon(() -> new ItemStack(ALMOND_WATER))
                 .displayItems((context, output) -> {
                     ModBlocks.BLOCK_ITEMS.forEach(output::accept);
-                    output.accept(ALMOND_WATER);
-                    output.accept(WALLPAPER_SCRAP);
-                    output.accept(CARPET_FIBER);
-                    output.accept(LEVEL_COMPASS);
+                    ITEMS.forEach(output::accept);
                 })
                 .build());
     }

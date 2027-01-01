@@ -108,6 +108,34 @@
           "type": "minecraft:item",
           "name": "backrooms_level0:almond_water",
           "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:lightning_in_a_bottle",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:lucky_milk",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:super_almond_water",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:level_key_0_1",
+          "weight": 1
         }
       ]
     }

@@ -1,5 +1,9 @@
 package io.github.backrooms.level0.world;
 
+import java.util.Set;
+
+import org.jspecify.annotations.Nullable;
+
 /**
  * Pure maze logic (no Minecraft imports, so it is unit tested).
  * The world is a grid of 8x8 cells, 2x2 per chunk. Each cell owns its west wall
@@ -12,18 +16,40 @@ package io.github.backrooms.level0.world;
  * 3. Every doorway covers offsets 3..5, and nothing is built on the centre cross
  *    (x in 3..5 or z in 3..5), so a walk from doorway to doorway always exists.
  *    The one exception is the Manila Room, which fills a whole chunk and keeps a corridor
- *    around itself instead.
+ *    around itself instead, and ice cubes, which leave a walkway around their edge.
+ *
+ * On top of the maze lie zones: patches of a few hundred blocks where Level 0 turns into the
+ * Red Rooms, Level 0.2 or Level 0.3. They keep the maze's walls, so they never seal anything off.
  */
 public final class Level0Layout {
     public static final int CELL = 8;
 
+    /** Zones live in squares of this many cells, at most one in each. */
+    private static final int ZONE_TILE = 32;
+
+    public enum ZoneType {
+        NONE(null), RED(Feature.RED_ROOMS), REMODELED(Feature.REMODELED_MESS), ICY(Feature.ICY_ROOMS);
+
+        final Feature feature;
+
+        ZoneType(Feature feature) {
+            this.feature = feature;
+        }
+    }
+
+    /** A zone's type and the cell in its north-west corner (red) or its centre (the others). */
+    public record Zone(ZoneType type, int cx, int cz, int radius) {
+        static final Zone NOTHING = new Zone(ZoneType.NONE, 0, 0, 0);
+    }
+
     public enum Room {
         PLAIN, HALLWAY, NARROW, TILTED, PILLARS, STUB, HALL, PITFALL,
-        /** Looks wrong on purpose: walking into the middle drops you into the Red Rooms. */
-        RED,
         MANILA,
-        ZENITH_DOOR(Sublevel.ZENITH), REMODELED_DOOR(Sublevel.REMODELED), ICY_DOOR(Sublevel.ICY),
-        INFIRMARY_DOOR(Sublevel.INFIRMARY), REMINISCENCE_DOOR(Sublevel.REMINISCENCE);
+        RED, TALLY,                                     // Red Rooms
+        BATHROOM, STAIRWELL, CONSTRUCTION,              // 0.2
+        CUBE, DRIFT,                                    // 0.3
+        ZENITH_DOOR(Sublevel.ZENITH), INFIRMARY_DOOR(Sublevel.INFIRMARY),
+        REMINISCENCE_DOOR(Sublevel.REMINISCENCE), HUB_DOOR(Sublevel.HUB);
 
         /** Where the doorway in this room leads, or null. */
         public final Sublevel leadsTo;
@@ -41,9 +67,23 @@ public final class Level0Layout {
     public enum ManilaTile { CORRIDOR, WALL, DOOR_NORTH_SOUTH, DOOR_EAST_WEST, FLOOR, TABLE, CUPBOARD, LAMP, CHAIR_WEST, CHAIR_EAST }
 
     private final long seed;
+    private final Set<Feature> features;
+    /** False for the mazes of other levels, which only borrow the walls. */
+    private final boolean special;
 
-    public Level0Layout(long seed) {
+    public Level0Layout(long seed, Set<Feature> features) {
+        this(seed, features, true);
+    }
+
+    private Level0Layout(long seed, Set<Feature> features, boolean special) {
         this.seed = seed;
+        this.features = features;
+        this.special = special;
+    }
+
+    /** Only the maze, without zones, doorways or the Manila Room. */
+    static Level0Layout bare(long seed) {
+        return new Level0Layout(seed, Set.of(), false);
     }
 
     /** Deterministic non-negative hash of a position. */
@@ -60,12 +100,68 @@ public final class Level0Layout {
 
     /** 4x4-cell zones that become big open pillar halls. */
     private boolean inHall(int cx, int cz) {
-        return !isManila(cx, cz) && chance(cx >> 2, cz >> 2, 1, 8);
+        return !isManila(cx, cz) && zone(cx, cz).type != ZoneType.RED && chance(cx >> 2, cz >> 2, 1, 8);
+    }
+
+    /** The zone that a cell belongs to. */
+    public Zone zone(int cx, int cz) {
+        Zone zone = zoneNear(cx, cz);
+        if (zone.type == ZoneType.NONE) return zone;
+        int dx = cx - zone.cx, dz = cz - zone.cz;
+        boolean inside = zone.type == ZoneType.RED
+                ? dx >= 0 && dz >= 0 && dx < RedRoomsLayout.CELLS && dz < RedRoomsLayout.CELLS
+                // A circle with a ragged edge.
+                : dx * dx + dz * dz <= zone.radius * zone.radius + hash(cx, cz, 40) % 17 - 8;
+        return inside ? zone : Zone.NOTHING;
+    }
+
+    /** The zone whose square a cell is in, whether or not it reaches that cell. */
+    private Zone zoneNear(int cx, int cz) {
+        if (!special) return Zone.NOTHING;
+        int tx = Math.floorDiv(cx, ZONE_TILE), tz = Math.floorDiv(cz, ZONE_TILE);
+        int r = hash(tx, tz, 41) % 100;
+        ZoneType type = r < 15 ? ZoneType.RED : r < 38 ? ZoneType.REMODELED : r < 61 ? ZoneType.ICY : ZoneType.NONE;
+        if (type == ZoneType.NONE || !features.contains(type.feature)) return Zone.NOTHING;
+        int x = tx * ZONE_TILE, z = tz * ZONE_TILE;
+        if (type == ZoneType.RED) {
+            // Even, so the zone starts on a chunk border like the maze expects.
+            return new Zone(type, x + 2 + hash(tx, tz, 42) % 6 * 2, z + 2 + hash(tx, tz, 43) % 6 * 2, 0);
+        }
+        return new Zone(type, x + 11 + hash(tx, tz, 42) % 10, z + 11 + hash(tx, tz, 43) % 10, 6 + hash(tx, tz, 44) % 3);
+    }
+
+    /** Whether a zone cell touches ordinary Level 0, and so should look only half changed. */
+    public boolean isZoneEdge(int cx, int cz) {
+        ZoneType type = zone(cx, cz).type;
+        return type != ZoneType.NONE && (zone(cx - 1, cz).type != type || zone(cx + 1, cz).type != type
+                || zone(cx, cz - 1).type != type || zone(cx, cz + 1).type != type);
+    }
+
+    /** Inside the Red Rooms every cell is a copy of one in the middle; elsewhere it is itself. */
+    private int canonicalX(int cx, int cz) {
+        Zone zone = zone(cx, cz);
+        return zone.type != ZoneType.RED ? cx
+                : zone.cx + RedRoomsLayout.PERIOD + Math.floorMod(cx - zone.cx, RedRoomsLayout.PERIOD);
+    }
+
+    private int canonicalZ(int cx, int cz) {
+        Zone zone = zone(cx, cz);
+        return zone.type != ZoneType.RED ? cz
+                : zone.cz + RedRoomsLayout.PERIOD + Math.floorMod(cz - zone.cz, RedRoomsLayout.PERIOD);
+    }
+
+    /** Like {@link #hash}, but repeats wherever the Red Rooms do. */
+    public int columnHash(int x, int z, int salt) {
+        int cx = Math.floorDiv(x, CELL), cz = Math.floorDiv(z, CELL);
+        return hash(canonicalX(cx, cz) * CELL + Math.floorMod(x, CELL), canonicalZ(cx, cz) * CELL + Math.floorMod(z, CELL), salt);
     }
 
     /** About one chunk in 200 is taken over by the Manila Room. */
     public boolean isManila(int cx, int cz) {
-        return hash(cx >> 1, cz >> 1, 31) % 200 == 0;
+        if (!features.contains(Feature.MANILA_ROOM) || hash(cx >> 1, cz >> 1, 31) % 200 != 0) return false;
+        int x = cx & ~1, z = cz & ~1;
+        return zone(x, z).type == ZoneType.NONE && zone(x + 1, z).type == ZoneType.NONE
+                && zone(x, z + 1).type == ZoneType.NONE && zone(x + 1, z + 1).type == ZoneType.NONE;
     }
 
     /** 6x6-cell zones without any working lights. The way down to Level 0.5 is only found here. */
@@ -75,17 +171,28 @@ public final class Level0Layout {
 
     public Room room(int cx, int cz) {
         if (isManila(cx, cz)) return Room.MANILA;
+        Zone zone = zone(cx, cz);
+        if (zone.type == ZoneType.RED) {
+            return Math.floorMod(cx - zone.cx, RedRoomsLayout.PERIOD) == 2
+                    && Math.floorMod(cz - zone.cz, RedRoomsLayout.PERIOD) == 3 ? Room.TALLY : Room.RED;
+        }
+        // At least one ladder out of every basement.
+        if (zone.type == ZoneType.REMODELED && cx == zone.cx && cz == zone.cz) return Room.STAIRWELL;
         if (inHall(cx, cz)) return Room.HALL;
         int r = hash(cx, cz, 2) % 1000;
-        if (r < 2) return Room.RED;
-        if (r >= 940) {
-            if (r < 980) return isBlackout(cx, cz) ? Room.INFIRMARY_DOOR : Room.PLAIN;
-            if (r < 982) return Room.RED;
-            if (r < 985) return Room.ZENITH_DOOR;
-            if (r < 988) return Room.REMODELED_DOOR;
-            if (r < 991) return Room.ICY_DOOR;
-            if (r < 994) return Room.REMINISCENCE_DOOR;
+        if (zone.type == ZoneType.REMODELED) {
+            return r < 120 ? Room.BATHROOM : r < 260 ? Room.STAIRWELL : r < 380 ? Room.CONSTRUCTION : Room.PLAIN;
         }
+        if (zone.type == ZoneType.ICY) return r < 360 ? Room.CUBE : r < 620 ? Room.DRIFT : Room.PLAIN;
+
+        if (r >= 940 && r < 994) {
+            Room door = r < 980 ? isBlackout(cx, cz) ? Room.INFIRMARY_DOOR : Room.PLAIN
+                    : r >= 982 && r < 985 ? Room.ZENITH_DOOR
+                    : r >= 985 && r < 988 ? Room.HUB_DOOR
+                    : r >= 991 ? Room.REMINISCENCE_DOOR : Room.PLAIN;
+            return door.leadsTo != null && features.contains(door.leadsTo.feature) ? door : Room.PLAIN;
+        }
+        if (r < 3) return Room.PLAIN;
         if (r < 23) return Room.PITFALL;
         if (r < 123) return Room.HALLWAY;
         if (r < 173) return Room.NARROW;
@@ -95,7 +202,48 @@ public final class Level0Layout {
         return Room.PLAIN;
     }
 
-    public boolean westOpen(int cx, int cz) {
+    /** Smaller furniture. Walls, pits and the Manila Room are decided elsewhere. */
+    public Tile decor(int x, int z) {
+        int cx = Math.floorDiv(x, CELL), cz = Math.floorDiv(z, CELL);
+        int lx = Math.floorMod(x, CELL), lz = Math.floorMod(z, CELL);
+        Room room = room(cx, cz);
+        if (isBorder(x, z) || room == Room.MANILA) return Tile.FLOOR;
+        if (room == Room.CUBE) return lx >= 2 && lx <= 6 && lz >= 2 && lz <= 6 ? Tile.ICE : Tile.FLOOR;
+        if (room == Room.RED || room == Room.TALLY) return columnHash(x, z, 45) % 40 == 0 ? Tile.MUSHROOM : Tile.FLOOR;
+        // Interior features never touch the centre cross.
+        if (lx >= 3 && lx <= 5 || lz >= 3 && lz <= 5) return Tile.FLOOR;
+        int roll = hash(cx, cz, 46) % 100;
+        return switch (room) {
+            case DRIFT -> Tile.SNOW;
+            case BATHROOM -> lz != 1 ? Tile.FLOOR : lx == 1 ? Tile.TOILET : lx == 6 ? Tile.SINK : Tile.FLOOR;
+            case STAIRWELL -> lx != 6 ? Tile.FLOOR : lz == 6 ? Tile.LADDER : lz == 7 ? Tile.LADDER_POST : Tile.FLOOR;
+            case CONSTRUCTION -> lx == 7 && lz == 1 && roll < 35 ? Tile.BARREL
+                    : hash(x, z, 47) % 3 == 0 ? Tile.LUMBER : Tile.FLOOR;
+            case PLAIN -> lx == 1 && lz == 1 && roll < (zone(cx, cz).type == ZoneType.NONE ? 2 : 8) ? Tile.BARREL : Tile.FLOOR;
+            default -> room.leadsTo == null ? Tile.FLOOR : isThresholdSpot(lx, lz) ? Tile.THRESHOLD
+                    : isThresholdFrame(lx, lz) ? Tile.FRAME : Tile.FLOOR;
+        };
+    }
+
+    /** Level 0.2: wall that has been stripped down to its boards. */
+    public boolean isBareWall(int x, int z) {
+        return room(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL)) == Room.CONSTRUCTION && hash(x, z, 48) % 3 == 0;
+    }
+
+    /** Whether a player can walk through the column. */
+    public boolean isWalkable(int x, int z) {
+        if (isWall(x, z) || isPit(x, z)) return false;
+        boolean manila = room(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL)) == Room.MANILA
+                && Math.floorMod(x, CELL * 2) != 0 && Math.floorMod(z, CELL * 2) != 0;
+        if (!manila) return decor(x, z).walkable();
+        return switch (manilaTile(x, z)) {
+            case CORRIDOR, FLOOR, DOOR_NORTH_SOUTH, DOOR_EAST_WEST -> true;
+            default -> false;
+        };
+    }
+
+    public boolean westOpen(int cellX, int cellZ) {
+        int cx = canonicalX(cellX, cellZ), cz = canonicalZ(cellX, cellZ);
         boolean chunkEdge = (cx & 1) == 0;
         if (chunkEdge) {
             int forced = hash(cx >> 1, cz >> 1, 3) & 1;
@@ -106,7 +254,8 @@ public final class Level0Layout {
         return (inHall(cx, cz) && inHall(cx - 1, cz)) || chance(cx, cz, 4, 25);
     }
 
-    public boolean northOpen(int cx, int cz) {
+    public boolean northOpen(int cellX, int cellZ) {
+        int cx = canonicalX(cellX, cellZ), cz = canonicalZ(cellX, cellZ);
         boolean chunkEdge = (cz & 1) == 0;
         if (chunkEdge) {
             int forced = hash(cx >> 1, cz >> 1, 5) & 1;
@@ -126,7 +275,7 @@ public final class Level0Layout {
     public int[] safeCell(int cx, int cz) {
         return nearestCell(cx, cz, (x, z) -> {
             Room room = room(x, z);
-            return room != Room.RED && room != Room.MANILA && room != Room.PITFALL;
+            return zone(x, z).type == ZoneType.NONE && room != Room.MANILA && room != Room.PITFALL;
         });
     }
 
@@ -134,18 +283,24 @@ public final class Level0Layout {
         boolean test(int cx, int cz);
     }
 
-    /** Searches outward in square rings. Every caller looks for something common, so this stays short. */
+    /** Like the version below, for things common enough to always be found. */
     static int[] nearestCell(int cx, int cz, CellTest test) {
-        for (int radius = 0; radius < 128; radius++) {
+        int[] cell = nearestCell(cx, cz, 128, test);
+        return cell == null ? new int[] {cx, cz} : cell;
+    }
+
+    /** Searches outward in square rings. Returns null if nothing is within reach. */
+    static int @Nullable [] nearestCell(int cx, int cz, int reach, CellTest test) {
+        for (int radius = 0; radius < reach; radius++) {
             for (int dx = -radius; dx <= radius; dx++) {
-                for (int dz = -radius; dz <= radius; dz++) {
-                    if (Math.max(Math.abs(dx), Math.abs(dz)) == radius && test.test(cx + dx, cz + dz)) {
-                        return new int[] {cx + dx, cz + dz};
-                    }
+                // Only the outline of the square is new, so skip its inside.
+                int step = Math.abs(dx) == radius || radius == 0 ? 1 : radius * 2;
+                for (int dz = -radius; dz <= radius; dz += step) {
+                    if (test.test(cx + dx, cz + dz)) return new int[] {cx + dx, cz + dz};
                 }
             }
         }
-        return new int[] {cx, cz};
+        return null;
     }
 
     /** Only meaningful inside a Manila Room chunk: an 8x8 room, its shell, and a corridor around it. */
@@ -174,11 +329,6 @@ public final class Level0Layout {
         return lx == 7 && (lz == 6 || lz == 7);
     }
 
-    public boolean isThreshold(int x, int z) {
-        return isThresholdSpot(Math.floorMod(x, CELL), Math.floorMod(z, CELL))
-                && room(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL)).leadsTo != null;
-    }
-
     /** Whether (x, z) is on the line between two cells. */
     static boolean isBorder(int x, int z) {
         return Math.floorMod(x, CELL) == 0 || Math.floorMod(z, CELL) == 0;
@@ -186,7 +336,8 @@ public final class Level0Layout {
 
     /** For columns where {@link #isBorder} holds: whether the wall there is solid. */
     boolean isBorderWall(int x, int z) {
-        int cx = Math.floorDiv(x, CELL), cz = Math.floorDiv(z, CELL);
+        int cellX = Math.floorDiv(x, CELL), cellZ = Math.floorDiv(z, CELL);
+        int cx = canonicalX(cellX, cellZ), cz = canonicalZ(cellX, cellZ);
         int lx = Math.floorMod(x, CELL), lz = Math.floorMod(z, CELL);
         if (lx == 0 && lz == 0) {
             // Corner posts, removed inside halls except on a sparse pillar grid.
@@ -254,14 +405,22 @@ public final class Level0Layout {
             return (mx == 5 || mx == 10 || mx == 1 || mx == 14) && (mz == 5 || mz == 10);
         }
         if (room == Room.PITFALL) return false;
+        // The Red Rooms are dim, and have to repeat exactly.
+        if (room == Room.RED || room == Room.TALLY) return lx == 4 && lz == 4 && columnHash(x, z, 49) % 100 < 55;
         // Rooms worth noticing are always lit, even in a blackout zone.
-        if (room != Room.RED && room.leadsTo == null && (isBlackout(cx, cz) || !chance(cx, cz, 13, 80))) return false;
+        boolean dark = zone(cx, cz).type == ZoneType.NONE && isBlackout(cx, cz);
+        if (room.leadsTo == null && (dark || !chance(cx, cz, 13, 80))) return false;
         int row = chance(cx, cz, 14, 25) ? 3 : 4;
         return lz == row && (lx == 3 || lx == 4);
     }
 
     public boolean isVent(int x, int z) {
-        return Math.floorMod(x, CELL) == 5 && Math.floorMod(z, CELL) == 6
+        if (zone(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL)).type == ZoneType.ICY) {
+            return Math.floorMod(x, CELL) == 2 && Math.floorMod(z, CELL) == 2
+                    && chance(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL), 15, 50);
+        }
+        return zone(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL)).type == ZoneType.NONE
+                && Math.floorMod(x, CELL) == 5 && Math.floorMod(z, CELL) == 6
                 && chance(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL), 15, 8);
     }
 }

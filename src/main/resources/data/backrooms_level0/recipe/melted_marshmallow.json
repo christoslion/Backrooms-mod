@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": "backrooms_level0:greasy_marshmallow",
+  "result": {
+    "id": "backrooms_level0:melted_marshmallow"
+  }
+}

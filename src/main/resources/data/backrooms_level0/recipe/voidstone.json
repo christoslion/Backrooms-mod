@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OIO",
+    "IOI",
+    "OIO"
+  ],
+  "key": {
+    "O": "minecraft:obsidian",
+    "I": "minecraft:ink_sac"
+  },
+  "result": {
+    "id": "backrooms_level0:voidstone",
+    "count": 4
+  }
+}

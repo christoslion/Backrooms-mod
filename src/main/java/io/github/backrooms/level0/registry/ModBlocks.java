@@ -7,8 +7,10 @@ import java.util.function.UnaryOperator;
 
 import io.github.backrooms.level0.BackroomsMod;
 import io.github.backrooms.level0.block.FlickeringLightBlock;
+import io.github.backrooms.level0.block.LevelSignBlock;
 import io.github.backrooms.level0.block.ParticleBlock;
 import io.github.backrooms.level0.block.SparkingLightBlock;
+import io.github.backrooms.level0.block.TapeBlock;
 import io.github.backrooms.level0.block.ThresholdBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleTypes;
@@ -21,6 +23,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 
 public final class ModBlocks {
     /** Every block item, in creative-tab order. */
@@ -100,6 +103,28 @@ public final class ModBlocks {
             p -> tough(p).sound(BlockSoundSets.WOOD));
     public static final Block FADED_CARPET = block("faded_carpet", Block::new,
             p -> tough(p).sound(BlockSoundSets.WOOL));
+
+    // The Hub
+    public static final Block HUB_CONCRETE = block("hub_concrete", Block::new,
+            p -> tough(p).sound(BlockSoundSets.STONE));
+    public static final Block ASPHALT = block("asphalt", Block::new,
+            p -> tough(p).sound(BlockSoundSets.STONE).speedFactor(1.1F));
+    public static final Block MARKED_ASPHALT = block("marked_asphalt", Block::new,
+            p -> tough(p).sound(BlockSoundSets.STONE).speedFactor(1.1F));
+    public static final Block INDUSTRIAL_LIGHT = block("industrial_light", Block::new,
+            p -> tough(p).sound(BlockSoundSets.METAL).lightLevel(state -> 13));
+    /** Object 50. As good as indestructible, and there is no friction on it at all. */
+    public static final Block VOIDSTONE = block("voidstone", Block::new,
+            p -> p.strength(100.0F, 3600000.0F).requiresCorrectToolForDrops().friction(0.99F)
+                    .sound(BlockSoundSets.DEEPSLATE).pushReaction(PushReaction.IMMOVEABLE));
+    /** No item: it is part of the building. */
+    public static final Block LEVEL_SIGN = blockOnly("level_sign", LevelSignBlock::new,
+            p -> p.strength(-1.0F, 3600000.0F).noLootTable().sound(BlockSoundSets.STONE).lightLevel(state -> 5));
+
+    /** Placed by the Sticky Tape item. */
+    public static final Block TAPE = blockOnly("tape", TapeBlock::new,
+            p -> p.instabreak().noCollision().noOcclusion().noLootTable().sound(BlockSoundSets.WOOL)
+                    .pushReaction(PushReaction.POPPED));
 
     /** No item on purpose: it is a portal, not a building block. */
     public static final Block THRESHOLD = blockOnly("threshold", ThresholdBlock::new,

@@ -4,34 +4,15 @@ package io.github.backrooms.level0.world;
  * Decides what stands in each column of a sublevel. No Minecraft imports, so it is unit tested.
  * It borrows the walls of a {@link Level0Layout} with a different seed, and so inherits its
  * guarantee: doorways connect everything, as long as nothing is built on a cell's centre cross.
- * Ice cubes are the exception: they fill the centre but leave a walkway around the edge.
  */
 public final class SublevelLayout {
     private static final int CELL = Level0Layout.CELL;
     /** Level 0.7 has one way out per square of this many cells. */
     private static final int HOME_SPACING = 32;
 
-    public enum Tile {
-        FLOOR, WALL, WINDOW, BROKEN_WALL, FRAME, THRESHOLD, STAIRS_DOWN,
-        DOOR_NORTH_SOUTH, DOOR_EAST_WEST, PLATE,
-        BARREL, BED_FOOT_WEST, BED_HEAD_WEST, BED_FOOT_EAST, BED_HEAD_EAST,
-        COUNTER, STOVE, SINK, TOILET, BARS, HAY, CROP, WATER, RUBBLE, COBWEB, LUMBER,
-        LADDER, LADDER_POST, ICE, SNOW;
-
-        /** Whether a player can walk through the column. */
-        public boolean walkable() {
-            return switch (this) {
-                case FLOOR, DOOR_NORTH_SOUTH, DOOR_EAST_WEST, PLATE, SNOW -> true;
-                default -> false;
-            };
-        }
-    }
-
     public enum Room {
         PLAIN, EXIT, HALL,
         BEDROOM, KITCHEN, GYM, GREENHOUSE, WRECK,       // 0.1
-        BATHROOM, STAIRWELL, CONSTRUCTION,              // 0.2
-        CUBE, DRIFT,                                    // 0.3
         WARD, DEBRIS, STAIRS,                           // 0.5
         HOME                                            // 0.7
     }
@@ -46,7 +27,7 @@ public final class SublevelLayout {
 
     public SublevelLayout(Sublevel sublevel, long seed) {
         this.sublevel = sublevel;
-        this.maze = new Level0Layout(seed ^ (0x6A09E667F3BCC909L * (sublevel.ordinal() + 1)));
+        this.maze = Level0Layout.bare(seed ^ (0x6A09E667F3BCC909L * sublevel.salt));
     }
 
     public int hash(int x, int z, int salt) {
@@ -93,8 +74,6 @@ public final class SublevelLayout {
         return switch (sublevel) {
             case ZENITH -> r < 20 ? Room.BEDROOM : r < 34 ? Room.KITCHEN : r < 46 ? Room.GYM
                     : r < 62 ? Room.GREENHOUSE : r < 78 ? Room.WRECK : Room.PLAIN;
-            case REMODELED -> r < 16 ? Room.BATHROOM : r < 30 ? Room.STAIRWELL : r < 42 ? Room.CONSTRUCTION : Room.PLAIN;
-            case ICY -> r < 40 ? Room.CUBE : r < 65 ? Room.DRIFT : Room.PLAIN;
             case INFIRMARY -> !isHospital(cx, cz) ? Room.PLAIN
                     : r < 9 ? Room.STAIRS : r < 55 ? Room.WARD : r < 80 ? Room.DEBRIS : Room.PLAIN;
             default -> Room.PLAIN;
@@ -117,7 +96,6 @@ public final class SublevelLayout {
 
         boolean crossX = lx >= 3 && lx <= 5, crossZ = lz >= 3 && lz <= 5;
         Room room = room(cx, cz);
-        if (room == Room.CUBE) return lx >= 2 && lx <= 6 && lz >= 2 && lz <= 6 ? Tile.ICE : Tile.FLOOR;
         if (crossX || crossZ) {
             boolean plate = lz == 4 && (lx == 1 && hasDoor(cx, cz, true) || lx == 7 && hasDoor(cx + 1, cz, true))
                     || lx == 4 && (lz == 1 && hasDoor(cx, cz, false) || lz == 7 && hasDoor(cx, cz + 1, false));
@@ -155,20 +133,10 @@ public final class SublevelLayout {
             case GREENHOUSE -> {
                 return lx == 1 || lx == 7 ? Tile.CROP : Tile.WATER;
             }
-            case WRECK, DEBRIS, CONSTRUCTION -> {
+            case WRECK, DEBRIS -> {
                 if (lx == 7 && lz == 1 && percent(cx, cz, 7) < 25) return Tile.BARREL;
-                if (spot % 3 == 0) return room == Room.CONSTRUCTION ? Tile.LUMBER : Tile.RUBBLE;
+                if (spot % 3 == 0) return Tile.RUBBLE;
                 if (room == Room.DEBRIS && spot % 5 == 0) return Tile.COBWEB;
-            }
-            case BATHROOM -> {
-                if (lz == 1) return lx == 1 ? Tile.TOILET : lx == 6 ? Tile.SINK : Tile.FLOOR;
-            }
-            case STAIRWELL -> {
-                if (lx == 6 && lz == 6) return Tile.LADDER;
-                if (lx == 6 && lz == 7) return Tile.LADDER_POST;
-            }
-            case DRIFT -> {
-                return Tile.SNOW;
             }
             case PLAIN -> {
                 int chance = sublevel == Sublevel.REMINISCENCE ? 8 : 4;
@@ -193,7 +161,6 @@ public final class SublevelLayout {
             case ZENITH -> room(cx, cz) == Room.WRECK && hash(x, z, 9) % 3 == 0 ? Tile.BROKEN_WALL
                     : style < 45 && offset >= 2 && offset <= 6 ? Tile.WINDOW : Tile.WALL;
             case INFIRMARY -> isHospital(cx, cz) && hash(x, z, 9) % 8 == 0 ? Tile.BROKEN_WALL : Tile.WALL;
-            case REMODELED -> room(cx, cz) == Room.CONSTRUCTION && hash(x, z, 9) % 3 == 0 ? Tile.BROKEN_WALL : Tile.WALL;
             default -> Tile.WALL;
         };
     }
@@ -222,6 +189,6 @@ public final class SublevelLayout {
 
     public boolean isVent(int x, int z) {
         return Math.floorMod(x, CELL) == 2 && Math.floorMod(z, CELL) == 2
-                && percent(cell(x), cell(z), 12) < (sublevel == Sublevel.ICY ? 50 : 8);
+                && percent(cell(x), cell(z), 12) < 8;
     }
 }
