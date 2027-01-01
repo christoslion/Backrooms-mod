@@ -301,7 +301,9 @@ final class LevelBuilder {
             case LADDER -> fill(column, STAND, MEZZANINE_Y + 1, Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.EAST));
             case FLOOR -> {
                 ExitClues.Mark mark = ExitClues.mark(layout.sites(), x, z, layout.size);
-                if (mark != null) column[STAND] = ExitClues.state(mark);
+                int people = mark != null || outpost() ? -1 : layout.outpostTrail(x, z);
+                if (mark != null) column[STAND] = ExitClues.state(mark, false);
+                else if (people >= 0) column[STAND] = ExitClues.state(new ExitClues.Mark(people), true);
                 else if (!outpost()) wallFixture();
             }
             default -> { }

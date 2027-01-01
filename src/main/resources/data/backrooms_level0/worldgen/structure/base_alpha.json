@@ -1,0 +1,8 @@
+{
+  "type": "backrooms_level0:place",
+  "biomes": [
+    "backrooms_level0:habitable_zone"
+  ],
+  "spawn_overrides": {},
+  "step": "surface_structures"
+}

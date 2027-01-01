@@ -34,11 +34,12 @@ public final class ExitClues {
         if (exit == null) return null;
         int dx = (exit[0] - cx) * size, dz = (exit[1] - cz) * size;
         if (dx == 0 && dz == 0 || Math.hypot(dx, dz) > ARROWS || (cx * 31 + cz * 17 & 3) == 0) return null;
-        return new Mark(Math.abs(dx) > Math.abs(dz) ? dx > 0 ? 1 : 3 : dz > 0 ? 2 : 0);
+        return new Mark(LevelLayout.side(dx, dz));
     }
 
-    static BlockState state(Mark mark) {
-        return ModBlocks.ROAD_MARKING.defaultBlockState().setValue(RoadMarkingBlock.KIND, RoadMarkingBlock.Kind.WORN_ARROW)
+    static BlockState state(Mark mark, boolean outpost) {
+        return ModBlocks.ROAD_MARKING.defaultBlockState()
+                .setValue(RoadMarkingBlock.KIND, outpost ? RoadMarkingBlock.Kind.BLUE_ARROW : RoadMarkingBlock.Kind.WORN_ARROW)
                 .setValue(RoadMarkingBlock.FACING, LevelBuilder.SIDES[mark.side]);
     }
 

@@ -4,7 +4,10 @@ import java.util.Set;
 import java.util.function.BiConsumer;
 
 import io.github.backrooms.level0.registry.ModGameRules;
+import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.LevelHeightAccessor;
@@ -12,6 +15,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
+import net.minecraft.world.level.levelgen.structure.Structure;
 import org.jspecify.annotations.Nullable;
 
 /** What the generators have in common: a fixed height, and access to the world's seed and game rules. */
@@ -51,6 +55,13 @@ public abstract class BackroomsChunkGenerator extends ChunkGenerator {
     /** Where this world keeps its rare places. */
     protected final Placement placement() {
         return records;
+    }
+
+    /** What "/locate structure" asks. There are no vanilla structures down here. */
+    @Override
+    public @Nullable Pair<BlockPos, Holder<Structure>> findNearestMapStructure(ServerLevel level, HolderSet<Structure> wanted,
+            BlockPos from, int radius, boolean unexploredOnly) {
+        return Landmarks.nearest(this, wanted, from);
     }
 
     @Override

@@ -14,6 +14,9 @@ public interface Placement {
     /** Blocks from the origin at which the chance stops growing. */
     int FAR = 6000;
 
+    /** Blue arrows lead to an outpost from this far away, measured from its middle. */
+    int OUTPOST_ARROWS = 170;
+
     /** Outposts are this far from the origin, in blocks. */
     int OUTPOST_MIN = 600, OUTPOST_MAX = 1500;
 
@@ -24,6 +27,11 @@ public interface Placement {
      * @param distance blocks from the origin
      */
     boolean exists(Feature what, int tileX, int tileZ, int roll, double distance);
+
+    /** The same answer, but without making it final. For questions about places that nobody has been near. */
+    default boolean wouldExist(Feature what, int tileX, int tileZ, int roll, double distance) {
+        return exists(what, tileX, tileZ, roll, distance);
+    }
 
     /** The north-west cell of an outpost, given the position its seed suggests. */
     int[] outpost(Outpost outpost, int[] suggested);

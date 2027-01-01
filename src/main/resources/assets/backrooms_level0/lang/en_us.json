@@ -619,5 +619,6 @@
   "advancements.backrooms_level0.righty_tighty.title": "Righty Tighty",
   "advancements.backrooms_level0.righty_tighty.description": "Shut off a leak at the valve",
   "advancements.backrooms_level0.window_seat.title": "Window Seat",
-  "advancements.backrooms_level0.window_seat.description": "Get too close to a very clean window"
+  "advancements.backrooms_level0.window_seat.description": "Get too close to a very clean window",
+  "message.backrooms_level0.rumour.outpost": "One place is circled: %s, roughly %s blocks %s"
 }

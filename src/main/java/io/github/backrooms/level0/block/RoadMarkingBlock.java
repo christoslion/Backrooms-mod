@@ -16,7 +16,7 @@ import net.minecraft.world.phys.BlockHitResult;
 /** Paint on the floor. Arrows point where it faces. Right-click changes the symbol. */
 public class RoadMarkingBlock extends PropBlock {
     public enum Kind implements StringRepresentable {
-        LINE, ARROW, TWO_WAY, WORN_ARROW;
+        LINE, ARROW, TWO_WAY, WORN_ARROW, BLUE_ARROW;
 
         @Override
         public String getSerializedName() {

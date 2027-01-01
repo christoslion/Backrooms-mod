@@ -136,5 +136,17 @@ public final class Journal {
         return way.from();
     }
 
+    /** Hints at one particular place. Does nothing if the player has been there. */
+    public static void rumour(ServerPlayer player, Feature from, Feature to) {
+        JournalData journal = PlayerData.journal(player);
+        if (journal.knows(from.id, to.id)) return;
+        PlayerData.setJournal(player, journal.withRumour(from.id, to.id));
+        ModTriggers.fire(player, "rumour");
+    }
+
+    public static boolean knows(ServerPlayer player, Feature place) {
+        return PlayerData.journal(player).nodes().contains(place.id);
+    }
+
     private Journal() {}
 }

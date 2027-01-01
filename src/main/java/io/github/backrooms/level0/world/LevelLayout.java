@@ -434,6 +434,24 @@ public final class LevelLayout {
         return new int[] {cell[0] * size, cell[1] * size, cell[0] * size + width, cell[1] * size + width};
     }
 
+    /** Fresh blue arrows lead to the outpost: people want to be found. An index into {@link #SIDES}, or -1. */
+    public int outpostTrail(int x, int z) {
+        if (outpost == null || Math.floorMod(x, size) != size / 2 || Math.floorMod(z, size) != size / 2 - 1) return -1;
+        if ((cell(x) + cell(z) & 1) == 0) return -1;
+        int[] area = outpostArea(outpost);
+        int dx = (area[0] + area[2]) / 2 - x, dz = (area[1] + area[3]) / 2 - z;
+        return Math.hypot(dx, dz) <= Placement.OUTPOST_ARROWS ? side(dx, dz) : -1;
+    }
+
+    /** The side that roughly faces (dx, dz). */
+    static int side(int dx, int dz) {
+        return Math.abs(dx) > Math.abs(dz) ? dx > 0 ? 1 : 3 : dz > 0 ? 2 : 0;
+    }
+
+    public boolean hasOutpost(Outpost outpost) {
+        return garage != null ? garage.hasOutpost(outpost) : this.outpost == outpost;
+    }
+
     /** Who lives in this column: 0 for nobody, 1 for somebody, 2 for a trader. */
     public int resident(int x, int z) {
         if (outpostAt(x, z) == null) return 0;

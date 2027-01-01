@@ -71,6 +71,10 @@ public final class GarageLayout {
         return hash.of(x, z, salt) % 100;
     }
 
+    boolean hasOutpost(Outpost outpost) {
+        return outpost.level == Sublevel.LEVEL_1 && features.contains(outpost.feature);
+    }
+
     int[] outpostModule(Outpost outpost) {
         return outpost == Outpost.BASE_ALPHA ? alpha : vault;
     }
@@ -209,6 +213,23 @@ public final class GarageLayout {
         if (Math.abs(dx) + Math.abs(dz) > 64 || percent(x, z, 14) >= 75) return null;
         if (onLane) return dz > 0 ? Paint.ARROW_SOUTH : Paint.ARROW_NORTH;
         return dx > 0 ? Paint.ARROW_EAST : Paint.ARROW_WEST;
+    }
+
+    /** The same for the outposts, from further away and in blue: an index into {@link LevelLayout#SIDES}, or -1. */
+    public int outpostTrail(int x, int floor, int z) {
+        int lx = Math.floorMod(x, MODULE), lz = Math.floorMod(z, MODULE);
+        boolean onLane = lx == 22 && lz % 16 == 13, onAisle = lz % 16 == 6 && (lx == 4 || lx == 12 || lx == 40);
+        if (floor != 0 || !onLane && !onAisle) return -1;
+        for (Outpost outpost : List.of(Outpost.BASE_ALPHA, Outpost.TRADERS_VAULT)) {
+            if (!hasOutpost(outpost)) continue;
+            int[] module = outpostModule(outpost);
+            int dx = module[0] * MODULE + MODULE / 2 - x, dz = module[1] * MODULE + MODULE / 2 - z;
+            if (Math.hypot(dx, dz) > Placement.OUTPOST_ARROWS) continue;
+            // Follow the aisle until the lane is in line with it, and the other way round.
+            if (onLane) return Math.abs(dz) < MODULE / 2 ? -1 : dz > 0 ? 2 : 0;
+            return Math.abs(dx) < MODULE / 2 ? -1 : dx > 0 ? 1 : 3;
+        }
+        return -1;
     }
 
     public boolean isLight(int x, int floor, int z) {

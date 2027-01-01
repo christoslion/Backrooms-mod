@@ -1,0 +1,8 @@
+{
+  "type": "backrooms_level0:place",
+  "biomes": [
+    "backrooms_level0:abandoned_utility_halls"
+  ],
+  "spawn_overrides": {},
+  "step": "surface_structures"
+}

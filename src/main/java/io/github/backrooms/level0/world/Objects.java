@@ -74,9 +74,7 @@ public final class Objects {
             return false;
         }
         Vec3 towards = new Vec3(exit.getX() + 0.5 - player.getX(), 0.0, exit.getZ() + 0.5 - player.getZ());
-        int direction = Math.floorMod(Math.round((float) Math.toDegrees(Math.atan2(-towards.x, towards.z)) / 45.0F), 8);
-        player.sendOverlayMessage(Component.translatable("message.backrooms_level0.string.pulls",
-                Math.round(towards.length()), Component.translatable("message.backrooms_level0.direction." + COMPASS[direction])));
+        player.sendOverlayMessage(Component.translatable("message.backrooms_level0.string.pulls", Math.round(towards.length()), direction(towards)));
         Vec3 step = towards.normalize();
         for (int i = 2; i <= 12; i++) {
             level.sendParticles(ParticleTypes.END_ROD, player.getX() + step.x * i * 0.5, player.getY() + 1.0,
@@ -107,10 +105,35 @@ public final class Objects {
 
     /** Hints at a way the reader has not taken. Useless, and not used up, for somebody who knows them all. */
     public static boolean readSchematic(ServerLevel level, ServerPlayer player) {
+        if (level.getRandom().nextBoolean() && readOutpost(level, player)) return true;
         Feature from = Journal.rumour(player);
+        // Nothing left to find out about doors. Perhaps there is about people.
+        if (from == null && readOutpost(level, player)) return true;
         player.sendOverlayMessage(from == null ? Component.translatable("message.backrooms_level0.rumour.none")
                 : Component.translatable("message.backrooms_level0.rumour.schematic", Component.translatable("journal.backrooms_level0." + from.id)));
         return from != null;
+    }
+
+    /** Some schematics have an outpost circled: one of this level that the reader has not been to. */
+    private static boolean readOutpost(ServerLevel level, ServerPlayer player) {
+        if (!(level.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator)) return false;
+        for (Outpost outpost : Outpost.values()) {
+            if (outpost.level != generator.sublevel || Journal.knows(player, outpost.feature)) continue;
+            BlockPos pos = Landmarks.outpost(generator, outpost);
+            if (pos == null) continue;
+            Vec3 towards = new Vec3(pos.getX() + 0.5 - player.getX(), 0.0, pos.getZ() + 0.5 - player.getZ());
+            // To the nearest fifty blocks. It is only a drawing.
+            player.sendOverlayMessage(Component.translatable("message.backrooms_level0.rumour.outpost",
+                    Component.translatable("journal.backrooms_level0." + outpost.feature.id), Math.max(50, Math.round(towards.length() / 50.0) * 50), direction(towards)));
+            Journal.rumour(player, outpost.level.feature, outpost.feature);
+            return true;
+        }
+        return false;
+    }
+
+    private static Component direction(Vec3 towards) {
+        int direction = Math.floorMod(Math.round((float) Math.toDegrees(Math.atan2(-towards.x, towards.z)) / 45.0F), 8);
+        return Component.translatable("message.backrooms_level0.direction." + COMPASS[direction]);
     }
 
     /** The tape plays for everybody nearby. Only the listener can make out the words. */

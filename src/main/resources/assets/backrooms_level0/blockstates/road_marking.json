@@ -12,6 +12,9 @@
     "facing=north,kind=worn_arrow": {
       "model": "backrooms_level0:block/road_worn_arrow"
     },
+    "facing=north,kind=blue_arrow": {
+      "model": "backrooms_level0:block/road_blue_arrow"
+    },
     "facing=east,kind=line": {
       "model": "backrooms_level0:block/road_line",
       "y": 90
@@ -26,6 +29,10 @@
     },
     "facing=east,kind=worn_arrow": {
       "model": "backrooms_level0:block/road_worn_arrow",
+      "y": 90
+    },
+    "facing=east,kind=blue_arrow": {
+      "model": "backrooms_level0:block/road_blue_arrow",
       "y": 90
     },
     "facing=south,kind=line": {
@@ -44,6 +51,10 @@
       "model": "backrooms_level0:block/road_worn_arrow",
       "y": 180
     },
+    "facing=south,kind=blue_arrow": {
+      "model": "backrooms_level0:block/road_blue_arrow",
+      "y": 180
+    },
     "facing=west,kind=line": {
       "model": "backrooms_level0:block/road_line",
       "y": 270
@@ -58,6 +69,10 @@
     },
     "facing=west,kind=worn_arrow": {
       "model": "backrooms_level0:block/road_worn_arrow",
+      "y": 270
+    },
+    "facing=west,kind=blue_arrow": {
+      "model": "backrooms_level0:block/road_blue_arrow",
       "y": 270
     }
   }

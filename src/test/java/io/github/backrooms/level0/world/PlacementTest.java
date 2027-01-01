@@ -138,4 +138,48 @@ class PlacementTest {
             }
         }
     }
+
+    /** What "/locate structure" finds has to be the closest doorway, and looking must not use up any chances. */
+    @Test
+    void theClosestDoorwayIsFound() {
+        Random random = new Random(3);
+        for (Maze maze : levels(21, new Memory())) {
+            for (Sublevel target : Sublevel.values()) {
+                int cx = random.nextInt(60) - 30, cz = random.nextInt(60) - 30;
+                int[] found = maze.sites.nearest(target, cx, cz);
+                if (found == null) continue;
+                Sites.Exit exit = maze.sites.at(found[0], found[1]);
+                assertTrue(exit != null && exit.target() == target, maze.name + " has no doorway to " + target + " there");
+                int reach = Math.min(300, (int) Math.hypot(found[0] - cx, found[1] - cz));
+                for (int x = -reach; x <= reach; x++) {
+                    for (int z = -reach; z <= reach; z++) {
+                        if (Math.hypot(x, z) >= reach) continue;
+                        Sites.Exit closer = maze.sites.at(cx + x, cz + z);
+                        assertTrue(closer == null || closer.target() != target, maze.name + " has a closer doorway to " + target);
+                    }
+                }
+            }
+        }
+    }
+
+    /** Blue arrows turn up around every outpost, and only there. */
+    @Test
+    void arrowsLeadToTheOutposts() {
+        for (Outpost outpost : Outpost.values()) {
+            LevelLayout layout = new LevelLayout(outpost.level, 8, Feature.ALL);
+            int[] area = layout.outpostArea(outpost);
+            int arrows = 0, towards = 0, mx = (area[0] + area[2]) / 2, mz = (area[1] + area[3]) / 2;
+            for (int x = mx - 170; x <= mx + 170; x++) {
+                for (int z = mz - 170; z <= mz + 170; z++) {
+                    if (layout.outpostAt(x, z) != null) continue;
+                    int side = layout.garage != null ? layout.garage.outpostTrail(x, 0, z) : layout.outpostTrail(x, z);
+                    if (side < 0) continue;
+                    arrows++;
+                    int[] step = LevelLayout.SIDES[side];
+                    if (Math.hypot(x + step[0] - mx, z + step[1] - mz) < Math.hypot(x - mx, z - mz)) towards++;
+                }
+            }
+            assertTrue(arrows > 30 && towards == arrows, outpost + ": " + towards + " of " + arrows + " arrows point the right way");
+        }
+    }
 }

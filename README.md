@@ -154,7 +154,8 @@ and many are already empty.
 </tr>
 </table>
 
-There is **exactly one of each** in a world, 600 to 1500 blocks from the middle of its level. They are safe: no creature gets in,
+There is **exactly one of each** in a world, 600 to 1500 blocks from the middle of its level. **Blue arrows** on the floor lead there
+from about 150 blocks away, and a Torn Schematic may have one circled. They are safe: no creature gets in,
 and your nerves recover. Traders restock once a day, and so do some of the crates.
 
 People there want **Scrap Metal** and **Dead Batteries** from old cars, or **Almond Water**.
@@ -283,7 +284,7 @@ There are also **50 advancements** in their own tab.
 | <img src="docs/icons/field_journal.png" width="36" alt=""> | **Field Journal** | Maps every place you find. You get one on your first visit. [More](#field-journal) | book + leather + feather + yellow dye |
 | <img src="docs/icons/flashlight.png" width="36" alt=""> | **Flashlight** | Right-click: on/off. Crouch and right-click: refill with redstone. 10 minutes | glass, redstone lamp, iron ingot, top to bottom |
 | <img src="docs/icons/crank_torch.png" width="36" alt=""> | **Hand-Crank Torch** | Weaker, 2 minutes, and crouching winds it up again for free | glass; torch + stick; copper ingot |
-| <img src="docs/icons/torn_schematic.png" width="36" alt=""> | **Torn Schematic** | Draws one way you have not taken yet into your journal | paper + blue dye + ink sac (makes 2) |
+| <img src="docs/icons/torn_schematic.png" width="36" alt=""> | **Torn Schematic** | Draws one way you have not taken yet into your journal, or tells you where an outpost is | paper + blue dye + ink sac (makes 2) |
 | <img src="docs/icons/cassette_hum.png" width="36" alt=""> | **Cassettes** | Three recordings. Somebody left them running | 2 iron nuggets + dried kelp + redstone + yellow, red or blue dye |
 | <img src="docs/icons/sticky_tape.png" width="36" alt=""> | **Sticky Tape** | Marks walls, floors and ceilings. 128 uses. [How it works](#marking-your-way) | 3 paper + slime ball *or* honeycomb + blue dye |
 | <img src="docs/icons/almond_water.png" width="36" alt=""> | **Almond Water** | Calms you down, removes most bad effects, 30 s of night vision. Hold it and Dullers stay away | glass bottle + sugar + wheat seeds |
@@ -409,7 +410,25 @@ look, but doorways and keys to a level that is off stop working at once.
 /execute in backrooms_level0:the_hub run tp @s 0 33 0
 ```
 
-Inside Level 0:
+Outposts and doorways, from inside the level they are in. Click the coordinates in the answer to go there:
+
+```
+/locate structure backrooms_level0:base_alpha
+/locate structure backrooms_level0:next_exit
+```
+
+| Name | Works in |
+| --- | --- |
+| `base_alpha`, `traders_vault` | Level 1 |
+| `el3a` | Level 2 |
+| `office_market` | Level 4 |
+| `next_exit` | Levels 0 to 4 |
+| `way_back` | Everywhere except Level 0 and the Hub |
+| `doorway_level_2`, `doorway_level_1_3`, `doorway_the_hub` and so on | Levels 0 to 4, for the levels they lead to |
+
+In Level 1, the doorways to 1.1, 1.3 and 1.5 are one or two floors down, at y 27 or 21.
+
+Zones of Level 0, from inside it:
 
 ```
 /locate biome backrooms_level0:manila_room

@@ -109,7 +109,9 @@ final class GarageBuilder {
             case FLOOR -> {
                 GarageLayout.Paint paint = outpost || garden ? GarageLayout.Paint.NONE : layout.paint(x, floor, z);
                 GarageLayout.Paint trail = outpost || garden ? null : layout.trail(x, floor, z);
-                if (trail != null) column[stand] = paint(trail, true);
+                int people = outpost || garden ? -1 : layout.outpostTrail(x, floor, z);
+                if (people >= 0) column[stand] = ExitClues.state(new ExitClues.Mark(people), true);
+                else if (trail != null) column[stand] = paint(trail, true);
                 else if (paint != GarageLayout.Paint.NONE) column[stand] = paint(paint, false);
             }
             default -> { }

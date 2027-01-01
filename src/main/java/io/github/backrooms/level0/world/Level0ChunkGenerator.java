@@ -186,7 +186,7 @@ public class Level0ChunkGenerator extends BackroomsChunkGenerator {
         // Worn arrows on the carpet, close to the way down to Level 1.
         ExitClues.Mark mark = ExitClues.mark(layout.sites(), x, z, Level0Layout.CELL);
         if (mark != null) {
-            column[STAND] = ExitClues.state(mark);
+            column[STAND] = ExitClues.state(mark, false);
             return;
         }
         int roll = layout.hash(x, z, 61) % 1000, side = roll < 26 ? layout.wallSide(x, z) : -1;

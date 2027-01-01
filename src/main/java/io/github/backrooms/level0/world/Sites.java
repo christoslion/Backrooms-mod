@@ -33,6 +33,8 @@ public final class Sites {
 
     private static final int RETURN_TILE = 192, RARE_TILE = 320;
     private static final int TRIES = 40;
+    /** How many tiles away a doorway may be and still be found. About 9000 blocks for rare ones. */
+    private static final int SEARCH_RINGS = 28;
     private static final int[] NOWHERE = {};
 
     private final Hash hash;
@@ -152,6 +154,58 @@ public final class Sites {
         }
         if (found == null) found = nearestMain(cx, cz);
         return found == null ? new int[] {cx, cz} : found;
+    }
+
+    /**
+     * The closest doorway to one level, of whatever kind, or null if there is none for a long way. Looking
+     * settles nothing about the tiles it passes over, only about the one it returns.
+     */
+    public int @Nullable [] nearest(@Nullable Sublevel target, int cx, int cz) {
+        int[] best = hasMain && main == target ? nearestMain(cx, cz) : null;
+        if (back.contains(target)) {
+            int cells = tileCells(RETURN_TILE);
+            best = closer(best, search(cx, cz, cells, (tx, tz) -> {
+                int[] spot = spot(tx, tz, cells, 0, 64, null);
+                Exit exit = spot.length == 0 ? null : at(spot[0], spot[1]);
+                return exit != null && exit.kind == Kind.RETURN && exit.target == target ? spot : NOWHERE;
+            }), cx, cz);
+        }
+        int index = target == null ? -1 : rare.indexOf(target);
+        if (index >= 0) {
+            int cells = tileCells(RARE_TILE), salt = 70 + index * 4;
+            best = closer(best, search(cx, cz, cells, (tx, tz) -> {
+                int[] spot = spot(tx, tz, cells, 0, salt, null);
+                double x = (tx + 0.5) * cells * size, z = (tz + 0.5) * cells * size;
+                boolean there = spot.length == 2 && placement.wouldExist(target.feature, tx, tz, hash.of(tx, tz, salt + 2) % 1000, Math.hypot(x, z));
+                return there ? spot : NOWHERE;
+            }), cx, cz);
+            // Now it is a promise. Another doorway in the same cell would have come first.
+            if (best != null) {
+                Exit exit = at(best[0], best[1]);
+                if (exit == null || exit.target != target) best = null;
+            }
+        }
+        return best;
+    }
+
+    private static int @Nullable [] closer(int @Nullable [] a, int @Nullable [] b, int cx, int cz) {
+        return a == null ? b : b == null || distance(a, cx, cz) <= distance(b, cx, cz) ? a : b;
+    }
+
+    /** Tile by tile, outwards. One ring more than necessary, because tiles are squares and distances are not. */
+    private static int @Nullable [] search(int cx, int cz, int cells, Spots spots) {
+        int tx = Math.floorDiv(cx, cells), tz = Math.floorDiv(cz, cells), last = SEARCH_RINGS;
+        int[] best = null;
+        for (int ring = 0; ring <= last; ring++) {
+            for (int dx = -ring; dx <= ring; dx++) {
+                for (int dz = -ring; dz <= ring; dz += Math.abs(dx) == ring ? 1 : ring * 2) {
+                    int[] spot = spots.get(tx + dx, tz + dz);
+                    if (spot.length == 2) best = closer(best, spot, cx, cz);
+                }
+            }
+            if (best != null && last == SEARCH_RINGS) last = Math.min(SEARCH_RINGS, ring + ring / 2 + 1);
+        }
+        return best;
     }
 
     private interface Spots {

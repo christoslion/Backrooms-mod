@@ -72,6 +72,12 @@ public final class WorldRecords extends SavedData implements Placement {
     }
 
     @Override
+    public boolean wouldExist(Feature what, int tileX, int tileZ, int roll, double distance) {
+        Boolean known = spots.get(what.id + "/" + tileX + "/" + tileZ);
+        return known != null ? known : roll < Placement.chance(distance, found.contains(what.id));
+    }
+
+    @Override
     public int[] outpost(Outpost outpost, int[] suggested) {
         List<Integer> cell = outposts.computeIfAbsent(outpost.feature.id, key -> {
             setDirty();

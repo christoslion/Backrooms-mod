@@ -43,6 +43,9 @@ only be one, and the day of its last delivery. It is read from world generation 
 
 **Layouts are cached** in their chunk generator and rebuilt when a game rule changes.
 
+**`/locate structure`** works because each outpost and kind of doorway is registered as a structure. `PlaceStructure` never places anything:
+`Landmarks` answers from the layout. It looks without storing anything in `WorldRecords` except for the doorway it returns.
+
 ## Level 1
 
 `GarageLayout` is made of modules of 48 by 48 blocks. Aisles and a lane are always free, so each floor is connected. Every module has a
@@ -88,4 +91,4 @@ A car is 2 by 4 blocks: the roof belongs to the model of the block below it, and
 8. **Two players:** each has a journal of their own, and only one of them hears the steps.
 9. **Exits:** `/gamerule backrooms_level0:main_exit_distance 200`, then explore a new part of a level and follow the yellow arrows.
 10. **Windows:** in Level 4, find clear glass without glare. Stay five blocks away and listen, then go closer.
-11. **Outposts:** their cells are in `records.dat`. Multiply by 48 (Level 1), 10 (Level 2) or 12 (Level 4) to get blocks.
+11. **Outposts:** in Level 1, `/locate structure backrooms_level0:base_alpha`.
