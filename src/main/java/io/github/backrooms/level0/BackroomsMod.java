@@ -28,6 +28,7 @@ import io.github.backrooms.level0.world.Jobs;
 import io.github.backrooms.level0.world.NoclipHandler;
 import io.github.backrooms.level0.world.PlaceStructure;
 import io.github.backrooms.level0.world.Fold;
+import io.github.backrooms.level0.world.Keepsake;
 import io.github.backrooms.level0.world.RealmHazards;
 import io.github.backrooms.level0.world.Run;
 import io.github.backrooms.level0.world.Slides;
@@ -78,6 +79,7 @@ public final class BackroomsMod implements ModInitializer {
         LevelHazards.register();
         RealmHazards.register();
         Run.register();
+        Keepsake.register();
         Fold.register();
         Slides.register();
         ArgosSentinel.register();

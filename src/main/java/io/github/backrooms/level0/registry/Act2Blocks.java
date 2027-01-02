@@ -327,6 +327,8 @@ public final class Act2Blocks {
             p -> ModBlocks.soft(p).sound(BlockSoundSets.WOOL));
     public static final Block PLUSH_BEAR = ModBlocks.block("plush_bear", p -> new PropBlock(PropShapes.PLUSH_BEAR, p),
             p -> ModBlocks.soft(p).sound(BlockSoundSets.WOOL));
+    public static final Block PATCHES_PLUSH = ModBlocks.block("patches_plush", p -> new PropBlock(PropShapes.PATCHES_PLUSH, p),
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.WOOL));
     public static final Block PINK_SINK = ModBlocks.block("pink_sink", p -> new SinkBlock(PropShapes.PINK_SINK, p),
             p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
     public static final Block PINK_COMPUTER = ModBlocks.block("pink_computer", p -> new PinkComputerBlock(PropShapes.PINK_COMPUTER, p),

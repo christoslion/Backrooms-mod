@@ -124,6 +124,10 @@ final class PropShapes {
     static final VoxelShape PLUSH_BEAR = shape(box(3, 0, 2, 13, 13, 10));
     static final VoxelShape PINK_SINK = shape(box(1, 0, 3, 15, 14, 16));
     static final VoxelShape PINK_COMPUTER = shape(box(2, 0, 1, 14, 13, 15));
+    static final VoxelShape PATCHES_PLUSH = shape(
+            box(1, 0, 1, 15, 4, 15),
+            box(2, 4, 2, 14, 7, 14),
+            box(4, 7, 4, 12, 14, 12));
     static final VoxelShape HANGING_LIGHT = shape(box(0, 11, 5, 16, 13, 11), box(3, 13, 7, 13, 16, 9));
     static final VoxelShape RECESSED_LIGHT = shape(box(0, 14, 3, 16, 16, 13));
     static final VoxelShape SAGGING_CABLE = shape(box(0, 11, 7, 16, 15, 10));
