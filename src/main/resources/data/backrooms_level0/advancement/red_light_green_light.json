@@ -1,0 +1,28 @@
+{
+  "parent": "backrooms_level0:neon_maze",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "stood_still"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:red_dye"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.red_light_green_light.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.red_light_green_light.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

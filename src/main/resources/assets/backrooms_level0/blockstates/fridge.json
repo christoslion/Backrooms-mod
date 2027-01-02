@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,searched=false": {
+      "model": "backrooms_level0:block/fridge"
+    },
+    "facing=north,searched=true": {
+      "model": "backrooms_level0:block/fridge"
+    },
+    "facing=east,searched=false": {
+      "model": "backrooms_level0:block/fridge",
+      "y": 90
+    },
+    "facing=east,searched=true": {
+      "model": "backrooms_level0:block/fridge",
+      "y": 90
+    },
+    "facing=south,searched=false": {
+      "model": "backrooms_level0:block/fridge",
+      "y": 180
+    },
+    "facing=south,searched=true": {
+      "model": "backrooms_level0:block/fridge",
+      "y": 180
+    },
+    "facing=west,searched=false": {
+      "model": "backrooms_level0:block/fridge",
+      "y": 270
+    },
+    "facing=west,searched=true": {
+      "model": "backrooms_level0:block/fridge",
+      "y": 270
+    }
+  }
+}

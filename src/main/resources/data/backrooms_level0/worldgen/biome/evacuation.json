@@ -1,0 +1,26 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "backrooms_level0:ambient.evacuation",
+      "additions": {
+        "sound": "backrooms_level0:pressure",
+        "tick_chance": 0.0006
+      }
+    },
+    "minecraft:visual/fog_color": "#7c7468",
+    "minecraft:visual/fog_start_distance": 18.0,
+    "minecraft:visual/fog_end_distance": 90.0,
+    "minecraft:visual/ambient_light_color": "#5c564c",
+    "minecraft:visual/water_fog_color": "#3c3a18",
+    "minecraft:visual/water_fog_start_distance": -4.0,
+    "minecraft:visual/water_fog_end_distance": 18.0
+  },
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#5c5a30"
+  },
+  "carvers": [],
+  "features": []
+}

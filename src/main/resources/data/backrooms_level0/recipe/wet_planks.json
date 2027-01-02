@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:oak_planks",
+    "D": "minecraft:water_bucket"
+  },
+  "result": {
+    "id": "backrooms_level0:wet_planks",
+    "count": 8
+  }
+}

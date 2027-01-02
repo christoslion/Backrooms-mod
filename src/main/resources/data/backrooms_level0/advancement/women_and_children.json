@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:level_7",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_7_6"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:rusted_hull"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.women_and_children.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.women_and_children.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

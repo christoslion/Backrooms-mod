@@ -72,6 +72,33 @@ public final class ModSounds {
     public static final SoundEvent CASINO_CHIPS = sound("casino.chips");
     public static final SoundEvent CASINO_WIN = sound("casino.win");
     public static final SoundEvent CASINO_WHEEL = sound("casino.wheel");
+    public static final SoundEvent AMBIENT_LIGHTS_OUT = sound("ambient.lights_out");
+    public static final SoundEvent AMBIENT_SNACKROOMS = sound("ambient.snackrooms");
+    public static final SoundEvent AMBIENT_NEON_MAZE = sound("ambient.neon_maze");
+    public static final SoundEvent AMBIENT_VANTABLACK = sound("ambient.vantablack");
+    public static final SoundEvent AMBIENT_VEIL = sound("ambient.veil");
+    public static final SoundEvent AMBIENT_OCEAN = sound("ambient.ocean");
+    public static final SoundEvent AMBIENT_CALM_SEA = sound("ambient.calm_sea");
+    public static final SoundEvent AMBIENT_WARM_SEA = sound("ambient.warm_sea");
+    public static final SoundEvent AMBIENT_MIDNIGHT = sound("ambient.midnight");
+    public static final SoundEvent AMBIENT_HADAL = sound("ambient.hadal");
+    public static final SoundEvent AMBIENT_TARTAREAL = sound("ambient.tartareal");
+    public static final SoundEvent AMBIENT_EVACUATION = sound("ambient.evacuation");
+    public static final SoundEvent WAVES = sound("waves");
+    public static final SoundEvent PRESSURE = sound("pressure");
+    public static final SoundEvent GUST = sound("gust");
+    public static final SoundEvent AVALANCHE = sound("avalanche");
+    public static final SoundEvent ITEM_CANISTER = sound("item.canister");
+    public static final SoundEvent ENTITY_MIMICRY_LURE = sound("entity.mimicry.lure");
+    public static final SoundEvent ENTITY_MIMICRY_BITE = sound("entity.mimicry.bite");
+    public static final SoundEvent ENTITY_NEON_LADY_SING = sound("entity.neon_lady.sing");
+    public static final SoundEvent ENTITY_NEON_LADY_RED = sound("entity.neon_lady.red");
+    public static final SoundEvent ENTITY_HOLLOW_BREATH = sound("entity.hollow.breath");
+    public static final SoundEvent ENTITY_VEILED_RUSTLE = sound("entity.veiled.rustle");
+    public static final SoundEvent ENTITY_TINY_CALL = sound("entity.tiny.call");
+    public static final SoundEvent ENTITY_THE_THING_ROAR = sound("entity.the_thing.roar");
+    public static final SoundEvent ENTITY_TRENCH_STALKER_CLICK = sound("entity.trench_stalker.click");
+    public static final SoundEvent ENTITY_SEAWALKER_GROAN = sound("entity.seawalker.groan");
 
     private static SoundEvent sound(String name) {
         Identifier id = BackroomsMod.id(name);

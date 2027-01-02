@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:level_7",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_7_7"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:lighthouse_lamp"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.keeper.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.keeper.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

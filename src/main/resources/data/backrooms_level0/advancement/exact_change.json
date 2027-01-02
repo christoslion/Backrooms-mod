@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:snackrooms",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "bought_a_snack"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:snack_machine"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.exact_change.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.exact_change.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -188,7 +188,46 @@ may hear music in places where there is none. There is no Act III and no way to 
 </tr>
 </table>
 
-The sub-levels are hidden in Level 5 like all others. The way to Level 6 will be in the boiler rooms.
+The sub-levels are hidden in Level 5 like all others. The way to Level 6 is down in the boiler rooms.
+
+### Level 6 and the dark
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-6.png" alt="Level 6: Lights Out"><br><b>Level 6: Lights Out</b><br>Completely dark, and it stays that way: torches break, flashlights give up. <b>Listen for waves</b>: they come from the way on. Somebody calling for help is a <b>Mimicry</b>. Creep past it.</td>
+<td width="50%" valign="top"><img src="docs/level-6-1.png" alt="Level 6.1: The Snackrooms"><br><b>Level 6.1: The Snackrooms</b><br>A mall full of food, music and light. The safest place in Act II. <b>Snack Machines</b> take one stamped cap each, hold four snacks, and slowly fill up again. Search the fridges and shelves.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-6-2.png" alt="Level 6.2: The Neon Maze"><br><b>Level 6.2: The Neon Maze</b><br>Follow the lines in the floor. A woman sings. <b>When she turns red, stand still</b> for five seconds.</td>
+<td width="50%" valign="top"><img src="docs/level-6-3.png" alt="Level 6.3: Vantablack"><br><b>Level 6.3: Vantablack</b><br>A black without edges. The worn spots on the floor show where others walked. Reddish paint eats you. <b>Hollows</b> only come when your nerves are bad.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-6-31.png" alt="Level 6.31: Pierce the Veil"><br><b>Level 6.31: Pierce the Veil</b><br>White halls with sheets in them. One in three figures under a sheet is somebody. Crouch when you walk past. <b>Way in:</b> only from Level 6.3</td>
+</tr>
+</table>
+
+### Level 7 and the deep
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-7.png" alt="Level 7: Thalassophobia"><br><b>Level 7: Thalassophobia</b><br>An ocean, 140 blocks deep. The way on is in a <b>dry cave near the top of an underwater mountain</b>, with two lights at its mouth. Your breath lasts four times as long here.</td>
+<td width="50%" valign="top"><img src="docs/level-7-6.png" alt="Level 7.6: Evacuation"><br><b>Level 7.6: Evacuation</b><br>A cruise ship as large as a city. Bridges lead from platform to platform. Do not run next to the shelves, and stay out of the water for more than four seconds.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-7-7.png" alt="Level 7.7: The Forsaken Debris"><br><b>Level 7.7: The Forsaken Debris</b><br>A calm sea and one rock with a lighthouse. Nothing lives here. Crouch when you hear a gust. A quiet place for a base.</td>
+<td width="50%" valign="top"><img src="docs/level-7-8.png" alt="Level 7.8: The Impaled Ocean"><br><b>Level 7.8: The Impaled Ocean</b><br>Villages on stilts in a warm, bright sea. <b>Seawalkers</b>, crabs as tall as a mast, walk past and ignore you.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/hadal-zone.png" alt="The Hadal Zone"><br><b>The Hadal Zone</b><br>Water without a floor. You cannot drown, but after 90 seconds your lungs burn. <b>Way in:</b> a glass bell on the sea floor of Level 7</td>
+<td width="50%" valign="top"><img src="docs/tartareal-zone.png" alt="The Tartareal Zone"><br><b>The Tartareal Zone</b><br>A drowned city in red water. Best loot so far. <b>Way in:</b> only from the very bottom of the Hadal Zone</td>
+</tr>
+</table>
+
+> [!TIP]
+> Bring **Air Canisters**: full lungs, and two minutes without any pressure. Diving bells have air, too.
+> A Flashlight under water lets you see much further, but **The Thing** comes to any light.
+
+In Level 7, pressure starts to hurt about 90 blocks down.
 
 ### The casino
 
@@ -227,6 +266,14 @@ Creatures are rare, never more than a few at a time, and no ordinary Minecraft m
 | **Archivist** | 5.3 | Hunts by ear. Creep |
 | **Argosian Sentinel** | 5.5 | Leaves you alone unless you dig or take things near it |
 | **Croupier**, **Faceling** | 5.1, 5.2 | Peaceful. Hit a Croupier and all of them come |
+| **Mimicry** | 6 | Calls for help in the dark. Creep, never run. Bites once and hides |
+| **The Neon Lady** | 6.2 | Red means: do not move |
+| **Hollow** | 6.3 | Only hunts people with low sanity |
+| **Veiled** | 6.31 | Crouch next to it |
+| **Tiny** | 7 | Hears fast swimming |
+| **The Thing** | 7 (deep), Tartareal Zone | Hunts any light in your hands. Put it away |
+| **Trench Stalker** | Hadal and Tartareal Zone | Look straight at it and it backs off |
+| **Seawalker** | 7.8 | Peaceful |
 | **The Drowned** | 0.5 | Never stops, dissolves in water |
 
 ### Wounds
@@ -275,7 +322,7 @@ It is a map of how the levels connect, not of any level itself. It starts with L
 - Click a square for its danger, its known ways, and what you have seen there: creatures, hazards and finds.
 - Drag to move, scroll to zoom. Losing the book loses nothing, the notes belong to you.
 
-There are also **62 advancements** in their own tab. 
+There are also **76 advancements** in their own tab. 
 
 <details>
 <summary><b>All advancements (spoilers)</b></summary>
@@ -330,6 +377,20 @@ There are also **62 advancements** in their own tab.
 |  | **Room With a View** | Step outside, at Scenic Views |
 |  | **Overdue** | Find the Promethei Bibliotheca |
 |  | **Older Than the Hotel** | Find the Ruined Monasteries |
+|  | **Lights Out** | Reach Level 6, and stop seeing it |
+|  | **Food Court** | Find the Snackrooms |
+|  | **Exact Change** | Buy something from a Snack Machine |
+|  | **Follow the Pink Line** | Enter the Neon Maze |
+| Goal | **Red Light** | Stand still until the Neon Lady looks away |
+|  | **Returns Nothing** | Walk into Level 6.3 |
+| Goal | **Pierce the Veil** | Find what is behind the black |
+|  | **Thalassophobia** | Open the door to Level 7 |
+|  | **Hold Your Breath** | Carry an Air Canister |
+|  | **Women and Children First** | Board the ship of Level 7.6 |
+|  | **Nobody Keeps the Light** | Reach the Forsaken Debris |
+|  | **Mobile Home** | See a Seawalker |
+| Goal | **Below the Bottom** | Enter the Hadal Zone |
+| Challenge | **The City in the Red** | Enter the Tartareal Zone |
 |  | **Notes of Vanilla** | Drink Almond Water |
 |  | **Read the Label** | Drink something that only looked like Almond Water |
 | Challenge | **The Full Menu** | Try every drink and every snack the Backrooms have to offer |
@@ -365,6 +426,7 @@ There are also **62 advancements** in their own tab.
 | <img src="docs/icons/reality_freshener.png" width="36" alt=""> | **Reality Freshener** | For a minute nothing collapses around you, and the Red Rooms let you go. 8 uses | glass bottle + iron nugget + orange dye + amethyst shard |
 | <img src="docs/icons/crowbar.png" width="36" alt=""> | **Crowbar** | Opens iron doors, and gets scrap out of empty containers | 4 Scrap Metal in a slanted line: top centre and right, centre, bottom left |
 | <img src="docs/icons/flare.png" width="36" alt=""> | **Flare** | Throw it. Two minutes of light, without holding anything | gunpowder + redstone + paper + red dye (makes 3) |
+| <img src="docs/icons/air_canister.png" width="36" alt=""> | **Air Canister** | Full lungs and two minutes without pressure. 6 uses. For Level 7 and below | iron ingot, redstone, iron ingot; glass bottle, copper ingot, glass bottle; iron ingot, glass bottle, iron ingot |
 | <img src="docs/icons/battery.png" width="36" alt=""> | **Battery** | Crouch and use a Flashlight to put it in | copper ingot, redstone, Scrap Metal, top to bottom (makes 2) |
 | <img src="docs/icons/ration_pack.png" width="36" alt=""> | **Ration Pack** | A full meal | bread + dried kelp + sugar + paper (makes 2) |
 | <img src="docs/icons/canned_beans.png" width="36" alt=""> | **Canned Beans** | A small meal | baked potato + beetroot + 2 iron nuggets (makes 2) |
@@ -412,6 +474,8 @@ away from doorways:
 | <img src="docs/icons/level_key_3.png" width="36" alt=""> | **Level Key: 3** | Level 3 | Station Bricks |
 | <img src="docs/icons/level_key_4.png" width="36" alt=""> | **Level Key: 4** | Level 4 | Office Wall |
 | <img src="docs/icons/level_key_5.png" width="36" alt=""> | **Level Key: 5** | Level 5 | Hotel Wallpaper |
+| <img src="docs/icons/level_key_6.png" width="36" alt=""> | **Level Key: 6** | Level 6 | Cold Concrete |
+| <img src="docs/icons/level_key_7.png" width="36" alt=""> | **Level Key: 7** | Level 7 | Rusted Hull |
 | <img src="docs/icons/hub_key.png" width="36" alt=""> | **Hub Key** | The Hub | Hub Concrete |
 
 ### Materials and the compass
@@ -489,6 +553,9 @@ You can switch any level off when you create a world:
 | `backrooms_level0:generate_level_1`, `_2`, `_3`, `_4` | That level |
 | `backrooms_level0:generate_level_1_1`, `_1_3`, `_1_5`, `_3_5` | That sublevel |
 | `backrooms_level0:generate_level_5`, `_5_1`, `_5_2`, `_5_3`, `_5_5` | That level of Act II |
+| `backrooms_level0:generate_level_6`, `_6_1`, `_6_2`, `_6_3`, `_6_31` | The same for Level 6 |
+| `backrooms_level0:generate_level_7`, `_7_6`, `_7_7`, `_7_8` | The same for Level 7 |
+| `backrooms_level0:generate_hadal_zone`, `_tartareal_zone` | The deep zones |
 | `backrooms_level0:generate_level_1_2`, `_2_1` | The Concrete Garden, Locked |
 | `backrooms_level0:generate_base_alpha`, `_traders_vault`, `_el3a`, `_office_market` | That outpost |
 | `backrooms_level0:diegetic_navigation` | Spinning compasses and hidden coordinates |
@@ -544,7 +611,8 @@ Inside Level 1 and Level 2:
 ```
 
 Dimensions: `level_0`, `level_0_1`, `level_0_5`, `level_0_7`, `the_hub`, `level_1`, `level_1_1`, `level_1_3`, `level_1_5`,
-`level_2`, `level_3`, `level_3_5`, `level_4`, `level_5`, `level_5_1`, `level_5_2`, `level_5_3` and `level_5_5`. Creatures: `/summon backrooms_level0:smiler`, and so on. All start with `backrooms_level0:`.
+`level_2`, `level_3`, `level_3_5`, `level_4`, `level_5`, `level_5_1`, `level_5_2`, `level_5_3`, `level_5_5`,
+`level_6`, `level_6_1`, `level_6_2`, `level_6_3`, `level_6_31`, `level_7`, `level_7_6`, `level_7_7`, `level_7_8`, `hadal_zone` and `tartareal_zone`. Creatures: `/summon backrooms_level0:smiler`, and so on. All start with `backrooms_level0:`.
 
 </details>
 
@@ -631,6 +699,7 @@ Build with JDK 25: `./gradlew build`. The jar lands in `build/libs/`. GitHub bui
 | `world/Sites`, `world/Placement`, `world/WorldRecords` | Where doorways, regions and outposts are, and what the world remembers about them |
 | `world/Roads`, `world/Realms` | How the levels of Act II are connected, and which class builds each |
 | `world/FloorPlan`, `world/Indoor` | Irregular floor plans with corridors, steps and stairwells, for anything that is a building |
+| `world/Sea` | The same for everything under water: doorways on stilts or in diving bells |
 | `casino/` | The rules of the games, without any Minecraft code, and their menus |
 | `world/Outposts`, `world/ExitClues` | People, deliveries, arrows and drafts |
 | `world/SublevelEffects`, `world/LevelHazards`, `world/Objects` | What levels and items do |
@@ -641,7 +710,7 @@ Build with JDK 25: `./gradlew build`. The jar lands in `build/libs/`. GitHub bui
 
 **To add a level:** add it to `Feature` and `Sublevel`, give it a `dimension` and a `biome` JSON,
 plan it in `LevelLayout`, and give it a row in `player/Guide` with a 128x128 picture in `textures/gui/journal/`. For a door in
-the Hub, add it to `HubLayout.Door`, `ThresholdBlock.Target` and `LevelSignBlock.Symbol`. Ten Hub doors are still sealed.
+the Hub, add it to `HubLayout.Door`, `ThresholdBlock.Target` and `LevelSignBlock.Symbol`. Eight Hub doors are still sealed.
 The full design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 The tests check that every room and garage floor can be reached, that every 1000 by 1000 area has an exit, that there is one of each outpost, that the Red Rooms repeat without a seam, and that

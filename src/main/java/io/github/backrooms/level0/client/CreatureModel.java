@@ -13,7 +13,7 @@ final class CreatureModel extends EntityModel<CreatureState> {
     private static final float DEGREES = (float) Math.PI / 180.0F;
     private static final int LIMBS = 9;
 
-    private final @Nullable ModelPart head, armL, armR, legL, legR, backL, backR, wingL, wingR;
+    private final @Nullable ModelPart head, armL, armR, legL, legR, backL, backR, wingL, wingR, tail;
     private final ModelPart[] limbs;
 
     CreatureModel(ModelPart root) {
@@ -27,6 +27,7 @@ final class CreatureModel extends EntityModel<CreatureState> {
         backR = part("leg_br");
         wingL = part("wing_l");
         wingR = part("wing_r");
+        tail = part("tail");
         limbs = part("limb0") == null ? new ModelPart[0] : new ModelPart[LIMBS];
         for (int i = 0; i < limbs.length; i++) limbs[i] = root.getChild("limb" + i);
     }
@@ -53,6 +54,8 @@ final class CreatureModel extends EntityModel<CreatureState> {
         float flap = Mth.sin(state.ageInTicks * 1.3F) * 0.9F;
         turn(wingL, 0.0F, 0.0F, -flap);
         turn(wingR, 0.0F, 0.0F, flap);
+
+        turn(tail, 0.0F, Mth.sin(state.ageInTicks * 0.22F) * (0.18F + Math.min(state.walkAnimationSpeed, 1.0F) * 0.4F), 0.0F);
 
         // Dormant limbs barely twitch, awake ones thrash.
         float unrest = state.variant == 1 ? 0.04F : 0.25F + state.walkAnimationSpeed * 0.6F;

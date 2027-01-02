@@ -1,0 +1,28 @@
+{
+  "parent": "backrooms_level0:vantablack",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_6_31"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:hanging_veil"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.pierce_the_veil.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.pierce_the_veil.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

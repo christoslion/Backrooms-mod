@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:lights_out",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_6_3"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:vantablack"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.vantablack.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.vantablack.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

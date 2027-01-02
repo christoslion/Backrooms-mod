@@ -19,6 +19,14 @@ import io.github.backrooms.level0.entity.TheDrowned;
 import io.github.backrooms.level0.entity.Survivor;
 import io.github.backrooms.level0.entity.WindowFigure;
 import io.github.backrooms.level0.entity.Wretch;
+import io.github.backrooms.level0.entity.Hollow;
+import io.github.backrooms.level0.entity.Mimicry;
+import io.github.backrooms.level0.entity.NeonLady;
+import io.github.backrooms.level0.entity.Seawalker;
+import io.github.backrooms.level0.entity.TheThing;
+import io.github.backrooms.level0.entity.Tiny;
+import io.github.backrooms.level0.entity.TrenchStalker;
+import io.github.backrooms.level0.entity.Veiled;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -49,6 +57,18 @@ public final class ModEntities {
     public static final EntityType<Faceling> FACELING = entity("faceling", Faceling::new, 0.6F, 1.9F, Faceling.attributes());
     public static final EntityType<Archivist> ARCHIVIST = entity("archivist", Archivist::new, 0.7F, 2.5F, Archivist.attributes());
     public static final EntityType<ArgosSentinel> ARGOS_SENTINEL = entity("argos_sentinel", ArgosSentinel::new, 0.8F, 2.6F, ArgosSentinel.attributes());
+
+    // Level 6
+    public static final EntityType<Mimicry> MIMICRY = entity("mimicry", Mimicry::new, 0.6F, 2.1F, Mimicry.attributes());
+    public static final EntityType<NeonLady> NEON_LADY = entity("neon_lady", NeonLady::new, 0.6F, 2.0F, NeonLady.attributes());
+    public static final EntityType<Hollow> HOLLOW = entity("hollow", Hollow::new, 0.6F, 2.2F, Hollow.attributes());
+    public static final EntityType<Veiled> VEILED = entity("veiled", Veiled::new, 0.7F, 1.9F, Veiled.attributes());
+
+    // Level 7. The sizes are multiplied by the scale of each.
+    public static final EntityType<Tiny> TINY = entity("tiny", Tiny::new, 1.0F, 0.8F, Tiny.attributes());
+    public static final EntityType<TheThing> THE_THING = entity("the_thing", TheThing::new, 1.1F, 1.0F, TheThing.attributes());
+    public static final EntityType<TrenchStalker> TRENCH_STALKER = entity("trench_stalker", TrenchStalker::new, 0.8F, 1.1F, TrenchStalker.attributes());
+    public static final EntityType<Seawalker> SEAWALKER = entity("seawalker", Seawalker::new, 0.6F, 1.9F, Seawalker.attributes());
 
     public static final EntityType<Survivor> SURVIVOR = person("survivor", Survivor::new);
 

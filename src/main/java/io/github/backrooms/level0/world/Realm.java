@@ -90,6 +90,11 @@ public abstract class Realm implements Sites.Hash {
         return false;
     }
 
+    /** How far from a doorway the building around it can reach, in blocks. */
+    int reach() {
+        return 6;
+    }
+
     // ------------------------------------------------------------------ the same for all
 
     @Override
@@ -110,12 +115,25 @@ public abstract class Realm implements Sites.Hash {
         return sites;
     }
 
+    private final ConcurrentHashMap<Long, int[]> mains = new ConcurrentHashMap<>();
+    private static final int[] NONE = {};
+
+    /** The square of the closest way on, or null. */
+    final int @Nullable [] mainNear(int cx, int cz) {
+        int[] found = mains.computeIfAbsent((long) cx << 32 ^ cz & 0xFFFFFFFFL, key -> {
+            int[] main = sites.nearestMain(cx, cz);
+            return main == null ? NONE : main;
+        });
+        if (mains.size() > KEEP) mains.clear();
+        return found == NONE ? null : found;
+    }
+
     final Door doorAt(int cx, int cz) {
         return door(cx, cz, sites.at(cx, cz));
     }
 
     /** Every doorway whose frame could reach into a square. */
-    private List<Door> doorsAround(int cx, int cz) {
+    final List<Door> doorsAround(int cx, int cz) {
         long key = (long) cx << 32 ^ cz & 0xFFFFFFFFL;
         List<Door> known = doors.get(key);
         if (known != null) return known;
@@ -126,7 +144,7 @@ public abstract class Realm implements Sites.Hash {
                 if (exit == null) continue;
                 Door door = door(cx + dx, cz + dz, exit);
                 int x = cx * SITE, z = cz * SITE;
-                if (door.x >= x - 6 && door.x < x + SITE + 6 && door.z >= z - 6 && door.z < z + SITE + 6) found.add(door);
+                if (door.x >= x - reach() && door.x < x + SITE + reach() && door.z >= z - reach() && door.z < z + SITE + reach()) found.add(door);
             }
         }
         if (doors.size() > KEEP) doors.clear();
@@ -163,7 +181,7 @@ public abstract class Realm implements Sites.Hash {
 
     /** Worn arrows on the floor lead to the next level, like in Levels 0 to 4. */
     private void arrow(BlockState[] column, int x, int z, int cx, int cz) {
-        int[] main = sites.nearestMain(cx, cz);
+        int[] main = mainNear(cx, cz);
         if (main == null || Math.hypot(main[0] - cx, main[1] - cz) * SITE > ARROWS || main[0] == cx && main[1] == cz) return;
         for (Spot spot : stands(cx, cz)) {
             if (spot.x != x || spot.z != z || !column[spot.y].isAir() || !column[spot.y - 1].canOcclude()) continue;

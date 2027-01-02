@@ -20,7 +20,12 @@ public final class Roads {
     private static final Map<Sublevel, Road> ALL = new EnumMap<>(Sublevel.class);
 
     static {
-        road(Sublevel.LEVEL_5, null, List.of(Sublevel.LEVEL_4), Sublevel.CASINO, Sublevel.SCENIC_VIEWS, Sublevel.LIBRARY, Sublevel.MONASTERIES);
+        road(Sublevel.LEVEL_5, Sublevel.LEVEL_6, List.of(Sublevel.LEVEL_4), Sublevel.CASINO, Sublevel.SCENIC_VIEWS, Sublevel.LIBRARY, Sublevel.MONASTERIES);
+        road(Sublevel.LEVEL_6, Sublevel.LEVEL_7, List.of(Sublevel.LEVEL_5), Sublevel.SNACKROOMS, Sublevel.NEON_MAZE, Sublevel.VANTABLACK);
+        road(Sublevel.VANTABLACK, null, List.of(Sublevel.LEVEL_6), Sublevel.PIERCE_THE_VEIL);
+        road(Sublevel.LEVEL_7, null, List.of(Sublevel.LEVEL_6), Sublevel.EVACUATION, Sublevel.FORSAKEN_DEBRIS, Sublevel.IMPALED_OCEAN, Sublevel.HADAL_ZONE);
+        road(Sublevel.IMPALED_OCEAN, null, List.of(Sublevel.LEVEL_7), Sublevel.FORSAKEN_DEBRIS);
+        road(Sublevel.HADAL_ZONE, null, List.of(Sublevel.LEVEL_7), Sublevel.TARTAREAL_ZONE);
     }
 
     /** Sub-levels lead back to where they belong, and have no ways of their own unless it says so. */

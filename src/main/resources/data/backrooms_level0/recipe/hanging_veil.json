@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:white_wool"
+  },
+  "result": {
+    "id": "backrooms_level0:hanging_veil",
+    "count": 6
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IGI",
+    "CRC",
+    "IHI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass",
+    "C": "backrooms_level0:raw_bottle_cap",
+    "R": "minecraft:redstone",
+    "H": "minecraft:chest"
+  },
+  "result": {
+    "id": "backrooms_level0:snack_machine"
+  }
+}

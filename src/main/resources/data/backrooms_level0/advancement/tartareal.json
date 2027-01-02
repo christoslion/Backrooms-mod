@@ -1,0 +1,31 @@
+{
+  "parent": "backrooms_level0:hadal",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_tartareal_zone"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:redstone_block"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.tartareal.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.tartareal.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

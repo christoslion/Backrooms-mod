@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "II",
+    "IP",
+    "II"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "minecraft:packed_ice"
+  },
+  "result": {
+    "id": "backrooms_level0:fridge"
+  }
+}

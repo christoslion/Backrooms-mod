@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:act_2",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_6"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:cold_concrete"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.lights_out.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.lights_out.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

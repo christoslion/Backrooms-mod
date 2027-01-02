@@ -32,6 +32,17 @@ public class ThresholdBlock extends Block {
         LEVEL_5_2("level_5_2", Sublevel.SCENIC_VIEWS),
         LEVEL_5_3("level_5_3", Sublevel.LIBRARY),
         LEVEL_5_5("level_5_5", Sublevel.MONASTERIES),
+        LEVEL_6("level_6", Sublevel.LEVEL_6),
+        LEVEL_6_1("level_6_1", Sublevel.SNACKROOMS),
+        LEVEL_6_2("level_6_2", Sublevel.NEON_MAZE),
+        LEVEL_6_3("level_6_3", Sublevel.VANTABLACK),
+        LEVEL_6_31("level_6_31", Sublevel.PIERCE_THE_VEIL),
+        LEVEL_7("level_7", Sublevel.LEVEL_7),
+        LEVEL_7_6("level_7_6", Sublevel.EVACUATION),
+        LEVEL_7_7("level_7_7", Sublevel.FORSAKEN_DEBRIS),
+        LEVEL_7_8("level_7_8", Sublevel.IMPALED_OCEAN),
+        HADAL_ZONE("hadal_zone", Sublevel.HADAL_ZONE),
+        TARTAREAL_ZONE("tartareal_zone", Sublevel.TARTAREAL_ZONE),
         /** Out of the Backrooms, to the player's respawn point. */
         OUTSIDE("outside", null);
 

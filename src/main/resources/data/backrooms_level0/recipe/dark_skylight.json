@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GTG",
+    "TLT",
+    "GTG"
+  ],
+  "key": {
+    "G": "minecraft:glowstone_dust",
+    "T": "minecraft:tinted_glass",
+    "L": "minecraft:glass"
+  },
+  "result": {
+    "id": "backrooms_level0:dark_skylight",
+    "count": 5
+  }
+}

@@ -1,6 +1,7 @@
 package io.github.backrooms.level0.entity;
 
 import java.util.List;
+import java.util.Set;
 
 import io.github.backrooms.level0.BackroomsMod;
 import io.github.backrooms.level0.player.Places;
@@ -26,6 +27,8 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -41,6 +44,9 @@ public final class EntitySpawner {
     private static final int MAX_NEARBY = 2, MAX_MOTHS = 5;
     private static final double NEARBY = 56.0;
     private static final int TRIES = 24;
+    /** Below this, Level 7 is completely dark. */
+    private static final int MIDNIGHT = 78;
+    private static final Set<EntityType<?>> SWIMMERS = Set.of(ModEntities.TINY, ModEntities.THE_THING, ModEntities.TRENCH_STALKER);
 
     /** What can turn up somewhere. Only in block light of at most maxLight. */
     private record Entry(EntityType<? extends BackroomsMonster> type, int weight, int maxLight) {}
@@ -63,6 +69,12 @@ public final class EntitySpawner {
             case LEVEL_4 -> new Table(7, List.of(hound, new Entry(ModEntities.DULLER, 40, 15)));
             case LEVEL_5 -> new Table(11, List.of(new Entry(ModEntities.BELLHOP, 40, 15), moth, hound));
             case SCENIC_VIEWS -> new Table(9, List.of(moth));
+            case LEVEL_6 -> new Table(15, List.of(new Entry(ModEntities.MIMICRY, 1, 15)));
+            case NEON_MAZE -> new Table(14, List.of(new Entry(ModEntities.NEON_LADY, 1, 15)));
+            case VANTABLACK -> new Table(13, List.of(new Entry(ModEntities.HOLLOW, 1, 15)));
+            case LEVEL_7 -> new Table(10, List.of(new Entry(ModEntities.TINY, 1, 15)));
+            case HADAL_ZONE -> new Table(12, List.of(new Entry(ModEntities.TRENCH_STALKER, 1, 15)));
+            case TARTAREAL_ZONE -> new Table(14, List.of(new Entry(ModEntities.TRENCH_STALKER, 3, 15), new Entry(ModEntities.THE_THING, 1, 15)));
             case LIBRARY -> new Table(12, List.of(new Entry(ModEntities.ARCHIVIST, 1, 15)));
             // Everywhere else is empty. That is not the same as safe.
             default -> null;
@@ -102,12 +114,14 @@ public final class EntitySpawner {
         RandomSource random = level.getRandom();
         if (table == null || random.nextInt(100) >= table.chance) return;
         Entry entry = pick(table, random);
+        // Tiny stays where there is light. Further down it is not the largest thing in the water.
+        if (place == Feature.LEVEL_7 && player.getY() < MIDNIGHT) entry = new Entry(ModEntities.THE_THING, 1, 15);
         List<BackroomsMonster> nearby = level.getEntitiesOfClass(BackroomsMonster.class, player.getBoundingBox().inflate(NEARBY));
         boolean moths = entry.type == ModEntities.DEATHMOTH;
         long count = nearby.stream().filter(monster -> monster instanceof Deathmoth == moths).count();
         if (count >= (moths ? MAX_MOTHS : MAX_NEARBY)) return;
 
-        BlockPos pos = findSpot(level, player, entry);
+        BlockPos pos = SWIMMERS.contains(entry.type) ? findWater(level, player, entry) : findSpot(level, player, entry);
         if (pos == null) return;
         int group = !moths ? 1 : place == Feature.LEVEL_3 ? 2 + random.nextInt(3) : 1 + random.nextInt(2);
         for (int i = 0; i < group; i++) spawn(level, entry.type, pos);
@@ -158,6 +172,21 @@ public final class EntitySpawner {
             boolean inView = player.getLookAngle().dot(Vec3.atCenterOf(pos).subtract(eye).normalize()) > 0.3;
             if (visible && inView) continue;
             return pos;
+        }
+        return null;
+    }
+
+    /** Open water around somebody who is in it, and where they are not looking. */
+    private static @Nullable BlockPos findWater(ServerLevel level, ServerPlayer player, Entry entry) {
+        if (!player.isInWater()) return null;
+        RandomSource random = level.getRandom();
+        for (int i = 0; i < TRIES * 2; i++) {
+            Vec3 way = new Vec3(random.nextGaussian(), random.nextGaussian() * 0.6, random.nextGaussian()).normalize();
+            if (player.getLookAngle().dot(way) > 0.3) continue;
+            BlockPos pos = BlockPos.containing(player.position().add(way.scale(20 + random.nextInt(16))));
+            if (!level.hasChunkAt(pos) || pos.getY() < level.getMinY() + 3) continue;
+            AABB room = entry.type.getSpawnAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5).inflate(2.5);
+            if (BlockPos.betweenClosedStream(room).allMatch(at -> level.getBlockState(at).is(Blocks.WATER))) return pos;
         }
         return null;
     }

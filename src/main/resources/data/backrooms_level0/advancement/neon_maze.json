@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:lights_out",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_6_2"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:pink_neon"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.neon_maze.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.neon_maze.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

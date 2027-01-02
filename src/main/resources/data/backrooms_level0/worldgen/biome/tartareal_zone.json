@@ -1,0 +1,26 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "backrooms_level0:ambient.tartareal",
+      "additions": {
+        "sound": "backrooms_level0:entity.the_thing.roar",
+        "tick_chance": 0.0003
+      }
+    },
+    "minecraft:visual/fog_color": "#2c0408",
+    "minecraft:visual/fog_start_distance": 8.0,
+    "minecraft:visual/fog_end_distance": 56.0,
+    "minecraft:visual/ambient_light_color": "#341418",
+    "minecraft:visual/water_fog_color": "#38060a",
+    "minecraft:visual/water_fog_start_distance": -8.0,
+    "minecraft:visual/water_fog_end_distance": 52.0
+  },
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#801018"
+  },
+  "carvers": [],
+  "features": []
+}

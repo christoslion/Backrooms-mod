@@ -22,6 +22,7 @@ import io.github.backrooms.level0.item.TorchItem;
 import io.github.backrooms.level0.item.WarpberriesItem;
 import io.github.backrooms.level0.world.NoclipHandler;
 import io.github.backrooms.level0.world.Objects;
+import io.github.backrooms.level0.world.RealmHazards;
 import io.github.backrooms.level0.world.Sublevel;
 import io.github.backrooms.level0.world.SublevelEffects;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
@@ -153,6 +154,9 @@ public final class ModItems {
     public static final Item CASSETTE_RAIN = cassette("cassette_rain");
 
     // Object 2. A key is gone once the door behind you has closed.
+    /** For Level 7 and everything below it. */
+    public static final Item AIR_CANISTER = action("air_canister", RealmHazards::breathe, Cost.DURABILITY, 40, null, p -> p.durability(6));
+
     // The casino
     public static final Item HOTEL_CHIP = item("hotel_chip", Item::new, p -> described(p, "hotel_chip"));
     public static final Item HIGH_ROLLER_CHIP = item("high_roller_chip", Item::new, p -> described(p, "high_roller_chip").rarity(Rarity.UNCOMMON));
@@ -166,6 +170,8 @@ public final class ModItems {
     public static final Item LEVEL_KEY_3 = key("level_key_3", Sublevel.LEVEL_3);
     public static final Item LEVEL_KEY_4 = key("level_key_4", Sublevel.LEVEL_4);
     public static final Item LEVEL_KEY_5 = key("level_key_5", Sublevel.LEVEL_5);
+    public static final Item LEVEL_KEY_6 = key("level_key_6", Sublevel.LEVEL_6);
+    public static final Item LEVEL_KEY_7 = key("level_key_7", Sublevel.LEVEL_7);
     public static final Item HUB_KEY = key("hub_key", Sublevel.HUB);
 
     /** A line of grey text under the item's name. */

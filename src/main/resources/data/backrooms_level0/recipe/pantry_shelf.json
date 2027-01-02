@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "C C",
+    "PPP"
+  ],
+  "key": {
+    "P": "minecraft:oak_planks",
+    "C": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "backrooms_level0:pantry_shelf",
+    "count": 2
+  }
+}

@@ -83,6 +83,13 @@ not sent until the round is over.
 | **5.2** | The buildings are 84 blocks high instead of endless, and the gap is 36 blocks wide, with a few rope bridges |
 | **5.3** | The Library Mind is the falling books and the forgetting. The Archivist gives it hands |
 | **5.5** | The plain goes on for ever |
+| **6** | Lights that are carried go out within a second, and placed ones break. A trace of light is left so that shapes can be told apart. The tripwire to 6.1 is an ordinary rare doorway |
+| **6.1** | Machines hold four snacks and get one back about every seven minutes. They take the caps from Act I, so there is one currency for food and one for games |
+| **6.2** | The red light rule is this mod's own. On the wiki she is only a voice |
+| **6.3** | Without any marks nobody could find a way, so the paint has worn off where people walk |
+| **7** | 140 blocks deep, not kilometres. The four zones are two biomes. The Fort is not there |
+| **7.7** | One rock every 160 blocks, each with its own lighthouse, instead of one in the whole level |
+| **Hadal, Tartareal** | The bottom is at y 4. Doorways are in diving bells, because a doorway under water would drown whoever arrives |
 
 ## Assumptions where the wiki is vague
 

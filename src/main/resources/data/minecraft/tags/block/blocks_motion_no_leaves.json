@@ -130,6 +130,27 @@
     "backrooms_level0:roulette_table",
     "backrooms_level0:cashier_booth",
     "backrooms_level0:dusty_bookcase",
-    "backrooms_level0:reading_desk"
+    "backrooms_level0:reading_desk",
+    "backrooms_level0:cold_concrete",
+    "backrooms_level0:snack_tile",
+    "backrooms_level0:checker_tile",
+    "backrooms_level0:pink_neon",
+    "backrooms_level0:cyan_neon",
+    "backrooms_level0:violet_neon",
+    "backrooms_level0:orange_neon",
+    "backrooms_level0:vantablack",
+    "backrooms_level0:vantawhite",
+    "backrooms_level0:rotten_paint",
+    "backrooms_level0:pale_moon",
+    "backrooms_level0:dark_skylight",
+    "backrooms_level0:tar",
+    "backrooms_level0:rusted_hull",
+    "backrooms_level0:wet_planks",
+    "backrooms_level0:dim_murk",
+    "backrooms_level0:red_murk",
+    "backrooms_level0:lighthouse_lamp",
+    "backrooms_level0:snack_machine",
+    "backrooms_level0:fridge",
+    "backrooms_level0:pantry_shelf"
   ]
 }

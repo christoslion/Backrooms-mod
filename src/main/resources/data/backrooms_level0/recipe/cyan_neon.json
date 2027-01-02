@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CDC",
+    "GRG",
+    "CDC"
+  ],
+  "key": {
+    "C": "minecraft:black_concrete",
+    "D": "minecraft:cyan_dye",
+    "G": "minecraft:glowstone_dust",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "backrooms_level0:cyan_neon",
+    "count": 6
+  }
+}

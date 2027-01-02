@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "ICI",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:ink_sac",
+    "C": "minecraft:black_concrete"
+  },
+  "result": {
+    "id": "backrooms_level0:vantablack",
+    "count": 8
+  }
+}

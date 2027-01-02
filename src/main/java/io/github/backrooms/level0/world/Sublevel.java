@@ -22,7 +22,18 @@ public enum Sublevel {
     CASINO("level_5_1", 22, Feature.CASINO),
     SCENIC_VIEWS("level_5_2", 23, Feature.SCENIC_VIEWS),
     LIBRARY("level_5_3", 24, Feature.LIBRARY),
-    MONASTERIES("level_5_5", 25, Feature.MONASTERIES);
+    MONASTERIES("level_5_5", 25, Feature.MONASTERIES),
+    LEVEL_6("level_6", 31, Feature.LEVEL_6),
+    SNACKROOMS("level_6_1", 32, Feature.SNACKROOMS),
+    NEON_MAZE("level_6_2", 33, Feature.NEON_MAZE),
+    VANTABLACK("level_6_3", 34, Feature.VANTABLACK),
+    PIERCE_THE_VEIL("level_6_31", 35, Feature.PIERCE_THE_VEIL),
+    LEVEL_7("level_7", 41, Feature.LEVEL_7),
+    EVACUATION("level_7_6", 42, Feature.EVACUATION),
+    FORSAKEN_DEBRIS("level_7_7", 43, Feature.FORSAKEN_DEBRIS),
+    IMPALED_OCEAN("level_7_8", 44, Feature.IMPALED_OCEAN),
+    HADAL_ZONE("hadal_zone", 45, Feature.HADAL_ZONE),
+    TARTAREAL_ZONE("tartareal_zone", 46, Feature.TARTAREAL_ZONE);
 
     /** Path of the dimension id, and the "sublevel" value in its dimension JSON. */
     public final String id;

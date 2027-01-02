@@ -552,5 +552,264 @@
         "volume": 0.8
       }
     ]
+  },
+  "ambient.lights_out": {
+    "subtitle": "subtitles.backrooms_level0.ambient.lights_out",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/lights_out",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.snackrooms": {
+    "subtitle": "subtitles.backrooms_level0.ambient.snackrooms",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/snackrooms",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.neon_maze": {
+    "subtitle": "subtitles.backrooms_level0.ambient.neon_maze",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/neon_maze",
+        "stream": true,
+        "volume": 0.45
+      }
+    ]
+  },
+  "ambient.vantablack": {
+    "subtitle": "subtitles.backrooms_level0.ambient.vantablack",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/vantablack",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.veil": {
+    "subtitle": "subtitles.backrooms_level0.ambient.veil",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/veil",
+        "stream": true,
+        "volume": 0.45
+      }
+    ]
+  },
+  "ambient.ocean": {
+    "subtitle": "subtitles.backrooms_level0.ambient.ocean",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/ocean",
+        "stream": true,
+        "volume": 0.55
+      }
+    ]
+  },
+  "ambient.calm_sea": {
+    "subtitle": "subtitles.backrooms_level0.ambient.calm_sea",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/calm_sea",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.warm_sea": {
+    "subtitle": "subtitles.backrooms_level0.ambient.warm_sea",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/warm_sea",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.midnight": {
+    "subtitle": "subtitles.backrooms_level0.ambient.midnight",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/midnight",
+        "stream": true,
+        "volume": 0.6
+      }
+    ]
+  },
+  "ambient.hadal": {
+    "subtitle": "subtitles.backrooms_level0.ambient.hadal",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/hadal",
+        "stream": true,
+        "volume": 0.65
+      }
+    ]
+  },
+  "ambient.tartareal": {
+    "subtitle": "subtitles.backrooms_level0.ambient.tartareal",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/tartareal",
+        "stream": true,
+        "volume": 0.65
+      }
+    ]
+  },
+  "ambient.evacuation": {
+    "subtitle": "subtitles.backrooms_level0.ambient.evacuation",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/evacuation",
+        "stream": true,
+        "volume": 0.55
+      }
+    ]
+  },
+  "waves": {
+    "subtitle": "subtitles.backrooms_level0.waves",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/waves",
+        "volume": 1
+      }
+    ]
+  },
+  "pressure": {
+    "subtitle": "subtitles.backrooms_level0.pressure",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/pressure",
+        "volume": 0.8
+      }
+    ]
+  },
+  "gust": {
+    "subtitle": "subtitles.backrooms_level0.gust",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/gust",
+        "volume": 1
+      }
+    ]
+  },
+  "avalanche": {
+    "subtitle": "subtitles.backrooms_level0.avalanche",
+    "sounds": [
+      {
+        "name": "backrooms_level0:block/avalanche",
+        "volume": 1
+      }
+    ]
+  },
+  "item.canister": {
+    "subtitle": "subtitles.backrooms_level0.item.canister",
+    "sounds": [
+      {
+        "name": "backrooms_level0:item/canister",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.mimicry.lure": {
+    "subtitle": "subtitles.backrooms_level0.entity.mimicry.lure",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/mimicry_lure1",
+        "volume": 1
+      },
+      {
+        "name": "backrooms_level0:entity/mimicry_lure2",
+        "volume": 1
+      }
+    ]
+  },
+  "entity.mimicry.bite": {
+    "subtitle": "subtitles.backrooms_level0.entity.mimicry.bite",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/mimicry_bite",
+        "volume": 1
+      }
+    ]
+  },
+  "entity.neon_lady.sing": {
+    "subtitle": "subtitles.backrooms_level0.entity.neon_lady.sing",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/neon_sing",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.neon_lady.red": {
+    "subtitle": "subtitles.backrooms_level0.entity.neon_lady.red",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/neon_red",
+        "volume": 1
+      }
+    ]
+  },
+  "entity.hollow.breath": {
+    "subtitle": "subtitles.backrooms_level0.entity.hollow.breath",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/hollow_breath",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.veiled.rustle": {
+    "subtitle": "subtitles.backrooms_level0.entity.veiled.rustle",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/veiled_rustle",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.tiny.call": {
+    "subtitle": "subtitles.backrooms_level0.entity.tiny.call",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/tiny_call",
+        "volume": 1
+      }
+    ]
+  },
+  "entity.the_thing.roar": {
+    "subtitle": "subtitles.backrooms_level0.entity.the_thing.roar",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/thing_roar",
+        "volume": 1
+      }
+    ]
+  },
+  "entity.trench_stalker.click": {
+    "subtitle": "subtitles.backrooms_level0.entity.trench_stalker.click",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/stalker_click",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.seawalker.groan": {
+    "subtitle": "subtitles.backrooms_level0.entity.seawalker.groan",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/seawalker_groan",
+        "volume": 1
+      }
+    ]
   }
 }

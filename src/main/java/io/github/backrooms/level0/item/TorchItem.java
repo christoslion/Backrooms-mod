@@ -11,6 +11,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Unit;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.util.Prediction;
@@ -115,6 +117,11 @@ public class TorchItem extends Item {
 
     /** Lights the air in front of whatever the beam hits, and halfway there. */
     private void shine(ServerLevel level, Entity holder) {
+        // Lit air is no use under water, so a light shows more of everything instead.
+        if (holder instanceof Player diver && diver.isUnderWater()) {
+            if (level.getGameTime() % 20 == 0) diver.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 12, 0, true, false));
+            return;
+        }
         Vec3 eye = holder.getEyePosition(), look = holder.getLookAngle();
         HitResult hit = level.clip(new ClipContext(eye, eye.add(look.scale(reach)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, holder));
         double distance = Math.max(0.0, hit.getLocation().distanceTo(eye) - 0.6);

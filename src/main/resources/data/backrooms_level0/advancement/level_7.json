@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:lights_out",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_7"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:heart_of_the_sea"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.level_7.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.level_7.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    " I ",
+    " I "
+  ],
+  "key": {
+    "B": "minecraft:blue_concrete",
+    "I": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "backrooms_level0:cafeteria_table",
+    "count": 3
+  }
+}

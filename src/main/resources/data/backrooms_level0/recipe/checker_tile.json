@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "QB",
+    "BQ"
+  ],
+  "key": {
+    "Q": "minecraft:quartz_block",
+    "B": "minecraft:blue_concrete"
+  },
+  "result": {
+    "id": "backrooms_level0:checker_tile",
+    "count": 4
+  }
+}

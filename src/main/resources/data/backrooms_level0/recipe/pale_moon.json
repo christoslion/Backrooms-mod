@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "QGQ"
+  ],
+  "key": {
+    "Q": "minecraft:quartz",
+    "G": "minecraft:glowstone"
+  },
+  "result": {
+    "id": "backrooms_level0:pale_moon"
+  }
+}

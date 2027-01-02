@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GSG",
+    "SGS",
+    "GSG"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "S": "minecraft:glowstone"
+  },
+  "result": {
+    "id": "backrooms_level0:lighthouse_lamp"
+  }
+}

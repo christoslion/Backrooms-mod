@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:level_7",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entity.seawalker"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:turtle_scute"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.house_crab.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.house_crab.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

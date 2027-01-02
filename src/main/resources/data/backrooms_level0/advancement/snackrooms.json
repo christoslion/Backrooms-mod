@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:lights_out",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_6_1"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:pantry_shelf"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.snackrooms.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.snackrooms.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

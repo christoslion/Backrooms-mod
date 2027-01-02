@@ -6,6 +6,7 @@ import io.github.backrooms.level0.block.GameTableBlock;
 import io.github.backrooms.level0.block.PropBlock;
 import io.github.backrooms.level0.block.SearchableBlock;
 import io.github.backrooms.level0.block.ShapedBlock;
+import io.github.backrooms.level0.block.SnackMachineBlock;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
@@ -87,6 +88,66 @@ public final class Act2Blocks {
     // Level 5.5
     public static final Block GRAVESTONE = ModBlocks.block("gravestone", p -> new PropBlock(PropShapes.GRAVESTONE, p),
             p -> ModBlocks.prop(p).sound(BlockSoundSets.STONE));
+
+    // Level 6
+    public static final Block COLD_CONCRETE = ModBlocks.block("cold_concrete", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
+
+    // Level 6.1
+    public static final Block SNACK_TILE = ModBlocks.block("snack_tile", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
+    public static final Block CHECKER_TILE = ModBlocks.block("checker_tile", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
+    public static final Block DARK_SKYLIGHT = ModBlocks.block("dark_skylight", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.GLASS).lightLevel(state -> 15));
+    public static final Block SNACK_MACHINE = ModBlocks.block("snack_machine", p -> new SnackMachineBlock(PropShapes.SNACK_MACHINE, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL).randomTicks().lightLevel(state -> state.getValue(SnackMachineBlock.STOCK) > 0 ? 10 : 2));
+    public static final Block FRIDGE = ModBlocks.block("fridge", p -> new SearchableBlock(PropShapes.FRIDGE, "fridge", SoundEvents.IRON_DOOR_OPEN, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
+    public static final Block PANTRY_SHELF = ModBlocks.block("pantry_shelf", p -> new SearchableBlock(PropShapes.PANTRY_SHELF, "pantry_shelf", SoundEvents.BARREL_OPEN, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOD));
+    public static final Block CAFETERIA_TABLE = ModBlocks.block("cafeteria_table", p -> new ShapedBlock(PropShapes.CAFETERIA_TABLE, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
+    public static final Block DINER_SEAT = ModBlocks.block("diner_seat", p -> new PropBlock(PropShapes.DINER_SEAT, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOL));
+
+    // Level 6.2
+    public static final Block PINK_NEON = ModBlocks.block("pink_neon", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.GLASS).lightLevel(state -> 9));
+    public static final Block CYAN_NEON = ModBlocks.block("cyan_neon", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.GLASS).lightLevel(state -> 9));
+    public static final Block VIOLET_NEON = ModBlocks.block("violet_neon", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.GLASS).lightLevel(state -> 9));
+    public static final Block ORANGE_NEON = ModBlocks.block("orange_neon", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.GLASS).lightLevel(state -> 9));
+
+    // Level 6.3
+    public static final Block VANTABLACK = ModBlocks.block("vantablack", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
+    public static final Block ROTTEN_PAINT = ModBlocks.block("rotten_paint", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.GRAVEL));
+    public static final Block PALE_MOON = ModBlocks.block("pale_moon", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE).lightLevel(state -> 13));
+
+    // Level 6.31
+    public static final Block VANTAWHITE = ModBlocks.block("vantawhite", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
+    public static final Block HANGING_VEIL = ModBlocks.block("hanging_veil", p -> new AxisPropBlock(PropShapes.HANGING_VEIL, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOL).noCollision());
+
+    // Level 7 and everything below it
+    public static final Block TAR = ModBlocks.block("tar", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.SLIME_BLOCK).speedFactor(0.55F).jumpFactor(0.7F));
+    public static final Block RUSTED_HULL = ModBlocks.block("rusted_hull", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.METAL));
+    public static final Block WET_PLANKS = ModBlocks.block("wet_planks", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOD));
+    public static final Block LIGHTHOUSE_LAMP = ModBlocks.block("lighthouse_lamp", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.GLASS).lightLevel(state -> 15));
+    public static final Block DIM_MURK = ModBlocks.block("dim_murk", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.GLASS).lightLevel(state -> 11));
+    public static final Block RED_MURK = ModBlocks.block("red_murk", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.GLASS).lightLevel(state -> 10));
 
     /** Calling this loads the class, which registers everything above. */
     static void register() {}

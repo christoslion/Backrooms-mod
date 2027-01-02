@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GPG"
+  ],
+  "key": {
+    "G": "minecraft:glowstone_dust",
+    "P": "minecraft:prismarine_shard"
+  },
+  "result": {
+    "id": "backrooms_level0:dim_murk",
+    "count": 2
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "backrooms_level0:level_7",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_hadal_zone"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:bone_block"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.hadal.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.hadal.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

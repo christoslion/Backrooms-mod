@@ -1,0 +1,31 @@
+{
+  "parent": "backrooms_level0:level_7",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:air_canister"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:air_canister"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.air_canister.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.air_canister.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
