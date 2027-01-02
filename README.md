@@ -72,15 +72,15 @@ Most of Level 0 looks the same. These parts of it do not.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-0.png" alt="Odd rooms"><br><b>Odd rooms</b><br>A room with metal walls, bare concrete, faded paper or blue light has a dark doorway in its corner. Step in to go to another level. Look down, too: some carpets are sunken and soaked, and a hole in a corner may have a ladder in it.</td>
-<td width="50%" valign="top"><img src="docs/manila-room.png" alt="Manila Room"><br><b>Manila Room</b><br>The only safe room. A table, two chairs, food, and a book that explains how to get out. The hum stops and music plays. Rare: about 1 chunk in 200.</td>
+<td width="50%" valign="top"><img src="docs/level-0.jpg" alt="Odd rooms"><br><b>Odd rooms</b><br>A room with metal walls, bare concrete, faded paper or blue light has a dark doorway in its corner. Step in to go to another level. Look down, too: some carpets are sunken and soaked, and a hole in a corner may have a ladder in it.</td>
+<td width="50%" valign="top"><img src="docs/manila-room.jpg" alt="Manila Room"><br><b>Manila Room</b><br>The only safe room. A table, two chairs, food, and a book that explains how to get out. The hum stops and music plays. Rare: about 1 chunk in 200.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/red-rooms.png" alt="Red Rooms"><br><b>Red Rooms</b><br>The wallpaper peels and it is red underneath. Turn back. If you reach the middle, every way out leads back in. Keep walking: each time the loop closes there is a 1 in 8 chance that it lets you go.</td>
-<td width="50%" valign="top"><img src="docs/level-0-2.png" alt="Level 0.2: Remodeled Mess"><br><b>Level 0.2: Remodeled Mess</b><br>White walls, dry red carpet. After 20 seconds it falls apart and drops you into an unfinished basement. Look for a ladder. It is as good as new when you come back.</td>
+<td width="50%" valign="top"><img src="docs/red-rooms.jpg" alt="Red Rooms"><br><b>Red Rooms</b><br>The wallpaper peels and it is red underneath. Turn back. If you reach the middle, every way out leads back in. Keep walking: each time the loop closes there is a 1 in 8 chance that it lets you go.</td>
+<td width="50%" valign="top"><img src="docs/level-0-2.jpg" alt="Level 0.2: Remodeled Mess"><br><b>Level 0.2: Remodeled Mess</b><br>White walls, dry red carpet. After 20 seconds it falls apart and drops you into an unfinished basement. Look for a ladder. It is as good as new when you come back.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-0-3.png" alt="Level 0.3: The Icy Rooms"><br><b>Level 0.3: The Icy Rooms</b><br>Giant ice cubes that barely fit in their rooms. Standing next to one freezes you, unless you wear any piece of leather armour.</td>
+<td width="50%" valign="top"><img src="docs/level-0-3.jpg" alt="Level 0.3: The Icy Rooms"><br><b>Level 0.3: The Icy Rooms</b><br>Giant ice cubes that barely fit in their rooms. Standing next to one freezes you, unless you wear any piece of leather armour.</td>
 </tr>
 </table>
 
@@ -93,12 +93,12 @@ Each of these is its own dimension. You always arrive next to a way back.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/the-hub.png" alt="The Hub"><br><b>The Hub</b><br>A road tunnel under orange lamps, with still fans on the ceiling and a door in the wall every few steps. **34 doors, one to every level with a dimension of its own.** Act 1 lies to the west, everything later to the east. A green sign means that the door opens: press the red button and step through before it falls shut. The symbol above shows the level.<br><b>Way in:</b> smooth concrete room, an exit in Level 4, or a Hub Key</td>
-<td width="50%" valign="top"><img src="docs/level-0-1.png" alt="Level 0.1: Zenith Station"><br><b>Level 0.1: Zenith Station</b><br>A wrecked station of metal and glass: bedrooms, kitchens, greenhouses with crops, and tall glass halls. A few automatons still do their rounds and only hit back. Some zones burn you (orange fog) or freeze you (pale fog). Best loot.<br><b>Way in:</b> metal room</td>
+<td width="50%" valign="top"><img src="docs/the-hub.jpg" alt="The Hub"><br><b>The Hub</b><br>A road tunnel under orange lamps, with still fans on the ceiling and a door in the wall every few steps. **34 doors, one to every level with a dimension of its own.** Act 1 lies to the west, everything later to the east. A green sign means that the door opens: press the red button and step through before it falls shut. The symbol above shows the level.<br><b>Way in:</b> smooth concrete room, an exit in Level 4, or a Hub Key</td>
+<td width="50%" valign="top"><img src="docs/level-0-1.jpg" alt="Level 0.1: Zenith Station"><br><b>Level 0.1: Zenith Station</b><br>A wrecked station of metal and glass: bedrooms, kitchens, greenhouses with crops, and tall glass halls. A few automatons still do their rounds and only hit back. Some zones burn you (orange fog) or freeze you (pale fog). Best loot.<br><b>Way in:</b> metal room</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-0-5.png" alt="Level 0.5: Infirmary"><br><b>Level 0.5: Infirmary</b><br>Flooded passages and a rotting hospital. The water makes you sick. The Drowned are slow and do not give up, but they dissolve in the water.<br><b>Way in:</b> pale room with a blue light</td>
-<td width="50%" valign="top"><img src="docs/level-0-7.png" alt="Level 0.7: Reminiscence District"><br><b>Level 0.7: Reminiscence District</b><br>Older versions of the Backrooms, stitched together. It has no doors: walk at least 24 blocks away, then return to the black square where you arrived.<br><b>Way in:</b> faded room</td>
+<td width="50%" valign="top"><img src="docs/level-0-5.jpg" alt="Level 0.5: Infirmary"><br><b>Level 0.5: Infirmary</b><br>Flooded passages and a rotting hospital. The water makes you sick. The Drowned are slow and do not give up, but they dissolve in the water.<br><b>Way in:</b> pale room with a blue light</td>
+<td width="50%" valign="top"><img src="docs/level-0-7.jpg" alt="Level 0.7: Reminiscence District"><br><b>Level 0.7: Reminiscence District</b><br>Older versions of the Backrooms, stitched together. It has no doors: walk at least 24 blocks away, then return to the black square where you arrived.<br><b>Way in:</b> faded room</td>
 </tr>
 </table>
 
@@ -120,24 +120,24 @@ doorways with a green **exit sign**. Each leads somewhere else, and your journal
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-1.png" alt="Level 1: Habitable Zone"><br><b>Level 1: Habitable Zone</b><br>A parking garage with five floors and no end. Walk up the ramps, search hoods and trunks, mind the puddles. The lower floors are darker. Ways to sub-levels are down there. Now and then you walk into a tiled white staff wing.</td>
-<td width="50%" valign="top"><img src="docs/level-1-1.png" alt="Level 1.1: Corrupted Corridor"><br><b>Level 1.1: Corrupted Corridor</b><br>One straight corridor that comes apart the further you go: wrong blocks, then missing ceilings, walls and floor. A strip of floor always holds. The only door is where you came in, and falling takes you home.</td>
+<td width="50%" valign="top"><img src="docs/level-1.jpg" alt="Level 1: Habitable Zone"><br><b>Level 1: Habitable Zone</b><br>A parking garage with five floors and no end. Walk up the ramps, search hoods and trunks, mind the puddles. The lower floors are darker. Ways to sub-levels are down there. Now and then you walk into a tiled white staff wing.</td>
+<td width="50%" valign="top"><img src="docs/level-1-1.jpg" alt="Level 1.1: Corrupted Corridor"><br><b>Level 1.1: Corrupted Corridor</b><br>One straight corridor that comes apart the further you go: wrong blocks, then missing ceilings, walls and floor. A strip of floor always holds. The only door is where you came in, and falling takes you home.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-1-2.png" alt="Level 1.2: Concrete Garden"><br><b>Level 1.2: Concrete Garden</b><br>Part of Level 1, where the upper floors are gone. Moss, vines and a meadow have taken over the ruins. Very rare. No creatures, but the pollen makes you slow and dizzy.</td>
-<td width="50%" valign="top"><img src="docs/level-1-3.png" alt="Level 1.3: Malignance"><br><b>Level 1.3: Malignance</b><br>A white ward with 16 rooms and medical supplies. In the black, decayed parts you get hurt for being healthy.</td>
+<td width="50%" valign="top"><img src="docs/level-1-2.jpg" alt="Level 1.2: Concrete Garden"><br><b>Level 1.2: Concrete Garden</b><br>Part of Level 1, where the upper floors are gone. Moss, vines and a meadow have taken over the ruins. Very rare. No creatures, but the pollen makes you slow and dizzy.</td>
+<td width="50%" valign="top"><img src="docs/level-1-3.jpg" alt="Level 1.3: Malignance"><br><b>Level 1.3: Malignance</b><br>A white ward with 16 rooms and medical supplies. In the black, decayed parts you get hurt for being healthy.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-1-5.png" alt="Level 1.5: Inverted"><br><b>Level 1.5: Inverted</b><br>Upside down and far too bright. Hurry through the wide dark parts and keep away from lit windows.</td>
-<td width="50%" valign="top"><img src="docs/level-2.png" alt="Level 2: Abandoned Utility Halls"><br><b>Level 2: Abandoned Utility Halls</b><br>Narrow tunnels, pipes and machines. Cracked pipes hiss first and then burst: wait for the gap, or right-click a red valve to shut them off for a minute. Catwalks cross deep drainage pits, with a ladder in the corner.</td>
+<td width="50%" valign="top"><img src="docs/level-1-5.jpg" alt="Level 1.5: Inverted"><br><b>Level 1.5: Inverted</b><br>Upside down and far too bright. Hurry through the wide dark parts and keep away from lit windows.</td>
+<td width="50%" valign="top"><img src="docs/level-2.jpg" alt="Level 2: Abandoned Utility Halls"><br><b>Level 2: Abandoned Utility Halls</b><br>Narrow tunnels, pipes and machines. Cracked pipes hiss first and then burst: wait for the gap, or right-click a red valve to shut them off for a minute. Catwalks cross deep drainage pits, with a ladder in the corner.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-2-1.png" alt="Level 2.1: Locked"><br><b>Level 2.1: Locked</b><br>Part of Level 2 with white brick, lockers and lounges. Tools, but hardly any food.</td>
-<td width="50%" valign="top"><img src="docs/level-3.png" alt="Level 3: Electrical Station"><br><b>Level 3: Electrical Station</b><br>Dark brick halls full of cable. Live wires shock you, more so in a puddle. Black sludge burns. Transformers behind bars, control desks that still blink, and a quiet sanctum.</td>
+<td width="50%" valign="top"><img src="docs/level-2-1.jpg" alt="Level 2.1: Locked"><br><b>Level 2.1: Locked</b><br>Part of Level 2 with white brick, lockers and lounges. Tools, but hardly any food.</td>
+<td width="50%" valign="top"><img src="docs/level-3.jpg" alt="Level 3: Electrical Station"><br><b>Level 3: Electrical Station</b><br>Dark brick halls full of cable. Live wires shock you, more so in a puddle. Black sludge burns. Transformers behind bars, control desks that still blink, and a quiet sanctum.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-3-5.png" alt="Level 3.5: Electropolis"><br><b>Level 3.5: Electropolis</b><br>A dead city under a constant storm. Lightning will find you outdoors. Ladders lead to the roofs, should you want that.</td>
-<td width="50%" valign="top"><img src="docs/level-4.png" alt="Level 4: Abandoned Office"><br><b>Level 4: Abandoned Office</b><br>Cubicles, meeting rooms, server closets, archives. Then the walls become windows: voids up to 160 blocks wide, full of fog, with bridges across. <b>Read <a href="#windows-in-level-4">this</a> first.</b></td>
+<td width="50%" valign="top"><img src="docs/level-3-5.jpg" alt="Level 3.5: Electropolis"><br><b>Level 3.5: Electropolis</b><br>A dead city under a constant storm. Lightning will find you outdoors. Ladders lead to the roofs, should you want that.</td>
+<td width="50%" valign="top"><img src="docs/level-4.jpg" alt="Level 4: Abandoned Office"><br><b>Level 4: Abandoned Office</b><br>Cubicles, meeting rooms, server closets, archives. Then the walls become windows: voids up to 160 blocks wide, full of fog, with bridges across. <b>Read <a href="#windows-in-level-4">this</a> first.</b></td>
 </tr>
 </table>
 
@@ -148,12 +148,12 @@ and many are already empty.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/base-alpha.png" alt="Base Alpha (Level 1)"><br><b>Base Alpha (Level 1)</b><br>The M.E.G. base: bunks, an infirmary, a canteen, an armoury. Blue stripe. <b>The basics, cheap:</b> Almond Water, bandages, food, flashlights.</td>
-<td width="50%" valign="top"><img src="docs/traders-vault.png" alt="Traders' Vault (Level 1)"><br><b>Traders' Vault (Level 1)</b><br>Storage rooms and a vault. Orange stripe. <b>Salvage:</b> buys car parts and dead batteries, sells ammunition by the box.</td>
+<td width="50%" valign="top"><img src="docs/base-alpha.jpg" alt="Base Alpha (Level 1)"><br><b>Base Alpha (Level 1)</b><br>The M.E.G. base: bunks, an infirmary, a canteen, an armoury. Blue stripe. <b>The basics, cheap:</b> Almond Water, bandages, food, flashlights.</td>
+<td width="50%" valign="top"><img src="docs/traders-vault.jpg" alt="Traders' Vault (Level 1)"><br><b>Traders' Vault (Level 1)</b><br>Storage rooms and a vault. Orange stripe. <b>Salvage:</b> buys car parts and dead batteries, sells ammunition by the box.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/el3a.png" alt="EL3A (Level 2)"><br><b>EL3A (Level 2)</b><br>A warehouse on two floors with offices on a catwalk. <b>Tools and barricades:</b> crowbars, pipes, wire, steel, reinforced doors, radios.</td>
-<td width="50%" valign="top"><img src="docs/office-market.png" alt="The Office Market (Level 4)"><br><b>The Office Market (Level 4)</b><br>A hall full of stalls, and people who walk from one to the next. Green stripe. <b>A bit of everything</b>, and things that make a place a home. Guns and medkits cost more here.</td>
+<td width="50%" valign="top"><img src="docs/el3a.jpg" alt="EL3A (Level 2)"><br><b>EL3A (Level 2)</b><br>A warehouse on two floors with offices on a catwalk. <b>Tools and barricades:</b> crowbars, pipes, wire, steel, reinforced doors, radios.</td>
+<td width="50%" valign="top"><img src="docs/office-market.jpg" alt="The Office Market (Level 4)"><br><b>The Office Market (Level 4)</b><br>A hall full of stalls, and people who walk from one to the next. Green stripe. <b>A bit of everything</b>, and things that make a place a home. Guns and medkits cost more here.</td>
 </tr>
 </table>
 
@@ -188,15 +188,15 @@ may hear music in places where there is none. There is no Act 3 and no way to wi
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-5.png" alt="Level 5: Terror Hotel"><br><b>Level 5: Terror Hotel</b><br>Two storeys of corridors, suites and ballrooms, and boiler rooms underneath. Keep looking at the <b>Bellhop</b>. Leave the wallpaper alone.<br><b>Way in:</b> the way on from Level 4</td>
-<td width="50%" valign="top"><img src="docs/level-5-1.png" alt="Level 5.1: Terror Hotel Casino"><br><b>Level 5.1: Terror Hotel Casino</b><br>One grand hall with every game in it: slot machines, blackjack and roulette that really work, a bar, and staff with playing cards for faces. <a href="#the-casino">How to play</a></td>
+<td width="50%" valign="top"><img src="docs/level-5.jpg" alt="Level 5: Terror Hotel"><br><b>Level 5: Terror Hotel</b><br>Two storeys of corridors, suites and ballrooms, and boiler rooms underneath. Keep looking at the <b>Bellhop</b>. Leave the wallpaper alone.<br><b>Way in:</b> the way on from Level 4</td>
+<td width="50%" valign="top"><img src="docs/level-5-1.jpg" alt="Level 5.1: Terror Hotel Casino"><br><b>Level 5.1: Terror Hotel Casino</b><br>One grand hall with every game in it: slot machines, blackjack and roulette that really work, a bar, and staff with playing cards for faces. <a href="#the-casino">How to play</a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-5-2.png" alt="Level 5.2: Scenic Views"><br><b>Level 5.2: Scenic Views</b><br>The outside of the hotel: fourteen walkways above each other, and a drop that nobody survives. Facelings live here. They are harmless.</td>
-<td width="50%" valign="top"><img src="docs/level-5-3.png" alt="Level 5.3: Promethei Bibliotheca"><br><b>Level 5.3: Promethei Bibliotheca</b><br>One room as large as a cathedral, with three galleries of books. <b>Creep</b>: the Archivist has no eyes, but good ears. After eight minutes you start to forget things.</td>
+<td width="50%" valign="top"><img src="docs/level-5-2.jpg" alt="Level 5.2: Scenic Views"><br><b>Level 5.2: Scenic Views</b><br>The outside of the hotel: fourteen walkways above each other, and a drop that nobody survives. Facelings live here. They are harmless.</td>
+<td width="50%" valign="top"><img src="docs/level-5-3.jpg" alt="Level 5.3: Promethei Bibliotheca"><br><b>Level 5.3: Promethei Bibliotheca</b><br>One room as large as a cathedral, with three galleries of books. <b>Creep</b>: the Archivist has no eyes, but good ears. After eight minutes you start to forget things.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-5-5.png" alt="Level 5.5: The Ruined Monasteries"><br><b>Level 5.5: The Ruined Monasteries</b><br>Abbeys, crypts, old farms and crooked villages in daylight. Good land for a base. Digging or taking things near a <b>Sentinel</b> wakes it.</td>
+<td width="50%" valign="top"><img src="docs/level-5-5.jpg" alt="Level 5.5: The Ruined Monasteries"><br><b>Level 5.5: The Ruined Monasteries</b><br>Abbeys, crypts, old farms and crooked villages in daylight. Good land for a base. Digging or taking things near a <b>Sentinel</b> wakes it.</td>
 </tr>
 </table>
 
@@ -206,15 +206,15 @@ The sub-levels are hidden in Level 5 like all others. The way to Level 6 is down
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-6.png" alt="Level 6: Lights Out"><br><b>Level 6: Lights Out</b><br>Nothing gives light here, not even a beacon. <b>You have to listen.</b> <a href="#finding-your-way-in-level-6">How</a></td>
-<td width="50%" valign="top"><img src="docs/level-6-1.png" alt="Level 6.1: The Snackrooms"><br><b>Level 6.1: The Snackrooms</b><br>Six rooms around a food court, and <b>people</b> who never left. One of them cooks, and sells it. The safest place in Act 2. <b>Snack Machines</b> take one stamped cap each, hold four snacks, and slowly fill up again. Search the fridges and shelves.</td>
+<td width="50%" valign="top"><img src="docs/level-6.jpg" alt="Level 6: Lights Out"><br><b>Level 6: Lights Out</b><br>Nothing gives light here, not even a beacon. <b>You have to listen.</b> <a href="#finding-your-way-in-level-6">How</a></td>
+<td width="50%" valign="top"><img src="docs/level-6-1.jpg" alt="Level 6.1: The Snackrooms"><br><b>Level 6.1: The Snackrooms</b><br>Six rooms around a food court, and <b>people</b> who never left. One of them cooks, and sells it. The safest place in Act 2. <b>Snack Machines</b> take one stamped cap each, hold four snacks, and slowly fill up again. Search the fridges and shelves.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-6-2.png" alt="Level 6.2: The Neon Maze"><br><b>Level 6.2: The Neon Maze</b><br>Follow the lines in the floor. A woman sings. <b>When she turns red, stand still</b> for five seconds.</td>
+<td width="50%" valign="top"><img src="docs/level-6-2.jpg" alt="Level 6.2: The Neon Maze"><br><b>Level 6.2: The Neon Maze</b><br>Follow the lines in the floor. A woman sings. <b>When she turns red, stand still</b> for five seconds.</td>
 <td width="50%" valign="top"><img src="docs/level-6-3.png" alt="Level 6.3: Vantablack"><br><b>Level 6.3: Vantablack</b><br>A black without edges. The worn spots on the floor show where others walked. Reddish paint eats you. <b>Hollows</b> only come when your nerves are bad.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-6-31.png" alt="Level 6.31: Pierce the Veil"><br><b>Level 6.31: Pierce the Veil</b><br>White halls with sheets in them. One in three figures under a sheet is somebody. Crouch when you walk past. <b>Way in:</b> only from Level 6.3</td>
+<td width="50%" valign="top"><img src="docs/level-6-31.jpg" alt="Level 6.31: Pierce the Veil"><br><b>Level 6.31: Pierce the Veil</b><br>White halls with sheets in them. One in three figures under a sheet is somebody. Crouch when you walk past. <b>Way in:</b> only from Level 6.3</td>
 </tr>
 </table>
 
@@ -236,12 +236,12 @@ Use headphones. Sounds come from where things are.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-7.png" alt="Level 7: Thalassophobia"><br><b>Level 7: Thalassophobia</b><br>An ocean, 140 blocks deep, and above it <b>a single house, far too large, lying on its side</b>. That is where you arrive. The way on is in a <b>dry cave near the top of an underwater mountain</b>, with two lights at its mouth. Your breath lasts four times as long here.</td>
-<td width="50%" valign="top"><img src="docs/level-7-6.png" alt="Level 7.6: Evacuation"><br><b>Level 7.6: Evacuation</b><br>One cruise ship, 340 blocks long, with water in it. Climb: the <b>highest platforms are dry</b>, and that is where the medkits, flares and red pamphlets are. Do not run next to shelves, and do not stay in the water for more than four seconds.</td>
+<td width="50%" valign="top"><img src="docs/level-7.jpg" alt="Level 7: Thalassophobia"><br><b>Level 7: Thalassophobia</b><br>An ocean, 140 blocks deep, and above it <b>a single house, far too large, lying on its side</b>. That is where you arrive. The way on is in a <b>dry cave near the top of an underwater mountain</b>, with two lights at its mouth. Your breath lasts four times as long here.</td>
+<td width="50%" valign="top"><img src="docs/level-7-6.jpg" alt="Level 7.6: Evacuation"><br><b>Level 7.6: Evacuation</b><br>One cruise ship, 340 blocks long, with water in it. Climb: the <b>highest platforms are dry</b>, and that is where the medkits, flares and red pamphlets are. Do not run next to shelves, and do not stay in the water for more than four seconds.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-7-7.png" alt="Level 7.7: The Forsaken Debris"><br><b>Level 7.7: The Forsaken Debris</b><br>A calm sea with a single lighthouse in it. Nothing lives here. Crouch when you hear a gust. A quiet place for a base.</td>
-<td width="50%" valign="top"><img src="docs/level-7-8.png" alt="Level 7.8: The Impaled Ocean"><br><b>Level 7.8: The Impaled Ocean</b><br>Part of Level 7, 1100 to 1600 blocks from the house: villages on stilts in a warm, bright sea. <b>Seawalkers</b>, crabs as tall as a mast, walk past and ignore you.</td>
+<td width="50%" valign="top"><img src="docs/level-7-7.jpg" alt="Level 7.7: The Forsaken Debris"><br><b>Level 7.7: The Forsaken Debris</b><br>A calm sea with a single lighthouse in it. Nothing lives here. Crouch when you hear a gust. A quiet place for a base.</td>
+<td width="50%" valign="top"><img src="docs/level-7-8.jpg" alt="Level 7.8: The Impaled Ocean"><br><b>Level 7.8: The Impaled Ocean</b><br>Part of Level 7, 1100 to 1600 blocks from the house: villages on stilts in a warm, bright sea. <b>Seawalkers</b>, crabs as tall as a mast, walk past and ignore you.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/hadal-zone.png" alt="The Hadal Zone"><br><b>The Hadal Zone</b><br>Water without a floor. You cannot drown, but after 90 seconds your lungs burn. <b>Way in:</b> a glass bell on the sea floor of Level 7</td>
@@ -259,11 +259,11 @@ In Level 7, pressure starts to hurt about 90 blocks down.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-8.png" alt="Level 8: Cave Systems"><br><b>Level 8: Cave Systems</b><br>Halls and tunnels on two levels: giant mushrooms, crystals, lakes, tar, camps and old ruins. <b>Small lamps in the floor</b> mark the 9th Road, which leads to the way on. Some boulders are <b>Lurkers</b>.<br><b>Way in:</b> the cave in the mountain of Level 7</td>
-<td width="50%" valign="top"><img src="docs/level-8-1.png" alt="Level 8.1: The Dead Caverns"><br><b>Level 8.1: The Dead Caverns</b><br>Part of Level 8, about 500 blocks from the middle. Narrow and twisted, with a sound in the walls that you cannot hear. Be out again after three minutes. Crouch near egg sacs.</td>
+<td width="50%" valign="top"><img src="docs/level-8.jpg" alt="Level 8: Cave Systems"><br><b>Level 8: Cave Systems</b><br>Halls and tunnels on two levels: giant mushrooms, crystals, lakes, tar, camps and old ruins. <b>Small lamps in the floor</b> mark the 9th Road, which leads to the way on. Some boulders are <b>Lurkers</b>.<br><b>Way in:</b> the cave in the mountain of Level 7</td>
+<td width="50%" valign="top"><img src="docs/level-8-1.jpg" alt="Level 8.1: The Dead Caverns"><br><b>Level 8.1: The Dead Caverns</b><br>Part of Level 8, about 500 blocks from the middle. Narrow and twisted, with a sound in the walls that you cannot hear. Be out again after three minutes. Crouch near egg sacs.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/sanctum-subterraneous.png" alt="The Sanctum Subterraneous"><br><b>The Sanctum Subterraneous</b><br><b>There is only one</b>, far out in Level 8. A fortress of the Eyes of Argos: forge, pyre, archive, tombs, and sand that heals. The guards give you five seconds. Hold a <b>Sigil of Argos</b> and they let you in.</td>
+<td width="50%" valign="top"><img src="docs/sanctum-subterraneous.jpg" alt="The Sanctum Subterraneous"><br><b>The Sanctum Subterraneous</b><br><b>There is only one</b>, far out in Level 8. A fortress of the Eyes of Argos: forge, pyre, archive, tombs, and sand that heals. The guards give you five seconds. Hold a <b>Sigil of Argos</b> and they let you in.</td>
 </tr>
 </table>
 
@@ -271,16 +271,16 @@ In Level 7, pressure starts to hurt about 90 blocks down.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-9.png" alt="Level 9: The Suburbs"><br><b>Level 9: The Suburbs</b><br>Midnight, and a street full of furnished houses. A <b>Prowler</b> hunts whoever is in the street, and never goes inside. Pick a house and keep it.</td>
-<td width="50%" valign="top"><img src="docs/level-9-2.png" alt="Level 9.2: Black Market"><br><b>Level 9.2: Black Market</b><br>A few blocks in the middle of the Suburbs, with a skyline to walk towards. <b>Dealers</b> in the parking decks sell guns, keys and worse for stamped caps.</td>
+<td width="50%" valign="top"><img src="docs/level-9.jpg" alt="Level 9: The Suburbs"><br><b>Level 9: The Suburbs</b><br>Midnight, and a street full of furnished houses. A <b>Prowler</b> hunts whoever is in the street, and never goes inside. Pick a house and keep it.</td>
+<td width="50%" valign="top"><img src="docs/level-9-2.jpg" alt="Level 9.2: Black Market"><br><b>Level 9.2: Black Market</b><br>A few blocks in the middle of the Suburbs, with a skyline to walk towards. <b>Dealers</b> in the parking decks sell guns, keys and worse for stamped caps.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-10.png" alt="Level 10: Bumper Crop"><br><b>Level 10: Bumper Crop</b><br>Fields, lakes, barns, windmills, and no monsters at all. Somewhere there is <b>a dirt track</b>. It turns into gravel, then asphalt with yellow lines, then there are street lamps. Follow it. Dig no deeper than one block: below that it is all <b>worms</b>.</td>
-<td width="50%" valign="top"><img src="docs/level-10-2.png" alt="Level 10.2: Hay Bale Heaven"><br><b>Level 10.2: Hay Bale Heaven</b><br>Three places in Level 10, never near the city. A perfect summer day. <b>Do not break a single hay bale</b> while the Hayruler can see it. The people here trade food.</td>
+<td width="50%" valign="top"><img src="docs/level-10.jpg" alt="Level 10: Bumper Crop"><br><b>Level 10: Bumper Crop</b><br>Fields, lakes, barns, windmills, and no monsters at all. Somewhere there is <b>a dirt track</b>. It turns into gravel, then asphalt with yellow lines, then there are street lamps. Follow it. Dig no deeper than one block: below that it is all <b>worms</b>.</td>
+<td width="50%" valign="top"><img src="docs/level-10-2.jpg" alt="Level 10.2: Hay Bale Heaven"><br><b>Level 10.2: Hay Bale Heaven</b><br>Three places in Level 10, never near the city. A perfect summer day. <b>Do not break a single hay bale</b> while the Hayruler can see it. The people here trade food.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-11.png" alt="Level 11: The City That Never Sleeps"><br><b>Level 11: The City That Never Sleeps</b><br>At the end of the road through Level 10: one city, 1200 blocks wide, with towers, shops, parks, canals and a subway. One in three buildings is sealed, the others are open up to the roof. Keep out of the way of <b>Commuters</b>.</td>
-<td width="50%" valign="top"><img src="docs/level-11-2.png" alt="Level 11.2: The Refuge"><br><b>Level 11.2: The Refuge</b><br>A district of Level 11: orange and white flats in the snow. Wear leather, or stay near light. Nobody gets into the colourful building.</td>
+<td width="50%" valign="top"><img src="docs/level-11.jpg" alt="Level 11: The City That Never Sleeps"><br><b>Level 11: The City That Never Sleeps</b><br>At the end of the road through Level 10: one city, 1200 blocks wide, with towers, shops, parks, canals and a subway. One in three buildings is sealed, the others are open up to the roof. Keep out of the way of <b>Commuters</b>.</td>
+<td width="50%" valign="top"><img src="docs/level-11-2.jpg" alt="Level 11.2: The Refuge"><br><b>Level 11.2: The Refuge</b><br>A district of Level 11: orange and white flats in the snow. Wear leather, or stay near light. Nobody gets into the colourful building.</td>
 </tr>
 </table>
 
@@ -290,15 +290,15 @@ Nothing comes after Level 11. Its doorways lead to the Refuge, back to the field
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/sublimity.png" alt="Sublimity: The Poolrooms"><br><b>Sublimity: The Poolrooms</b><br>Calm, bright corridors on two storeys, without an end. Some have a <b>channel that a boat fits through</b>. Now and then there is a hall with a skylight, or tube slides. Nobody lives here, and nothing hunts. Good for your nerves. <a href="#under-the-pools">There is more below</a>. <b>Way in:</b> hidden in Level 11 and Level 7. Level 11 and Sublimity lead to each other.</td>
-<td width="50%" valign="top"><img src="docs/level-fun.png" alt="Level Fun =)"><br><b>Level Fun =)</b><br>A party, 200 blocks wide. <b>Partygoers</b> stand and smile while you look at them from a distance, and come closer when you do not. Every balloon that pops calls them. <b>Way in:</b> a cheerful door in the Snackrooms, or hidden in Level 5. It does not lead back. One other door leads out, in a far corner, to Sublimity.</td>
+<td width="50%" valign="top"><img src="docs/sublimity.jpg" alt="Sublimity: The Poolrooms"><br><b>Sublimity: The Poolrooms</b><br>Calm, bright corridors on two storeys, without an end. Some have a <b>channel that a boat fits through</b>. Now and then there is a hall with a skylight, or tube slides. Nobody lives here, and nothing hunts. Good for your nerves. <a href="#under-the-pools">There is more below</a>. <b>Way in:</b> hidden in Level 11 and Level 7. Level 11 and Sublimity lead to each other.</td>
+<td width="50%" valign="top"><img src="docs/level-fun.jpg" alt="Level Fun =)"><br><b>Level Fun =)</b><br>A party, 200 blocks wide. <b>Partygoers</b> stand and smile while you look at them from a distance, and come closer when you do not. Every balloon that pops calls them. <b>Way in:</b> a cheerful door in the Snackrooms, or hidden in Level 5. It does not lead back. One other door leads out, in a far corner, to Sublimity.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/crimson-forest.png" alt="The Crimson Forest"><br><b>The Crimson Forest</b><br>Cold air, red trees, and people in cabins at <b>Bigrock Lake</b>. Climb the old tree with the ladder: 100 blocks up, <b>you fall up</b>, and can walk on the forest that hangs there. <b>Crouch</b> to come back down gently. Leave the villagers alone, or the <b>Perfected</b> will see it.<br><b>Way in:</b> hidden in Level 5 and Level 10</td>
-<td width="50%" valign="top"><img src="docs/level-974.png" alt="Level 974: Kitty's House"><br><b>Level 974: Kitty's House</b><br>A pink house with full fridges, running water and a computer. You wake up in a bedroom upstairs, and there is no way outside. <b>Kitty</b> is three metres tall, has no face, and has never hurt anybody. <a href="#a-detour-to-kitty">How to get there</a></td>
+<td width="50%" valign="top"><img src="docs/crimson-forest.jpg" alt="The Crimson Forest"><br><b>The Crimson Forest</b><br>Cold air, red trees, and people in cabins at <b>Bigrock Lake</b>. Climb the old tree with the ladder: 100 blocks up, <b>you fall up</b>, and can walk on the forest that hangs there. <b>Crouch</b> to come back down gently. Leave the villagers alone, or the <b>Perfected</b> will see it.<br><b>Way in:</b> hidden in Level 5 and Level 10</td>
+<td width="50%" valign="top"><img src="docs/level-974.jpg" alt="Level 974: Kitty's House"><br><b>Level 974: Kitty's House</b><br>A pink house with full fridges, running water and a computer. You wake up in a bedroom upstairs, and there is no way outside. <b>Kitty</b> is three metres tall, has no face, and has never hurt anybody. <a href="#a-detour-to-kitty">How to get there</a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-run.png" alt="Level !: Run For Your Life!"><br><b>Level !: Run For Your Life!</b><br>A hospital corridor, <b>10,000 blocks</b> long. You are fast, never hungry, and never tired. Something behind you is not tired either. About 15 minutes if you do not stop. <b>Way in:</b> none. You only get here <a href="#the-first-time-you-die">by dying</a></td>
+<td width="50%" valign="top"><img src="docs/level-run.jpg" alt="Level !: Run For Your Life!"><br><b>Level !: Run For Your Life!</b><br>A hospital corridor, <b>10,000 blocks</b> long. You are fast, never hungry, and never tired. Something behind you is not tired either. About 15 minutes if you do not stop. <b>Way in:</b> none. You only get here <a href="#the-first-time-you-die">by dying</a></td>
 </tr>
 </table>
 
@@ -306,7 +306,7 @@ Nothing comes after Level 11. Its doorways lead to the Refuge, back to the field
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-0zero.png" alt="Level 0Zero"><br><b>Level 0Zero</b><br>A jungle without colour, 200 blocks wide, with a wall around it. Some of the trees are not where they should be. You wake up in a shack with a clock on the wall. By day nobody is there. <b>At night, do not be there either.</b><br><b>Way in:</b> a crack of static, with no sign above it, in the ruins of Level 5.5 or somewhere in Level 11</td>
+<td width="50%" valign="top"><img src="docs/level-0zero.jpg" alt="Level 0Zero"><br><b>Level 0Zero</b><br>A jungle without colour, 200 blocks wide, with a wall around it. Some of the trees are not where they should be. You wake up in a shack with a clock on the wall. By day nobody is there. <b>At night, do not be there either.</b><br><b>Way in:</b> a crack of static, with no sign above it, in the ruins of Level 5.5 or somewhere in Level 11</td>
 </tr>
 </table>
 
@@ -314,7 +314,7 @@ This is the first part of a small group of places that share one clock. The othe
 
 - **The clock** starts at twelve when the first person arrives, and goes around once while it is day. Then it glows, and runs all the way back. The day takes 20 real minutes and the night 10. The game rule `backrooms_level0:shady_grey_day_minutes` changes that: 720 is a real twelve hours. It stands still while nobody is in there.
 - **There is no dusk.** The light goes out from one moment to the next. You hear **howling** for the last five minutes, closer and closer.
-- **At night** you see about five blocks, a light does not help, and the **Howlers** hunt by ear. Stand still, or creep. They are gone in the morning.
+- **At night** it is pitch black, a light does not help, and the **Howlers** hunt by ear. Stand still, or creep. They are gone in the morning.
 - **Almond Water** fills the lakes: take glass bottles. At night the lakes, and every bottle you carry, turn into **Liquid Pain**. In the morning, or anywhere else, it is Almond Water again.
 - **The way out is down, and only by day.** Use a **Branch** five times on a flat patch of mud, three by three blocks, and the ground falls away. There is such a place in front of the shack, and a branch in the crate. Or dig: ten blocks anywhere will do. For now you land in Level 11.
 
@@ -386,13 +386,13 @@ What you craft can catch fire. The boards that the levels themselves are built o
 | **Blackjack** | 2, 10 or 50 | The dealer draws to 17. A blackjack pays 3 to 2 |
 | **Roulette** | 2, 10 or 50 | Red, Black, Odd, Even, or a number for 36 times your bet |
 
-<p align="center"><img src="docs/casino.png" alt="The three games of the casino"></p>
+<p align="center"><img src="docs/casino.jpg" alt="The three games of the casino"></p>
 
 Red chips are worth 1, golden ones 20. In the long run, the house wins.
 
 ## Staying alive
 
-<p align="center"><img src="docs/creatures.png" alt="Smiler, Hound, Clump, two Deathmoths, Skin-Stealer before and after, Wretch, Duller, The Drowned, Automaton"></p>
+<p align="center"><img src="docs/creatures.jpg" alt="All 41 creatures of the mod, posed in its levels, each with its name"></p>
 
 How often you meet something depends on how dangerous the Field Journal says a place is. No ordinary Minecraft mob
 spawns in the Backrooms.
@@ -484,7 +484,7 @@ Level 0.7 and the outposts are good places to rest. Death resets it.
 
 ## Field Journal
 
-<p align="center"><img src="docs/field-journal.png" alt="The Field Journal: squares for levels, arrows between them, and a page about Level 2"></p>
+<p align="center"><img src="docs/field-journal.jpg" alt="The Field Journal: squares for levels, arrows between them, and a page about Level 0"></p>
 
 It is a map of how the levels connect, not of any level itself. It starts with Level 0 and fills in as you travel.
 
@@ -798,9 +798,9 @@ Everything is sorted into ten tabs, all on one page. Click the arrows above the 
 | Pools, Parties & Kitty | |
 | Outposts & Fort | |
 
-<p align="center"><img src="docs/spawn-eggs.png" alt="The spawn eggs of all 40 creatures" width="792"></p>
+<p align="center"><img src="docs/spawn-eggs.png" alt="The spawn eggs of all 41 creatures" width="792"></p>
 
-There is a **spawn egg for every creature**, 40 in all. You cannot get them in survival.
+There is a **spawn egg for every creature**, 41 in all. You cannot get them in survival.
 
 - Whatever comes out of an egg stays. It does not wander off like the ones that find you by themselves.
 - **Bellhop** still bows out if you keep looking at him for seven seconds, like he always does.
@@ -902,9 +902,11 @@ Dimensions: `level_0`, `level_0_1`, `level_0_5`, `level_0_7`, `the_hub`, `level_
 ## Questions
 
 <details>
-<summary><b>I updated to 0.12.0. What happens to my world?</b></summary>
+<summary><b>I updated to 0.12.1. What happens to my world?</b></summary>
 
 <br>
+
+From 0.12.0 to 0.12.1, only what you see changes: the Hadal and the Tartareal Zone stay dark however long you are underwater, and the fog above Levels 5.5, 7, 7.7 and 7.8 has no bright edges any more.
 
 **TH3 SH4DY GR3Y** is a new dimension, and nothing else changes. The cracks that lead there only appear in parts of Level 5.5 and Level 11 where nobody has been yet. The door in the Hub shows up by itself after the first visit.
 

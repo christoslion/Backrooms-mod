@@ -9,6 +9,7 @@
   "client": [
     "client.CompassAngleStateMixin",
     "client.DebugScreenEntryListMixin",
+    "client.FogRendererMixin",
     "client.LoopSoundInstanceMixin",
     "client.SimpleSoundInstanceMixin"
   ],
