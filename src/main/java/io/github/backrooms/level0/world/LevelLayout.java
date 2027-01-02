@@ -153,10 +153,18 @@ public final class LevelLayout {
     /** Level 2.1 is a region of Level 2. Assumption: the wiki's single stairwell became its open edge. */
     public boolean isLocked(int cx, int cz) {
         if (regions == null || isOutpost(cx, cz)) return false;
-        int[] centre = regions.region(Feature.LOCKED, cx, cz, 640, 6, 54);
+        int[] centre = regions.region(Feature.LOCKED, cx, cz, LOCKED_TILE, LOCKED_MARGIN, 54);
         if (centre == null) return false;
         int dx = cx - centre[0], dz = cz - centre[1];
         return dx * dx + dz * dz <= 20 + hash(cx, cz, 1) % 14;
+    }
+
+    private static final int LOCKED_TILE = 640, LOCKED_MARGIN = 6;
+
+    /** The cell in the middle of the closest region that is called this, or null if there is none. */
+    int @Nullable [] nearestRegion(Feature what, int cx, int cz) {
+        if (what == Feature.CONCRETE_GARDEN && garage != null) return garage.nearestGarden(cx, cz);
+        return what == Feature.LOCKED && regions != null ? regions.nearestRegion(what, cx, cz, LOCKED_TILE, LOCKED_MARGIN, 54) : null;
     }
 
     /** Which of the journal's places a block belongs to. Level 1's garden and outposts are on its main floor. */

@@ -62,6 +62,8 @@ public final class GarageLayout {
                 Sublevel.LEVEL_2, Arrays.asList((Sublevel) null), List.of(Sublevel.CORRIDOR, Sublevel.MALIGNANCE, Sublevel.INVERTED));
     }
 
+    private static final int GARDEN_TILE = 640;
+
     public Sites sites() {
         return sites;
     }
@@ -87,10 +89,15 @@ public final class GarageLayout {
     /** Level 1.2: a few modules where the floors above have gone and the ground floor is a meadow. */
     public boolean isGarden(int mx, int mz) {
         if (mx == alpha[0] && mz == alpha[1] || mx == vault[0] && mz == vault[1]) return false;
-        int[] centre = gardens.region(Feature.CONCRETE_GARDEN, mx, mz, 640, 1, 50);
+        int[] centre = gardens.region(Feature.CONCRETE_GARDEN, mx, mz, GARDEN_TILE, 1, 50);
         if (centre == null) return false;
         int dx = Math.abs(mx - centre[0]), dz = Math.abs(mz - centre[1]);
         return dx + dz == 0 || dx <= 1 && dz <= 1 && percent(mx, mz, 3) < 60;
+    }
+
+    /** The module in the middle of the closest garden, or null. */
+    int @Nullable [] nearestGarden(int mx, int mz) {
+        return gardens.nearestRegion(Feature.CONCRETE_GARDEN, mx, mz, GARDEN_TILE, 1, 50);
     }
 
     /** How a floor is called on its signs: a letter for the area and a number that counts down from the top. */

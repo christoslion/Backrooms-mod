@@ -254,6 +254,18 @@ public final class Sites {
         return spot.length == 2 && exists(what, tx, tz, cells, salt) ? spot : null;
     }
 
+    /** The middle of the closest region, or null. Like {@link #nearest}, it only settles what it returns. */
+    int @Nullable [] nearestRegion(Feature what, int cx, int cz, int tileBlocks, int margin, int salt) {
+        if (!features.contains(what)) return null;
+        int cells = Math.max(margin * 2 + 1, tileBlocks / size);
+        int[] best = search(cx, cz, cells, (tx, tz) -> {
+            double x = (tx + 0.5) * cells * size, z = (tz + 0.5) * cells * size;
+            boolean there = placement.wouldExist(what, tx, tz, hash.of(tx, tz, salt + 2) % 1000, Math.hypot(x, z));
+            return there ? spot(tx, tz, cells, margin, salt, (a, b) -> false) : NOWHERE;
+        });
+        return best == null ? null : region(what, best[0], best[1], tileBlocks, margin, salt);
+    }
+
     /** Where the seed would like an outpost to be: in a ring around the origin. The two of Level 1 face each other. */
     static int[] suggest(Hash hash, Outpost outpost, int size) {
         double angle = hash.of(outpost.level.salt, 1, 90) % 3600 / 1800.0 * Math.PI + (outpost == Outpost.TRADERS_VAULT ? Math.PI : 0.0);

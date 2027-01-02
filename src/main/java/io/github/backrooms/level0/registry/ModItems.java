@@ -20,6 +20,7 @@ import io.github.backrooms.level0.item.FieldJournalItem;
 import io.github.backrooms.level0.item.StickyTapeItem;
 import io.github.backrooms.level0.item.TorchItem;
 import io.github.backrooms.level0.item.WarpberriesItem;
+import io.github.backrooms.level0.world.Feature;
 import io.github.backrooms.level0.world.NoclipHandler;
 import io.github.backrooms.level0.world.Objects;
 import io.github.backrooms.level0.world.RealmHazards;
@@ -164,20 +165,48 @@ public final class ModItems {
 
     // Object 2. A key is gone once the door behind you has closed.
     public static final Item LEVEL_KEY_0 = key("level_key_0", null);
+    public static final Item LEVEL_KEY_MANILA_ROOM = regionKey("level_key_manila_room", Feature.MANILA_ROOM);
+    public static final Item LEVEL_KEY_RED_ROOMS = regionKey("level_key_red_rooms", Feature.RED_ROOMS);
     public static final Item LEVEL_KEY_0_1 = key("level_key_0_1", Sublevel.ZENITH);
+    public static final Item LEVEL_KEY_0_2 = regionKey("level_key_0_2", Feature.REMODELED_MESS);
+    public static final Item LEVEL_KEY_0_3 = regionKey("level_key_0_3", Feature.ICY_ROOMS);
     public static final Item LEVEL_KEY_0_5 = key("level_key_0_5", Sublevel.INFIRMARY);
     public static final Item LEVEL_KEY_0_7 = key("level_key_0_7", Sublevel.REMINISCENCE);
     public static final Item LEVEL_KEY_1 = key("level_key_1", Sublevel.LEVEL_1);
+    public static final Item LEVEL_KEY_1_1 = key("level_key_1_1", Sublevel.CORRIDOR);
+    public static final Item LEVEL_KEY_1_2 = regionKey("level_key_1_2", Feature.CONCRETE_GARDEN);
+    public static final Item LEVEL_KEY_1_3 = key("level_key_1_3", Sublevel.MALIGNANCE);
+    public static final Item LEVEL_KEY_1_5 = key("level_key_1_5", Sublevel.INVERTED);
     public static final Item LEVEL_KEY_2 = key("level_key_2", Sublevel.LEVEL_2);
+    public static final Item LEVEL_KEY_2_1 = regionKey("level_key_2_1", Feature.LOCKED);
     public static final Item LEVEL_KEY_3 = key("level_key_3", Sublevel.LEVEL_3);
+    public static final Item LEVEL_KEY_3_5 = key("level_key_3_5", Sublevel.ELECTROPOLIS);
     public static final Item LEVEL_KEY_4 = key("level_key_4", Sublevel.LEVEL_4);
     public static final Item LEVEL_KEY_5 = key("level_key_5", Sublevel.LEVEL_5);
+    public static final Item LEVEL_KEY_5_1 = key("level_key_5_1", Sublevel.CASINO);
+    public static final Item LEVEL_KEY_5_2 = key("level_key_5_2", Sublevel.SCENIC_VIEWS);
+    public static final Item LEVEL_KEY_5_3 = key("level_key_5_3", Sublevel.LIBRARY);
+    public static final Item LEVEL_KEY_5_5 = key("level_key_5_5", Sublevel.MONASTERIES);
     public static final Item LEVEL_KEY_6 = key("level_key_6", Sublevel.LEVEL_6);
+    public static final Item LEVEL_KEY_6_1 = key("level_key_6_1", Sublevel.SNACKROOMS);
+    public static final Item LEVEL_KEY_6_2 = key("level_key_6_2", Sublevel.NEON_MAZE);
+    public static final Item LEVEL_KEY_6_3 = key("level_key_6_3", Sublevel.VANTABLACK);
+    public static final Item LEVEL_KEY_6_31 = key("level_key_6_31", Sublevel.PIERCE_THE_VEIL);
     public static final Item LEVEL_KEY_7 = key("level_key_7", Sublevel.LEVEL_7);
+    public static final Item LEVEL_KEY_7_6 = key("level_key_7_6", Sublevel.EVACUATION);
+    public static final Item LEVEL_KEY_7_7 = key("level_key_7_7", Sublevel.FORSAKEN_DEBRIS);
+    public static final Item LEVEL_KEY_7_8 = key("level_key_7_8", Sublevel.IMPALED_OCEAN);
+    public static final Item LEVEL_KEY_HADAL_ZONE = key("level_key_hadal_zone", Sublevel.HADAL_ZONE);
+    public static final Item LEVEL_KEY_TARTAREAL_ZONE = key("level_key_tartareal_zone", Sublevel.TARTAREAL_ZONE);
     public static final Item LEVEL_KEY_8 = key("level_key_8", Sublevel.LEVEL_8);
+    public static final Item LEVEL_KEY_8_1 = key("level_key_8_1", Sublevel.DEAD_CAVERNS);
+    public static final Item LEVEL_KEY_SANCTUM = key("level_key_sanctum", Sublevel.SANCTUM);
     public static final Item LEVEL_KEY_9 = key("level_key_9", Sublevel.LEVEL_9);
+    public static final Item LEVEL_KEY_9_2 = key("level_key_9_2", Sublevel.BLACK_MARKET);
     public static final Item LEVEL_KEY_10 = key("level_key_10", Sublevel.LEVEL_10);
+    public static final Item LEVEL_KEY_10_2 = key("level_key_10_2", Sublevel.HAY_BALE_HEAVEN);
     public static final Item LEVEL_KEY_11 = key("level_key_11", Sublevel.LEVEL_11);
+    public static final Item LEVEL_KEY_11_2 = key("level_key_11_2", Sublevel.REFUGE);
     public static final Item HUB_KEY = key("hub_key", Sublevel.HUB);
 
     /** A line of grey text under the item's name. */
@@ -233,6 +262,12 @@ public final class ModItems {
 
     private static Item key(String name, @Nullable Sublevel destination) {
         return action(name, (level, player) -> NoclipHandler.turnKey(level, player, destination), Cost.ONE_ITEM, 40, null,
+                p -> p.stacksTo(16).rarity(Rarity.UNCOMMON));
+    }
+
+    /** To a place that is only a part of a level. */
+    private static Item regionKey(String name, Feature region) {
+        return action(name, (level, player) -> NoclipHandler.turnKey(level, player, region), Cost.ONE_ITEM, 40, null,
                 p -> p.stacksTo(16).rarity(Rarity.UNCOMMON));
     }
 

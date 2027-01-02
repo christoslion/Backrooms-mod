@@ -1,5 +1,6 @@
 package io.github.backrooms.level0.world;
 
+import io.github.backrooms.level0.player.Places;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -29,6 +30,38 @@ final class Landings {
                 pos = spot == null ? null : new BlockPos(spot[0], BackroomsChunkGenerator.FLOOR_Y + 1, spot[1]);
             }
             if (pos == null) continue;
+            level.getChunk(pos);
+            if (isSafe(level, pos)) return pos;
+        }
+        return null;
+    }
+
+    /** In the closest place of a kind that is only a part of this level: the Red Rooms, a garden and the like. */
+    static @Nullable BlockPos region(ServerLevel level, Feature what, int x, int z, RandomSource random) {
+        ChunkGenerator generator = level.getChunkSource().getGenerator();
+        LevelLayout layout = generator instanceof SublevelChunkGenerator sub && sub.sublevel.isAct1() ? sub.layout() : null;
+        Level0Layout lobby = generator instanceof Level0ChunkGenerator first ? first.layout() : null;
+        if (layout == null && lobby == null) return null;
+        int size = layout == null ? Level0Layout.CELL : layout.size;
+        int cx = Math.floorDiv(x, size), cz = Math.floorDiv(z, size);
+        int[] middle = layout == null ? lobby.nearestRegion(what, cx, cz) : layout.nearestRegion(what, cx, cz);
+        if (middle == null) return null;
+        boolean small = what == Feature.MANILA_ROOM || what == Feature.CONCRETE_GARDEN;
+        for (int i = 0; i < TRIES * 4; i++) {
+            // The middle of a cell is always connected to the rest. These two are open, or a single room.
+            int px, pz;
+            if (what == Feature.MANILA_ROOM) {
+                px = (middle[0] & ~1) * size + 4 + random.nextInt(8);
+                pz = (middle[1] & ~1) * size + 4 + random.nextInt(8);
+            } else if (small) {
+                px = middle[0] * size + random.nextInt(size);
+                pz = middle[1] * size + random.nextInt(size);
+            } else {
+                px = (middle[0] + random.nextInt(9) - 4) * size + size / 2;
+                pz = (middle[1] + random.nextInt(9) - 4) * size + size / 2;
+            }
+            BlockPos pos = new BlockPos(px, BackroomsChunkGenerator.FLOOR_Y + 1, pz);
+            if (Places.at(level, pos) != what) continue;
             level.getChunk(pos);
             if (isSafe(level, pos)) return pos;
         }

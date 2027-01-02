@@ -126,7 +126,7 @@ not sent until the round is over.
 | **Rumours** | `Journal.rumour(player)` picks a real way the player has not taken. Call it from anything that should hint |
 | **Advancements** | Trigger `backrooms_level0:event` with an event name, fired by `ModTriggers.fire(player, "name")` |
 | **Spawn eggs, creative tabs** | `ModSpawnEggs` makes one egg for everything in `ModEntities.CREATURES`. `ModTabs` sorts all items into ten tabs. A new item has to be added to one of them, by hand or by lying inside one of its ranges |
-| **Creatures** | `EntitySpawner` is the only source. It also refuses every vanilla mob that is not a pet or summoned |
+| **Creatures** | `EntitySpawner` is the only source. How often and how many follows the tier of the place in `Guide`, see `Pace`. It also refuses every vanilla mob that is not a pet or summoned |
 | **Hub doors** | One line each in `HubLayout.Door`. Real iron doors, opened by a button for 3.5 seconds |
 | **Silence** | `Sanity` sets a synced flag while a creature is within 20 blocks. `LoopSoundInstanceMixin` fades the ambient loop on the client |
 | **Outposts** | `Outposts` moves people in when a player first comes near, and restocks once per day |

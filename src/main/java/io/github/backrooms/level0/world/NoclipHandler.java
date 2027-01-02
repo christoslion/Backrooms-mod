@@ -210,6 +210,27 @@ public final class NoclipHandler {
         return true;
     }
 
+    /** The same for places that are only a part of a level. Works from elsewhere in that level, too. */
+    public static boolean turnKey(ServerLevel from, ServerPlayer player, Feature region) {
+        Sublevel sublevel = region == Feature.CONCRETE_GARDEN ? Sublevel.LEVEL_1 : region == Feature.LOCKED ? Sublevel.LEVEL_2 : null;
+        ServerLevel target = from.getServer().getLevel(sublevel == null ? BackroomsMod.LEVEL_0 : BackroomsMod.dimension(sublevel));
+        if (target == null) return false;
+        BlockPos landing = null;
+        if (isOn(from, sublevel) && from.getGameRules().get(ModGameRules.rule(region))) {
+            int[] before = forgetWayBack(player);
+            landing = Landings.region(target, region, before == null ? player.getBlockX() : before[0],
+                    before == null ? player.getBlockZ() : before[1], player.getRandom());
+        }
+        if (landing == null) {
+            player.sendOverlayMessage(Component.translatable("message.backrooms_level0.sealed"));
+            return false;
+        }
+        player.removeTag(STRAYED_TAG);
+        player.removeTag(TRAPPED_TAG);
+        send(player, target, landing.getX() + 0.5, landing.getY(), landing.getZ() + 0.5, player.getYRot());
+        return true;
+    }
+
     /** Returns where the player entered the Hub from, if they did, and removes the note. */
     private static int @Nullable [] forgetWayBack(ServerPlayer player) {
         for (String tag : List.copyOf(player.entityTags())) {

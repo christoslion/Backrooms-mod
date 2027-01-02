@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:gold_nugget",
+    "minecraft:ender_pearl",
+    "minecraft:hay_block"
+  ],
+  "result": {
+    "id": "backrooms_level0:level_key_10_2"
+  }
+}

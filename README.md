@@ -296,7 +296,17 @@ Red chips are worth 1, golden ones 20. In the long run, the house wins.
 
 <p align="center"><img src="docs/creatures.png" alt="Smiler, Hound, Clump, two Deathmoths, Skin-Stealer before and after, Wretch, Duller, The Drowned, Automaton"></p>
 
-Creatures are rare, never more than a few at a time, and no ordinary Minecraft mob spawns in the Backrooms.
+How often you meet something depends on how dangerous the Field Journal says a place is. No ordinary Minecraft mob
+spawns in the Backrooms.
+
+| Danger | Something new turns up, in the usual case | At once |
+| --- | --- | --- |
+| **Safe**, **Unsafe** | every few minutes, or never | up to 2 |
+| **Dangerous**: 0.5, 1.1, 2, 2.1, 4, 5, 5.2, 5.3, 9 | every 20 to 110 seconds | up to 3 |
+| **Deadly**: 3, 6, 6.2, 6.3, 7, 8, 8.1, Hadal and Tartareal Zone | every 15 to 25 seconds | up to 4 |
+
+Moths count separately, and groups can go over the limit. They come from out of sight, never near a
+**Calming Lamp**, and leave if they are ignored for three minutes.
 
 | Creature | Where | What to do |
 | --- | --- | --- |
@@ -403,7 +413,7 @@ There are also **93 advancements** in their own tab.
 |  | **Seeing Red** | Look underneath the wallpaper |
 | Challenge | **Keep Walking** | Get out of the Red Rooms without any help |
 |  | **Please Hold** | Enter the Hub. Someone will be with you shortly |
-| Challenge | **Locksmith** | Hold every kind of Level Key at least once |
+| Challenge | **Locksmith** | Hold the key to every whole level, and to Levels 0.1, 0.5 and 0.7 |
 |  | **Mind the Puddles** | Reach Level 1 |
 | Goal | **Somebody Else** | Find Base Alpha. There is only one |
 |  | **Open for Business** | Trade with somebody who lives down here |
@@ -554,6 +564,50 @@ away from doorways:
 | <img src="docs/icons/level_key_10.png" width="36" alt=""> | **Level Key: 10** | Level 10 | Barn Planks |
 | <img src="docs/icons/level_key_11.png" width="36" alt=""> | **Level Key: 11** | Level 11 | Sidewalk |
 | <img src="docs/icons/hub_key.png" width="36" alt=""> | **Hub Key** | The Hub | Hub Concrete |
+
+<details>
+<summary><b>Keys to the sub-levels and hidden places</b></summary>
+
+<br>
+
+| | Key | Leads to | Block |
+| :-: | --- | --- | --- |
+| <img src="docs/icons/level_key_manila_room.png" width="36" alt=""> | **Level Key: Manila Room** | The nearest Manila Room | Manila Wallpaper |
+| <img src="docs/icons/level_key_red_rooms.png" width="36" alt=""> | **Level Key: Red Rooms** | The Red Rooms | Crimson Wallpaper |
+| <img src="docs/icons/level_key_0_2.png" width="36" alt=""> | **Level Key: 0.2** | The Remodeled Mess | Painted Wall |
+| <img src="docs/icons/level_key_0_3.png" width="36" alt=""> | **Level Key: 0.3** | The Icy Rooms | Frozen Wallpaper |
+| <img src="docs/icons/level_key_1_1.png" width="36" alt=""> | **Level Key: 1.1** | The Corrupted Corridor | Blue Tile |
+| <img src="docs/icons/level_key_1_2.png" width="36" alt=""> | **Level Key: 1.2** | A Concrete Garden | Moss Block |
+| <img src="docs/icons/level_key_1_3.png" width="36" alt=""> | **Level Key: 1.3** | Malignance | Pristine Tile |
+| <img src="docs/icons/level_key_1_5.png" width="36" alt=""> | **Level Key: 1.5** | Inverted | Shaded Wall |
+| <img src="docs/icons/level_key_2_1.png" width="36" alt=""> | **Level Key: 2.1** | The locked part of Level 2 | White Brick |
+| <img src="docs/icons/level_key_3_5.png" width="36" alt=""> | **Level Key: 3.5** | Electropolis | Skyscraper Window |
+| <img src="docs/icons/level_key_5_1.png" width="36" alt=""> | **Level Key: 5.1** | The casino | Casino Carpet |
+| <img src="docs/icons/level_key_5_2.png" width="36" alt=""> | **Level Key: 5.2** | Scenic Views | Facade Plaster |
+| <img src="docs/icons/level_key_5_3.png" width="36" alt=""> | **Level Key: 5.3** | The library | Library Marble |
+| <img src="docs/icons/level_key_5_5.png" width="36" alt=""> | **Level Key: 5.5** | The Ruined Monasteries | Gravestone |
+| <img src="docs/icons/level_key_6_1.png" width="36" alt=""> | **Level Key: 6.1** | The Snackrooms | Snack Tile |
+| <img src="docs/icons/level_key_6_2.png" width="36" alt=""> | **Level Key: 6.2** | The Neon Maze | Pink Neon |
+| <img src="docs/icons/level_key_6_3.png" width="36" alt=""> | **Level Key: 6.3** | Vantablack | Vantablack |
+| <img src="docs/icons/level_key_6_31.png" width="36" alt=""> | **Level Key: 6.31** | Pierce the Veil | Vantawhite |
+| <img src="docs/icons/level_key_7_6.png" width="36" alt=""> | **Level Key: 7.6** | Evacuation | Wet Planks |
+| <img src="docs/icons/level_key_7_7.png" width="36" alt=""> | **Level Key: 7.7** | The Forsaken Debris | Corrugated Metal |
+| <img src="docs/icons/level_key_7_8.png" width="36" alt=""> | **Level Key: 7.8** | The Impaled Ocean | Stripped Spruce Log |
+| <img src="docs/icons/level_key_hadal_zone.png" width="36" alt=""> | **Level Key: Hadal Zone** | The Hadal Zone | Dim Murk |
+| <img src="docs/icons/level_key_tartareal_zone.png" width="36" alt=""> | **Level Key: Tartareal Zone** | The Tartareal Zone | Red Murk |
+| <img src="docs/icons/level_key_8_1.png" width="36" alt=""> | **Level Key: 8.1** | The Dead Caverns | Dead Bedrock |
+| <img src="docs/icons/level_key_sanctum.png" width="36" alt=""> | **Level Key: Sanctum** | The Sanctum | Sanctum Brick |
+| <img src="docs/icons/level_key_9_2.png" width="36" alt=""> | **Level Key: 9.2** | The Black Market | Asphalt |
+| <img src="docs/icons/level_key_10_2.png" width="36" alt=""> | **Level Key: 10.2** | Hay Bale Heaven | Hay Block |
+| <img src="docs/icons/level_key_11_2.png" width="36" alt=""> | **Level Key: 11.2** | The Refuge | Snow Block |
+
+Manila Room, Red Rooms, 0.2, 0.3, 1.2 and 2.1 are only parts of a level. Their keys take you to the closest one, and
+also work when you are already in that level. Only outposts have no key.
+
+> Bring **Air Canisters** to the Hadal and Tartareal Zones, and a **Sigil of Argos** to the Sanctum.
+
+</details>
+
 
 ### Materials and the compass
 

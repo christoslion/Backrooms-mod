@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Set;
 
 import io.github.backrooms.level0.BackroomsMod;
+import io.github.backrooms.level0.player.Guide;
 import io.github.backrooms.level0.player.Places;
 import io.github.backrooms.level0.registry.Act2Blocks;
 import io.github.backrooms.level0.registry.ModEntities;
@@ -36,13 +37,37 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * The only thing that puts creatures into the Backrooms, and the guard that keeps every vanilla one
- * out. Rare on purpose: most of the time there is nothing behind you.
+ * out. Rare where it is quiet: most of the time there is nothing behind you. In the places that the
+ * Field Journal calls dangerous or deadly, something usually is. See {@link Pace}.
  */
 public final class EntitySpawner {
-    /** Once per this many ticks, each player has a chance of company. */
-    private static final int INTERVAL = 20 * 15;
+    /**
+     * How busy a place is. Every so many seconds, each player has a chance of company: the one in the
+     * place's table, times a factor. No more than so many creatures are around at once.
+     */
+    private enum Pace {
+        QUIET(15, 1, 2), DANGEROUS(10, 3, 3), DEADLY(10, 4, 4);
+
+        final int seconds, factor, crowd;
+
+        Pace(int seconds, int factor, int crowd) {
+            this.seconds = seconds;
+            this.factor = factor;
+            this.crowd = crowd;
+        }
+
+        static Pace of(Feature place) {
+            return switch (Guide.of(place).tier) {
+                case DANGEROUS -> DANGEROUS;
+                case DEADLY -> DEADLY;
+                default -> QUIET;
+            };
+        }
+    }
+
+    private static final int MAX_CHANCE = 60;
     private static final int MIN_DISTANCE = 14, MAX_DISTANCE = 30;
-    private static final int MAX_NEARBY = 2, MAX_MOTHS = 5;
+    private static final int MAX_MOTHS = 5;
     private static final double NEARBY = 56.0;
     private static final int TRIES = 24;
     /** Below this, Level 7 is completely dark. */
@@ -54,7 +79,11 @@ public final class EntitySpawner {
     private record Entry(EntityType<? extends BackroomsMonster> type, int weight, int maxLight) {}
 
     /** The chance per attempt, in percent, and the candidates. */
-    private record Table(int chance, List<Entry> entries) {}
+    private record Table(int chance, List<Entry> entries) {
+        boolean has(EntityType<?> type) {
+            return entries.stream().anyMatch(entry -> entry.type == type);
+        }
+    }
 
     private static @Nullable Table table(Feature place) {
         Entry smiler = new Entry(ModEntities.SMILER, 30, 5), hound = new Entry(ModEntities.HOUND, 30, 11);
@@ -94,8 +123,9 @@ public final class EntitySpawner {
             if (level.getGameTime() % 20 != 0 || level.getDifficulty() == Difficulty.PEACEFUL || !Places.isBackrooms(level)) return;
             for (ServerPlayer player : List.copyOf(level.players())) {
                 // Spread out, so that a group does not get everything at once.
-                boolean due = (level.getGameTime() / 20 + player.getId()) % (INTERVAL / 20) == 0;
-                if (due && !player.isSpectator() && !player.isCreative() && player.isAlive()) attempt(level, player);
+                if (player.isSpectator() || player.isCreative() || !player.isAlive()) continue;
+                Feature place = Places.at(level, player.blockPosition());
+                if (place != null && (level.getGameTime() / 20 + player.getId()) % Pace.of(place).seconds == 0) attempt(level, player, place);
             }
         });
     }
@@ -115,18 +145,21 @@ public final class EntitySpawner {
         };
     }
 
-    private static void attempt(ServerLevel level, ServerPlayer player) {
-        Feature place = Places.at(level, player.blockPosition());
-        Table table = place == null ? null : table(place);
+    private static void attempt(ServerLevel level, ServerPlayer player, Feature place) {
+        Table table = table(place);
+        Pace pace = Pace.of(place);
         RandomSource random = level.getRandom();
-        if (table == null || random.nextInt(100) >= table.chance) return;
+        if (table == null || random.nextInt(100) >= Math.min(MAX_CHANCE, table.chance * pace.factor)) return;
         Entry entry = pick(table, random);
         // Tiny stays where there is light. Further down it is not the largest thing in the water.
         if (place == Feature.LEVEL_7 && player.getY() < MIDNIGHT) entry = new Entry(ModEntities.THE_THING, 1, 15);
         List<BackroomsMonster> nearby = level.getEntitiesOfClass(BackroomsMonster.class, player.getBoundingBox().inflate(NEARBY));
         boolean moths = entry.type == ModEntities.DEATHMOTH;
-        long count = nearby.stream().filter(monster -> monster instanceof Deathmoth == moths).count();
-        if (count >= (moths ? MAX_MOTHS : MAX_NEARBY)) return;
+        // Whoever lives here anyway does not count.
+        long count = nearby.stream().filter(monster -> monster instanceof Deathmoth == moths && (place == Feature.LEVEL_7 || table.has(monster.getType()))).count();
+        if (count >= (moths ? MAX_MOTHS : pace.crowd)) return;
+        // One of these is enough.
+        if (entry.type == ModEntities.THE_THING && nearby.stream().anyMatch(monster -> monster instanceof TheThing)) return;
 
         BlockPos pos = SWIMMERS.contains(entry.type) ? findWater(level, player, entry) : findSpot(level, player, entry);
         if (pos == null) return;
@@ -134,7 +167,7 @@ public final class EntitySpawner {
         int group = entry.type == ModEntities.BROOD ? 3 + random.nextInt(3) : entry.type == ModEntities.COMMUTER ? 1 + random.nextInt(3) : !moths ? 1 : place == Feature.LEVEL_3 ? 2 + random.nextInt(3) : 1 + random.nextInt(2);
         for (int i = 0; i < group; i++) spawn(level, entry.type, pos);
         // Now and then the lights know first.
-        if (!moths && random.nextInt(4) == 0) LevelHazards.blackout(level, player.blockPosition(), 60 + random.nextInt(60));
+        if (!moths && random.nextInt(4 * pace.factor) == 0) LevelHazards.blackout(level, player.blockPosition(), 60 + random.nextInt(60));
     }
 
     private static Entry pick(Table table, RandomSource random) {

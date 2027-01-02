@@ -139,7 +139,11 @@ public final class Level0Layout {
     /** The zone whose square a cell is in, whether or not it reaches that cell. */
     private Zone zoneNear(int cx, int cz) {
         if (!special) return Zone.NOTHING;
-        int tx = Math.floorDiv(cx, ZONE_TILE), tz = Math.floorDiv(cz, ZONE_TILE);
+        return zoneIn(Math.floorDiv(cx, ZONE_TILE), Math.floorDiv(cz, ZONE_TILE), true);
+    }
+
+    /** Only asking does not settle whether the zone is really there, see {@link Placement}. */
+    private Zone zoneIn(int tx, int tz, boolean settle) {
         int r = hash(tx, tz, 41);
         ZoneType type = switch (r % 3) {
             case 0 -> ZoneType.RED;
@@ -147,13 +151,25 @@ public final class Level0Layout {
             default -> ZoneType.ICY;
         };
         double distance = Math.hypot(tx + 0.5, tz + 0.5) * ZONE_TILE * CELL;
-        if (!features.contains(type.feature) || !placement.exists(type.feature, tx, tz, r / 3 % 1000, distance)) return Zone.NOTHING;
+        if (!features.contains(type.feature) || !(settle ? placement.exists(type.feature, tx, tz, r / 3 % 1000, distance)
+                : placement.wouldExist(type.feature, tx, tz, r / 3 % 1000, distance))) return Zone.NOTHING;
         int x = tx * ZONE_TILE, z = tz * ZONE_TILE;
         if (type == ZoneType.RED) {
             // Even, so the zone starts on a chunk border like the maze expects.
             return new Zone(type, x + 2 + hash(tx, tz, 42) % 6 * 2, z + 2 + hash(tx, tz, 43) % 6 * 2, 0);
         }
         return new Zone(type, x + 11 + hash(tx, tz, 42) % 10, z + 11 + hash(tx, tz, 43) % 10, 6 + hash(tx, tz, 44) % 3);
+    }
+
+    /** A cell in the middle of the closest zone or Manila Room, or null if there is none for a long way. */
+    int @Nullable [] nearestRegion(Feature what, int cx, int cz) {
+        if (!features.contains(what)) return null;
+        if (what == Feature.MANILA_ROOM) return nearestCell(cx, cz, 128, this::isManila);
+        int[] tile = nearestCell(Math.floorDiv(cx, ZONE_TILE), Math.floorDiv(cz, ZONE_TILE), 40, (tx, tz) -> zoneIn(tx, tz, false).type.feature == what);
+        if (tile == null) return null;
+        Zone zone = zoneIn(tile[0], tile[1], true);
+        int middle = zone.type == ZoneType.RED ? RedRoomsLayout.CELLS / 2 : 0;
+        return zone.type.feature != what ? null : new int[] {zone.cx + middle, zone.cz + middle};
     }
 
     /** Whether a zone cell touches ordinary Level 0, and so should look only half changed. */
