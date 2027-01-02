@@ -154,6 +154,7 @@ abstract class Indoor extends Realm {
                 int y = base + open, high = tile.isWide(lx, lz) ? 3 : 2;
                 fill(column, y + 1, y + 1 + high, AIR);
                 column[y] = threshold(storey);
+                gate(column, storey, x, z, y);
                 BlockState lintel = lintel(storey);
                 if (lintel != null) column[y + 1 + high] = lintel;
             }
@@ -184,6 +185,9 @@ abstract class Indoor extends Realm {
 
     /** What stairwells are lit with. */
     abstract void light(BlockState[] column, Cell cell);
+
+    /** The last word on an opening in a wall whose floor is at y. */
+    void gate(BlockState[] column, int storey, int x, int z, int y) {}
 
     BlockState threshold(int storey) {
         return state(filler());
@@ -286,7 +290,7 @@ abstract class Indoor extends Realm {
         return spots;
     }
 
-    final @Nullable Spot stand(int storey, int cx, int cz) {
+    @Nullable Spot stand(int storey, int cx, int cz) {
         FloorPlan plan = plans[storey];
         int px = cx * SITE + SITE / 2, pz = cz * SITE + SITE / 2;
         FloorPlan.Tile tile = plan.at(px, pz);

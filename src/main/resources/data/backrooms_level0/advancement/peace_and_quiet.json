@@ -1,0 +1,31 @@
+{
+  "parent": "backrooms_level0:act_1",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:earmuffs"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:earmuffs"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.peace_and_quiet.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.peace_and_quiet.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

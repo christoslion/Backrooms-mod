@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "backrooms_level0:earmuffs"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "backrooms_level0:earmuffs"
+      }
+    ]
+  }
+}

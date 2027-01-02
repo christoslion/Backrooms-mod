@@ -47,6 +47,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.Equippable;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
@@ -151,6 +155,8 @@ public final class ModItems {
     public static final Item CAR_PARTS = item("car_parts", p -> described(p, "car_parts").stacksTo(16));
 
     /** Everybody who can be heard, and everything that should not be. */
+    /** Worn on the head. Only what a level sounds like gets quieter, not what lives in it. See LoopSoundInstanceMixin. */
+    public static final Item EARMUFFS = item("earmuffs", p -> described(onHead(p, "earmuffs"), "earmuffs"));
     public static final Item RADIO_RECEIVER = item("radio_receiver", RadioItem::new, p -> described(p, "radio_receiver").stacksTo(1));
     /** Only from a notice board. */
     public static final Item JOB_SLIP = item("job_slip", JobSlipItem::new, p -> p.stacksTo(1));
@@ -286,6 +292,11 @@ public final class ModItems {
     private static Item regionKey(String name, Feature region) {
         return action(name, (level, player) -> NoclipHandler.turnKey(level, player, region), Cost.ONE_ITEM, 40, null,
                 p -> p.stacksTo(16).rarity(Rarity.UNCOMMON));
+    }
+
+    private static Item.Properties onHead(Item.Properties properties, String name) {
+        return properties.stacksTo(1).component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER)
+                .setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID, BackroomsMod.id(name))).setDamageOnHurt(false).build());
     }
 
     private static Item item(String name, UnaryOperator<Item.Properties> settings) {

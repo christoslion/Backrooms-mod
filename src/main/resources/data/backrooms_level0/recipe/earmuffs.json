@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "I I",
+    "W W"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "I": "minecraft:iron_nugget",
+    "W": "minecraft:pink_wool"
+  },
+  "result": {
+    "id": "backrooms_level0:earmuffs"
+  }
+}

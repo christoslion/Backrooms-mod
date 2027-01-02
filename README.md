@@ -290,19 +290,23 @@ Nothing comes after Level 11. Its doorways lead to the Refuge, back to the field
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/sublimity.png" alt="Sublimity: The Poolrooms"><br><b>Sublimity: The Poolrooms</b><br>Two storeys of warm pools, canals, pillars and slides, without an end. Nobody lives here, and nothing hunts. Good for your nerves. <b>Way in:</b> hidden in Level 11 and Level 7. Level 11 and Sublimity lead to each other.</td>
+<td width="50%" valign="top"><img src="docs/sublimity.png" alt="Sublimity: The Poolrooms"><br><b>Sublimity: The Poolrooms</b><br>Calm, bright corridors on two storeys, without an end. Some have a <b>channel that a boat fits through</b>. Now and then there is a hall with a skylight, or tube slides. Nobody lives here, and nothing hunts. Good for your nerves. <a href="#under-the-pools">There is more below</a>. <b>Way in:</b> hidden in Level 11 and Level 7. Level 11 and Sublimity lead to each other.</td>
 <td width="50%" valign="top"><img src="docs/level-fun.png" alt="Level Fun =)"><br><b>Level Fun =)</b><br>A party, 200 blocks wide. <b>Partygoers</b> stand and smile while you look at them from a distance, and come closer when you do not. Every balloon that pops calls them. <b>Way in:</b> a cheerful door in the Snackrooms, or hidden in Level 5. It does not lead back. One other door leads out, in a far corner, to Sublimity.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/crimson-forest.png" alt="The Crimson Forest"><br><b>The Crimson Forest</b><br>Cold air, red trees, and people in cabins at <b>Bigrock Lake</b>. Climb the old tree with the ladder: 100 blocks up, <b>you fall up</b>, and can walk on the forest that hangs there. <b>Crouch</b> to come back down gently. Leave the villagers alone, or the <b>Perfected</b> will see it.<br><b>Way in:</b> hidden in Level 5 and Level 10</td>
-<td width="50%" valign="top"><img src="docs/level-974.png" alt="Level 974: Kitty's House"><br><b>Level 974: Kitty's House</b><br>A pink house with full fridges, running water and a computer. <b>Kitty</b> is three metres tall, has no face, and has never hurt anybody. <a href="#a-detour-to-kitty">How to get there</a></td>
+<td width="50%" valign="top"><img src="docs/level-974.png" alt="Level 974: Kitty's House"><br><b>Level 974: Kitty's House</b><br>A pink house with full fridges, running water and a computer. You wake up in a bedroom upstairs, and there is no way outside. <b>Kitty</b> is three metres tall, has no face, and has never hurt anybody. <a href="#a-detour-to-kitty">How to get there</a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/level-run.png" alt="Level !: Run For Your Life!"><br><b>Level !: Run For Your Life!</b><br>A hospital corridor, <b>10,000 blocks</b> long. You are fast, never hungry, and never tired. Something behind you is not tired either. About 15 minutes if you do not stop. <b>Way in:</b> none. You only get here <a href="#the-first-time-you-die">by dying</a></td>
 </tr>
 </table>
 
-**Slides:** right-click any block of a slide, and you go down all of it. They can be crafted, and they turn corners.
+### Under the pools
+
+In some pools, **bubbles** rise from a shaft in the middle. Dive down next to them. A lit tunnel leads from there to another pool, with a **pocket of air every twelve blocks** and a dry chamber with a crate on the way. Swim up into the gaps in the ceiling to breathe.
+
+**Tube slides:** walk in at the top, or right-click any part, and you go down all of it. Sneak to stand on one. They can be crafted.
 **Bouncy castles** throw you up again and never hurt.
 
 ### A detour to Kitty
@@ -583,6 +587,7 @@ There are also **96 advancements** in their own tab.
 | <img src="docs/icons/flare.png" width="36" alt=""> | **Flare** | Throw it. Two minutes of light, and everything within 28 blocks goes to look at it instead of you. Goes out in Level 6 | gunpowder + redstone + paper + red dye (makes 3) |
 | <img src="docs/icons/air_canister.png" width="36" alt=""> | **Air Canister** | Full lungs and two minutes without pressure. 6 uses. For Level 7 and below | iron ingot, redstone, iron ingot; glass bottle, copper ingot, glass bottle; iron ingot, glass bottle, iron ingot |
 | <img src="docs/icons/sigil_of_argos.png" width="36" alt=""> | **Sigil of Argos** | Hold it, and the guards of the Sanctum let you pass | ender eye, 4 copper ingots around it, 4 gold ingots in the corners |
+| <img src="docs/icons/earmuffs.png" width="36" alt=""> | **Earmuffs** | Wear them on your head, and the hum and music of a level are almost gone. You still hear creatures, steps and everything in Level 6 that shows you the way | 3 leather, with an iron nugget on each side below, and pink wool below those |
 | <img src="docs/icons/radio_receiver.png" width="36" alt=""> | **Radio Receiver** | Right-click: on/off. Voices: an outpost is near. Static: something else is | copper ingot; iron ingot, Battery, iron ingot; iron ingot, note block, iron ingot |
 | <img src="docs/icons/red_pamphlet.png" width="36" alt=""> | **Red Leather Pamphlet** | From the ship. Each has one page of a story | 2 paper + leather + red dye |
 | <img src="docs/icons/creative_journal.png" width="36" alt=""> | **Creative Journal** | **Creative mode only.** Use it, and your Field Journal is complete | none |
@@ -859,6 +864,19 @@ Dimensions: `level_0`, `level_0_1`, `level_0_5`, `level_0_7`, `the_hub`, `level_
 </details>
 
 ## Questions
+
+<details>
+<summary><b>I updated to 0.10.2. What happens to my world?</b></summary>
+
+<br>
+
+- **Kitty has moved.** You get to the new house by yourself the next time. The old one is still there, with everything you left in it:
+  `/execute in backrooms_level0:level_974 run tp @s 0 25 17`. Patches moves along, unless you already have him.
+- **Sublimity** looks new wherever nobody has been. Where old and new parts meet, walls may not line up. For a clean one, leave it, close the world, and delete the
+  folder `dimensions/backrooms_level0/sublimity` inside your world's save folder. Everything you left in there goes with it.
+- Slides that are already there turn into tubes by themselves.
+
+</details>
 
 <details>
 <summary><b>I updated to 0.10.0 or 0.10.1. What happens to my world?</b></summary>

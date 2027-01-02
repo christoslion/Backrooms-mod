@@ -42,7 +42,7 @@ public final class ModTabs {
         survival.addAll(between(ITEMS, SUPER_ALMOND_WATER, DUMB_GUM));
         survival.addAll(items(RATION_PACK, CANNED_BEANS));
 
-        survival.addAll(items(STICKY_TAPE, LEVEL_COMPASS, FLASHLIGHT, CRANK_TORCH, RADIO_RECEIVER, BATTERY, FLARE, AIR_CANISTER));
+        survival.addAll(items(STICKY_TAPE, LEVEL_COMPASS, FLASHLIGHT, CRANK_TORCH, RADIO_RECEIVER, EARMUFFS, BATTERY, FLARE, AIR_CANISTER));
         survival.addAll(between(ITEMS, LIQUID_SILENCE, REALITY_FRESHENER));
         survival.addAll(between(ITEMS, BANDAGE, MEDKIT));
         survival.addAll(items(CROWBAR, FIRE_AXE, PISTOL, PISTOL_ROUNDS, SHOTGUN, SHOTGUN_SHELLS));

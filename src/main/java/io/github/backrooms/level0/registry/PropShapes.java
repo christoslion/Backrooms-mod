@@ -108,17 +108,23 @@ final class PropShapes {
             box(0, 0, 0, 16, 4, 16),
             box(0, 4, 4, 16, 8, 16),
             box(0, 8, 8, 16, 12, 16),
-            box(0, 12, 12, 16, 16, 16));
+            box(0, 12, 12, 16, 16, 16),
+            box(0, 0, 0, 1, 24, 16),
+            box(15, 0, 0, 16, 24, 16));
     static final VoxelShape YELLOW_SLIDE = shape(
             box(0, 0, 0, 16, 4, 16),
             box(0, 4, 4, 16, 8, 16),
             box(0, 8, 8, 16, 12, 16),
-            box(0, 12, 12, 16, 16, 16));
+            box(0, 12, 12, 16, 16, 16),
+            box(0, 0, 0, 1, 24, 16),
+            box(15, 0, 0, 16, 24, 16));
     static final VoxelShape BLUE_SLIDE = shape(
             box(0, 0, 0, 16, 4, 16),
             box(0, 4, 4, 16, 8, 16),
             box(0, 8, 8, 16, 12, 16),
-            box(0, 12, 12, 16, 16, 16));
+            box(0, 12, 12, 16, 16, 16),
+            box(0, 0, 0, 1, 24, 16),
+            box(15, 0, 0, 16, 24, 16));
     static final VoxelShape PLUSH_CAT = shape(box(3, 0, 2, 13, 14, 10));
     static final VoxelShape PLUSH_BUNNY = shape(box(3, 0, 2, 13, 15, 10));
     static final VoxelShape PLUSH_BEAR = shape(box(3, 0, 2, 13, 13, 10));

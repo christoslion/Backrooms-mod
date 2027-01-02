@@ -106,6 +106,12 @@ the three creatures are only put where it is. Nobody dies in the corridor. They 
 
 **The fold** of the Crimson Forest is a modifier on the gravity attribute that makes it negative. The game does the rest, on both sides.
 
+**Pools.** What a room is comes from `suggest`, and where its water is from `depth`, which only knows straight edges. `PatternGuard` looks at every layout before it is used: one that
+contains a bent cross of any size, stretched, mirrored or inside out, becomes a plain pool. The walls are checked for the same thing in a test. Channels go on through a wall if there is another one
+behind it (`gate`). `dive` picks two rooms of each tile for a way under water, and `under` digs it.
+
+**Earmuffs** only work on the client. Two mixins turn down the loop of a biome and the sounds that it adds. Everything that is sent by the server is left alone, because it means something.
+
 **Slides** are traced block by block when somebody sits down. The rider sits on an invisible display entity, which is moved along that path.
 
 **The casino** never trusts the screen. A click sends a button number, `GameMenu` decides, and numbers go back. The dealer's hidden card is
@@ -125,7 +131,7 @@ not sent until the round is over.
 | **7** | 140 blocks deep, not kilometres. The four zones are two biomes. The Fort is not there |
 | **7.7** | One lighthouse in the whole level, as on the wiki. It stands in the middle |
 | **Hadal, Tartareal** | The bottom is at y 4. Doorways are in diving bells, because a doorway under water would drown whoever arrives |
-| **Sublimity** | Two storeys, 20 blocks apart, without an end. The deep pools are 14 blocks deep, and somebody can always get out of them |
+| **Sublimity** | Two storeys, 20 blocks apart, without an end. Mostly corridors. Every pool has a dry rim, so nobody has to swim |
 | **Level Fun** | 200 blocks wide. Partygoers wait while they are watched, so that there is something to do about them |
 | **Crimson Forest** | The source is the Backrooms Freewriting wiki. What is taken from it: the Perfected, the fold, the forest in the sky, the cabins of Rosewood at Bigrock Lake, and the cold. The rest is filled in |
 | **974** | Kitty never speaks. The computer does it for her, and knows where its reader was going |
