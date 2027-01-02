@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "backrooms_level0:block/rosewood_planks",
+    "side": "backrooms_level0:block/rosewood_planks",
+    "top": "backrooms_level0:block/rosewood_planks"
+  }
+}

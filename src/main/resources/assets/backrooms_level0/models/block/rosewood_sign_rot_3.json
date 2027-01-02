@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_sign_rot_3",
+  "textures": {
+    "all": "backrooms_level0:block/rosewood_sign",
+    "particle": "backrooms_level0:block/rosewood_planks"
+  }
+}

@@ -1,7 +1,82 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/pale_moon"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/pale_moon",
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/pale_moon",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/pale_moon",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/pale_moon",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/pale_moon_v1",
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/pale_moon_v1",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/pale_moon_v1",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/pale_moon_v1",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/pale_moon_v2",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/pale_moon_v2",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/pale_moon_v2",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/pale_moon_v2",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/pale_moon_v3",
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/pale_moon_v3",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/pale_moon_v3",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/pale_moon_v3",
+        "y": 270,
+        "weight": 2
+      }
+    ]
   }
 }

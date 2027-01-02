@@ -6,6 +6,7 @@ import io.github.backrooms.level0.block.AxisPropBlock;
 import io.github.backrooms.level0.block.PropBlock;
 import io.github.backrooms.level0.block.RailingBlock;
 import io.github.backrooms.level0.block.SecurityGateBlock;
+import io.github.backrooms.level0.block.TrimmedBlock;
 import io.github.backrooms.level0.registry.Act2Blocks;
 import io.github.backrooms.level0.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -27,7 +28,7 @@ final class Joints {
 
     private static boolean matters(BlockState state) {
         Block block = state.getBlock();
-        return block instanceof CrossCollisionBlock || block instanceof WallBlock || block instanceof RailingBlock || block instanceof SecurityGateBlock || SHELVES.contains(block);
+        return block instanceof CrossCollisionBlock || block instanceof WallBlock || block instanceof RailingBlock || block instanceof SecurityGateBlock || block instanceof TrimmedBlock || SHELVES.contains(block);
     }
 
     static void finish(WorldGenLevel level, ChunkAccess chunk) {
@@ -51,6 +52,7 @@ final class Joints {
     }
 
     private static BlockState joined(WorldGenLevel level, BlockPos pos, BlockState state) {
+        if (state.getBlock() instanceof TrimmedBlock) return TrimmedBlock.trimmed(state, level, pos);
         if (SHELVES.contains(state.getBlock())) return turned(level, pos, state);
         if (state.getBlock() instanceof SecurityGateBlock) {
             boolean alongX = isPost(level, pos.east()) || isPost(level, pos.west());

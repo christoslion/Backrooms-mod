@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/pale_wall"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/pale_wall",
+        "weight": 22
+      },
+      {
+        "model": "backrooms_level0:block/pale_wall_v1",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/pale_wall_v2",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/pale_wall_v3"
+      }
+    ]
   }
 }

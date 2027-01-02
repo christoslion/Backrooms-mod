@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "backrooms_level0:block/walnut_slab"
+    },
+    "type=double": {
+      "model": "backrooms_level0:block/walnut_floor"
+    },
+    "type=top": {
+      "model": "backrooms_level0:block/walnut_slab_top"
+    }
+  }
+}

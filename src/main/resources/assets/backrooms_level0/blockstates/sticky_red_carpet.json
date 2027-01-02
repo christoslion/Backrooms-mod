@@ -1,7 +1,78 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/sticky_red_carpet"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/sticky_red_carpet",
+        "weight": 5
+      },
+      {
+        "model": "backrooms_level0:block/sticky_red_carpet",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "backrooms_level0:block/sticky_red_carpet",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "backrooms_level0:block/sticky_red_carpet",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "backrooms_level0:block/sticky_red_carpet_v1",
+        "weight": 5
+      },
+      {
+        "model": "backrooms_level0:block/sticky_red_carpet_v1",
+        "y": 90,
+        "weight": 5
+      },
+      {
+        "model": "backrooms_level0:block/sticky_red_carpet_v1",
+        "y": 180,
+        "weight": 5
+      },
+      {
+        "model": "backrooms_level0:block/sticky_red_carpet_v1",
+        "y": 270,
+        "weight": 5
+      },
+      {
+        "model": "backrooms_level0:block/sticky_red_carpet_v2",
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/sticky_red_carpet_v2",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/sticky_red_carpet_v2",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/sticky_red_carpet_v2",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/sticky_red_carpet_v3"
+      },
+      {
+        "model": "backrooms_level0:block/sticky_red_carpet_v3",
+        "y": 90
+      },
+      {
+        "model": "backrooms_level0:block/sticky_red_carpet_v3",
+        "y": 180
+      },
+      {
+        "model": "backrooms_level0:block/sticky_red_carpet_v3",
+        "y": 270
+      }
+    ]
   }
 }

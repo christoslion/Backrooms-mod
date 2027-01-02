@@ -1,7 +1,18 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/white_siding"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/white_siding",
+        "weight": 5
+      },
+      {
+        "model": "backrooms_level0:block/white_siding_v1",
+        "weight": 5
+      },
+      {
+        "model": "backrooms_level0:block/white_siding_v2",
+        "weight": 2
+      }
+    ]
   }
 }

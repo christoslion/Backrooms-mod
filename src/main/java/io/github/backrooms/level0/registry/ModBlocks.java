@@ -36,6 +36,7 @@ import io.github.backrooms.level0.block.SparkingLightBlock;
 import io.github.backrooms.level0.block.StencilBlock;
 import io.github.backrooms.level0.block.TapeBlock;
 import io.github.backrooms.level0.block.TerminalBlock;
+import io.github.backrooms.level0.block.TrimmedBlock;
 import io.github.backrooms.level0.block.ThresholdBlock;
 import io.github.backrooms.level0.block.ValvePipeBlock;
 import io.github.backrooms.level0.block.VendingMachineBlock;
@@ -51,10 +52,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.material.PushReaction;
 
 public final class ModBlocks {
+    private static final java.util.Set<String> FIREWOOD = java.util.Set.of("rosewood_log", "rosewood_planks", "barn_planks", "walnut_floor");
     /** Every block item, in creative-tab order. */
     public static final List<Item> BLOCK_ITEMS = new ArrayList<>();
 
@@ -79,13 +82,13 @@ public final class ModBlocks {
             p -> tough(p).sound(BlockSoundSets.METAL));
 
     // Manila Room
-    public static final Block MANILA_WALLPAPER = block("manila_wallpaper", Block::new,
+    public static final Block MANILA_WALLPAPER = block("manila_wallpaper", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.WOOD));
 
     // Red Rooms
-    public static final Block CRIMSON_WALLPAPER = block("crimson_wallpaper", Block::new,
+    public static final Block CRIMSON_WALLPAPER = block("crimson_wallpaper", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.WOOD));
-    public static final Block TALLIED_CRIMSON_WALLPAPER = block("tallied_crimson_wallpaper", Block::new,
+    public static final Block TALLIED_CRIMSON_WALLPAPER = block("tallied_crimson_wallpaper", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.WOOD));
     public static final Block STICKY_RED_CARPET = block("sticky_red_carpet", Block::new,
             p -> tough(p).sound(DAMP_SOUNDS).speedFactor(0.6F).jumpFactor(0.8F));
@@ -93,7 +96,7 @@ public final class ModBlocks {
             p -> tough(p).sound(BlockSoundSets.GLASS).lightLevel(state -> 9));
 
     // Level 0.1, Zenith Station
-    public static final Block STATION_PANEL = block("station_panel", Block::new,
+    public static final Block STATION_PANEL = block("station_panel", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.METAL));
     public static final Block STATION_FLOOR = block("station_floor", Block::new,
             p -> tough(p).sound(BlockSoundSets.METAL));
@@ -104,13 +107,13 @@ public final class ModBlocks {
             p -> tough(p).sound(BlockSoundSets.METAL));
 
     // Level 0.2, Remodeled Mess
-    public static final Block PAINTED_WALL = block("painted_wall", Block::new,
+    public static final Block PAINTED_WALL = block("painted_wall", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.WOOD));
     public static final Block DRY_RED_CARPET = block("dry_red_carpet", Block::new,
             p -> tough(p).sound(BlockSoundSets.WOOL));
 
     // Level 0.3, The Icy Rooms
-    public static final Block FROZEN_WALLPAPER = block("frozen_wallpaper", Block::new,
+    public static final Block FROZEN_WALLPAPER = block("frozen_wallpaper", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.GLASS));
     public static final Block FROSTED_CARPET = block("frosted_carpet", Block::new,
             p -> tough(p).sound(BlockSoundSets.SNOW));
@@ -119,24 +122,26 @@ public final class ModBlocks {
             p -> tough(p).sound(BlockSoundSets.METAL));
 
     // Level 0.5, Aquaclaustrophobic Infirmary
-    public static final Block WATERLOGGED_WALLPAPER = block("waterlogged_wallpaper", Block::new,
+    public static final Block WATERLOGGED_WALLPAPER = block("waterlogged_wallpaper", TrimmedBlock::new,
             p -> tough(p).sound(DAMP_SOUNDS));
-    public static final Block ROTTEN_WALL = block("rotten_wall", Block::new,
+    public static final Block ROTTEN_WALL = block("rotten_wall", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.WOOD));
     public static final Block BLUE_FLUORESCENT_LIGHT = block("blue_fluorescent_light", SparkingLightBlock::new,
             p -> tough(p).sound(BlockSoundSets.GLASS).randomTicks()
                     .lightLevel(state -> state.getValue(FlickeringLightBlock.LIT) ? 11 : 0));
 
     // Level 0.7, The Reminiscence District
-    public static final Block FADED_WALLPAPER = block("faded_wallpaper", Block::new,
+    public static final Block FADED_WALLPAPER = block("faded_wallpaper", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.WOOD));
     public static final Block FADED_CARPET = block("faded_carpet", Block::new,
             p -> tough(p).sound(BlockSoundSets.WOOL));
 
     // The Hub
-    public static final Block HUB_CONCRETE = block("hub_concrete", Block::new,
+    public static final Block HUB_CONCRETE = block("hub_concrete", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.STONE));
     public static final Block ASPHALT = block("asphalt", Block::new,
+            p -> tough(p).sound(BlockSoundSets.STONE).speedFactor(1.1F));
+    public static final Block CRACKED_ASPHALT = block("cracked_asphalt", Block::new,
             p -> tough(p).sound(BlockSoundSets.STONE).speedFactor(1.1F));
     public static final Block MARKED_ASPHALT = block("marked_asphalt", Block::new,
             p -> tough(p).sound(BlockSoundSets.STONE).speedFactor(1.1F));
@@ -152,41 +157,43 @@ public final class ModBlocks {
 
     // ---------------------------------------------------------------- Levels 1 to 4. Shapes are in PropShapes.
 
-    public static final Block CRACKED_CONCRETE = block("cracked_concrete", Block::new,
+    public static final Block CRACKED_CONCRETE = block("cracked_concrete", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.STONE));
-    public static final Block REBAR_CONCRETE = block("rebar_concrete", Block::new,
+    public static final Block REBAR_CONCRETE = block("rebar_concrete", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.STONE));
-    public static final Block PAINTED_CINDER_BLOCK = block("painted_cinder_block", Block::new,
+    public static final Block PAINTED_CINDER_BLOCK = block("painted_cinder_block", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.STONE));
-    public static final Block BLUE_TILE = block("blue_tile", Block::new,
+    public static final Block BLUE_TILE = block("blue_tile", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.STONE));
     public static final Block PRISTINE_TILE = block("pristine_tile", Block::new,
             p -> tough(p).sound(BlockSoundSets.WOOL));
     public static final Block DECAYED_TILE = block("decayed_tile", Block::new,
             p -> tough(p).sound(BlockSoundSets.WOOL));
-    public static final Block CHALKY_CONCRETE = block("chalky_concrete", Block::new,
+    public static final Block CHALKY_CONCRETE = block("chalky_concrete", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.STONE));
-    public static final Block WHITE_BRICK = block("white_brick", Block::new,
+    public static final Block WHITE_BRICK = block("white_brick", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.STONE));
-    public static final Block STATION_BRICKS = block("station_bricks", Block::new,
+    public static final Block STATION_BRICKS = block("station_bricks", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.STONE));
-    public static final Block GRAY_STATION_BRICKS = block("gray_station_bricks", Block::new,
+    public static final Block GRAY_STATION_BRICKS = block("gray_station_bricks", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.STONE));
-    public static final Block OFFICE_WALL = block("office_wall", Block::new,
+    public static final Block OFFICE_WALL = block("office_wall", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.WOOD));
     public static final Block OFFICE_CARPET = block("office_carpet", Block::new,
             p -> tough(p).sound(BlockSoundSets.WOOL));
     public static final Block PALE_WALL = block("pale_wall", Block::new,
             p -> tough(p).sound(BlockSoundSets.STONE));
-    public static final Block SHADED_WALL = block("shaded_wall", Block::new,
+    public static final Block SHADED_WALL = block("shaded_wall", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.STONE));
-    public static final Block BRUTALIST_CONCRETE = block("brutalist_concrete", Block::new,
+    public static final Block BRUTALIST_CONCRETE = block("brutalist_concrete", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.STONE));
     public static final Block SKYSCRAPER_WINDOW = block("skyscraper_window", Block::new,
             p -> tough(p).sound(BlockSoundSets.GLASS));
     /** Covered in a film of water: nearly as slippery as ice. */
     public static final Block WET_CONCRETE = block("wet_concrete", Block::new,
             p -> tough(p).sound(BlockSoundSets.STONE).friction(0.94F));
+    public static final Block DAMP_CONCRETE = block("damp_concrete", Block::new,
+            p -> tough(p).sound(BlockSoundSets.STONE));
 
     // Pipes and cables
     public static final Block PIPE = block("pipe", p -> new ConnectingPipeBlock(6.0F, ConnectingPipeBlock.PIPES, p),
@@ -422,12 +429,20 @@ public final class ModBlocks {
                 factory.apply(settings.apply(BlockBehaviour.Properties.of().setId(key))));
     }
 
+    /** Behaves like another block. Has no item. */
+    static Block copy(String name, Function<BlockBehaviour.Properties, Block> factory, Block like, UnaryOperator<BlockBehaviour.Properties> settings) {
+        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, BackroomsMod.id(name));
+        return Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(settings.apply(BlockBehaviour.Properties.ofFullCopy(like).setId(key))));
+    }
+
     static Block block(String name, Function<BlockBehaviour.Properties, Block> factory,
             UnaryOperator<BlockBehaviour.Properties> settings) {
         Block block = blockOnly(name, factory, settings);
 
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, BackroomsMod.id(name));
-        Item item = new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix());
+        Item.Properties properties = new Item.Properties().setId(itemKey).useBlockDescriptionPrefix();
+        if (FIREWOOD.contains(name)) properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
+        Item item = new BlockItem(block, properties);
         BLOCK_ITEMS.add(Registry.register(BuiltInRegistries.ITEM, itemKey, item));
         return block;
     }

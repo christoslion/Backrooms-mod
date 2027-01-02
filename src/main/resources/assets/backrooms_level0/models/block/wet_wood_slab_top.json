@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "backrooms_level0:block/wet_planks",
+    "side": "backrooms_level0:block/wet_planks",
+    "top": "backrooms_level0:block/wet_planks"
+  }
+}

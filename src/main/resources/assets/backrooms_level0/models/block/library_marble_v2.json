@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "backrooms_level0:block/library_marble_v2"
+  }
+}

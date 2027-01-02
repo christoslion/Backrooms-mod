@@ -19,6 +19,7 @@ import io.github.backrooms.level0.registry.ModMenus;
 import io.github.backrooms.level0.registry.ModSounds;
 import io.github.backrooms.level0.registry.ModSpawnEggs;
 import io.github.backrooms.level0.registry.ModTabs;
+import io.github.backrooms.level0.registry.Woods;
 import io.github.backrooms.level0.registry.ModTriggers;
 import io.github.backrooms.level0.world.Level0ChunkGenerator;
 import io.github.backrooms.level0.world.ExitClues;
@@ -69,6 +70,7 @@ public final class BackroomsMod implements ModInitializer {
         ModEntities.register();
         ModItems.register();
         ModSpawnEggs.register();
+        Woods.register();
         ModTabs.register();
         ModMenus.register();
         Registry.register(BuiltInRegistries.CHUNK_GENERATOR, id("level_0"), Level0ChunkGenerator.CODEC);

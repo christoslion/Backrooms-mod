@@ -53,9 +53,6 @@
         9
       ],
       "faces": {
-        "north": {
-          "texture": "#screen"
-        },
         "south": {
           "texture": "#pink_plastic"
         },
@@ -72,6 +69,24 @@
           "texture": "#pink_plastic"
         }
       }
+    },
+    {
+      "from": [
+        2,
+        2,
+        6
+      ],
+      "to": [
+        14,
+        13,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#screen"
+        }
+      },
+      "light_emission": 15
     },
     {
       "from": [

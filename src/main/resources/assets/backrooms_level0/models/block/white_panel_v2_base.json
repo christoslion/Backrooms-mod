@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "backrooms_level0:block/white_panel_v2_base",
+    "end": "backrooms_level0:block/white_panel_v2"
+  }
+}

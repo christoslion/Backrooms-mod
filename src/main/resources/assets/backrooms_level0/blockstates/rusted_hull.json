@@ -1,7 +1,18 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/rusted_hull"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/rusted_hull",
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/rusted_hull_v1",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/rusted_hull_v2",
+        "weight": 2
+      }
+    ]
   }
 }

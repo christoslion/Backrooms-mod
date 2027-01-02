@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_inventory",
+  "textures": {
+    "texture": "backrooms_level0:block/walnut_floor"
+  }
+}

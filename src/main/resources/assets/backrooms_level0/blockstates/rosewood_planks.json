@@ -1,7 +1,18 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/rosewood_planks"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/rosewood_planks",
+        "weight": 5
+      },
+      {
+        "model": "backrooms_level0:block/rosewood_planks_v1",
+        "weight": 5
+      },
+      {
+        "model": "backrooms_level0:block/rosewood_planks_v2",
+        "weight": 2
+      }
+    ]
   }
 }

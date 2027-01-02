@@ -21,27 +21,29 @@ import io.github.backrooms.level0.block.ShapedBlock;
 import io.github.backrooms.level0.block.SinkBlock;
 import io.github.backrooms.level0.block.SlideBlock;
 import io.github.backrooms.level0.block.SnackMachineBlock;
+import io.github.backrooms.level0.block.TrimmedBlock;
 import io.github.backrooms.level0.block.WormSoilBlock;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 
 /** Everything that Level 5 and the levels after it are built from. */
 public final class Act2Blocks {
     // Level 5
-    public static final Block HOTEL_WALLPAPER = ModBlocks.block("hotel_wallpaper", Block::new,
+    public static final Block HOTEL_WALLPAPER = ModBlocks.block("hotel_wallpaper", TrimmedBlock::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOD));
     public static final Block HOTEL_WAINSCOT = ModBlocks.block("hotel_wainscot", Block::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOD));
     public static final Block WALNUT_FLOOR = ModBlocks.block("walnut_floor", Block::new,
-            p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOD));
+            p -> p.strength(30.0F, 1200.0F).sound(BlockSoundSets.WOOD));
     public static final Block HOTEL_CARPET = ModBlocks.block("hotel_carpet", Block::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOL));
     public static final Block HOTEL_MARBLE = ModBlocks.block("hotel_marble", Block::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
     public static final Block GILDED_CEILING = ModBlocks.block("gilded_ceiling", Block::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.METAL));
-    public static final Block SOOTY_BRICK = ModBlocks.block("sooty_brick", Block::new,
+    public static final Block SOOTY_BRICK = ModBlocks.block("sooty_brick", TrimmedBlock::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
     public static final Block WALL_SCONCE = ModBlocks.block("wall_sconce", p -> new PropBlock(PropShapes.WALL_SCONCE, p),
             p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL).noCollision().lightLevel(state -> 12));
@@ -75,7 +77,7 @@ public final class Act2Blocks {
     // Level 5.1
     public static final Block CASINO_CARPET = ModBlocks.block("casino_carpet", Block::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOL));
-    public static final Block CASINO_WALL = ModBlocks.block("casino_wall", Block::new,
+    public static final Block CASINO_WALL = ModBlocks.block("casino_wall", TrimmedBlock::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOD));
     public static final Block BAR_STOOL = ModBlocks.block("bar_stool", p -> new ShapedBlock(PropShapes.BAR_STOOL, p),
             p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
@@ -105,7 +107,7 @@ public final class Act2Blocks {
             p -> ModBlocks.prop(p).sound(BlockSoundSets.STONE));
 
     // Level 6
-    public static final Block COLD_CONCRETE = ModBlocks.block("cold_concrete", Block::new,
+    public static final Block COLD_CONCRETE = ModBlocks.block("cold_concrete", TrimmedBlock::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
 
     // Level 6.1
@@ -139,7 +141,7 @@ public final class Act2Blocks {
     // Level 6.3
     public static final Block VANTABLACK = ModBlocks.block("vantablack", Block::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
-    public static final Block ROTTEN_PAINT = ModBlocks.block("rotten_paint", Block::new,
+    public static final Block ROTTEN_PAINT = ModBlocks.block("rotten_paint", TrimmedBlock::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.GRAVEL));
     public static final Block PALE_MOON = ModBlocks.block("pale_moon", Block::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE).lightLevel(state -> 13));
@@ -156,7 +158,7 @@ public final class Act2Blocks {
     public static final Block RUSTED_HULL = ModBlocks.block("rusted_hull", Block::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.METAL));
     public static final Block WET_PLANKS = ModBlocks.block("wet_planks", Block::new,
-            p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOD));
+            p -> p.strength(30.0F, 1200.0F).sound(BlockSoundSets.WOOD));
     public static final Block LIGHTHOUSE_LAMP = ModBlocks.block("lighthouse_lamp", Block::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.GLASS).lightLevel(state -> 15));
     public static final Block DIM_MURK = ModBlocks.block("dim_murk", Block::new,
@@ -181,7 +183,7 @@ public final class Act2Blocks {
             p -> ModBlocks.tough(p).sound(BlockSoundSets.DEEPSLATE));
 
     // The Sanctum
-    public static final Block SANCTUM_BRICK = ModBlocks.block("sanctum_brick", Block::new,
+    public static final Block SANCTUM_BRICK = ModBlocks.block("sanctum_brick", TrimmedBlock::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.DEEPSLATE_BRICKS));
     public static final Block SANCTUM_TILE = ModBlocks.block("sanctum_tile", Block::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.DEEPSLATE_TILES));
@@ -230,14 +232,14 @@ public final class Act2Blocks {
     public static final Block HEDGE = ModBlocks.block("hedge", Block::new,
             p -> ModBlocks.soft(p).sound(BlockSoundSets.GRASS));
     public static final Block BARN_PLANKS = ModBlocks.block("barn_planks", Block::new,
-            p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOD));
+            p -> p.strength(30.0F, 1200.0F).sound(BlockSoundSets.WOOD));
     public static final Block WORM_SOIL = ModBlocks.block("worm_soil", p -> new WormSoilBlock(p),
             p -> ModBlocks.soft(p).sound(BlockSoundSets.GRAVEL));
 
     // Level 11
     public static final Block CANAL_BRICK = ModBlocks.block("canal_brick", Block::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
-    public static final Block SUBWAY_TILE = ModBlocks.block("subway_tile", Block::new,
+    public static final Block SUBWAY_TILE = ModBlocks.block("subway_tile", TrimmedBlock::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
     public static final Block MIRROR_GLASS = ModBlocks.block("mirror_glass", Block::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.GLASS));
@@ -247,7 +249,7 @@ public final class Act2Blocks {
             p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOD));
     public static final Block ORANGE_PANEL = ModBlocks.block("orange_panel", Block::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
-    public static final Block WHITE_PANEL = ModBlocks.block("white_panel", Block::new,
+    public static final Block WHITE_PANEL = ModBlocks.block("white_panel", TrimmedBlock::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
 
     // For a fort of your own
@@ -283,7 +285,7 @@ public final class Act2Blocks {
             p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
 
     // Level Fun
-    public static final Block PARTY_WALLPAPER = ModBlocks.block("party_wallpaper", Block::new,
+    public static final Block PARTY_WALLPAPER = ModBlocks.block("party_wallpaper", TrimmedBlock::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOL));
     public static final Block CONFETTI_CARPET = ModBlocks.block("confetti_carpet", Block::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOL));
@@ -311,13 +313,13 @@ public final class Act2Blocks {
             p -> ModBlocks.soft(p).sound(BlockSoundSets.GRAVEL));
     public static final Block CRIMSON_FOLIAGE = ModBlocks.block("crimson_foliage", Block::new,
             p -> ModBlocks.soft(p).sound(BlockSoundSets.GRASS));
-    public static final Block ROSEWOOD_LOG = ModBlocks.block("rosewood_log", Block::new,
-            p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOD));
+    public static final Block ROSEWOOD_LOG = ModBlocks.block("rosewood_log", RotatedPillarBlock::new,
+            p -> p.strength(2.0F).sound(BlockSoundSets.WOOD));
     public static final Block ROSEWOOD_PLANKS = ModBlocks.block("rosewood_planks", Block::new,
-            p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOD));
+            p -> p.strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD));
 
     // Kitty's House
-    public static final Block KITTY_WALLPAPER = ModBlocks.block("kitty_wallpaper", Block::new,
+    public static final Block KITTY_WALLPAPER = ModBlocks.block("kitty_wallpaper", TrimmedBlock::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOL));
     public static final Block PINK_RUG = ModBlocks.block("pink_rug", Block::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOL));
@@ -335,7 +337,7 @@ public final class Act2Blocks {
             p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
 
     // Level !
-    public static final Block HOSPITAL_WALL = ModBlocks.block("hospital_wall", Block::new,
+    public static final Block HOSPITAL_WALL = ModBlocks.block("hospital_wall", TrimmedBlock::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
     public static final Block HOSPITAL_FLOOR = ModBlocks.block("hospital_floor", Block::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));

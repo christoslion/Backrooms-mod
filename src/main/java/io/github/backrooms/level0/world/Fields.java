@@ -111,11 +111,28 @@ final class Fields extends Realm {
             return;
         }
         boolean line = d < 0.6;
-        if (s > GRAVEL) column[y] = state(d < 0.7 ? Blocks.GRASS_BLOCK : roll < 80 ? Blocks.DIRT_PATH : Blocks.COARSE_DIRT);
-        else if (s > CRACKS) column[y] = state(roll < 72 ? Blocks.GRAVEL : roll < 90 ? Blocks.COARSE_DIRT : Blocks.DIRT_PATH);
-        else if (s > ASPHALT) column[y] = state(roll < 62 ? ModBlocks.ASPHALT : roll < 82 ? ModBlocks.CRACKED_CONCRETE : roll < 94 ? Blocks.GRAVEL : Blocks.COARSE_DIRT);
-        else if (s > SKYLINE) column[y] = state(line && roll < 50 ? ModBlocks.MARKED_ASPHALT : roll < 90 ? ModBlocks.ASPHALT : ModBlocks.CRACKED_CONCRETE);
-        else column[y] = state(line && Math.floorMod(x, 6) < 4 ? ModBlocks.MARKED_ASPHALT : ModBlocks.ASPHALT);
+        // It never changes from one step to the next: every stretch already holds some of the one that follows. Edges go first.
+        int fringe = d > wide - 1.1 ? 22 : 0, patch = of(x >> 1, z >> 1, 787) % 100;
+        int dice = (roll + patch) / 2 - fringe;
+        if (s > GRAVEL) {
+            int stones = share(s, GRAVEL + 260, GRAVEL);
+            column[y] = state(d < 0.7 && dice > stones / 2 ? Blocks.GRASS_BLOCK : dice < stones * 2 / 3 ? Blocks.GRAVEL : roll < 80 ? Blocks.DIRT_PATH : Blocks.COARSE_DIRT);
+        } else if (s > CRACKS) {
+            int tar = share(s, CRACKS + 130, CRACKS);
+            column[y] = state(dice + fringe * 2 < tar * 2 / 3 ? ModBlocks.CRACKED_ASPHALT : roll < 76 ? Blocks.GRAVEL : roll < 92 ? Blocks.COARSE_DIRT : Blocks.DIRT_PATH);
+        } else if (s > ASPHALT) {
+            int whole = share(s, CRACKS, ASPHALT);
+            column[y] = state(dice < 8 - whole / 14 ? Blocks.GRAVEL : dice < 14 - whole / 10 ? Blocks.COARSE_DIRT : patch < whole * 3 / 4 ? ModBlocks.ASPHALT : ModBlocks.CRACKED_ASPHALT);
+        } else if (s > SKYLINE) {
+            column[y] = state(line && roll < 30 + share(s, ASPHALT, SKYLINE) / 2 ? ModBlocks.MARKED_ASPHALT : patch < 24 - share(s, ASPHALT, SKYLINE) / 5 ? ModBlocks.CRACKED_ASPHALT : ModBlocks.ASPHALT);
+        } else {
+            column[y] = state(line && Math.floorMod(x, 6) < 4 ? ModBlocks.MARKED_ASPHALT : ModBlocks.ASPHALT);
+        }
+    }
+
+    /** How far along the way from one place to another, from 0 to 100. */
+    private static int share(int s, int from, int to) {
+        return Math.clamp((from - s) * 100L / (from - to), 0, 100);
     }
 
     @Override

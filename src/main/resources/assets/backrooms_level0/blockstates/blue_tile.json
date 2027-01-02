@@ -1,7 +1,100 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/blue_tile"
-    }
+    "trim=none": [
+      {
+        "model": "backrooms_level0:block/blue_tile",
+        "weight": 8
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v1",
+        "weight": 8
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v2",
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v3",
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v4"
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v5"
+      }
+    ],
+    "trim=base": [
+      {
+        "model": "backrooms_level0:block/blue_tile_base",
+        "weight": 8
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v1_base",
+        "weight": 8
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v2_base",
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v3_base",
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v4_base"
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v5_base"
+      }
+    ],
+    "trim=crown": [
+      {
+        "model": "backrooms_level0:block/blue_tile_crown",
+        "weight": 8
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v1_crown",
+        "weight": 8
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v2_crown",
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v3_crown",
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v4_crown"
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v5_crown"
+      }
+    ],
+    "trim=both": [
+      {
+        "model": "backrooms_level0:block/blue_tile_both",
+        "weight": 8
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v1_both",
+        "weight": 8
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v2_both",
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v3_both",
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v4_both"
+      },
+      {
+        "model": "backrooms_level0:block/blue_tile_v5_both"
+      }
+    ]
   }
 }

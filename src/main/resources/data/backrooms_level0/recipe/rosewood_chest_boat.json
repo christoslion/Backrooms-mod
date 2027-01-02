@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "chest_boat",
+  "ingredients": [
+    "minecraft:chest",
+    "backrooms_level0:rosewood_boat"
+  ],
+  "result": {
+    "id": "backrooms_level0:rosewood_chest_boat"
+  }
+}

@@ -1,7 +1,74 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/sidewalk"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/sidewalk",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/sidewalk",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/sidewalk",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/sidewalk",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/sidewalk_v1",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/sidewalk_v1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/sidewalk_v1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/sidewalk_v1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/sidewalk_v2"
+      },
+      {
+        "model": "backrooms_level0:block/sidewalk_v2",
+        "y": 90
+      },
+      {
+        "model": "backrooms_level0:block/sidewalk_v2",
+        "y": 180
+      },
+      {
+        "model": "backrooms_level0:block/sidewalk_v2",
+        "y": 270
+      },
+      {
+        "model": "backrooms_level0:block/sidewalk_v3"
+      },
+      {
+        "model": "backrooms_level0:block/sidewalk_v3",
+        "y": 90
+      },
+      {
+        "model": "backrooms_level0:block/sidewalk_v3",
+        "y": 180
+      },
+      {
+        "model": "backrooms_level0:block/sidewalk_v3",
+        "y": 270
+      }
+    ]
   }
 }

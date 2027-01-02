@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_attached_hanging_sign_rot_3",
+  "textures": {
+    "all": "backrooms_level0:block/rosewood_hanging_sign",
+    "particle": "backrooms_level0:block/stripped_rosewood_log"
+  }
+}

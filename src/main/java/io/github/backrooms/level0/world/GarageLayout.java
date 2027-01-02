@@ -213,6 +213,16 @@ public final class GarageLayout {
         return percent(x >> 2, (z >> 2) * 8 + floor, 11) < amount && percent(x, z, 12) < 70;
     }
 
+    /** Dry ground that the water has reached all the same. */
+    public boolean isDamp(int x, int z, int floor) {
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (isWet(x + dx, z + dz, floor) && (dx == 0 || dz == 0 || percent(x, z, 13) < 55)) return true;
+            }
+        }
+        return false;
+    }
+
     /** The part of a parked car in this column. Only meaningful where nothing else is in the way. */
     public @Nullable CarPart car(int x, int floor, int z) {
         int lx = Math.floorMod(x, MODULE), lz = Math.floorMod(z, MODULE), row = lz % 16;

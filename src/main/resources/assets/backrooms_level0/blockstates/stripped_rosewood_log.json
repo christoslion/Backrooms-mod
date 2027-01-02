@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "backrooms_level0:block/stripped_rosewood_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "backrooms_level0:block/stripped_rosewood_log"
+    },
+    "axis=z": {
+      "model": "backrooms_level0:block/stripped_rosewood_log_horizontal",
+      "x": 90
+    }
+  }
+}

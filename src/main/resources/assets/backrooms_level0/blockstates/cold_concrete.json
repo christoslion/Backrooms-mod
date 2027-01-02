@@ -1,7 +1,84 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/cold_concrete"
-    }
+    "trim=none": [
+      {
+        "model": "backrooms_level0:block/cold_concrete",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/cold_concrete_v1",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/cold_concrete_v2",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/cold_concrete_v3"
+      },
+      {
+        "model": "backrooms_level0:block/cold_concrete_v4"
+      }
+    ],
+    "trim=base": [
+      {
+        "model": "backrooms_level0:block/cold_concrete_base",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/cold_concrete_v1_base",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/cold_concrete_v2_base",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/cold_concrete_v3_base"
+      },
+      {
+        "model": "backrooms_level0:block/cold_concrete_v4_base"
+      }
+    ],
+    "trim=crown": [
+      {
+        "model": "backrooms_level0:block/cold_concrete_crown",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/cold_concrete_v1_crown",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/cold_concrete_v2_crown",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/cold_concrete_v3_crown"
+      },
+      {
+        "model": "backrooms_level0:block/cold_concrete_v4_crown"
+      }
+    ],
+    "trim=both": [
+      {
+        "model": "backrooms_level0:block/cold_concrete_both",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/cold_concrete_v1_both",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/cold_concrete_v2_both",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/cold_concrete_v3_both"
+      },
+      {
+        "model": "backrooms_level0:block/cold_concrete_v4_both"
+      }
+    ]
   }
 }

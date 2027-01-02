@@ -176,6 +176,11 @@ not sent until the round is over.
 | **Hub doors** | One line each in `HubLayout.Door`. Real iron doors, opened by a button for 3.5 seconds |
 | **Silence** | `Sanity` sets a synced flag while a creature is within 20 blocks. `LoopSoundInstanceMixin` fades the ambient loop on the client |
 | **Outposts** | `Outposts` moves people in when a player first comes near, and restocks once per day |
+| **Skirting** | `TrimmedBlock` has a `trim` of none, base, crown or both, from the floor and ceiling next to it. `Joints` sets it at the end of every chunk, neighbours keep it up to date |
+| **Variants** | Floors and walls have up to six weighted models per state (`name`, `name_v1`, and so on). Floors without a pattern are also turned. Only the client picks one, so nothing is saved |
+| **Wood** | `Woods.Family` registers a whole set. Rosewood has logs, signs and boats too. `FireBlockInvoker` makes it burn |
+| **Glow** | Lamps, signs and screens use `light_emission` in their models. Panels have a thin second face with only their lamps. Creatures have a `_glow` texture |
+| **Joints of creatures** | `CreatureModel` bends `fore_*` and `shin_*` below the arms and legs, if a shape has them |
 | **Searching** | `SearchableBlock` uses the loot table `search/(block)/(place)`, then `search/(block)/(dimension)`, or `search/(block)` |
 
 ## Testing by hand

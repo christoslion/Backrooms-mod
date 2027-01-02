@@ -117,6 +117,7 @@ final class GarageBuilder {
         }
         if (garden) fringe(layout, column, x, floor, z);
         column[base] = garden ? state(roll < 50 ? Blocks.MOSS_BLOCK : Blocks.MOSSY_COBBLESTONE) : spot.name().startsWith("TILE") ? state(ModBlocks.PRISTINE_TILE) : spot == GarageLayout.Spot.PUDDLE ? state(ModBlocks.WET_CONCRETE)
+                : spot == GarageLayout.Spot.FLOOR && layout.isDamp(x, z, floor) ? state(ModBlocks.DAMP_CONCRETE)
                 : state(roll < 9 ? ModBlocks.CRACKED_CONCRETE : ModBlocks.HUB_CONCRETE);
 
         switch (spot) {

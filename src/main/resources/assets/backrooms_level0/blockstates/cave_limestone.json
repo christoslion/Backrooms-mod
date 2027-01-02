@@ -1,7 +1,82 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/cave_limestone"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/cave_limestone",
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/cave_limestone",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/cave_limestone",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/cave_limestone",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/cave_limestone_v1",
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/cave_limestone_v1",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/cave_limestone_v1",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/cave_limestone_v1",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/cave_limestone_v2",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/cave_limestone_v2",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/cave_limestone_v2",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/cave_limestone_v2",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/cave_limestone_v3",
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/cave_limestone_v3",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/cave_limestone_v3",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/cave_limestone_v3",
+        "y": 270,
+        "weight": 2
+      }
+    ]
   }
 }

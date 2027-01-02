@@ -14,6 +14,8 @@ final class CreatureModel extends EntityModel<CreatureState> {
     private static final int LIMBS = 9;
 
     private final @Nullable ModelPart head, armL, armR, legL, legR, backL, backR, wingL, wingR, tail;
+    /** Elbows and knees, left and right, front and back. */
+    private final @Nullable ModelPart elbowL, elbowR, kneeL, kneeR, hockL, hockR;
     private final ModelPart[] limbs;
 
     CreatureModel(ModelPart root) {
@@ -28,12 +30,22 @@ final class CreatureModel extends EntityModel<CreatureState> {
         wingL = part("wing_l");
         wingR = part("wing_r");
         tail = part("tail");
+        elbowL = below(armL, "fore_l");
+        elbowR = below(armR, "fore_r");
+        kneeL = below(legL, "shin_l");
+        kneeR = below(legR, "shin_r");
+        hockL = below(backL, "shin_bl");
+        hockR = below(backR, "shin_br");
         limbs = part("limb0") == null ? new ModelPart[0] : new ModelPart[LIMBS];
         for (int i = 0; i < limbs.length; i++) limbs[i] = root.getChild("limb" + i);
     }
 
     private @Nullable ModelPart part(String name) {
         return root.hasChild(name) ? root.getChild(name) : null;
+    }
+
+    private static @Nullable ModelPart below(@Nullable ModelPart part, String name) {
+        return part != null && part.hasChild(name) ? part.getChild(name) : null;
     }
 
     @Override
@@ -51,6 +63,15 @@ final class CreatureModel extends EntityModel<CreatureState> {
         float reach = state.aggressive ? -1.35F : 0.0F;
         turn(armL, -swing * 0.8F + reach + idle * 0.05F, 0.0F, -0.05F - idle * 0.03F);
         turn(armR, swing * 0.8F + reach - idle * 0.05F, 0.0F, 0.05F + idle * 0.03F);
+        // A leg bends while it comes forward. Arms are never quite straight.
+        float stride = Math.min(state.walkAnimationSpeed, 1.0F), lift = -Mth.sin(state.walkAnimationPos * 0.6662F);
+        turn(kneeL, Math.max(0.0F, lift) * stride * 0.9F, 0.0F, 0.0F);
+        turn(kneeR, Math.max(0.0F, -lift) * stride * 0.9F, 0.0F, 0.0F);
+        turn(hockL, Math.max(0.0F, -lift) * stride * 0.9F, 0.0F, 0.0F);
+        turn(hockR, Math.max(0.0F, lift) * stride * 0.9F, 0.0F, 0.0F);
+        float fold = state.aggressive ? -0.35F - idle * 0.1F : -0.3F * stride;
+        turn(elbowL, fold, 0.0F, 0.0F);
+        turn(elbowR, fold, 0.0F, 0.0F);
         float flap = Mth.sin(state.ageInTicks * 1.3F) * 0.9F;
         turn(wingL, 0.0F, 0.0F, -flap);
         turn(wingR, 0.0F, 0.0F, flap);

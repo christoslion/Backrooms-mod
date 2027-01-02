@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/roller_shutter"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/roller_shutter",
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/roller_shutter_v1"
+      }
+    ]
   }
 }

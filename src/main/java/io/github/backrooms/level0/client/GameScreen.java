@@ -47,7 +47,15 @@ abstract class GameScreen<T extends GameMenu> extends AbstractContainerScreen<T>
         graphics.fill(x - 6, y - 6, x + imageWidth + 6, y + imageHeight + 6, INK);
         graphics.fill(x - 5, y - 5, x + imageWidth + 5, y + imageHeight + 5, WOOD_LIGHT);
         graphics.fill(x - 3, y - 3, x + imageWidth + 3, y + imageHeight + 3, WOOD);
+        Skins.tile(graphics, Skins.WOOD, x - 3, y - 3, x + imageWidth + 3, y + imageHeight + 3);
+        Skins.bevel(graphics, x - 5, y - 5, x + imageWidth + 5, y + imageHeight + 5);
+        graphics.fill(x - 1, y + 15, x + imageWidth + 1, y + imageHeight - 17, INK);
         graphics.fill(x, y + 16, x + imageWidth, y + imageHeight - 18, FELT);
+        Skins.tile(graphics, Skins.FELT, x, y + 16, x + imageWidth, y + imageHeight - 18);
+        // The rail throws its shadow on the cloth.
+        graphics.fill(x, y + 16, x + imageWidth, y + 18, 0x50000000);
+        graphics.fill(x, y + 18, x + 2, y + imageHeight - 18, 0x38000000);
+        Skins.corners(graphics, x - 6, y - 6, x + imageWidth + 6, y + imageHeight + 6);
         graphics.text(font, title, x + 4, y + 4, GOLD, true);
         Component chips = text("chips", menu.get(GameMenu.CHIPS));
         graphics.text(font, chips, x + imageWidth - font.width(chips) - 4, y + 4, CREAM, true);
@@ -71,6 +79,7 @@ abstract class GameScreen<T extends GameMenu> extends AbstractContainerScreen<T>
         boolean hovered = button.on && contains(button, graphics.mouseX(), graphics.mouseY());
         graphics.fill(button.x, button.y, button.x + button.w, button.y + button.h, hovered ? CREAM : INK);
         graphics.fill(button.x + 1, button.y + 1, button.x + button.w - 1, button.y + button.h - 1, button.on ? button.colour : 0xFF3A3632);
+        Skins.bevel(graphics, button.x + 1, button.y + 1, button.x + button.w - 1, button.y + button.h - 1);
         graphics.text(font, button.label, button.x + (button.w - font.width(button.label) + 1) / 2, button.y + (button.h - 7) / 2, button.on ? CREAM : DIM, false);
     }
 

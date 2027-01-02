@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    "backrooms_level0:wet_planks"
+  ],
+  "result": {
+    "id": "backrooms_level0:wet_wood_button"
+  }
+}

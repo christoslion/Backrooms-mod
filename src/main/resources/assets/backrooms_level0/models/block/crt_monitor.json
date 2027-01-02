@@ -84,9 +84,6 @@
         9
       ],
       "faces": {
-        "north": {
-          "texture": "#screen"
-        },
         "south": {
           "texture": "#beige"
         },
@@ -112,6 +109,33 @@
         "axis": "x",
         "angle": -22.5
       }
+    },
+    {
+      "from": [
+        2,
+        3,
+        7
+      ],
+      "to": [
+        14,
+        13,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#screen"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          3,
+          8
+        ],
+        "axis": "x",
+        "angle": -22.5
+      },
+      "light_emission": 15
     },
     {
       "from": [

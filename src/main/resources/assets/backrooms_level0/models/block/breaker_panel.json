@@ -5,7 +5,8 @@
     "breakers": "backrooms_level0:block/mat_breakers",
     "dark_steel": "backrooms_level0:block/mat_dark_steel",
     "steel": "backrooms_level0:block/mat_steel",
-    "particle": "backrooms_level0:block/mat_breakers"
+    "particle": "backrooms_level0:block/mat_breakers",
+    "breakers_glow": "backrooms_level0:block/mat_breakers_glow"
   },
   "elements": [
     {
@@ -37,6 +38,24 @@
         },
         "down": {
           "texture": "#dark_steel"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        1,
+        12.98
+      ],
+      "to": [
+        14,
+        15,
+        12.98
+      ],
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "texture": "#breakers_glow"
         }
       }
     },

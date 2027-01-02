@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/rusty_vent"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/rusty_vent",
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/rusty_vent_v1"
+      }
+    ]
   }
 }

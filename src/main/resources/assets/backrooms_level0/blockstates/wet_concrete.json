@@ -1,7 +1,101 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/wet_concrete"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/wet_concrete",
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete_v1",
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete_v1",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete_v1",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete_v1",
+        "y": 270,
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete_v2",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete_v2",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete_v2",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete_v2",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete_v3",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete_v3",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete_v3",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete_v3",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete_v4",
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete_v4",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete_v4",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/wet_concrete_v4",
+        "y": 270,
+        "weight": 2
+      }
+    ]
   }
 }

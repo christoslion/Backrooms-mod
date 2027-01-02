@@ -6,7 +6,8 @@
     "layout": "backrooms_level0:block/mat_layout",
     "mahogany": "backrooms_level0:block/mat_mahogany",
     "wheel": "backrooms_level0:block/mat_wheel",
-    "particle": "backrooms_level0:block/mat_gold"
+    "particle": "backrooms_level0:block/mat_gold",
+    "wheel_glow": "backrooms_level0:block/mat_wheel_glow"
   },
   "elements": [
     {
@@ -166,6 +167,24 @@
         },
         "down": {
           "texture": "#mahogany"
+        }
+      }
+    },
+    {
+      "from": [
+        -15,
+        16.419999999999998,
+        1
+      ],
+      "to": [
+        -1,
+        16.419999999999998,
+        15
+      ],
+      "light_emission": 15,
+      "faces": {
+        "up": {
+          "texture": "#wheel_glow"
         }
       }
     },

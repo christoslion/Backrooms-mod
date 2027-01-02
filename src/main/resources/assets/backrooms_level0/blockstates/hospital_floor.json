@@ -1,7 +1,28 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/hospital_floor"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/hospital_floor",
+        "weight": 8
+      },
+      {
+        "model": "backrooms_level0:block/hospital_floor_v1",
+        "weight": 8
+      },
+      {
+        "model": "backrooms_level0:block/hospital_floor_v2",
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/hospital_floor_v3",
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/hospital_floor_v4"
+      },
+      {
+        "model": "backrooms_level0:block/hospital_floor_v5"
+      }
+    ]
   }
 }

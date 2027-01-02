@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/walnut_floor"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/walnut_floor",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/walnut_floor_v1",
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/walnut_floor_v2",
+        "weight": 2
+      },
+      {
+        "model": "backrooms_level0:block/walnut_floor_v3"
+      }
+    ]
   }
 }

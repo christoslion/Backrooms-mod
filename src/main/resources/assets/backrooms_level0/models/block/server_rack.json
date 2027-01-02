@@ -5,7 +5,8 @@
     "black": "backrooms_level0:block/mat_black",
     "dark_steel": "backrooms_level0:block/mat_dark_steel",
     "server": "backrooms_level0:block/mat_server",
-    "particle": "backrooms_level0:block/mat_black"
+    "particle": "backrooms_level0:block/mat_black",
+    "server_glow": "backrooms_level0:block/mat_server_glow"
   },
   "elements": [
     {
@@ -37,6 +38,24 @@
         },
         "down": {
           "texture": "#black"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        1.98
+      ],
+      "to": [
+        16,
+        16,
+        1.98
+      ],
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "texture": "#server_glow"
         }
       }
     },

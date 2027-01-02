@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "ingredient": "backrooms_level0:wet_concrete",
+  "result": {
+    "id": "backrooms_level0:damp_concrete"
+  },
+  "experience": 0.1,
+  "cookingtime": 100
+}

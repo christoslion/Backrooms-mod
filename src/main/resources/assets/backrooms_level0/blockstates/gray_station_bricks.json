@@ -1,7 +1,72 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/gray_station_bricks"
-    }
+    "trim=none": [
+      {
+        "model": "backrooms_level0:block/gray_station_bricks",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/gray_station_bricks_v1",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/gray_station_bricks_v2",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/gray_station_bricks_v3"
+      }
+    ],
+    "trim=base": [
+      {
+        "model": "backrooms_level0:block/gray_station_bricks_base",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/gray_station_bricks_v1_base",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/gray_station_bricks_v2_base",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/gray_station_bricks_v3_base"
+      }
+    ],
+    "trim=crown": [
+      {
+        "model": "backrooms_level0:block/gray_station_bricks_crown",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/gray_station_bricks_v1_crown",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/gray_station_bricks_v2_crown",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/gray_station_bricks_v3_crown"
+      }
+    ],
+    "trim=both": [
+      {
+        "model": "backrooms_level0:block/gray_station_bricks_both",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/gray_station_bricks_v1_both",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/gray_station_bricks_v2_both",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/gray_station_bricks_v3_both"
+      }
+    ]
   }
 }

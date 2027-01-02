@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_column",
   "textures": {
-    "all": "backrooms_level0:block/rosewood_log"
+    "end": "backrooms_level0:block/rosewood_log_top",
+    "side": "backrooms_level0:block/rosewood_log"
   }
 }

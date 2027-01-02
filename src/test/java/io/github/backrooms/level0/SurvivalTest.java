@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
 class SurvivalTest {
     private static final String PREFIX = "backrooms_level0:";
     /** Portals, the Hub's signs, and marks left by the Sticky Tape item. */
-    private static final Set<String> NO_ITEM = Set.of("threshold", "level_sign", "tape", "glow", "rusted_car", "blue_car", "white_van", "flare");
+    private static final Set<String> NO_ITEM = Set.of("rosewood_wall_sign", "rosewood_wall_hanging_sign", "threshold", "level_sign", "tape", "glow", "rusted_car", "blue_car", "white_van", "flare");
     /** Money is earned, or it would not be money: raw caps are stamped in an outpost. Slips are torn off a notice board there, and one item is creative only. Patches is found, once. */
     private static final Set<String> EARNED = Set.of("backrooms_level0:stamped_bottle_cap", "backrooms_level0:job_slip", "backrooms_level0:creative_journal", "backrooms_level0:patches_plush");
     private static final Path RESOURCES = Path.of("src/main/resources");
@@ -73,6 +73,9 @@ class SurvivalTest {
             recipes.add(new Recipe(ingredients, recipe.getAsJsonObject("result").get("id").getAsString()));
         }
 
+        // An axe takes the bark off.
+        recipes.add(new Recipe(List.of(Set.of(PREFIX + "rosewood_log")), PREFIX + "stripped_rosewood_log"));
+        recipes.add(new Recipe(List.of(Set.of(PREFIX + "rosewood_wood")), PREFIX + "stripped_rosewood_wood"));
         Set<String> owned = new TreeSet<>();
         boolean progress = true;
         while (progress) {
@@ -95,13 +98,17 @@ class SurvivalTest {
     @Test
     void everyBlockDropsSomethingAndIsTagged() throws IOException {
         Path tags = RESOURCES.resolve("data/minecraft/tags/block");
-        String mineable = Files.readString(tags.resolve("mineable/pickaxe.json"));
+        // Wood is for axes. Vanilla's axe tag contains all of these tags.
+        StringBuilder mineable = new StringBuilder(Files.readString(tags.resolve("mineable/pickaxe.json")));
+        for (String wood : List.of("planks", "fence_gates", "wooden_stairs", "wooden_slabs", "wooden_fences", "wooden_doors", "wooden_trapdoors", "wooden_pressure_plates",
+                "wooden_buttons", "standing_signs", "ceiling_hanging_signs")) mineable.append(Files.readString(tags.resolve(wood + ".json")));
+        mineable.append(Files.readString(DATA.resolve("tags/block/rosewood_logs.json")));
         String solid = Files.readString(tags.resolve("blocks_motion_no_leaves.json"));
         for (Path file : json(RESOURCES.resolve("assets/backrooms_level0/blockstates"))) {
             String block = name(file);
             if (NO_ITEM.contains(block)) continue;
             assertTrue(Files.exists(DATA.resolve("loot_table/blocks/" + block + ".json")), block + " drops nothing");
-            assertTrue(mineable.contains('"' + PREFIX + block + '"'), block + " is not mineable");
+            assertTrue(mineable.indexOf('"' + PREFIX + block + '"') >= 0, block + " is not mineable");
             // Furniture, pipes and the like are not full cubes, so nobody can suffocate in them.
             Path model = RESOURCES.resolve("assets/backrooms_level0/models/block/" + block + ".json");
             boolean cube = Files.exists(model) && Files.readString(model).contains("minecraft:block/cube");

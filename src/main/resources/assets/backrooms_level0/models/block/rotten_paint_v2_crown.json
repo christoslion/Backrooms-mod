@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "backrooms_level0:block/rotten_paint_v2_crown",
+    "end": "backrooms_level0:block/rotten_paint_v2"
+  }
+}

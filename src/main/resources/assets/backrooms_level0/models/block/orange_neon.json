@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "backrooms_level0:block/glowing_cube",
   "textures": {
     "all": "backrooms_level0:block/orange_neon"
   }

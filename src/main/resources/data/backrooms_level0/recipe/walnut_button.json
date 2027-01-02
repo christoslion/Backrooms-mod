@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    "backrooms_level0:walnut_floor"
+  ],
+  "result": {
+    "id": "backrooms_level0:walnut_button"
+  }
+}

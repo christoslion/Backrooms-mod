@@ -1,7 +1,17 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/grey_shingles"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/grey_shingles",
+        "weight": 5
+      },
+      {
+        "model": "backrooms_level0:block/grey_shingles_v1",
+        "weight": 5
+      },
+      {
+        "model": "backrooms_level0:block/grey_shingles_v2"
+      }
+    ]
   }
 }

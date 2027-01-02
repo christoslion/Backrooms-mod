@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    "backrooms_level0:rosewood_planks"
+  ],
+  "result": {
+    "id": "backrooms_level0:rosewood_button"
+  }
+}

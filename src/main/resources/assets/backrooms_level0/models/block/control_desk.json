@@ -5,7 +5,8 @@
     "controls": "backrooms_level0:block/mat_controls",
     "dark_steel": "backrooms_level0:block/mat_dark_steel",
     "steel": "backrooms_level0:block/mat_steel",
-    "particle": "backrooms_level0:block/mat_controls"
+    "particle": "backrooms_level0:block/mat_controls",
+    "controls_glow": "backrooms_level0:block/mat_controls_glow"
   },
   "elements": [
     {
@@ -76,6 +77,24 @@
       "from": [
         0,
         10,
+        9.98
+      ],
+      "to": [
+        16,
+        16,
+        9.98
+      ],
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "texture": "#controls_glow"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        10,
         3
       ],
       "to": [
@@ -101,6 +120,24 @@
         },
         "down": {
           "texture": "#dark_steel"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        11.02,
+        3
+      ],
+      "to": [
+        16,
+        11.02,
+        10
+      ],
+      "light_emission": 15,
+      "faces": {
+        "up": {
+          "texture": "#controls_glow"
         }
       }
     },

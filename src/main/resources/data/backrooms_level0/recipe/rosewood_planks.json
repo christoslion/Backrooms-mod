@@ -1,10 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
   "ingredients": [
-    "backrooms_level0:rosewood_log"
+    "#backrooms_level0:rosewood_logs"
   ],
   "result": {
-    "id": "backrooms_level0:rosewood_planks",
-    "count": 4
+    "count": 4,
+    "id": "backrooms_level0:rosewood_planks"
   }
 }

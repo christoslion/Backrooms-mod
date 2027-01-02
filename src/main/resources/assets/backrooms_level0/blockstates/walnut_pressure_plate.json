@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "backrooms_level0:block/walnut_pressure_plate"
+    },
+    "powered=true": {
+      "model": "backrooms_level0:block/walnut_pressure_plate_down"
+    }
+  }
+}

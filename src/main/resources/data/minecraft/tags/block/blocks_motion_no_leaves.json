@@ -196,6 +196,11 @@
     "backrooms_level0:pink_rug",
     "backrooms_level0:hospital_wall",
     "backrooms_level0:hospital_floor",
-    "backrooms_level0:emergency_light"
+    "backrooms_level0:emergency_light",
+    "backrooms_level0:rosewood_wood",
+    "backrooms_level0:stripped_rosewood_log",
+    "backrooms_level0:stripped_rosewood_wood",
+    "backrooms_level0:damp_concrete",
+    "backrooms_level0:cracked_asphalt"
   ]
 }

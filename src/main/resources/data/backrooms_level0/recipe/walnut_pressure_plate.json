@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "wooden_pressure_plate",
+  "key": {
+    "#": "backrooms_level0:walnut_floor"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "backrooms_level0:walnut_pressure_plate"
+  }
+}

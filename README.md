@@ -343,6 +343,19 @@ These work everywhere, except that nothing gives light in Level 6.
 | | **Boombox**, **Framed Photo**, **Warm Desk Lamp** | Each kind slowly mends your sanity within 6 blocks, but only in a fort: with a Calming Lamp or a Home Marker close by | see your recipe book |
 | | **Home Marker** | Use it, and you wake up there when you die | name tag, 2 gold nuggets, 3 oak planks, stick |
 
+### Building with wood
+
+Four kinds of boards come as a full set: **stairs, slab, fence, gate, door, trapdoor, pressure plate and button**, crafted just like in oak.
+
+| Wood | Where you find it | |
+| --- | --- | --- |
+| **Rosewood** | The Crimson Forest | Also has logs, stripped logs, signs, hanging signs, a boat and a boat with a chest. An axe takes the bark off. It makes sticks, crafting tables, beds and charcoal. It burns |
+| **Walnut** | Level 5 | The floor of the hotel |
+| **Barn Wood** | Level 10 | Red, and not as old as it looks |
+| **Wet Wood** | Level 7 | Does not burn |
+
+What you craft can catch fire. The boards that the levels themselves are built of cannot.
+
 ### The casino
 
 1. Use a **Cashier Booth** with Stamped Bottle Caps in your hand: 5 chips each. Crouch to change them all. Almond Water works too.
@@ -864,6 +877,16 @@ Dimensions: `level_0`, `level_0_1`, `level_0_5`, `level_0_7`, `the_hub`, `level_
 </details>
 
 ## Questions
+
+<details>
+<summary><b>I updated to 0.11.0. What happens to my world?</b></summary>
+
+<br>
+
+Nothing moves and nothing is lost. Everything is painted anew, so places that you know look different at once.
+**Skirting boards, damp edges around puddles and the worn road to the city** only appear in parts that nobody has been to yet. A wall that you place, or next to which you build, gets its board at once.
+
+</details>
 
 <details>
 <summary><b>I updated to 0.10.2. What happens to my world?</b></summary>

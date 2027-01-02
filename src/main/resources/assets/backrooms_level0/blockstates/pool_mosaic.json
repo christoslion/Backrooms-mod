@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/pool_mosaic"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/pool_mosaic",
+        "weight": 5
+      },
+      {
+        "model": "backrooms_level0:block/pool_mosaic_v1",
+        "weight": 5
+      },
+      {
+        "model": "backrooms_level0:block/pool_mosaic_v2",
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/pool_mosaic_v3"
+      }
+    ]
   }
 }

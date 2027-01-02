@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "backrooms_level0:block/hotel_wallpaper_base",
+    "end": "backrooms_level0:block/hotel_wallpaper"
+  }
+}

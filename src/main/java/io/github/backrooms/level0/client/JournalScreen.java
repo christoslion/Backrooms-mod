@@ -106,7 +106,10 @@ final class JournalScreen extends Screen {
         super.extractRenderState(graphics);
         int right = mapRight(), bottom = height - MARGIN;
         graphics.fill(MARGIN - 6, MARGIN - 6, width - MARGIN + 6, bottom + 6, COVER);
+        Skins.tile(graphics, Skins.LEATHER, MARGIN - 6, MARGIN - 6, width - MARGIN + 6, bottom + 6);
+        Skins.bevel(graphics, MARGIN - 6, MARGIN - 6, width - MARGIN + 6, bottom + 6);
         graphics.fill(MARGIN, MARGIN, right, bottom, PAPER);
+        Skins.tile(graphics, Skins.PAPER, MARGIN, MARGIN, right, bottom);
 
         graphics.enableScissor(MARGIN, MARGIN, right, bottom);
         graphics.pose().pushMatrix();
@@ -229,10 +232,15 @@ final class JournalScreen extends Screen {
     private void drawCard(GuiGraphicsExtractor graphics, Guide guide, boolean hovered) {
         int x = (int) centreX(guide) - CARD / 2, y = (int) centreY(guide) - CARD / 2;
         int tier = 0xFF000000 | guide.tier.colour;
+        graphics.fill(x + 2, y + 3, x + CARD + 3, y + CARD + 3, 0x24000000);
         graphics.fill(x + 2, y + 2, x + CARD + 2, y + CARD + 2, 0x40000000);
         graphics.fill(x, y, x + CARD, y + CARD, tier);
+        Skins.bevel(graphics, x, y, x + CARD, y + CARD);
         graphics.fill(x + 2, y + 2, x + CARD - 2, y + CARD - 2, CARD_BACK);
+        graphics.fill(x + 3, y + 3, x + CARD - 3, y + 39, 0xFF2A2018);
         preview(graphics, guide, x + 4, y + 4, CARD - 8, 34);
+        // Held by a strip of tape, like everything in here.
+        Skins.part(graphics, Skins.TAPE, x + CARD / 2 - 10, y - 4, 0, guide.ordinal() % 3 * 7, 20, 7, 20, 21);
         graphics.centeredText(font, Component.translatable(key(guide) + ".number").getVisualOrderText(), x + CARD / 2, y + 7, 0xFFFFFFFF);
         // The name, shrunk until it fits.
         Component name = Component.translatable(key(guide) + ".name");
@@ -243,6 +251,7 @@ final class JournalScreen extends Screen {
         graphics.text(font, name, -font.width(name) / 2, 0, INK, false);
         graphics.pose().popMatrix();
         graphics.fill(x + 4, y + CARD - 7, x + CARD - 4, y + CARD - 5, tier);
+        Skins.part(graphics, Skins.TIERS, x + CARD - 11, y + 30, guide.tier.ordinal() * 9, 0, 9, 9, 9 * Guide.Tier.values().length, 9);
         if (hovered || guide == selected) graphics.outline(x - 2, y - 2, CARD + 4, CARD + 4, guide == selected ? LINK : INK);
     }
 
@@ -278,7 +287,10 @@ final class JournalScreen extends Screen {
     private void drawDrawer(GuiGraphicsExtractor graphics, JournalData journal, Guide guide, int left, int bottom) {
         int right = width - MARGIN;
         graphics.fill(left, MARGIN, right, bottom, DRAWER);
+        Skins.tile(graphics, Skins.PAPER, left, MARGIN, right, bottom);
         graphics.fill(left, MARGIN, left + 2, bottom, COVER);
+        graphics.fill(left + 2, MARGIN, left + 3, bottom, 0x40000000);
+        graphics.fill(left + 3, MARGIN, left + 5, bottom, 0x1C000000);
         int tier = 0xFF000000 | guide.tier.colour;
         graphics.fill(left + 7, MARGIN + 5, right - 5, MARGIN + previewHeight() + 5, tier);
         preview(graphics, guide, left + 8, MARGIN + 6, right - left - 14, previewHeight() - 2);

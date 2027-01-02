@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/canal_brick"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/canal_brick",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/canal_brick_v1",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/canal_brick_v2",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/canal_brick_v3"
+      }
+    ]
   }
 }

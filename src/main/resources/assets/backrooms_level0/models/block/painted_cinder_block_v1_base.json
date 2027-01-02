@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "backrooms_level0:block/painted_cinder_block_v1_base",
+    "end": "backrooms_level0:block/painted_cinder_block_v1"
+  }
+}

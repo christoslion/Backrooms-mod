@@ -8,7 +8,8 @@
     "lamp": "backrooms_level0:block/mat_lamp",
     "reels": "backrooms_level0:block/mat_reels",
     "steel": "backrooms_level0:block/mat_steel",
-    "particle": "backrooms_level0:block/mat_black"
+    "particle": "backrooms_level0:block/mat_black",
+    "reels_glow": "backrooms_level0:block/mat_reels_glow"
   },
   "elements": [
     {
@@ -104,6 +105,24 @@
         },
         "down": {
           "texture": "#black"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        16,
+        5.380000000000001
+      ],
+      "to": [
+        14,
+        24,
+        5.380000000000001
+      ],
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "texture": "#reels_glow"
         }
       }
     },

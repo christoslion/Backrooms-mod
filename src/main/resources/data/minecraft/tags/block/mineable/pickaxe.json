@@ -155,7 +155,6 @@
     "backrooms_level0:gravestone",
     "backrooms_level0:hotel_wallpaper",
     "backrooms_level0:hotel_wainscot",
-    "backrooms_level0:walnut_floor",
     "backrooms_level0:hotel_carpet",
     "backrooms_level0:hotel_marble",
     "backrooms_level0:sooty_brick",
@@ -184,7 +183,6 @@
     "backrooms_level0:dark_skylight",
     "backrooms_level0:tar",
     "backrooms_level0:rusted_hull",
-    "backrooms_level0:wet_planks",
     "backrooms_level0:dim_murk",
     "backrooms_level0:red_murk",
     "backrooms_level0:lighthouse_lamp",
@@ -222,7 +220,6 @@
     "backrooms_level0:green_siding",
     "backrooms_level0:red_shingles",
     "backrooms_level0:grey_shingles",
-    "backrooms_level0:barn_planks",
     "backrooms_level0:worm_soil",
     "backrooms_level0:sidewalk",
     "backrooms_level0:canal_brick",
@@ -255,8 +252,6 @@
     "backrooms_level0:crimson_turf",
     "backrooms_level0:crimson_soil",
     "backrooms_level0:crimson_foliage",
-    "backrooms_level0:rosewood_log",
-    "backrooms_level0:rosewood_planks",
     "backrooms_level0:kitty_wallpaper",
     "backrooms_level0:pink_rug",
     "backrooms_level0:hospital_wall",
@@ -269,6 +264,8 @@
     "backrooms_level0:yellow_balloon",
     "backrooms_level0:blue_balloon",
     "backrooms_level0:party_cake",
-    "backrooms_level0:patches_plush"
+    "backrooms_level0:patches_plush",
+    "backrooms_level0:damp_concrete",
+    "backrooms_level0:cracked_asphalt"
   ]
 }

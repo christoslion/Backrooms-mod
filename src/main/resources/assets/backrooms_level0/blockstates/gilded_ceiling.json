@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/gilded_ceiling"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/gilded_ceiling",
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/gilded_ceiling_v1"
+      }
+    ]
   }
 }

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "ingredient": "backrooms_level0:asphalt",
+  "result": {
+    "id": "backrooms_level0:cracked_asphalt"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

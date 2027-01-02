@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "backrooms_level0:block/barn_wood_slab"
+    },
+    "type=double": {
+      "model": "backrooms_level0:block/barn_planks"
+    },
+    "type=top": {
+      "model": "backrooms_level0:block/barn_wood_slab_top"
+    }
+  }
+}

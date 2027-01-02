@@ -5,7 +5,8 @@
     "red": "backrooms_level0:block/mat_red",
     "tube": "backrooms_level0:block/mat_tube",
     "vending": "backrooms_level0:block/mat_vending",
-    "particle": "backrooms_level0:block/mat_red"
+    "particle": "backrooms_level0:block/mat_red",
+    "vending_glow": "backrooms_level0:block/mat_vending_glow"
   },
   "elements": [
     {
@@ -37,6 +38,24 @@
         },
         "down": {
           "texture": "#red"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        3.98
+      ],
+      "to": [
+        15,
+        15,
+        3.98
+      ],
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "texture": "#vending_glow"
         }
       }
     },

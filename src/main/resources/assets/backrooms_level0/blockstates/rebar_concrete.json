@@ -1,7 +1,60 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/rebar_concrete"
-    }
+    "trim=none": [
+      {
+        "model": "backrooms_level0:block/rebar_concrete",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/rebar_concrete_v1",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/rebar_concrete_v2",
+        "weight": 2
+      }
+    ],
+    "trim=base": [
+      {
+        "model": "backrooms_level0:block/rebar_concrete_base",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/rebar_concrete_v1_base",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/rebar_concrete_v2_base",
+        "weight": 2
+      }
+    ],
+    "trim=crown": [
+      {
+        "model": "backrooms_level0:block/rebar_concrete_crown",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/rebar_concrete_v1_crown",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/rebar_concrete_v2_crown",
+        "weight": 2
+      }
+    ],
+    "trim=both": [
+      {
+        "model": "backrooms_level0:block/rebar_concrete_both",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/rebar_concrete_v1_both",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/rebar_concrete_v2_both",
+        "weight": 2
+      }
+    ]
   }
 }

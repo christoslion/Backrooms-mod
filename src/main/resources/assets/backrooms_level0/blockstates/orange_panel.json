@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/orange_panel"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/orange_panel",
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/orange_panel_v1"
+      }
+    ]
   }
 }

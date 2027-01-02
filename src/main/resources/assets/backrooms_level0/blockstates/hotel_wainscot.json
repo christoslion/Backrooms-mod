@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/hotel_wainscot"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/hotel_wainscot",
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/hotel_wainscot_v1"
+      }
+    ]
   }
 }

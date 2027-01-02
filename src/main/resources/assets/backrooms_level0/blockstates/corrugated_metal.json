@@ -1,7 +1,18 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/corrugated_metal"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/corrugated_metal",
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/corrugated_metal_v1",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/corrugated_metal_v2",
+        "weight": 2
+      }
+    ]
   }
 }

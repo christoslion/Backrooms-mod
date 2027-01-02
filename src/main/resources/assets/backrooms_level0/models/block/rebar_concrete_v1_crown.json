@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "backrooms_level0:block/rebar_concrete_v1_crown",
+    "end": "backrooms_level0:block/rebar_concrete_v1"
+  }
+}

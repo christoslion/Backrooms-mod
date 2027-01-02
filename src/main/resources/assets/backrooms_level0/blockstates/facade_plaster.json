@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/facade_plaster"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/facade_plaster",
+        "weight": 20
+      },
+      {
+        "model": "backrooms_level0:block/facade_plaster_v1",
+        "weight": 10
+      },
+      {
+        "model": "backrooms_level0:block/facade_plaster_v2",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/facade_plaster_v3"
+      }
+    ]
   }
 }

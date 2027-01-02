@@ -1,7 +1,18 @@
 {
   "variants": {
-    "": {
-      "model": "backrooms_level0:block/hazard_concrete"
-    }
+    "": [
+      {
+        "model": "backrooms_level0:block/hazard_concrete",
+        "weight": 4
+      },
+      {
+        "model": "backrooms_level0:block/hazard_concrete_v1",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/hazard_concrete_v2",
+        "weight": 2
+      }
+    ]
   }
 }
