@@ -19,6 +19,7 @@ import io.github.backrooms.level0.item.MedicalItem;
 import io.github.backrooms.level0.item.RadioItem;
 import io.github.backrooms.level0.item.Treatments;
 import io.github.backrooms.level0.item.FieldJournalItem;
+import io.github.backrooms.level0.item.BranchItem;
 import io.github.backrooms.level0.item.StickyTapeItem;
 import io.github.backrooms.level0.item.TorchItem;
 import io.github.backrooms.level0.item.WarpberriesItem;
@@ -85,6 +86,8 @@ public final class ModItems {
     /** The spinning is done entirely by its item model definition. */
     public static final Item LEVEL_COMPASS = item("level_compass", p -> p.stacksTo(1));
 
+    /** One line for every point of a star. */
+    public static final Item BRANCH = item("branch", BranchItem::new, p -> described(p, "branch").durability(5));
     public static final Item STICKY_TAPE = item("sticky_tape", StickyTapeItem::new, p -> described(p, "sticky_tape").durability(128));
 
     // Drinks. Most of them look like Almond Water, which is the problem.

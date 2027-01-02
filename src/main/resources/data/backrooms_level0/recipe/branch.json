@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S ",
+    "LS"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "L": "#minecraft:leaves"
+  },
+  "result": {
+    "id": "backrooms_level0:branch"
+  }
+}

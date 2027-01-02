@@ -40,6 +40,11 @@ public final class ModGameRules {
                     GameRuleTypeVisitor::visitInteger, Codec.intRange(Placement.MIN_EXIT_WINDOW, 10000), value -> value,
                     Placement.DEFAULT_EXIT_WINDOW, FeatureFlagSet.of()));
 
+    /** Real minutes from the morning to the evening in TH3 SH4DY GR3Y. The night takes half as long. 720 is what the clock on the wall says. */
+    public static final GameRule<Integer> GREY_DAY = Registry.register(BuiltInRegistries.GAME_RULE, BackroomsMod.id("shady_grey_day_minutes"),
+            new GameRule<>(CATEGORY, GameRuleType.INT, new IntegerArgument(MinMaxBounds.Bounds.between(1, 720)),
+                    GameRuleTypeVisitor::visitInteger, Codec.intRange(1, 720), value -> value, 20, FeatureFlagSet.of()));
+
     public static void register() {
         for (Feature feature : Feature.values()) RULES.put(feature, register("generate_" + feature.id, ACTS.get(Act.of(feature))));
     }

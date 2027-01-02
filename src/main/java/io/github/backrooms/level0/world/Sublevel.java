@@ -50,7 +50,9 @@ public enum Sublevel {
     LEVEL_FUN("level_fun", 92, Feature.LEVEL_FUN),
     CRIMSON_FOREST("crimson_forest", 93, Feature.CRIMSON_FOREST),
     KITTYS_HOUSE("level_974", 94, Feature.KITTYS_HOUSE),
-    LEVEL_RUN("level_run", 95, Feature.LEVEL_RUN);
+    LEVEL_RUN("level_run", 95, Feature.LEVEL_RUN),
+    /** The first part of TH3 SH4DY GR3Y, see {@link ShadyGrey}. */
+    GREY_JUNGLE("level_0zero", 101, Feature.GREY_JUNGLE);
 
     /** Path of the dimension id, and the "sublevel" value in its dimension JSON. */
     public final String id;

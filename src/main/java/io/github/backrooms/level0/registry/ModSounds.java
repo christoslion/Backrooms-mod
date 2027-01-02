@@ -134,6 +134,13 @@ public final class ModSounds {
     public static final SoundEvent ENTITY_LAMPLIGHTER_CREAK = sound("entity.lamplighter.creak");
     public static final SoundEvent ENTITY_TAR_HAND_GRAB = sound("entity.tar_hand.grab");
     public static final SoundEvent SLIDE = sound("slide");
+    public static final SoundEvent AMBIENT_GREY_JUNGLE = sound("ambient.grey_jungle");
+    public static final SoundEvent ENTITY_HOWLER_HOWL = sound("entity.howler.howl");
+    public static final SoundEvent ENTITY_HOWLER_SNARL = sound("entity.howler.snarl");
+    public static final SoundEvent ENTITY_HOWLER_BREATH = sound("entity.howler.breath");
+    public static final SoundEvent BLOCK_GREY_CLOCK_TICK = sound("block.grey_clock.tick");
+    public static final SoundEvent BLOCK_GREY_CLOCK_STRIKE = sound("block.grey_clock.strike");
+    public static final SoundEvent BLOCK_PENTAGRAM_OPEN = sound("block.pentagram.open");
 
     private static SoundEvent sound(String name) {
         Identifier id = BackroomsMod.id(name);

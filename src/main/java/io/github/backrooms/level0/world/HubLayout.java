@@ -36,6 +36,9 @@ public final class HubLayout {
     /** Connected to nothing: Kitty finds her own guests, and only the dead get to Level !. */
     private static final Set<Sublevel> APART = EnumSet.of(Sublevel.HUB, Sublevel.KITTYS_HOUSE, Sublevel.LEVEL_RUN);
 
+    /** Nobody is supposed to know about these. Their doors only open once somebody has been there. */
+    private static final Set<Sublevel> SECRET = EnumSet.of(Sublevel.GREY_JUNGLE);
+
     /** A door that leads somewhere. Without a destination it leads to Level 0, unless it is {@link #SEALED}. */
     public record Door(int slot, boolean north, @Nullable Sublevel destination, Feature feature) {
         /** Any door that does not open. */
@@ -78,6 +81,10 @@ public final class HubLayout {
         /** The id of the level behind it, which is also the symbol above it. */
         public String symbol() {
             return this == SEALED ? "sealed" : destination == null ? "level_0" : destination.id;
+        }
+
+        public boolean isSecret() {
+            return destination != null && SECRET.contains(destination);
         }
 
         public int x() {

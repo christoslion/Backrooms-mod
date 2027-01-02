@@ -10,6 +10,7 @@ import io.github.backrooms.level0.registry.Act2Blocks;
 import io.github.backrooms.level0.registry.ModSounds;
 import io.github.backrooms.level0.registry.ModTriggers;
 import io.github.backrooms.level0.world.Feature;
+import io.github.backrooms.level0.world.ShadyGrey;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -87,6 +88,8 @@ public final class Sanity {
         if (place == Feature.SNACKROOMS || place == Feature.KITTYS_HOUSE || place == Feature.CRIMSON_FOREST) return 0.35F;
         // Warm water, and nobody in it.
         if (place == Feature.SUBLIMITY) return 0.2F;
+        // By day it is only odd. At night it is like any other dark place.
+        if (place == Feature.GREY_JUNGLE && !ShadyGrey.isNight(level.getServer())) return -0.03F;
         float comfort = comfort(level, player.blockPosition());
         if (isNearLamp(level, player.blockPosition())) return 0.5F + comfort;
         // Other people, and a door that closes.

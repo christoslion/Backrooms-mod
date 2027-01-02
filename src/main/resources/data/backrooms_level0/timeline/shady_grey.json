@@ -1,0 +1,151 @@
+{
+  "clock": "backrooms_level0:shady_grey",
+  "period_ticks": 36000,
+  "tracks": {
+    "minecraft:gameplay/sky_light_level": {
+      "ease": "constant",
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": 1.0
+        },
+        {
+          "ticks": 24000,
+          "value": 0.0
+        }
+      ],
+      "modifier": "multiply"
+    },
+    "minecraft:visual/sky_light_factor": {
+      "ease": "constant",
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": 1.0
+        },
+        {
+          "ticks": 24000,
+          "value": 0.0
+        }
+      ],
+      "modifier": "multiply"
+    },
+    "minecraft:visual/sky_color": {
+      "ease": "constant",
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": "#c8c8c8"
+        },
+        {
+          "ticks": 24000,
+          "value": "#000000"
+        }
+      ]
+    },
+    "minecraft:visual/fog_color": {
+      "ease": "constant",
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": "#b4b4b4"
+        },
+        {
+          "ticks": 24000,
+          "value": "#000000"
+        }
+      ]
+    },
+    "minecraft:visual/fog_start_distance": {
+      "ease": "constant",
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": 10.0
+        },
+        {
+          "ticks": 24000,
+          "value": 0.5
+        }
+      ]
+    },
+    "minecraft:visual/fog_end_distance": {
+      "ease": "constant",
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": 74.0
+        },
+        {
+          "ticks": 24000,
+          "value": 7.0
+        }
+      ]
+    },
+    "minecraft:visual/ambient_light_color": {
+      "ease": "constant",
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": "#3c3c3c"
+        },
+        {
+          "ticks": 24000,
+          "value": "#020202"
+        }
+      ]
+    },
+    "minecraft:visual/block_light_tint": {
+      "ease": "constant",
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": "#d8d8d8"
+        },
+        {
+          "ticks": 24000,
+          "value": "#1c1c1c"
+        }
+      ]
+    },
+    "minecraft:visual/night_vision_color": {
+      "ease": "constant",
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": "#808080"
+        },
+        {
+          "ticks": 24000,
+          "value": "#000000"
+        }
+      ]
+    },
+    "minecraft:visual/water_fog_color": {
+      "ease": "constant",
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": "#8c8c8c"
+        },
+        {
+          "ticks": 24000,
+          "value": "#000000"
+        }
+      ]
+    },
+    "minecraft:visual/water_fog_end_distance": {
+      "ease": "constant",
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": 24.0
+        },
+        {
+          "ticks": 24000,
+          "value": 3.0
+        }
+      ]
+    }
+  }
+}

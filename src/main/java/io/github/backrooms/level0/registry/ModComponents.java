@@ -15,6 +15,10 @@ public final class ModComponents {
             new DataComponentType.Builder<Unit>().persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC)
                     .ignoreSwapAnimation().build());
 
+    /** On Liquid Pain that is really Almond Water, and will be again. */
+    public static final DataComponentType<Unit> TURNED = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, BackroomsMod.id("turned"),
+            new DataComponentType.Builder<Unit>().persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC).build());
+
     /** Rounds in a gun. */
     public static final DataComponentType<Integer> LOADED = number("loaded");
     /** Ticks until a gun is ready again. Only present while it is being reloaded. */

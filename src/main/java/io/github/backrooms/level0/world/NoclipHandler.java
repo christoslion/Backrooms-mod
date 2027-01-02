@@ -170,6 +170,7 @@ public final class NoclipHandler {
             player.sendOverlayMessage(Component.translatable("message.backrooms_level0.run.sealed"));
             return false;
         }
+        if (ShadyGrey.isShut(from, player)) return false;
         if (sublevel == Sublevel.KITTYS_HOUSE) {
             // With a key. Then the way on is the way back.
             Sublevel here = from.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator ? generator.sublevel : null;
@@ -201,6 +202,7 @@ public final class NoclipHandler {
             return false;
         }
 
+        ShadyGrey.arrive(from.getServer(), sublevel);
         int x = origin(player)[0], z = origin(player)[1];
         if (sublevel == Sublevel.HUB) {
             forgetWayBack(player);

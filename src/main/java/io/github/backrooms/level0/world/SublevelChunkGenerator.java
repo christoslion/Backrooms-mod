@@ -140,14 +140,15 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
     }
 
     private void barrels(WorldGenLevel level, ChunkAccess chunk) {
-        // Nothing beyond Level 0 uses block entities: see SearchableBlock.
-        if (sublevel.hasLayout() || sublevel.hasRealm() || sublevel == Sublevel.HUB) return;
+        // Nothing beyond Level 0 uses block entities, see SearchableBlock, apart from the two signs in the shack.
+        boolean grey = sublevel == Sublevel.GREY_JUNGLE && Math.abs(chunk.getPos().x()) <= 1 && Math.abs(chunk.getPos().z()) <= 1;
+        if (!grey && (sublevel.hasLayout() || sublevel.hasRealm() || sublevel == Sublevel.HUB)) return;
         Columns columns = columns(level.getSeed(), features());
         int minX = chunk.getPos().getMinBlockX(), minZ = chunk.getPos().getMinBlockZ();
         for (int x = minX; x < minX + 16; x++) {
             for (int z = minZ; z < minZ + 16; z++) {
                 BlockState[] column = columns.at(x, z);
-                for (int y = STAND; y <= STAND + 1; y++) {
+                for (int y = grey ? 1 : STAND; y <= (grey ? column.length - 1 : STAND + 1); y++) {
                     if (!column[y].hasBlockEntity()) continue;
                     BlockPos pos = new BlockPos(x, y, z);
                     if (column[y].is(Blocks.BARREL)) {

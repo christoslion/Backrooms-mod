@@ -78,10 +78,10 @@ final class HubBuilder {
 
     // ------------------------------------------------------------------ what differs from door to door, see HubDoors
 
-    /** A door to a level that is switched off looks like any other sealed door. */
+    /** A door to a level that is switched off looks like any other sealed door, and so does a secret one. See {@link HubDoors} for when that changes. */
     static HubLayout.Door door(Set<Feature> features, int x, boolean north) {
         HubLayout.Door door = HubLayout.door(x, north);
-        return features.contains(door.feature()) ? door : HubLayout.Door.SEALED;
+        return features.contains(door.feature()) && !door.isSecret() ? door : HubLayout.Door.SEALED;
     }
 
     static BlockState sign(HubLayout.Door door) {

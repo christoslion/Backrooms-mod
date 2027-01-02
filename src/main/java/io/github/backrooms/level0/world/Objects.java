@@ -115,6 +115,12 @@ public final class Objects {
             player.sendOverlayMessage(Component.translatable("message.backrooms_level0.journal.creative"));
             return false;
         }
+        // Crouch to test TH3 SH4DY GR3Y: the first time it takes you there, after that it turns the clock.
+        if (player.isShiftKeyDown()) {
+            if (ShadyGrey.isIn(level)) ShadyGrey.skip(player);
+            else NoclipHandler.transfer(level, player, Sublevel.GREY_JUNGLE);
+            return true;
+        }
         Journal.complete(player);
         player.sendOverlayMessage(Component.translatable("message.backrooms_level0.journal.complete"));
         return true;

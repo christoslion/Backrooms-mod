@@ -136,6 +136,16 @@ public final class Sites {
         return placement.exists(what, tx, tz, hash.of(tx, tz, salt + 2) % 1000, Math.hypot(x, z));
     }
 
+    /** Puts a doorway into the first free cell from here on, for places that are too small to rely on luck. */
+    void promise(int cx, int cz, Sublevel target) {
+        for (int i = 0; i < 200; i++) {
+            int a = cx + i % 14, b = cz + i / 14;
+            if (blocked.test(a, b) || at(a, b) != null) continue;
+            pin(a, b, Kind.RARE, target);
+            return;
+        }
+    }
+
     /** The doorway in this cell, if there is one. */
     public @Nullable Exit at(int cx, int cz) {
         if (!pins.isEmpty()) {

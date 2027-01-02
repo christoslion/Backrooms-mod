@@ -34,6 +34,8 @@ import io.github.backrooms.level0.block.ShapedBlock;
 import io.github.backrooms.level0.block.SludgeBlock;
 import io.github.backrooms.level0.block.SparkingLightBlock;
 import io.github.backrooms.level0.block.StencilBlock;
+import io.github.backrooms.level0.block.GreyClockBlock;
+import io.github.backrooms.level0.block.PentagramBlock;
 import io.github.backrooms.level0.block.TapeBlock;
 import io.github.backrooms.level0.block.TerminalBlock;
 import io.github.backrooms.level0.block.TrimmedBlock;
@@ -402,6 +404,13 @@ public final class ModBlocks {
             p -> p.strength(1.5F).noCollision().sound(BlockSoundSets.METAL).pushReaction(PushReaction.POPPED));
 
     /** Placed by the Sticky Tape item. */
+    /** The edge of TH3 SH4DY GR3Y, and some of what is in it. Nothing gets through. */
+    public static final Block STATIC = blockOnly("static", Block::new,
+            p -> p.strength(-1.0F, 3600000.0F).noLootTable().sound(BlockSoundSets.GLASS).pushReaction(PushReaction.IMMOVEABLE));
+    public static final Block PENTAGRAM = blockOnly("pentagram", PentagramBlock::new,
+            p -> p.instabreak().noCollision().noOcclusion().noLootTable().sound(BlockSoundSets.MUD).pushReaction(PushReaction.POPPED));
+    public static final Block GREY_CLOCK = block("grey_clock", p -> new GreyClockBlock(Block.box(1.0, 1.0, 13.0, 15.0, 15.0, 16.0), p),
+            p -> prop(p).sound(BlockSoundSets.WOOD).lightLevel(state -> state.getValue(GreyClockBlock.NIGHT) ? 6 : 0));
     public static final Block TAPE = blockOnly("tape", TapeBlock::new,
             p -> p.instabreak().noCollision().noOcclusion().noLootTable().sound(BlockSoundSets.WOOL)
                     .pushReaction(PushReaction.POPPED));

@@ -20,6 +20,9 @@ public final class Roads {
     private static final Map<Sublevel, Road> ALL = new EnumMap<>(Sublevel.class);
 
     static {
+        // Hidden in the ruins of Level 5.5 and in the city. Nothing leads back from there but the way down, which ends in the city for now.
+        ALL.put(Sublevel.MONASTERIES, new Road(null, List.of(Sublevel.LEVEL_5), List.of(Sublevel.GREY_JUNGLE)));
+        ALL.put(Sublevel.GREY_JUNGLE, new Road(null, List.of(Sublevel.LEVEL_11), List.of()));
         road(Sublevel.LEVEL_5, Sublevel.LEVEL_6, List.of(Sublevel.LEVEL_4), Sublevel.CASINO, Sublevel.SCENIC_VIEWS, Sublevel.LIBRARY, Sublevel.MONASTERIES,
                 Sublevel.LEVEL_FUN, Sublevel.CRIMSON_FOREST);
         road(Sublevel.SNACKROOMS, null, List.of(Sublevel.LEVEL_6), Sublevel.LEVEL_11, Sublevel.LEVEL_FUN);
@@ -34,7 +37,7 @@ public final class Roads {
         // The city is at the end of the road.
         road(Sublevel.LEVEL_10, null, List.of(Sublevel.LEVEL_9), Sublevel.CRIMSON_FOREST);
         // Nothing has to come after the city. Its ways lead to places that are worth going back to.
-        road(Sublevel.LEVEL_11, null, List.of(Sublevel.LEVEL_10), Sublevel.SNACKROOMS, Sublevel.SUBLIMITY);
+        road(Sublevel.LEVEL_11, null, List.of(Sublevel.LEVEL_10), Sublevel.SNACKROOMS, Sublevel.SUBLIMITY, Sublevel.GREY_JUNGLE);
         road(Sublevel.REFUGE, null, List.of(Sublevel.LEVEL_11));
         ALL.put(Sublevel.SUBLIMITY, new Road(null, List.of(Sublevel.LEVEL_11), List.of(Sublevel.LEVEL_7)));
         // Easy to get into. There is one way out, and nobody says where it is.
@@ -55,7 +58,7 @@ public final class Roads {
 
     /** The doorways of a level that lies inside another one. Nobody needs one to get out. */
     static Road inside(Sublevel level) {
-        return new Road(null, List.of(), level == Sublevel.LEVEL_11 ? List.of(Sublevel.SNACKROOMS, Sublevel.SUBLIMITY) : List.of());
+        return new Road(null, List.of(), level == Sublevel.LEVEL_11 ? List.of(Sublevel.SNACKROOMS, Sublevel.SUBLIMITY, Sublevel.GREY_JUNGLE) : List.of());
     }
 
     /** What lies inside a level, without what lies inside of that. */

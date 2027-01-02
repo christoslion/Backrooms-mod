@@ -302,6 +302,24 @@ Nothing comes after Level 11. Its doorways lead to the Refuge, back to the field
 </tr>
 </table>
 
+### TH3 SH4DY GR3Y
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-0zero.png" alt="Level 0Zero"><br><b>Level 0Zero</b><br>A jungle without colour, 200 blocks wide, with a wall around it. Some of the trees are not where they should be. You wake up in a shack with a clock on the wall. By day nobody is there. <b>At night, do not be there either.</b><br><b>Way in:</b> a crack of static, with no sign above it, in the ruins of Level 5.5 or somewhere in Level 11</td>
+</tr>
+</table>
+
+This is the first part of a small group of places that share one clock. The others are not built yet.
+
+- **The clock** starts at twelve when the first person arrives, and goes around once while it is day. Then it glows, and runs all the way back. The day takes 20 real minutes and the night 10. The game rule `backrooms_level0:shady_grey_day_minutes` changes that: 720 is a real twelve hours. It stands still while nobody is in there.
+- **There is no dusk.** The light goes out from one moment to the next. You hear **howling** for the last five minutes, closer and closer.
+- **At night** you see about five blocks, a light does not help, and the **Howlers** hunt by ear. Stand still, or creep. They are gone in the morning.
+- **Almond Water** fills the lakes: take glass bottles. At night the lakes, and every bottle you carry, turn into **Liquid Pain**. In the morning, or anywhere else, it is Almond Water again.
+- **The way out is down, and only by day.** Use a **Branch** five times on a flat patch of mud, three by three blocks, and the ground falls away. There is such a place in front of the shack, and a branch in the crate. Or dig: ten blocks anywhere will do. For now you land in Level 11.
+
+Once somebody has been there, its door in the Hub opens.
+
 ### Under the pools
 
 In some pools, **bubbles** rise from a shaft in the middle. Dive down next to them. A lit tunnel leads from there to another pool, with a **pocket of air every twelve blocks** and a dry chamber with a crate on the way. Swim up into the gaps in the ceiling to breathe.
@@ -424,6 +442,7 @@ Moths count separately, and groups can go over the limit. They come from out of 
 | **Kitty** | 974 | Harmless, always. Wants something cute |
 | **The Perfected** | Crimson Forest | Destroys everything that hunts people there. Ignores you, unless you attack somebody |
 | **The Pursuers** | Level ! | Do not stop |
+| **Howler** | 0Zero, at night | Sees in the dark, and hears you run from 34 blocks away, walk from 18, creep from 7. A torch is as loud as running |
 | **Bilge Crawler** | 7.6 | Fast in the water, helpless out of it. Stay on the planks |
 | **Lamplighter** | 9.2, 11, 11.2 | Kind to whoever stands in the light, and good for their nerves. Hunts people in the dark. Step under a lamp, and it lets go |
 | **Tar Hand** | 8 | Cannot move. Pulls you in from five blocks away. Creep past it |
@@ -591,6 +610,7 @@ There are also **96 advancements** in their own tab.
 | <img src="docs/icons/crank_torch.png" width="36" alt=""> | **Hand-Crank Torch** | Weaker, 2 minutes, and crouching winds it up again for free | glass; torch + stick; copper ingot |
 | <img src="docs/icons/torn_schematic.png" width="36" alt=""> | **Torn Schematic** | Draws one way you have not taken yet into your journal, or tells you where an outpost is | paper + blue dye + ink sac (makes 2) |
 | <img src="docs/icons/cassette_hum.png" width="36" alt=""> | **Cassettes** | Three recordings. Somebody left them running | 2 iron nuggets + dried kelp + redstone + yellow, red or blue dye |
+| <img src="docs/icons/branch.png" width="36" alt=""> | **Branch** | Draws in mud, one line for each use. Five lines make a star. [What for?](#th3-sh4dy-gr3y) | 2 sticks and leaves, or from the jungle leaves in Level 0Zero |
 | <img src="docs/icons/sticky_tape.png" width="36" alt=""> | **Sticky Tape** | Marks walls, floors and ceilings. 128 uses. [How it works](#marking-your-way) | 3 paper + slime ball *or* honeycomb + blue dye |
 | <img src="docs/icons/almond_water.png" width="36" alt=""> | **Almond Water** | Calms you down, removes most bad effects, 30 s of night vision. Hold it and Dullers stay away | glass bottle + sugar + wheat seeds |
 | <img src="docs/icons/super_almond_water.png" width="36" alt=""> | **Super Almond Water** | Heals you and gives extra hearts | 2 Almond Water + golden apple |
@@ -603,7 +623,7 @@ There are also **96 advancements** in their own tab.
 | <img src="docs/icons/earmuffs.png" width="36" alt=""> | **Earmuffs** | Wear them on your head, and the hum and music of a level are almost gone. You still hear creatures, steps and everything in Level 6 that shows you the way | 3 leather, with an iron nugget on each side below, and pink wool below those |
 | <img src="docs/icons/radio_receiver.png" width="36" alt=""> | **Radio Receiver** | Right-click: on/off. Voices: an outpost is near. Static: something else is | copper ingot; iron ingot, Battery, iron ingot; iron ingot, note block, iron ingot |
 | <img src="docs/icons/red_pamphlet.png" width="36" alt=""> | **Red Leather Pamphlet** | From the ship. Each has one page of a story | 2 paper + leather + red dye |
-| <img src="docs/icons/creative_journal.png" width="36" alt=""> | **Creative Journal** | **Creative mode only.** Use it, and your Field Journal is complete | none |
+| <img src="docs/icons/creative_journal.png" width="36" alt=""> | **Creative Journal** | **Creative mode only.** Use it, and your Field Journal is complete. Crouch and use it to go to Level 0Zero, and in there to skip to half a minute before nightfall or morning | none |
 | <img src="docs/icons/battery.png" width="36" alt=""> | **Battery** | Crouch and use a Flashlight to put it in | copper ingot, redstone, Scrap Metal, top to bottom (makes 2) |
 | <img src="docs/icons/ration_pack.png" width="36" alt=""> | **Ration Pack** | A full meal | bread + dried kelp + sugar + paper (makes 2) |
 | <img src="docs/icons/canned_beans.png" width="36" alt=""> | **Canned Beans** | A small meal | baked potato + beetroot + 2 iron nuggets (makes 2) |
@@ -718,6 +738,7 @@ also work when you are already in that level. Only outposts have no key.
 | <img src="docs/icons/stamped_bottle_cap.png" width="36" alt=""> | **Stamped Bottle Cap** | Money | Only from a cap press in an outpost |
 | <img src="docs/icons/hotel_chip.png" width="36" alt=""> | **Hotel Chip** | For the casino | red dye + clay ball + gold nugget (makes 4) |
 | <img src="docs/icons/high_roller_chip.png" width="36" alt=""> | **High Roller Chip** | Worth 20 Hotel Chips | 8 Hotel Chips + gold ingot |
+| <img src="docs/icons/grey_clock.png" width="36" alt=""> | **Grey Clock** | Hangs on a wall, and shows the time in TH3 SH4DY GR3Y wherever you are. Right-click to read it | clock in the middle of 4 Wet Planks |
 | <img src="docs/icons/carpet_fiber.png" width="36" alt=""> | **Soggy Carpet Fiber** | 4 make Damp Carpet | yellow wool + brown dye (makes 4) |
 | | **Level 0 Compass** | Points to world spawn. Spins in the Backrooms | compass with 4 Wallpaper Scraps around it |
 
@@ -814,10 +835,12 @@ You can switch any level off when you create a world:
 | `backrooms_level0:generate_level_9`, `_9_2`, `_10`, `_10_2`, `_11`, `_11_2` | That level |
 | `backrooms_level0:generate_sublimity`, `_level_fun`, `_crimson_forest`, `_level_974` | The iconic places |
 | `backrooms_level0:generate_level_run` | Level !, and with it the second chance |
+| `backrooms_level0:generate_level_0zero` | TH3 SH4DY GR3Y |
 | `backrooms_level0:generate_level_1_2`, `_2_1` | The Concrete Garden, Locked |
 | `backrooms_level0:generate_base_alpha`, `_traders_vault`, `_el3a`, `_office_market` | That outpost |
 | `backrooms_level0:diegetic_navigation` | Spinning compasses and hidden coordinates |
 
+`backrooms_level0:shady_grey_day_minutes` is how long a day in TH3 SH4DY GR3Y takes, in real minutes.
 `backrooms_level0:main_exit_distance` is a number: how wide an area must be to be sure to have a way to the next level.
 It is 1000. Set it to 200 to test exits quickly, for example with `/gamerule backrooms_level0:main_exit_distance 200`.
 
@@ -872,18 +895,20 @@ Inside Level 1 and Level 2:
 Dimensions: `level_0`, `level_0_1`, `level_0_5`, `level_0_7`, `the_hub`, `level_1`, `level_1_1`, `level_1_3`, `level_1_5`,
 `level_2`, `level_3`, `level_3_5`, `level_4`, `level_5`, `level_5_1`, `level_5_2`, `level_5_3`, `level_5_5`,
 `level_6`, `level_6_1`, `level_6_2`, `level_6_3`, `level_6_31`, `level_7`, `level_7_6`, `level_7_7`, `level_7_8`, `hadal_zone`, `tartareal_zone`,
-`level_8`, `level_8_1`, `sanctum_subterraneous`, `level_9`, `level_9_2`, `level_10`, `level_10_2`, `level_11`, `level_11_2`, `sublimity`, `level_fun`, `crimson_forest`, `level_974` and `level_run`. Levels 7.8, 8.1, the Sanctum, 9.2, 10.2, 11 and 11.2 are now inside Levels 7 to 10. Their own dimensions are only still there for bases from before 0.9.3. Creatures: `/summon backrooms_level0:smiler`, and so on. All start with `backrooms_level0:`.
+`level_8`, `level_8_1`, `sanctum_subterraneous`, `level_9`, `level_9_2`, `level_10`, `level_10_2`, `level_11`, `level_11_2`, `sublimity`, `level_fun`, `crimson_forest`, `level_974`, `level_run` and `level_0zero`. Levels 7.8, 8.1, the Sanctum, 9.2, 10.2, 11 and 11.2 are now inside Levels 7 to 10. Their own dimensions are only still there for bases from before 0.9.3. Creatures: `/summon backrooms_level0:smiler`, and so on. All start with `backrooms_level0:`.
 
 </details>
 
 ## Questions
 
 <details>
-<summary><b>I updated to 0.11.1. What happens to my world?</b></summary>
+<summary><b>I updated to 0.12.0. What happens to my world?</b></summary>
 
 <br>
 
-**The Hub is a tunnel again**, and you get to the new one by yourself the next time. The old corridor is still there, with everything you left in it:
+**TH3 SH4DY GR3Y** is a new dimension, and nothing else changes. The cracks that lead there only appear in parts of Level 5.5 and Level 11 where nobody has been yet. The door in the Hub shows up by itself after the first visit.
+
+From 0.11.0 to 0.11.1: **The Hub is a tunnel again**, and you get to the new one by yourself the next time. The old corridor is still there, with everything you left in it:
 `/execute in backrooms_level0:the_hub run tp @s 0 33 0`. Its doors still work.
 
 Slot machines, roulette tables and snack machines that were black and pink look right at once.
@@ -975,7 +1000,8 @@ their old look, so walk somewhere new or start a new world to see everything.
 Close where it can be, but survival comes first:
 
 - The Red Rooms have no known exit on the wiki. Here they let you go eventually.
-- On the wiki, most doors in the Hub are locked. Here every door to a finished level is open. Level 974 and Level ! have none, because nothing leads to them.
+- On the wiki, most doors in the Hub are locked. Here every door to a finished level is open. Level 974 and Level ! have none, because nothing leads to them. The one to Level 0Zero stays shut until somebody has found it.
+- The wiki's way into Level 0Zero cannot be read, so the cracks are this mod's own idea. A real twelve-hour day is possible there, but not the default.
 - The wiki's article on Level 0.7 does not describe what it looks like, so that is this mod's own idea.
 - On the wiki, Level 11 is endless. Here it is one large city with an edge, and a road that leads to it.
 - On the wiki, people can walk into Level !. Here they only get there by dying. It also makes you faster than the wiki does: ten thousand blocks are a long way.

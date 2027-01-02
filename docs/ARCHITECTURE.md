@@ -149,6 +149,18 @@ not sent until the round is over.
 **A claimed home.** `EntitySpawner.isClaimed` looks for a Calming Lamp within 20 blocks of a spot before anything appears there, and
 `Sanity.isNearLamp` within 8 blocks of a player. Both are plain scans, done once per attempt and once per second.
 
+## TH3 SH4DY GR3Y
+
+`ShadyGrey` holds everything that its parts share, and `PARTS` says which these are. So far: Level 0Zero (`GreyJungle`, dimension `level_0zero`).
+
+- **Bounds:** `GreyJungle.paint` returns nothing beyond a radius of 108. The last four blocks are `static`, unbreakable, from the bottom to the build height. Whoever gets past it is sent back once a second.
+- **Clock:** the world clock and the timeline `shady_grey` are data. Every track is `ease: constant` with two values, so the sky has no dusk. The game rule changes the rate of the clock, not the timeline. It is paused while nobody is there, and the game saves and syncs it.
+- **No colour:** the post effect `shady_grey`, switched on for each player by the server. No mixin. It does not reach the inventory or the hotbar.
+- **Bottles:** Liquid Pain with the component `turned` was Almond Water, and will be again.
+- **The ground** ends in two layers of `threshold` ten blocks down, everywhere. The pentagram only removes what is above them, and puts it back after 45 seconds.
+- **Hub:** `HubLayout.SECRET` doors look sealed until `visited/<id>` is counted in `WorldRecords`.
+- **For the next parts:** add them to `PARTS`, to `SECRET`, give their dimension types the same clock and timeline, and point the threshold in `GreyJungle.paint` at the next one.
+
 ## Assumptions where the wiki is vague
 
 - **2.1** has a single stairwell on the wiki. Here its edge is open.

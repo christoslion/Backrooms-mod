@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "lines=1": {
+      "model": "backrooms_level0:block/pentagram_1"
+    },
+    "lines=2": {
+      "model": "backrooms_level0:block/pentagram_2"
+    },
+    "lines=3": {
+      "model": "backrooms_level0:block/pentagram_3"
+    },
+    "lines=4": {
+      "model": "backrooms_level0:block/pentagram_4"
+    }
+  }
+}

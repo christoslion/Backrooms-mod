@@ -33,6 +33,7 @@ import io.github.backrooms.level0.world.Fold;
 import io.github.backrooms.level0.world.Keepsake;
 import io.github.backrooms.level0.world.RealmHazards;
 import io.github.backrooms.level0.world.Run;
+import io.github.backrooms.level0.world.ShadyGrey;
 import io.github.backrooms.level0.world.Slides;
 import io.github.backrooms.level0.world.Sublevel;
 import io.github.backrooms.level0.world.SublevelChunkGenerator;
@@ -81,6 +82,7 @@ public final class BackroomsMod implements ModInitializer {
         SublevelEffects.register();
         LevelHazards.register();
         HubDoors.register();
+        ShadyGrey.register();
         RealmHazards.register();
         Run.register();
         Keepsake.register();

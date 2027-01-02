@@ -1,0 +1,29 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "backrooms_level0:ambient.grey_jungle"
+    },
+    "minecraft:visual/fog_color": "#b4b4b4",
+    "minecraft:visual/fog_start_distance": 10.0,
+    "minecraft:visual/fog_end_distance": 74.0,
+    "minecraft:visual/ambient_light_color": "#3c3c3c",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:white_ash"
+        },
+        "probability": 0.0012
+      }
+    ]
+  },
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#8c8c8c",
+    "grass_color": "#8a8a8a",
+    "foliage_color": "#8a8a8a"
+  },
+  "carvers": [],
+  "features": []
+}

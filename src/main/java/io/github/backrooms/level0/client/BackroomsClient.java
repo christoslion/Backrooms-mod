@@ -79,6 +79,7 @@ public final class BackroomsClient implements ClientModInitializer {
 
         // And whoever lives in the more famous places
         creature(ModEntities.PARTYGOER, CreatureShapes::partygoer, 0.5F, GLOWING, "partygoer");
+        creature(ModEntities.HOWLER, CreatureShapes::howler, 0.6F, GLOWING, "howler");
         creature(ModEntities.KITTY, CreatureShapes::kitty, 0.4F, PLAIN, "kitty");
         creature(ModEntities.PERFECTED, CreatureShapes::perfected, 0.0F, new boolean[] {true, true}, "perfected", "perfected_wrath");
         creature(ModEntities.PURSUER, CreatureShapes::pursuer, 0.0F, GLOWING, "pursuer");

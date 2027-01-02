@@ -73,6 +73,11 @@ public final class Realms {
                     city.gateX = city.x > 0 ? city.x0() : city.x1();
                     city.gateZ = megacity.streetNear(at[1]);
                     if (features.contains(Feature.REFUGE)) megacity.contain(List.of(megacity.refuge((City) alone(Sublevel.REFUGE, seed, features, inside), city)));
+                    // The city ends somewhere, so one crack in it is certain.
+                    if (features.contains(Feature.GREY_JUNGLE)) {
+                        int wide = city.x1() - city.x0() - 480, deep = city.z1 - city.z0 - 480;
+                        megacity.sites().promise(Math.floorDiv(city.x0() + 128 + realm.of(5, 5, 954) % wide, 16), Math.floorDiv(city.z0 + 128 + realm.of(5, 6, 955) % deep, 16), Sublevel.GREY_JUNGLE);
+                    }
                     zones.add(city);
                 }
                 if (features.contains(Feature.HAY_BALE_HEAVEN)) {
@@ -118,6 +123,7 @@ public final class Realms {
             case CRIMSON_FOREST -> new CrimsonForest(seed, features, placement);
             case KITTYS_HOUSE -> new PinkHouse(seed, features, placement);
             case LEVEL_RUN -> new LongCorridor(seed, features, placement);
+            case GREY_JUNGLE -> new GreyJungle(seed, features, placement);
             default -> throw new IllegalArgumentException("Not a level of Act 2: " + sublevel);
         };
     }
@@ -171,6 +177,7 @@ public final class Realms {
             case CRIMSON_FOREST -> new String[] {"crimson_forest"};
             case KITTYS_HOUSE -> new String[] {"kittys_house"};
             case LEVEL_RUN -> new String[] {"run_for_your_life"};
+            case GREY_JUNGLE -> new String[] {"grey_jungle"};
             default -> throw new IllegalArgumentException("Not a level of Act 2: " + sublevel);
         };
     }
@@ -181,7 +188,7 @@ public final class Realms {
             case SCENIC_VIEWS, LIBRARY, MONASTERIES -> 112;
             // As high as the towers of the city in it.
             case LEVEL_10, LEVEL_11, HAY_BALE_HEAVEN, CRIMSON_FOREST -> 192;
-            case LEVEL_8, LEVEL_9 -> 128;
+            case LEVEL_8, LEVEL_9, GREY_JUNGLE -> 128;
             case DEAD_CAVERNS, SUBLIMITY -> 80;
             case SANCTUM, BLACK_MARKET, REFUGE -> 112;
             case LEVEL_7 -> 208;

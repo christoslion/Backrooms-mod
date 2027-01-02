@@ -64,6 +64,7 @@ public enum Guide {
     CRIMSON_FOREST(Feature.CRIMSON_FOREST, Tier.SAFE, "perfected", "the_fold,chill,judgement"),
     KITTYS_HOUSE(Feature.KITTYS_HOUSE, 6, 12, Tier.SAFE, "kitty", ""),
     LEVEL_RUN(Feature.LEVEL_RUN, 8, 12, Tier.DEADLY, "pursuer", "pursuit"),
+    GREY_JUNGLE(Feature.GREY_JUNGLE, Tier.DEADLY, "howler", "nightfall,liquid_pain"),
     BASE_ALPHA(Feature.BASE_ALPHA, 8, 4, Tier.SAFE, "", ""),
     TRADERS_VAULT(Feature.TRADERS_VAULT, 6, 4, Tier.SAFE, "", ""),
     EL3A(Feature.EL3A, 8, 6, Tier.SAFE, "", ""),

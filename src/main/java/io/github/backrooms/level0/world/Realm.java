@@ -301,15 +301,18 @@ public abstract class Realm implements Sites.Hash {
         int across = Math.abs(dx * door.side.getStepZ() + dz * door.side.getStepX());
         if (across > 1 || out < -1 || out > 3) return;
         int y = door.y;
+        // A crack without colour, with nothing above it that says so.
+        boolean grey = door.exit != null && door.exit.target() == Sublevel.GREY_JUNGLE;
+        BlockState frame = grey ? ModBlocks.STATIC.defaultBlockState() : frame();
         if (out > 0) {
             // Nothing in front of it.
             fill(column, y, y + 3, AIR);
             if (column[y - 1].isAir() || column[y - 1].is(ModBlocks.GLOW)) column[y - 1] = frame();
-            if (out == 1 && across == 0 && sublevel != Sublevel.LEVEL_6) column[y + 2] = ModBlocks.EXIT_SIGN.defaultBlockState().setValue(PropBlock.FACING, door.side);
+            if (out == 1 && across == 0 && sublevel != Sublevel.LEVEL_6 && !grey) column[y + 2] = ModBlocks.EXIT_SIGN.defaultBlockState().setValue(PropBlock.FACING, door.side);
             return;
         }
-        fill(column, y, y + 3, frame());
-        column[y - 1] = frame();
+        fill(column, y, y + 3, frame);
+        column[y - 1] = frame;
         if (out == 0 && across == 0 && door.exit != null) {
             fill(column, y, y + 2, ModBlocks.THRESHOLD.defaultBlockState().setValue(ThresholdBlock.TARGET, ThresholdBlock.Target.to(door.exit.target())));
         }
@@ -377,7 +380,7 @@ public abstract class Realm implements Sites.Hash {
         int[] best = null;
         int cx = Math.floorDiv(x, SITE), cz = Math.floorDiv(z, SITE);
         for (Sublevel target : (enclosed ? Roads.inside(sublevel) : Roads.of(sublevel)).rare()) {
-            if (target == Sublevel.LEVEL_FUN) continue;
+            if (target == Sublevel.LEVEL_FUN || target == Sublevel.GREY_JUNGLE) continue;
             int[] cell = sites.nearest(target, cx, cz);
             if (cell != null && (best == null || Math.hypot(cell[0] - cx, cell[1] - cz) < Math.hypot(best[0] - cx, best[1] - cz))) best = cell;
         }

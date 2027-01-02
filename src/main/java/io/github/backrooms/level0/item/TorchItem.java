@@ -4,6 +4,7 @@ import io.github.backrooms.level0.block.GlowBlock;
 import io.github.backrooms.level0.registry.ModComponents;
 import io.github.backrooms.level0.registry.ModItems;
 import io.github.backrooms.level0.registry.ModSounds;
+import io.github.backrooms.level0.world.ShadyGrey;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -117,6 +118,13 @@ public class TorchItem extends Item {
 
     /** Lights the air in front of whatever the beam hits, and halfway there. */
     private void shine(ServerLevel level, Entity holder) {
+        boolean grey = ShadyGrey.isIn(level);
+        if (grey && ShadyGrey.isNight(level.getServer())) {
+            // The beam leaves the torch, and that is the last anybody sees of it.
+            if (level.getGameTime() % 120 == 0 && holder instanceof Player lost) lost.sendOverlayMessage(Component.translatable("message.backrooms_level0.grey.torch"));
+            return;
+        }
+        int light = grey ? this.light / 3 : this.light;
         // Lit air is no use under water, so a light shows more of everything instead.
         if (holder instanceof Player diver && diver.isUnderWater()) {
             if (level.getGameTime() % 20 == 0) diver.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 12, 0, true, false));

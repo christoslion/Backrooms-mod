@@ -16,6 +16,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * game rule that is switched on again. Only looks at doors near a player, and only touches those that still have their symbol.
  */
 public final class HubDoors {
+    /** Followed by the id of a place. Counted in {@link WorldRecords} when somebody gets there. */
+    static final String VISITED = "visited/";
     private static final int INTERVAL = 40, REACH = 5;
 
     public static void register() {
@@ -41,7 +43,8 @@ public final class HubDoors {
         int x = slot * HubLayout.SPACING, inward = north ? 1 : -1;
         BlockPos beyond = new BlockPos(x, Furniture.STAND, HubLayout.behind(slot, north)), sign = beyond.offset(0, HubBuilder.SIGN - Furniture.STAND, inward);
         if (!level.hasChunkAt(beyond) || !level.hasChunkAt(beyond.offset(1, 0, inward * 2)) || !level.hasChunkAt(beyond.offset(-1, 0, inward * 2))) return false;
-        HubLayout.Door door = HubBuilder.door(features, x, north);
+        HubLayout.Door door = HubBuilder.door(features, x, north), planned = HubLayout.door(x, north);
+        if (planned.isSecret() && features.contains(planned.feature()) && WorldRecords.of(level.getServer()).tally(VISITED + planned.destination().id) > 0) door = planned;
         BlockState now = level.getBlockState(sign), right = HubBuilder.sign(door);
         if (!now.is(ModBlocks.LEVEL_SIGN) || now == right) return false;
         level.setBlock(sign, right, Block.UPDATE_ALL);

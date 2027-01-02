@@ -39,6 +39,7 @@ import io.github.backrooms.level0.entity.Lurker;
 import io.github.backrooms.level0.entity.Prowler;
 import io.github.backrooms.level0.entity.SanctumGuardian;
 import io.github.backrooms.level0.entity.BilgeCrawler;
+import io.github.backrooms.level0.entity.Howler;
 import io.github.backrooms.level0.entity.Kitty;
 import io.github.backrooms.level0.entity.Lamplighter;
 import io.github.backrooms.level0.entity.Partygoer;
@@ -110,6 +111,9 @@ public final class ModEntities {
     public static final EntityType<BilgeCrawler> BILGE_CRAWLER = entity("bilge_crawler", BilgeCrawler::new, 0.9F, 0.6F, BilgeCrawler.attributes());
     public static final EntityType<Lamplighter> LAMPLIGHTER = entity("lamplighter", Lamplighter::new, 0.6F, 2.5F, Lamplighter.attributes());
     public static final EntityType<TarHand> TAR_HAND = entity("tar_hand", TarHand::new, 0.8F, 1.7F, TarHand.attributes());
+
+    // TH3 SH4DY GR3Y
+    public static final EntityType<Howler> HOWLER = entity("howler", Howler::new, 0.9F, 1.5F, Howler.attributes());
 
     public static final EntityType<Survivor> SURVIVOR = person("survivor", Survivor::new);
 

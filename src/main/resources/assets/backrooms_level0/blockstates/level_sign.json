@@ -104,6 +104,9 @@
     },
     "level=crimson_forest": {
       "model": "backrooms_level0:block/level_sign_crimson_forest"
+    },
+    "level=level_0zero": {
+      "model": "backrooms_level0:block/level_sign_level_0zero"
     }
   }
 }

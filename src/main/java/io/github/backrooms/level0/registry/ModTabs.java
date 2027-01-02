@@ -59,6 +59,7 @@ public final class ModTabs {
         tab("2_level_5", Act2Blocks.SLOT_MACHINE, blocks(Act2Blocks.HOTEL_WALLPAPER, Act2Blocks.GRAVESTONE));
         tab("3_levels_6_and_7", Act2Blocks.PINK_NEON, blocks(Act2Blocks.COLD_CONCRETE, Act2Blocks.RED_MURK));
         tab("4_levels_8_to_11", Act2Blocks.ARGOS_EYE, blocks(Act2Blocks.CAVE_LIMESTONE, Act2Blocks.WHITE_PANEL));
+        iconic.addAll(items(ModBlocks.GREY_CLOCK, BRANCH));
         tab("5_iconic", Act2Blocks.YELLOW_SLIDE, iconic);
         outposts.addAll(Woods.ITEMS);
         tab("6_outposts", ModBlocks.SANDBAGS, outposts);

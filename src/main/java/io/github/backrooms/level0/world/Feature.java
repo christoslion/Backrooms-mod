@@ -55,6 +55,7 @@ public enum Feature {
     CRIMSON_FOREST("crimson_forest"),
     KITTYS_HOUSE("level_974"),
     LEVEL_RUN("level_run"),
+    GREY_JUNGLE("level_0zero"),
     BASE_ALPHA("base_alpha"),
     TRADERS_VAULT("traders_vault"),
     EL3A("el3a"),

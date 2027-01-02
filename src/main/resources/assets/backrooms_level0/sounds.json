@@ -1152,5 +1152,77 @@
         "volume": 0.7
       }
     ]
+  },
+  "ambient.grey_jungle": {
+    "subtitle": "subtitles.backrooms_level0.ambient.grey_jungle",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/grey_jungle",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.howler.howl": {
+    "subtitle": "subtitles.backrooms_level0.entity.howler.howl",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/howl1",
+        "volume": 1
+      },
+      {
+        "name": "backrooms_level0:entity/howl2",
+        "volume": 1
+      },
+      {
+        "name": "backrooms_level0:entity/howl3",
+        "volume": 1
+      }
+    ]
+  },
+  "entity.howler.snarl": {
+    "subtitle": "subtitles.backrooms_level0.entity.howler.snarl",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/howler_snarl",
+        "volume": 1
+      }
+    ]
+  },
+  "entity.howler.breath": {
+    "subtitle": "subtitles.backrooms_level0.entity.howler.breath",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/howler_breath",
+        "volume": 0.7
+      }
+    ]
+  },
+  "block.grey_clock.tick": {
+    "subtitle": "subtitles.backrooms_level0.block.grey_clock.tick",
+    "sounds": [
+      {
+        "name": "backrooms_level0:block/grey_tick",
+        "volume": 0.6
+      }
+    ]
+  },
+  "block.grey_clock.strike": {
+    "subtitle": "subtitles.backrooms_level0.block.grey_clock.strike",
+    "sounds": [
+      {
+        "name": "backrooms_level0:block/grey_strike",
+        "volume": 1
+      }
+    ]
+  },
+  "block.pentagram.open": {
+    "subtitle": "subtitles.backrooms_level0.block.pentagram.open",
+    "sounds": [
+      {
+        "name": "backrooms_level0:block/pentagram_open",
+        "volume": 1
+      }
+    ]
   }
 }

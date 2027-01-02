@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:grey",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "pentagram"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:branch"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.grey_star.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.grey_star.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

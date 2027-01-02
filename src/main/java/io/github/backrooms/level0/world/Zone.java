@@ -50,7 +50,7 @@ final class Zone {
     final int x, z;
     /** Half the width of a square, or the radius of a circle. */
     final int radius;
-    private final int x0, z0, x1, z1;
+    final int x0, z0, x1, z1;
     private final boolean round;
     final int lift;
     /** The part of the level's own columns that is used: everything below this. */
