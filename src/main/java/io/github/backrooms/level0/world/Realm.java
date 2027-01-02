@@ -305,7 +305,7 @@ public abstract class Realm implements Sites.Hash {
             // Nothing in front of it.
             fill(column, y, y + 3, AIR);
             if (column[y - 1].isAir() || column[y - 1].is(ModBlocks.GLOW)) column[y - 1] = frame();
-            if (out == 1 && across == 0 && sublevel != Sublevel.LEVEL_6 && (door.exit == null || door.exit.target() != Sublevel.LEVEL_RUN)) column[y + 2] = ModBlocks.EXIT_SIGN.defaultBlockState().setValue(PropBlock.FACING, door.side);
+            if (out == 1 && across == 0 && sublevel != Sublevel.LEVEL_6) column[y + 2] = ModBlocks.EXIT_SIGN.defaultBlockState().setValue(PropBlock.FACING, door.side);
             return;
         }
         fill(column, y, y + 3, frame());
@@ -377,7 +377,7 @@ public abstract class Realm implements Sites.Hash {
         int[] best = null;
         int cx = Math.floorDiv(x, SITE), cz = Math.floorDiv(z, SITE);
         for (Sublevel target : (enclosed ? Roads.inside(sublevel) : Roads.of(sublevel)).rare()) {
-            if (target == Sublevel.LEVEL_RUN || target == Sublevel.LEVEL_FUN) continue;
+            if (target == Sublevel.LEVEL_FUN) continue;
             int[] cell = sites.nearest(target, cx, cz);
             if (cell != null && (best == null || Math.hypot(cell[0] - cx, cell[1] - cz) < Math.hypot(best[0] - cx, best[1] - cz))) best = cell;
         }

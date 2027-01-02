@@ -131,8 +131,8 @@ final class JournalScreen extends Screen {
         if (selected == null) label(graphics, MARGIN + 4, bottom - 16, Component.translatable("journal.backrooms_level0.help"), FADED);
         graphics.disableScissor();
         if (selected != null) drawDrawer(graphics, journal, selected, right, bottom);
-        // The one place that has no arrows has to explain itself.
-        if (hovered == Guide.KITTYS_HOUSE) tooltip(graphics, Component.translatable(key(hovered) + ".detour"));
+        // Places that have no arrows have to explain themselves.
+        if (hovered != null && JournalData.isApart(hovered.place)) tooltip(graphics, Component.translatable(key(hovered) + ".detour"));
     }
 
     /** What is known of an act, on a sheet of its own, with its title. It grows with the journal. */
@@ -308,7 +308,7 @@ final class JournalScreen extends Screen {
         add(rows, Component.translatable("journal.backrooms_level0.act." + Act.of(guide.place).number), FADED, null, width);
         gap(rows);
         add(rows, Component.translatable(key(guide) + ".text"), INK, null, width);
-        if (guide == Guide.KITTYS_HOUSE) add(rows, Component.translatable(key(guide) + ".detour"), INK, null, width);
+        if (JournalData.isApart(guide.place)) add(rows, Component.translatable(key(guide) + ".detour"), INK, null, width);
 
         gap(rows);
         add(rows, Component.translatable("journal.backrooms_level0.ways"), FADED, null, width);

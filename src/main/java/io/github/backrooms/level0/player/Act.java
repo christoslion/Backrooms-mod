@@ -28,7 +28,7 @@ public enum Act {
     private static final Map<Feature, Act> TAGGED = Map.of(
             // Can be reached from anywhere, and connects nothing.
             Feature.KITTYS_HOUSE, TWO,
-            // So can this, once.
+            // Only by dying.
             Feature.LEVEL_RUN, TWO);
 
     private static final Pattern WHOLE_LEVEL = Pattern.compile("level_(\\d+)");

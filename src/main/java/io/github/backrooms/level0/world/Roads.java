@@ -21,7 +21,7 @@ public final class Roads {
 
     static {
         road(Sublevel.LEVEL_5, Sublevel.LEVEL_6, List.of(Sublevel.LEVEL_4), Sublevel.CASINO, Sublevel.SCENIC_VIEWS, Sublevel.LIBRARY, Sublevel.MONASTERIES,
-                Sublevel.LEVEL_FUN, Sublevel.CRIMSON_FOREST, Sublevel.LEVEL_RUN);
+                Sublevel.LEVEL_FUN, Sublevel.CRIMSON_FOREST);
         road(Sublevel.SNACKROOMS, null, List.of(Sublevel.LEVEL_6), Sublevel.LEVEL_11, Sublevel.LEVEL_FUN);
         road(Sublevel.NEON_MAZE, null, List.of(Sublevel.LEVEL_6), Sublevel.LEVEL_11);
         road(Sublevel.LEVEL_6, Sublevel.LEVEL_7, List.of(Sublevel.LEVEL_5), Sublevel.SNACKROOMS, Sublevel.NEON_MAZE, Sublevel.VANTABLACK);
@@ -37,10 +37,10 @@ public final class Roads {
         road(Sublevel.LEVEL_11, null, List.of(Sublevel.LEVEL_10), Sublevel.SNACKROOMS, Sublevel.SUBLIMITY);
         road(Sublevel.REFUGE, null, List.of(Sublevel.LEVEL_11));
         ALL.put(Sublevel.SUBLIMITY, new Road(null, List.of(Sublevel.LEVEL_11), List.of(Sublevel.LEVEL_7)));
-        // Easy to get into. There are two ways out, and nobody says where they are, or which is which.
-        ALL.put(Sublevel.LEVEL_FUN, new Road(null, List.of(), List.of(Sublevel.SUBLIMITY, Sublevel.LEVEL_RUN)));
+        // Easy to get into. There is one way out, and nobody says where it is.
+        ALL.put(Sublevel.LEVEL_FUN, new Road(null, List.of(), List.of(Sublevel.SUBLIMITY)));
         ALL.put(Sublevel.CRIMSON_FOREST, new Road(null, List.of(Sublevel.LEVEL_10, Sublevel.LEVEL_5), List.of()));
-        // At the other end of it.
+        // For the door at the other end of it. No way leads there, and where that one goes depends on who comes through. See Run.
         ALL.put(Sublevel.LEVEL_RUN, new Road(null, List.of(), List.of(Sublevel.SNACKROOMS)));
         // No doorway leads there, and none out. See Detour.
         ALL.put(Sublevel.KITTYS_HOUSE, new Road(null, List.of(), List.of()));
@@ -78,6 +78,7 @@ public final class Roads {
 
     /** Every way out of a level, for rumours. That includes simply walking into what lies inside it. */
     public static List<Sublevel> exits(Sublevel level) {
+        if (level == Sublevel.LEVEL_RUN) return List.of();
         Road road = of(level);
         List<Sublevel> exits = new ArrayList<>(road.back);
         if (road.main != null) exits.add(road.main);

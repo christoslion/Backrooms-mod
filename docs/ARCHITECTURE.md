@@ -92,15 +92,17 @@ outpost. Both use the tallies in `WorldRecords`.
 **Act 2 begins** when the journal of a player first contains Level 5, see `SecondAct`. Nothing else is saved.
 
 **Acts.** Nobody keeps a list of what belongs where. `Act` takes Levels 0 to 4 and 5 to 11 as fixed points and measures how many doorways every other place is away from
-them, in the graph of `Connections`. Ties go to the place that leads there first. `Act.TAGGED` is for the two places that can be reached from anywhere. The journal, the headings
+them, in the graph of `Connections`. Ties go to the place that leads there first. `Act.TAGGED` is for the two places without any ways, 974 and Level !. `JournalData.isApart` keeps them free of arrows. The journal, the headings
 of the game rules and a test of the advancements all ask `Act.of`. `Guide` finds a square in the journal for a new place by itself, next to its parent. So a new level needs an entry
 in `Feature`, `Sublevel`, `Roads`, `Realms` and `Guide`, its files, and nothing else.
 
 **Level 974** has no doorway. `Detour.divert` is asked before every journey, and writes down what it has interrupted as a `Trip` in `WorldRecords`. `Detour.release` carries on
 from there, with the position that the journey started at.
 
-**Level !** is `Run`. Whoever would die in the Backrooms for the first time is healed in `ALLOW_DEATH`, and sent off when the tick is over. The pursuit is a number, the block it has reached:
+**Level !** is `Run`. No doorway leads there. Whoever would die in the Backrooms for the first time is healed in `ALLOW_DEATH`, and sent off when the tick is over. The pursuit is a number, the block it has reached:
 the three creatures are only put where it is. Nobody dies in the corridor. They are sent back first, and then die where their things can be found.
+
+**Patches** is placed by `Keepsake` when somebody is in the house, not by the generator, and `WorldRecords` remembers it. So there is never a second one.
 
 **The fold** of the Crimson Forest is a modifier on the gravity attribute that makes it negative. The game does the rest, on both sides.
 

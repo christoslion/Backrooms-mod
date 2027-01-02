@@ -49,7 +49,7 @@ public final class Journal {
     public static void arrive(ServerPlayer player) {
         ServerLevel level = player.level();
         Feature place = Places.at(level, player.blockPosition());
-        if (place == Feature.KITTYS_HOUSE) {
+        if (place != null && JournalData.isApart(place)) {
             // A detour, not a connection. Where they were before still counts as where they come from.
             visit(player, place);
             return;

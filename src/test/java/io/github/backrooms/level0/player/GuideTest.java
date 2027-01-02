@@ -44,8 +44,8 @@ class GuideTest {
                     if (reached.contains(from) && reached.add(to)) changed = true;
                 }
             }
-            // Nothing leads to Level 974, and everything does.
-            reached.add(Feature.KITTYS_HOUSE);
+            // Two places stand apart.
+            for (Feature place : new Feature[] {Feature.KITTYS_HOUSE, Feature.LEVEL_RUN}) assertTrue(reached.add(place), place + " has a way");
             assertTrue(reached.size() == Feature.values().length, (outwards ? "cannot reach all: " : "no way back from all: ") + reached);
         }
     }

@@ -46,9 +46,9 @@ import org.jspecify.annotations.Nullable;
 /**
  * Level !, "Run For Your Life!". Ten thousand blocks with something behind you that never gets tired.
  *
- * <p>There are two ways into it: a doorway without a sign, and the first time somebody would die in the Backrooms. Then they wake up
- * here instead, whole and fed. Whoever gets to the other end is back where they died, with everything they had, and what killed
- * them is gone. Each of these happens once per player. What has happened to whom is in {@link WorldRecords}.
+ * <p>There is one way into it: the first time somebody would die in the Backrooms, they wake up here instead, whole and fed. Whoever
+ * gets to the other end is back where they died, with everything they had, and what killed them is gone. It happens once per
+ * player. What has happened to whom is in {@link WorldRecords}.
  *
  * <p>Nobody dies in the corridor itself: those who are caught are thrown out where they came from, and die there, so
  * that their things lie where they can get at them.
@@ -95,26 +95,11 @@ public final class Run {
         return level.getGameRules().get(ModGameRules.rule(Feature.LEVEL_RUN));
     }
 
-    private static String done(ServerPlayer player) {
-        return "outran/" + player.getUUID();
-    }
-
     private static String revived(ServerPlayer player) {
         return "revived/" + player.getUUID();
     }
 
     // ------------------------------------------------------------------ in
-
-    /** Through the doorway without a sign. It is a wall again for those who have been through all of it. */
-    static boolean enter(ServerLevel from, ServerPlayer player) {
-        WorldRecords records = WorldRecords.of(from.getServer());
-        if (!isOn(from) || records.tally(done(player)) > 0) {
-            player.sendOverlayMessage(Component.translatable("message.backrooms_level0.run.sealed"));
-            return false;
-        }
-        records.setRun(player.getUUID(), trip(from, player, player.blockPosition(), false));
-        return begin(from, player);
-    }
 
     private static Trip trip(ServerLevel from, ServerPlayer player, BlockPos at, boolean revival) {
         return new Trip(from.dimension().identifier().toString(), at.getX(), at.getY(), at.getZ(), "", revival);
@@ -202,7 +187,6 @@ public final class Run {
         WorldRecords records = WorldRecords.of(level.getServer());
         Trip trip = records.run(player.getUUID());
         records.setRun(player.getUUID(), null);
-        records.tally(done(player), 1);
         forget(player);
         ModTriggers.fire(player, "outran");
         player.removeEffect(MobEffects.SPEED);

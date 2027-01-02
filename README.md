@@ -291,14 +291,14 @@ Nothing comes after Level 11. Its doorways lead to the Refuge, back to the field
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/sublimity.png" alt="Sublimity: The Poolrooms"><br><b>Sublimity: The Poolrooms</b><br>Two storeys of warm pools, canals, pillars and slides, without an end. Nobody lives here, and nothing hunts. Good for your nerves. <b>Way in:</b> hidden in Level 11 and Level 7. Level 11 and Sublimity lead to each other.</td>
-<td width="50%" valign="top"><img src="docs/level-fun.png" alt="Level Fun =)"><br><b>Level Fun =)</b><br>A party, 200 blocks wide. <b>Partygoers</b> stand and smile while you look at them from a distance, and come closer when you do not. Every balloon that pops calls them. <b>Way in:</b> a cheerful door in the Snackrooms, or hidden in Level 5. It does not lead back. Two other doors lead out, in opposite corners.</td>
+<td width="50%" valign="top"><img src="docs/level-fun.png" alt="Level Fun =)"><br><b>Level Fun =)</b><br>A party, 200 blocks wide. <b>Partygoers</b> stand and smile while you look at them from a distance, and come closer when you do not. Every balloon that pops calls them. <b>Way in:</b> a cheerful door in the Snackrooms, or hidden in Level 5. It does not lead back. One other door leads out, in a far corner, to Sublimity.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/crimson-forest.png" alt="The Crimson Forest"><br><b>The Crimson Forest</b><br>Cold air, red trees, and people in cabins at <b>Bigrock Lake</b>. Climb the old tree with the ladder: 100 blocks up, <b>you fall up</b>, and can walk on the forest that hangs there. <b>Crouch</b> to come back down gently. Leave the villagers alone, or the <b>Perfected</b> will see it.<br><b>Way in:</b> hidden in Level 5 and Level 10</td>
 <td width="50%" valign="top"><img src="docs/level-974.png" alt="Level 974: Kitty's House"><br><b>Level 974: Kitty's House</b><br>A pink house with full fridges, running water and a computer. <b>Kitty</b> is three metres tall, has no face, and has never hurt anybody. <a href="#a-detour-to-kitty">How to get there</a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-run.png" alt="Level !: Run For Your Life!"><br><b>Level !: Run For Your Life!</b><br>A hospital corridor, <b>10,000 blocks</b> long. You are fast, never hungry, and never tired. Something behind you is not tired either. About 15 minutes if you do not stop. <b>Way in:</b> a door without a sign in Level 5 or Level Fun, or <a href="#the-first-time-you-die">your first death</a></td>
+<td width="50%" valign="top"><img src="docs/level-run.png" alt="Level !: Run For Your Life!"><br><b>Level !: Run For Your Life!</b><br>A hospital corridor, <b>10,000 blocks</b> long. You are fast, never hungry, and never tired. Something behind you is not tired either. About 15 minutes if you do not stop. <b>Way in:</b> none. You only get here <a href="#the-first-time-you-die">by dying</a></td>
 </tr>
 </table>
 
@@ -309,7 +309,9 @@ Nothing comes after Level 11. Its doorways lead to the Refuge, back to the field
 
 No door leads to Level 974. Hold **something cute** in either hand while you go from one level to another, by doorway, key or noclip. One time in twenty, you end up at Kitty’s instead.
 A plush, a balloon, a pink flower, a cake, a cookie, a poppy or an axolotl in a bucket will do. Stay as long as you like. Then **give Kitty something cute**, and you arrive where you were going.
-This works again and again. In your journal, Level 974 has no arrows. Point at it to read why. There is also a [Level Key](#level-keys).
+This works again and again. In your journal, Level 974 has no arrows. Point at it to read why. The same goes for Level !, right next to it. There is also a [Level Key](#level-keys).
+
+Upstairs, next to the lamp, sits **Patches**, a mended octopus on a pillow. There is **one in each world**. Keep it: Kitty does not want it, and it does not count as cute.
 
 ### The first time you die
 
@@ -859,12 +861,14 @@ Dimensions: `level_0`, `level_0_1`, `level_0_5`, `level_0_7`, `the_hub`, `level_
 ## Questions
 
 <details>
-<summary><b>I updated to 0.10.0. What happens to my world?</b></summary>
+<summary><b>I updated to 0.10.0 or 0.10.1. What happens to my world?</b></summary>
 
 <br>
 
-Nothing moves. The doorways to Sublimity, Level Fun, the Crimson Forest and Level ! only appear in parts of Levels 5, 6.1, 7, 10 and 11 that nobody has been to yet.
+Nothing moves. The doorways to Sublimity, Level Fun, and the Crimson Forest only appear in parts of Levels 5, 6.1, 7, 10 and 11 that nobody has been to yet.
 Level Keys work at once, and so does a detour to Kitty. Players who have died before still get their one second chance.
+
+From 0.10.0 to 0.10.1: doors to Level ! that are already there no longer open, and its arrows disappear from your journal. Patches also turns up in houses that you have already been to.
 
 </details>
 
@@ -932,7 +936,7 @@ Close where it can be, but survival comes first:
 - On the wiki, most doors in the Hub are locked. Here every door to a finished level is open.
 - The wiki's article on Level 0.7 does not describe what it looks like, so that is this mod's own idea.
 - On the wiki, Level 11 is endless. Here it is one large city with an edge, and a road that leads to it.
-- Level ! has a second way in here, and it makes you faster than the wiki does: ten thousand blocks are a long way.
+- On the wiki, people can walk into Level !. Here they only get there by dying. It also makes you faster than the wiki does: ten thousand blocks are a long way.
 - The outposts are smaller than on the wiki, and there is one of each.
 - Levels 1 to 4 are ordinary solid rooms: nothing loops you there.
 - Where the wiki is vague, [the design notes](docs/ARCHITECTURE.md) say what was assumed.

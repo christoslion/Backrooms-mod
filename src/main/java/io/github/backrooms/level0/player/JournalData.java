@@ -6,6 +6,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -28,18 +29,33 @@ public record JournalData(Set<String> nodes, Set<String> edges, Set<String> rumo
     public static final JournalData EMPTY =
             new JournalData(Set.of(Feature.LEVEL_0.id), Set.of(), Set.of(), Map.of(), false);
 
+    /** Places without any ways. They stand by themselves, and explain that when pointed at. */
+    private static final Set<String> APART = Set.of(Feature.KITTYS_HOUSE.id, Feature.LEVEL_RUN.id);
+
     private static final Codec<Set<String>> STRINGS = Codec.STRING.listOf().xmap(LinkedHashSet::new, List::copyOf);
+    /** Forgets ways that used to be there, in journals from before. */
+    private static final Codec<Set<String>> WAYS = Codec.STRING.listOf().xmap(
+            ways -> ways.stream().filter(JournalData::isWay).collect(Collectors.toCollection(LinkedHashSet::new)), List::copyOf);
 
     public static final Codec<JournalData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             STRINGS.optionalFieldOf("nodes", EMPTY.nodes).forGetter(JournalData::nodes),
-            STRINGS.optionalFieldOf("edges", Set.of()).forGetter(JournalData::edges),
-            STRINGS.optionalFieldOf("rumours", Set.of()).forGetter(JournalData::rumours),
+            WAYS.optionalFieldOf("edges", Set.of()).forGetter(JournalData::edges),
+            WAYS.optionalFieldOf("rumours", Set.of()).forGetter(JournalData::rumours),
             Codec.unboundedMap(Codec.STRING, STRINGS).optionalFieldOf("notes", Map.of()).forGetter(JournalData::notes),
             Codec.BOOL.optionalFieldOf("received", false).forGetter(JournalData::received))
             .apply(instance, JournalData::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, JournalData> STREAM_CODEC =
             ByteBufCodecs.fromCodecWithRegistries(CODEC);
+
+    public static boolean isApart(Feature place) {
+        return APART.contains(place.id);
+    }
+
+    private static boolean isWay(String edge) {
+        for (String end : edge.split(">")) if (APART.contains(end)) return false;
+        return true;
+    }
 
     public static String edge(String from, String to) {
         return from + ">" + to;
@@ -60,7 +76,7 @@ public record JournalData(Set<String> nodes, Set<String> edges, Set<String> rumo
 
     public JournalData withEdge(String from, String to) {
         String edge = edge(from, to);
-        if (edges.contains(edge)) return this;
+        if (edges.contains(edge) || !isWay(edge)) return this;
         // A rumour that turns out to be true stops being one.
         Set<String> doubtful = new LinkedHashSet<>(rumours);
         doubtful.remove(edge);
@@ -69,7 +85,7 @@ public record JournalData(Set<String> nodes, Set<String> edges, Set<String> rumo
 
     public JournalData withRumour(String from, String to) {
         String edge = edge(from, to);
-        return edges.contains(edge) || rumours.contains(edge) ? this : new JournalData(nodes, edges, plus(rumours, edge), notes, received);
+        return !isWay(edge) || edges.contains(edge) || rumours.contains(edge) ? this : new JournalData(nodes, edges, plus(rumours, edge), notes, received);
     }
 
     public JournalData withNote(String place, String note) {

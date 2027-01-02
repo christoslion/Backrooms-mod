@@ -165,7 +165,11 @@ public final class NoclipHandler {
 
     /** Takes a player to a sublevel, or to Level 0 for null. Does nothing if that level is switched off. */
     public static boolean travel(ServerLevel from, ServerPlayer player, @Nullable Sublevel sublevel) {
-        if (sublevel == Sublevel.LEVEL_RUN) return Run.enter(from, player);
+        if (sublevel == Sublevel.LEVEL_RUN) {
+            // A doorway from 0.10.0. Nobody gets there on foot any more.
+            player.sendOverlayMessage(Component.translatable("message.backrooms_level0.run.sealed"));
+            return false;
+        }
         if (sublevel == Sublevel.KITTYS_HOUSE) {
             // With a key. Then the way on is the way back.
             Sublevel here = from.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator ? generator.sublevel : null;

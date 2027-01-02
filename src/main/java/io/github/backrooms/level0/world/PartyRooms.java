@@ -32,7 +32,6 @@ final class PartyRooms extends Indoor {
         super(Sublevel.LEVEL_FUN, seed, features, placement, 20, 30, new FloorPlan.Style(HALF, 9, 4, 30, 30, 2, false, 70));
         // In opposite corners, as far from the hall as possible.
         sites().pin(-6, -6, Sites.Kind.RARE, Sublevel.SUBLIMITY);
-        sites().pin(5, 5, Sites.Kind.RARE, Sublevel.LEVEL_RUN);
         sites().onlyPins(Sites.Kind.values());
     }
 

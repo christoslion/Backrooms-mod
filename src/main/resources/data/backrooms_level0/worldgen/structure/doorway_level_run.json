@@ -1,8 +1,0 @@
-{
-  "type": "backrooms_level0:place",
-  "biomes": [
-    "backrooms_level0:the_lobby"
-  ],
-  "spawn_overrides": {},
-  "step": "surface_structures"
-}

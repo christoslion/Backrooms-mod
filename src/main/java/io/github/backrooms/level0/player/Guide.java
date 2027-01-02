@@ -63,7 +63,7 @@ public enum Guide {
     LEVEL_FUN(Feature.LEVEL_FUN, Tier.DEADLY, "partygoer", "party_games,the_cake"),
     CRIMSON_FOREST(Feature.CRIMSON_FOREST, Tier.SAFE, "perfected", "the_fold,chill,judgement"),
     KITTYS_HOUSE(Feature.KITTYS_HOUSE, 6, 12, Tier.SAFE, "kitty", ""),
-    LEVEL_RUN(Feature.LEVEL_RUN, Tier.DEADLY, "pursuer", "pursuit"),
+    LEVEL_RUN(Feature.LEVEL_RUN, 8, 12, Tier.DEADLY, "pursuer", "pursuit"),
     BASE_ALPHA(Feature.BASE_ALPHA, 8, 4, Tier.SAFE, "", ""),
     TRADERS_VAULT(Feature.TRADERS_VAULT, 6, 4, Tier.SAFE, "", ""),
     EL3A(Feature.EL3A, 8, 6, Tier.SAFE, "", ""),
