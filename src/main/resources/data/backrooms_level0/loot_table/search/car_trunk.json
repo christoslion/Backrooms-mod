@@ -173,6 +173,11 @@
         {
           "type": "minecraft:empty",
           "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:car_parts",
+          "weight": 3
         }
       ]
     }

@@ -154,6 +154,10 @@ final class PropShapes {
     static final VoxelShape STREET_LAMP = shape(box(3, 0, 3, 13, 14, 13));
     static final VoxelShape DEAD_STREET_LAMP = shape(box(3, 0, 3, 13, 14, 13));
     static final VoxelShape SANITY_LAMP = shape(box(3, 0, 3, 13, 16, 13));
+    static final VoxelShape BARBED_WIRE = shape(box(0, 0, 0, 16, 15, 16));
+    static final VoxelShape BOOMBOX = shape(box(1, 0, 5, 15, 12.5, 11));
+    static final VoxelShape WARM_DESK_LAMP = shape(box(4, 0, 4, 12, 15, 12));
+    static final VoxelShape FRAMED_PHOTO = shape(box(3, 2, 14.5, 13, 14, 16));
 
     private static VoxelShape shape(VoxelShape first, VoxelShape... rest) {
         return Shapes.or(first, rest).optimize();

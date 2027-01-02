@@ -170,6 +170,15 @@ public final class EntitySpawner {
         if (!moths && random.nextInt(4 * pace.factor) == 0) LevelHazards.blackout(level, player.blockPosition(), 60 + random.nextInt(60));
     }
 
+    /** A shot, or something like it. In places where creatures live, each one may bring another. */
+    public static void alarm(ServerLevel level, ServerPlayer player, int times) {
+        Feature place = Places.at(level, player.blockPosition());
+        if (place == null || level.getDifficulty() == Difficulty.PEACEFUL) return;
+        for (int i = 0; i < times; i++) {
+            if (level.getRandom().nextInt(4) == 0) attempt(level, player, place);
+        }
+    }
+
     private static Entry pick(Table table, RandomSource random) {
         int roll = random.nextInt(table.entries.stream().mapToInt(Entry::weight).sum());
         for (Entry entry : table.entries) {

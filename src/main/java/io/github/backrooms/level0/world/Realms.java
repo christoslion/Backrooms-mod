@@ -1,10 +1,97 @@
 package io.github.backrooms.level0.world;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
+
+import org.jspecify.annotations.Nullable;
 
 /** Which class builds which level of Act 2, and the few things Minecraft wants to know before it does. */
 public final class Realms {
     static Realm create(Sublevel sublevel, long seed, Set<Feature> features, Placement placement) {
+        Realm realm = alone(sublevel, seed, features, placement);
+        // The old dimensions of levels that have moved stay as they were.
+        if (sublevel.host() == null) realm.contain(zones(realm, seed, features, placement));
+        return realm;
+    }
+
+    /** Where everything starts. Old worlds have been explored here, so there it starts further out. */
+    static int home(Placement placement) {
+        return placement.isOld() ? 2500 : 0;
+    }
+
+    /** The same for levels that consist of a single place. */
+    static int farHome(Placement placement) {
+        return placement.isOld() ? 20000 : 0;
+    }
+
+    private static int[] around(Realm realm, Placement placement, String id, int salt, int near, int far) {
+        double angle = realm.of(salt, 1, 950) % 3600 / 1800.0 * Math.PI;
+        int distance = near + realm.of(salt, 2, 951) % (far - near), middle = 0;
+        // Around the house in Level 7, and around where people have always arrived everywhere else.
+        if (realm.sublevel == Sublevel.LEVEL_7) middle = home(placement);
+        else distance += home(placement);
+        return placement.unique(id, new int[] {middle + (int) (Math.cos(angle) * distance), (int) (Math.sin(angle) * distance)});
+    }
+
+    private static List<Zone> zones(Realm realm, long seed, Set<Feature> features, Placement placement) {
+        List<Zone> zones = new ArrayList<>();
+        Placement inside = new Zone.Inside(placement);
+        switch (realm.sublevel) {
+            case LEVEL_7 -> {
+                if (features.contains(Feature.IMPALED_OCEAN)) {
+                    int[] at = around(realm, placement, Feature.IMPALED_OCEAN.id, 1, 1100, 1600);
+                    zones.add(Zone.circle(alone(Sublevel.IMPALED_OCEAN, seed, features, inside), at[0], at[1], 240, StiltSea.LIFT, StiltSea.TOP));
+                }
+            }
+            case LEVEL_8 -> {
+                if (features.contains(Feature.DEAD_CAVERNS)) {
+                    int[] at = around(realm, placement, Feature.DEAD_CAVERNS.id, 2, 430, 590);
+                    zones.add(Zone.circle(alone(Sublevel.DEAD_CAVERNS, seed, features, inside), at[0], at[1], 165, 20, 79));
+                }
+                if (features.contains(Feature.SANCTUM)) {
+                    int[] at = around(realm, placement, Feature.SANCTUM.id, 3, 1700, 2400);
+                    Sanctum sanctum = (Sanctum) alone(Sublevel.SANCTUM, seed, features, inside);
+                    int[] fort = sanctum.middle(at[0], at[1]);
+                    zones.add(Zone.circle(sanctum, fort[0], fort[1], 108, 8, 111));
+                }
+            }
+            case LEVEL_9 -> {
+                if (features.contains(Feature.BLACK_MARKET)) {
+                    int[] at = around(realm, placement, Feature.BLACK_MARKET.id, 4, 650, 1100);
+                    zones.add(((City) alone(Sublevel.BLACK_MARKET, seed, features, inside)).zone(at[0], at[1], 3, 12, 108));
+                }
+            }
+            case LEVEL_10 -> {
+                @Nullable Zone city = null;
+                if (features.contains(Feature.LEVEL_11)) {
+                    boolean east = realm.of(5, 3, 952) % 2 == 0;
+                    int away = 2000 + City.BLOCKS * 40 + realm.of(5, 2, 951) % 500 + home(placement);
+                    int[] at = placement.unique(Feature.LEVEL_11.id, new int[] {east ? away : -away, realm.of(5, 4, 953) % 600 - 300});
+                    City megacity = (City) alone(Sublevel.LEVEL_11, seed, features, inside);
+                    city = megacity.zone(at[0], at[1], City.BLOCKS, 0, 1000);
+                    city.gateX = city.x > 0 ? city.x0() : city.x1();
+                    city.gateZ = megacity.streetNear(at[1]);
+                    if (features.contains(Feature.REFUGE)) megacity.contain(List.of(megacity.refuge((City) alone(Sublevel.REFUGE, seed, features, inside), city)));
+                    zones.add(city);
+                }
+                if (features.contains(Feature.HAY_BALE_HEAVEN)) {
+                    for (int k = 0; k < 3; k++) {
+                        int[] at = around(realm, placement, Feature.HAY_BALE_HEAVEN.id + "/" + k, 10 + k * 7, 500 + k * 400, 900 + k * 400);
+                        // Never near the city, nor on the road to it.
+                        for (int i = 0; i < 40 && city != null && (city.depth(at[0], at[1]) > -Fields.HEAVEN - 500 || Math.abs(at[1] - city.gateZ) < Fields.HEAVEN + 160); i++) {
+                            at = new int[] {at[0] - Integer.signum(city.x) * (city.depth(at[0], at[1]) > -Fields.HEAVEN - 500 ? 100 : 0), at[1] + (at[1] < city.gateZ ? -40 : 40)};
+                        }
+                        zones.add(Zone.circle(alone(Sublevel.HAY_BALE_HEAVEN, seed, features, inside), at[0], at[1], Fields.HEAVEN, 0, 1000));
+                    }
+                }
+            }
+            default -> {}
+        }
+        return zones;
+    }
+
+    private static Realm alone(Sublevel sublevel, long seed, Set<Feature> features, Placement placement) {
         return switch (sublevel) {
             case LEVEL_5 -> new Hotel(seed, features, placement);
             case CASINO -> new Casino(seed, features, placement);
@@ -32,6 +119,22 @@ public final class Realms {
 
     /** In the order of the numbers that {@link Realm#biome} returns. */
     static String[] biomes(Sublevel sublevel) {
+        List<String> names = new ArrayList<>(List.of(ownBiomes(sublevel)));
+        for (Sublevel zone : Roads.zones(sublevel)) names.addAll(List.of(biomes(zone)));
+        return names.toArray(String[]::new);
+    }
+
+    /** Where the biomes of a zone start in that list. */
+    static int firstBiome(Sublevel sublevel, Sublevel inside) {
+        int first = ownBiomes(sublevel).length;
+        for (Sublevel zone : Roads.zones(sublevel)) {
+            if (zone == inside) return first;
+            first += biomes(zone).length;
+        }
+        throw new IllegalArgumentException(inside + " is not in " + sublevel);
+    }
+
+    private static String[] ownBiomes(Sublevel sublevel) {
         return switch (sublevel) {
             case LEVEL_5 -> new String[] {"terror_hotel", "boiler_rooms"};
             case CASINO -> new String[] {"hotel_casino"};
@@ -66,12 +169,14 @@ public final class Realms {
     static int height(Sublevel sublevel) {
         return switch (sublevel) {
             case SCENIC_VIEWS, LIBRARY, MONASTERIES -> 112;
-            case LEVEL_11 -> 192;
-            case LEVEL_8, LEVEL_9, LEVEL_10, HAY_BALE_HEAVEN -> 128;
+            // As high as the towers of the city in it.
+            case LEVEL_10, LEVEL_11, HAY_BALE_HEAVEN -> 192;
+            case LEVEL_8, LEVEL_9 -> 128;
             case DEAD_CAVERNS -> 80;
             case SANCTUM, BLACK_MARKET, REFUGE -> 112;
-            case LEVEL_7, HADAL_ZONE, TARTAREAL_ZONE -> 176;
-            case EVACUATION -> 80;
+            case LEVEL_7 -> 208;
+            case HADAL_ZONE, TARTAREAL_ZONE -> 176;
+            case EVACUATION -> 112;
             case FORSAKEN_DEBRIS -> 128;
             case IMPALED_OCEAN -> 96;
             default -> 64;

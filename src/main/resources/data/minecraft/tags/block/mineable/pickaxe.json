@@ -231,6 +231,10 @@
     "backrooms_level0:barred_window",
     "backrooms_level0:orange_panel",
     "backrooms_level0:white_panel",
-    "backrooms_level0:hedge"
+    "backrooms_level0:hedge",
+    "backrooms_level0:barbed_wire",
+    "backrooms_level0:boombox",
+    "backrooms_level0:warm_desk_lamp",
+    "backrooms_level0:framed_photo"
   ]
 }

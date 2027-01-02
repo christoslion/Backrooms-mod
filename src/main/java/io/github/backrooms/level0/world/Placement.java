@@ -36,6 +36,19 @@ public interface Placement {
     /** The north-west cell of an outpost, given the position its seed suggests. */
     int[] outpost(Outpost outpost, int[] suggested);
 
+    /** The middle of something there is only one of, given the position its seed suggests. */
+    default int[] unique(String id, int[] suggested) {
+        return suggested;
+    }
+
+    /**
+     * Whether this world is older than the places that exist only once. Those keep clear of what people have
+     * already explored then, because nothing can be built into chunks that exist.
+     */
+    default boolean isOld() {
+        return false;
+    }
+
     /** See {@link #DEFAULT_EXIT_WINDOW}. */
     int exitWindow();
 

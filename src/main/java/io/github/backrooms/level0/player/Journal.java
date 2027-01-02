@@ -145,6 +145,17 @@ public final class Journal {
         ModTriggers.fire(player, "rumour");
     }
 
+    /** Fills in everything. Gives no advancements, because nobody has done anything. */
+    public static void complete(ServerPlayer player) {
+        JournalData journal = PlayerData.journal(player).asReceived();
+        for (Feature place : Feature.values()) {
+            journal = journal.withNode(place.id);
+            for (String note : Guide.of(place).notes) journal = journal.withNote(place.id, note);
+        }
+        for (Connections.Way way : Connections.ALL) journal = journal.withEdge(way.from().id, way.to().id);
+        PlayerData.setJournal(player, journal);
+    }
+
     public static boolean knows(ServerPlayer player, Feature place) {
         return PlayerData.journal(player).nodes().contains(place.id);
     }

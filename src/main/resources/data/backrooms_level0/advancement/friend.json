@@ -1,0 +1,28 @@
+{
+  "parent": "backrooms_level0:regular",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "friend"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:barbed_wire"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.friend.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.friend.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

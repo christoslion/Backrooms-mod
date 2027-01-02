@@ -34,22 +34,22 @@ public final class ModTabs {
         firstAct.removeAll(MORE_OF_LEVEL_0);
         firstAct.removeAll(outposts);
 
-        outposts.addAll(blocks(Act2Blocks.REINFORCED_DOOR, Act2Blocks.HOME_MARKER));
+        outposts.addAll(blocks(Act2Blocks.REINFORCED_DOOR, Act2Blocks.FRAMED_PHOTO));
 
         List<Item> food = items(ALMOND_WATER);
         food.addAll(between(ITEMS, SUPER_ALMOND_WATER, DUMB_GUM));
         food.addAll(items(RATION_PACK, CANNED_BEANS));
 
-        List<Item> tools = items(STICKY_TAPE, LEVEL_COMPASS, FLASHLIGHT, CRANK_TORCH, BATTERY, FLARE, AIR_CANISTER);
+        List<Item> tools = items(STICKY_TAPE, LEVEL_COMPASS, FLASHLIGHT, CRANK_TORCH, RADIO_RECEIVER, BATTERY, FLARE, AIR_CANISTER);
         tools.addAll(between(ITEMS, LIQUID_SILENCE, REALITY_FRESHENER));
         tools.addAll(between(ITEMS, BANDAGE, MEDKIT));
         tools.addAll(items(CROWBAR, FIRE_AXE, PISTOL, PISTOL_ROUNDS, SHOTGUN, SHOTGUN_SHELLS));
 
-        List<Item> finds = items(FIELD_JOURNAL);
+        List<Item> finds = items(FIELD_JOURNAL, CREATIVE_JOURNAL);
         finds.addAll(between(ITEMS, LEVEL_KEY_0, HUB_KEY));
         finds.add(SIGIL_OF_ARGOS);
         finds.addAll(between(ITEMS, TORN_SCHEMATIC, CASSETTE_RAIN));
-        finds.addAll(items(RAW_BOTTLE_CAP, STAMPED_BOTTLE_CAP, HOTEL_CHIP, HIGH_ROLLER_CHIP, SCRAP_METAL, DEAD_BATTERY,
+        finds.addAll(items(RAW_BOTTLE_CAP, STAMPED_BOTTLE_CAP, HOTEL_CHIP, HIGH_ROLLER_CHIP, JOB_SLIP, RED_PAMPHLET, SCRAP_METAL, DEAD_BATTERY, CAR_PARTS,
                 WALLPAPER_SCRAP, CARPET_FIBER));
 
         tab("0_level_0", ModBlocks.YELLOW_WALLPAPER, lobby);

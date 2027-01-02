@@ -21,8 +21,8 @@ class SurvivalTest {
     private static final String PREFIX = "backrooms_level0:";
     /** Portals, the Hub's signs, and marks left by the Sticky Tape item. */
     private static final Set<String> NO_ITEM = Set.of("threshold", "level_sign", "tape", "glow", "rusted_car", "blue_car", "white_van", "flare");
-    /** Money is earned, or it would not be money: raw caps are stamped in an outpost. */
-    private static final Set<String> EARNED = Set.of("backrooms_level0:stamped_bottle_cap");
+    /** Money is earned, or it would not be money: raw caps are stamped in an outpost. Slips are torn off a notice board there, and one item is creative only. */
+    private static final Set<String> EARNED = Set.of("backrooms_level0:stamped_bottle_cap", "backrooms_level0:job_slip", "backrooms_level0:creative_journal");
     private static final Path RESOURCES = Path.of("src/main/resources");
     private static final Path DATA = RESOURCES.resolve("data/backrooms_level0");
 

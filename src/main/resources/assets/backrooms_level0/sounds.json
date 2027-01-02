@@ -964,5 +964,49 @@
         "volume": 0.6
       }
     ]
+  },
+  "click": {
+    "subtitle": "subtitles.backrooms_level0.click",
+    "sounds": [
+      {
+        "name": "backrooms_level0:misc/click",
+        "volume": 0.7
+      }
+    ]
+  },
+  "clank": {
+    "subtitle": "subtitles.backrooms_level0.clank",
+    "sounds": [
+      {
+        "name": "backrooms_level0:misc/clank1",
+        "volume": 1
+      },
+      {
+        "name": "backrooms_level0:misc/clank2",
+        "volume": 1
+      },
+      {
+        "name": "backrooms_level0:misc/clank3",
+        "volume": 1
+      }
+    ]
+  },
+  "item.radio": {
+    "subtitle": "subtitles.backrooms_level0.item.radio",
+    "sounds": [
+      {
+        "name": "backrooms_level0:item/radio",
+        "volume": 0.7
+      }
+    ]
+  },
+  "block.boombox": {
+    "subtitle": "subtitles.backrooms_level0.block.boombox",
+    "sounds": [
+      {
+        "name": "backrooms_level0:block/boombox",
+        "volume": 0.7
+      }
+    ]
   }
 }

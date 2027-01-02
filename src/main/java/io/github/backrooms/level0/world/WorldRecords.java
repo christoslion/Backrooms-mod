@@ -29,11 +29,14 @@ public final class WorldRecords extends SavedData implements Placement {
             Codec.unboundedMap(Codec.STRING, Codec.BOOL).optionalFieldOf("spots", Map.of()).forGetter(records -> records.spots),
             NAMES.optionalFieldOf("found", Set.of()).forGetter(records -> records.found),
             Codec.unboundedMap(Codec.STRING, Codec.INT.listOf()).optionalFieldOf("outposts", Map.of()).forGetter(records -> records.outposts),
-            Codec.unboundedMap(Codec.STRING, Codec.LONG).optionalFieldOf("restocked", Map.of()).forGetter(records -> records.restocked))
+            Codec.unboundedMap(Codec.STRING, Codec.LONG).optionalFieldOf("restocked", Map.of()).forGetter(records -> records.restocked),
+            Codec.unboundedMap(Codec.STRING, Codec.INT.listOf()).optionalFieldOf("unique", Map.of()).forGetter(records -> records.unique),
+            Codec.BOOL.optionalFieldOf("new", false).forGetter(records -> !records.old),
+            Codec.unboundedMap(Codec.STRING, Codec.INT).optionalFieldOf("tallies", Map.of()).forGetter(records -> records.tallies))
             .apply(instance, WorldRecords::new));
 
     private static final SavedDataType<WorldRecords> TYPE = new SavedDataType<>(BackroomsMod.id("records"),
-            () -> new WorldRecords(Map.of(), Set.of(), Map.of(), Map.of()), CODEC, DataFixTypes.SAVED_DATA_COMMAND_STORAGE);
+            () -> new WorldRecords(Map.of(), Set.of(), Map.of(), Map.of(), Map.of(), true, Map.of()), CODEC, DataFixTypes.SAVED_DATA_COMMAND_STORAGE);
 
     /** Every answer ever given by {@link #exists}, as "(place)/(tile x)/(tile z)". */
     private final Map<String, Boolean> spots;
@@ -43,14 +46,24 @@ public final class WorldRecords extends SavedData implements Placement {
     private final Map<String, List<Integer>> outposts;
     /** The day on which people last moved in or brought supplies. Missing if nobody lives there yet. */
     private final Map<String, Long> restocked;
+    /** The middle of everything else there is only one of. */
+    private final Map<String, List<Integer>> unique;
+    /** From before 0.9.3. */
+    private final boolean old;
+    /** Anything that only has to be counted, such as what each person has spent at each outpost. */
+    private final Map<String, Integer> tallies;
     private volatile int exitWindow = DEFAULT_EXIT_WINDOW;
 
-    private WorldRecords(Map<String, Boolean> spots, Set<String> found, Map<String, List<Integer>> outposts, Map<String, Long> restocked) {
+    private WorldRecords(Map<String, Boolean> spots, Set<String> found, Map<String, List<Integer>> outposts, Map<String, Long> restocked,
+            Map<String, List<Integer>> unique, boolean isNew, Map<String, Integer> tallies) {
         this.spots = new ConcurrentHashMap<>(spots);
         this.found = ConcurrentHashMap.newKeySet();
         this.found.addAll(found);
         this.outposts = new ConcurrentHashMap<>(outposts);
         this.restocked = new ConcurrentHashMap<>(restocked);
+        this.unique = new ConcurrentHashMap<>(unique);
+        this.old = !isNew;
+        this.tallies = new ConcurrentHashMap<>(tallies);
     }
 
     /** Only on the server thread. */
@@ -84,6 +97,30 @@ public final class WorldRecords extends SavedData implements Placement {
             return List.of(suggested[0], suggested[1]);
         });
         return new int[] {cell.get(0), cell.get(1)};
+    }
+
+    @Override
+    public int[] unique(String id, int[] suggested) {
+        List<Integer> middle = unique.computeIfAbsent(id, key -> {
+            setDirty();
+            return List.of(suggested[0], suggested[1]);
+        });
+        return new int[] {middle.get(0), middle.get(1)};
+    }
+
+    @Override
+    public boolean isOld() {
+        return old;
+    }
+
+    public int tally(String what) {
+        return tallies.getOrDefault(what, 0);
+    }
+
+    /** Returns the new total. */
+    public int tally(String what, int more) {
+        setDirty();
+        return tallies.merge(what, more, Integer::sum);
     }
 
     @Override

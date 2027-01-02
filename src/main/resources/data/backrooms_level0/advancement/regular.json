@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:job_done",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "regular"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:stamped_bottle_cap"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.regular.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.regular.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

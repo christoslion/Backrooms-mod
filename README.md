@@ -28,7 +28,7 @@ an endless maze of damp carpet, yellow wallpaper and humming lights. This mod ad
 Minecraft, with the strange places hidden inside it, Levels 1 to 4 below it, the things that
 live there, a few people who have settled in, and a hub that connects it all.
 
-Everything works in survival. Every item can be crafted, except for the money, which has to be stamped, and the spawn eggs.
+Everything works in survival. Every item can be crafted, except for the money, which has to be stamped, job slips, which hang on notice boards, and two creative tools: spawn eggs and the Creative Journal.
 
 ## Install
 
@@ -147,18 +147,26 @@ and many are already empty.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/base-alpha.png" alt="Base Alpha (Level 1)"><br><b>Base Alpha (Level 1)</b><br>The M.E.G. base: bunks, an infirmary, a canteen, an armoury. Blue stripe. Food, medicine and the basics at fair prices.</td>
-<td width="50%" valign="top"><img src="docs/traders-vault.png" alt="Traders' Vault (Level 1)"><br><b>Traders' Vault (Level 1)</b><br>Storage rooms and a vault. Orange stripe. Guns, keys and better gear.</td>
+<td width="50%" valign="top"><img src="docs/base-alpha.png" alt="Base Alpha (Level 1)"><br><b>Base Alpha (Level 1)</b><br>The M.E.G. base: bunks, an infirmary, a canteen, an armoury. Blue stripe. <b>The basics, cheap:</b> Almond Water, bandages, food, flashlights.</td>
+<td width="50%" valign="top"><img src="docs/traders-vault.png" alt="Traders' Vault (Level 1)"><br><b>Traders' Vault (Level 1)</b><br>Storage rooms and a vault. Orange stripe. <b>Salvage:</b> buys car parts and dead batteries, sells ammunition by the box.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/el3a.png" alt="EL3A (Level 2)"><br><b>EL3A (Level 2)</b><br>A warehouse on two floors with offices on a catwalk. What comes up from Level 3.</td>
-<td width="50%" valign="top"><img src="docs/office-market.png" alt="The Office Market (Level 4)"><br><b>The Office Market (Level 4)</b><br>A hall full of stalls, and people who walk from one to the next. Green stripe. Everything odd.</td>
+<td width="50%" valign="top"><img src="docs/el3a.png" alt="EL3A (Level 2)"><br><b>EL3A (Level 2)</b><br>A warehouse on two floors with offices on a catwalk. <b>Tools and barricades:</b> crowbars, pipes, wire, steel, reinforced doors, radios.</td>
+<td width="50%" valign="top"><img src="docs/office-market.png" alt="The Office Market (Level 4)"><br><b>The Office Market (Level 4)</b><br>A hall full of stalls, and people who walk from one to the next. Green stripe. <b>A bit of everything</b>, and things that make a place a home. Guns and medkits cost more here.</td>
 </tr>
 </table>
 
 There is **exactly one of each** in a world, 600 to 1500 blocks from the middle of its level. **Blue arrows** on the floor lead there
 from about 150 blocks away, and a Torn Schematic may have one circled. Walls of scrap, sandbags and armed **guards** keep
 creatures out, and the gates only let people through. Your nerves recover there. Traders restock once a day, and so do some of the crates.
+
+### Work and friends
+
+- **Notice boards** in every outpost have three slips a day: something to bring, a doorway to mark, something to get rid of. Right-click the board to
+  take one, do what it says, and click the board again to be paid in stamped caps. For a doorway, stand in front of it and use the slip.
+- Once the slips are gone, the board still has **rumours**: where a hidden place is, how far, and in which direction.
+- Spend **40 caps** at one outpost and its traders show you four more things. At **120** you are a friend: lower prices, and once a day somebody
+  tells you where a stash is hidden. Slips count, too.
 
 ### Bottle caps
 
@@ -178,11 +186,11 @@ may hear music in places where there is none. There is no Act III and no way to 
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/level-5.png" alt="Level 5: Terror Hotel"><br><b>Level 5: Terror Hotel</b><br>Two storeys of corridors, suites and ballrooms, and boiler rooms underneath. Keep looking at the <b>Bellhop</b>. Leave the wallpaper alone.<br><b>Way in:</b> the way on from Level 4</td>
-<td width="50%" valign="top"><img src="docs/level-5-1.png" alt="Level 5.1: Terror Hotel Casino"><br><b>Level 5.1: Terror Hotel Casino</b><br>Slot machines, blackjack and roulette that really work, staff with playing cards for faces, and prizes. <a href="#the-casino">How to play</a></td>
+<td width="50%" valign="top"><img src="docs/level-5-1.png" alt="Level 5.1: Terror Hotel Casino"><br><b>Level 5.1: Terror Hotel Casino</b><br>One grand hall with every game in it: slot machines, blackjack and roulette that really work, a bar, and staff with playing cards for faces. <a href="#the-casino">How to play</a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/level-5-2.png" alt="Level 5.2: Scenic Views"><br><b>Level 5.2: Scenic Views</b><br>The outside of the hotel: fourteen walkways above each other, and a drop that nobody survives. Facelings live here. They are harmless.</td>
-<td width="50%" valign="top"><img src="docs/level-5-3.png" alt="Level 5.3: Promethei Bibliotheca"><br><b>Level 5.3: Promethei Bibliotheca</b><br>Seven floors of books. <b>Creep</b>: the Archivist has no eyes, but good ears. After eight minutes you start to forget things.</td>
+<td width="50%" valign="top"><img src="docs/level-5-3.png" alt="Level 5.3: Promethei Bibliotheca"><br><b>Level 5.3: Promethei Bibliotheca</b><br>One room as large as a cathedral, with three galleries of books. <b>Creep</b>: the Archivist has no eyes, but good ears. After eight minutes you start to forget things.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/level-5-5.png" alt="Level 5.5: The Ruined Monasteries"><br><b>Level 5.5: The Ruined Monasteries</b><br>Abbeys, crypts, old farms and crooked villages in daylight. Good land for a base. Digging or taking things near a <b>Sentinel</b> wakes it.</td>
@@ -195,8 +203,8 @@ The sub-levels are hidden in Level 5 like all others. The way to Level 6 is down
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-6.png" alt="Level 6: Lights Out"><br><b>Level 6: Lights Out</b><br>Completely dark, and it stays that way: torches break, flashlights give up. <b>Listen for waves</b>: they come from the way on. Somebody calling for help is a <b>Mimicry</b>. Creep past it.</td>
-<td width="50%" valign="top"><img src="docs/level-6-1.png" alt="Level 6.1: The Snackrooms"><br><b>Level 6.1: The Snackrooms</b><br>A mall full of food, music and light. The safest place in Act II. <b>Snack Machines</b> take one stamped cap each, hold four snacks, and slowly fill up again. Search the fridges and shelves.</td>
+<td width="50%" valign="top"><img src="docs/level-6.png" alt="Level 6: Lights Out"><br><b>Level 6: Lights Out</b><br>Nothing gives light here, not even a beacon. <b>You have to listen.</b> <a href="#finding-your-way-in-level-6">How</a></td>
+<td width="50%" valign="top"><img src="docs/level-6-1.png" alt="Level 6.1: The Snackrooms"><br><b>Level 6.1: The Snackrooms</b><br>Six rooms around a food court, and <b>people</b> who never left. One of them cooks, and sells it. The safest place in Act II. <b>Snack Machines</b> take one stamped cap each, hold four snacks, and slowly fill up again. Search the fridges and shelves.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/level-6-2.png" alt="Level 6.2: The Neon Maze"><br><b>Level 6.2: The Neon Maze</b><br>Follow the lines in the floor. A woman sings. <b>When she turns red, stand still</b> for five seconds.</td>
@@ -207,16 +215,30 @@ The sub-levels are hidden in Level 5 like all others. The way to Level 6 is down
 </tr>
 </table>
 
+### Finding your way in Level 6
+
+| You hear | It is |
+| --- | --- |
+| Your steps come back **late and low** | A room |
+| Your steps come back **at once** | A corridor |
+| A **high click** | A wall in front of you. The higher, the closer |
+| A **low click** | Something that is not a wall. It moves |
+| A **pipe** that clanks | Open space in that direction |
+| **Waves** | The way on |
+| Somebody calls for help | A **Mimicry**. Creep past it |
+
+Use headphones. Sounds come from where things are.
+
 ### Level 7 and the deep
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-7.png" alt="Level 7: Thalassophobia"><br><b>Level 7: Thalassophobia</b><br>An ocean, 140 blocks deep. The way on is in a <b>dry cave near the top of an underwater mountain</b>, with two lights at its mouth. Your breath lasts four times as long here.</td>
-<td width="50%" valign="top"><img src="docs/level-7-6.png" alt="Level 7.6: Evacuation"><br><b>Level 7.6: Evacuation</b><br>A cruise ship as large as a city. Bridges lead from platform to platform. Do not run next to the shelves, and stay out of the water for more than four seconds.</td>
+<td width="50%" valign="top"><img src="docs/level-7.png" alt="Level 7: Thalassophobia"><br><b>Level 7: Thalassophobia</b><br>An ocean, 140 blocks deep, and above it <b>a single house, far too large, lying on its side</b>. That is where you arrive. The way on is in a <b>dry cave near the top of an underwater mountain</b>, with two lights at its mouth. Your breath lasts four times as long here.</td>
+<td width="50%" valign="top"><img src="docs/level-7-6.png" alt="Level 7.6: Evacuation"><br><b>Level 7.6: Evacuation</b><br>One cruise ship, 340 blocks long, with water in it. Climb: the <b>highest platforms are dry</b>, and that is where the medkits, flares and red pamphlets are. Do not run next to shelves, and do not stay in the water for more than four seconds.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-7-7.png" alt="Level 7.7: The Forsaken Debris"><br><b>Level 7.7: The Forsaken Debris</b><br>A calm sea and one rock with a lighthouse. Nothing lives here. Crouch when you hear a gust. A quiet place for a base.</td>
-<td width="50%" valign="top"><img src="docs/level-7-8.png" alt="Level 7.8: The Impaled Ocean"><br><b>Level 7.8: The Impaled Ocean</b><br>Villages on stilts in a warm, bright sea. <b>Seawalkers</b>, crabs as tall as a mast, walk past and ignore you.</td>
+<td width="50%" valign="top"><img src="docs/level-7-7.png" alt="Level 7.7: The Forsaken Debris"><br><b>Level 7.7: The Forsaken Debris</b><br>A calm sea with a single lighthouse in it. Nothing lives here. Crouch when you hear a gust. A quiet place for a base.</td>
+<td width="50%" valign="top"><img src="docs/level-7-8.png" alt="Level 7.8: The Impaled Ocean"><br><b>Level 7.8: The Impaled Ocean</b><br>Part of Level 7, 1100 to 1600 blocks from the house: villages on stilts in a warm, bright sea. <b>Seawalkers</b>, crabs as tall as a mast, walk past and ignore you.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/hadal-zone.png" alt="The Hadal Zone"><br><b>The Hadal Zone</b><br>Water without a floor. You cannot drown, but after 90 seconds your lungs burn. <b>Way in:</b> a glass bell on the sea floor of Level 7</td>
@@ -235,10 +257,10 @@ In Level 7, pressure starts to hurt about 90 blocks down.
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/level-8.png" alt="Level 8: Cave Systems"><br><b>Level 8: Cave Systems</b><br>Halls and tunnels on two levels: giant mushrooms, crystals, lakes, tar, camps and old ruins. <b>Small lamps in the floor</b> mark the 9th Road, which leads to the way on. Some boulders are <b>Lurkers</b>.<br><b>Way in:</b> the cave in the mountain of Level 7</td>
-<td width="50%" valign="top"><img src="docs/level-8-1.png" alt="Level 8.1: The Dead Caverns"><br><b>Level 8.1: The Dead Caverns</b><br>Narrow and twisted, with a sound in the walls that you cannot hear. Be out again after three minutes. Crouch near egg sacs.</td>
+<td width="50%" valign="top"><img src="docs/level-8-1.png" alt="Level 8.1: The Dead Caverns"><br><b>Level 8.1: The Dead Caverns</b><br>Part of Level 8, about 500 blocks from the middle. Narrow and twisted, with a sound in the walls that you cannot hear. Be out again after three minutes. Crouch near egg sacs.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/sanctum-subterraneous.png" alt="The Sanctum Subterraneous"><br><b>The Sanctum Subterraneous</b><br>A fortress of the Eyes of Argos: forge, pyre, archive, tombs, and sand that heals. The guards give you five seconds. Hold a <b>Sigil of Argos</b> and they let you in.</td>
+<td width="50%" valign="top"><img src="docs/sanctum-subterraneous.png" alt="The Sanctum Subterraneous"><br><b>The Sanctum Subterraneous</b><br><b>There is only one</b>, far out in Level 8. A fortress of the Eyes of Argos: forge, pyre, archive, tombs, and sand that heals. The guards give you five seconds. Hold a <b>Sigil of Argos</b> and they let you in.</td>
 </tr>
 </table>
 
@@ -247,15 +269,15 @@ In Level 7, pressure starts to hurt about 90 blocks down.
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/level-9.png" alt="Level 9: The Suburbs"><br><b>Level 9: The Suburbs</b><br>Midnight, and a street full of furnished houses. A <b>Prowler</b> hunts whoever is in the street, and never goes inside. Pick a house and keep it.</td>
-<td width="50%" valign="top"><img src="docs/level-9-2.png" alt="Level 9.2: Black Market"><br><b>Level 9.2: Black Market</b><br>A quiet district at night. <b>Dealers</b> in the parking decks sell guns, keys and worse for stamped caps.</td>
+<td width="50%" valign="top"><img src="docs/level-9-2.png" alt="Level 9.2: Black Market"><br><b>Level 9.2: Black Market</b><br>A few blocks in the middle of the Suburbs, with a skyline to walk towards. <b>Dealers</b> in the parking decks sell guns, keys and worse for stamped caps.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-10.png" alt="Level 10: Bumper Crop"><br><b>Level 10: Bumper Crop</b><br>Fields, lakes, barns, windmills, and no monsters at all. Dig no deeper than one block: below that it is all <b>worms</b>.</td>
-<td width="50%" valign="top"><img src="docs/level-10-2.png" alt="Level 10.2: Hay Bale Heaven"><br><b>Level 10.2: Hay Bale Heaven</b><br>A perfect summer day. <b>Do not break a single hay bale</b> while the Hayruler can see it. The people here trade food.</td>
+<td width="50%" valign="top"><img src="docs/level-10.png" alt="Level 10: Bumper Crop"><br><b>Level 10: Bumper Crop</b><br>Fields, lakes, barns, windmills, and no monsters at all. Somewhere there is <b>a dirt track</b>. It turns into gravel, then asphalt with yellow lines, then there are street lamps. Follow it. Dig no deeper than one block: below that it is all <b>worms</b>.</td>
+<td width="50%" valign="top"><img src="docs/level-10-2.png" alt="Level 10.2: Hay Bale Heaven"><br><b>Level 10.2: Hay Bale Heaven</b><br>Three places in Level 10, never near the city. A perfect summer day. <b>Do not break a single hay bale</b> while the Hayruler can see it. The people here trade food.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-11.png" alt="Level 11: The City That Never Sleeps"><br><b>Level 11: The City That Never Sleeps</b><br>Towers, shops, parks, canals and a subway. One in three buildings is sealed, the others are open up to the roof. Keep out of the way of <b>Commuters</b>.</td>
-<td width="50%" valign="top"><img src="docs/level-11-2.png" alt="Level 11.2: The Refuge"><br><b>Level 11.2: The Refuge</b><br>Orange and white flats in the snow. Wear leather, or stay near light. Nobody gets into the colourful building.</td>
+<td width="50%" valign="top"><img src="docs/level-11.png" alt="Level 11: The City That Never Sleeps"><br><b>Level 11: The City That Never Sleeps</b><br>At the end of the road through Level 10: one city, 1200 blocks wide, with towers, shops, parks, canals and a subway. One in three buildings is sealed, the others are open up to the roof. Keep out of the way of <b>Commuters</b>.</td>
+<td width="50%" valign="top"><img src="docs/level-11-2.png" alt="Level 11.2: The Refuge"><br><b>Level 11.2: The Refuge</b><br>A district of Level 11: orange and white flats in the snow. Wear leather, or stay near light. Nobody gets into the colourful building.</td>
 </tr>
 </table>
 
@@ -263,7 +285,7 @@ Nothing comes after Level 11. Its doorways lead to the Refuge, back to the field
 
 ## Your own fort
 
-These work in every level, and even the Calming Lamp keeps burning in Level 6.
+These work everywhere, except that nothing gives light in Level 6.
 
 | | Block | What it does | Recipe |
 | :-: | --- | --- | --- |
@@ -274,6 +296,8 @@ These work in every level, and even the Calming Lamp keeps burning in Level 6.
 | | **Almond Still** | Fills 3 bottles by itself as long as it touches water. Use a glass bottle | 4 copper ingots, glass, Super Almond Water, 3 Scrap Metal |
 | | **Grow Rack** | Vegetables without sunlight, about every ten minutes | 6 Scrap Metal, redstone lamp, dirt, bone meal |
 | | **Repair Bench** | Use it with anything damaged: one Scrap Metal mends a fifth | Scrap Metal, iron block, 4 oak planks |
+| | **Barricade Wire** | Whatever runs into it gets stuck and hurt. Gives way in the end | 4 iron nuggets + Sticky Tape (makes 6) |
+| | **Boombox**, **Framed Photo**, **Warm Desk Lamp** | Each kind slowly mends your sanity within 6 blocks, but only in a fort: with a Calming Lamp or a Home Marker close by | see your recipe book |
 | | **Home Marker** | Use it, and you wake up there when you die | name tag, 2 gold nuggets, 3 oak planks, stick |
 
 ### The casino
@@ -349,7 +373,7 @@ Splint mends the second. A Medkit fixes both.
 ### Guns
 
 Use to fire, **crouch and use to reload**. The pistol holds 12, the shotgun 5 and is loaded shell by shell. Ammunition
-is scarce, and **every creature within 40 blocks hears the shot**.
+is scarce, and **a shot is heard 40 blocks away through walls, and 72 blocks down an open hallway**.
 
 ### Windows in Level 4
 
@@ -387,7 +411,7 @@ It is a map of how the levels connect, not of any level itself. It starts with L
 - Click a square for its danger, its known ways, and what you have seen there: creatures, hazards and finds.
 - Drag to move, scroll to zoom. Losing the book loses nothing, the notes belong to you.
 
-There are also **93 advancements** in their own tab. 
+There are also **96 advancements** in their own tab. 
 
 <details>
 <summary><b>All advancements (spoilers)</b></summary>
@@ -417,6 +441,9 @@ There are also **93 advancements** in their own tab.
 |  | **Mind the Puddles** | Reach Level 1 |
 | Goal | **Somebody Else** | Find Base Alpha. There is only one |
 |  | **Open for Business** | Trade with somebody who lives down here |
+|  | **Odd Jobs** | Do what a slip from a notice board says, and get paid for it |
+|  | **The Usual?** | Spend 40 stamped caps at one outpost |
+| Goal | **One of Us** | Spend 120 stamped caps at one outpost |
 |  | **Legal Tender** | Have a bottle cap stamped |
 |  | **First Aid** | Carry a Bandage, before you need it |
 | Goal | **Loud** | Get hold of a gun |
@@ -507,9 +534,12 @@ There are also **93 advancements** in their own tab.
 | <img src="docs/icons/ariadnes_string.png" width="36" alt=""> | **Ariadne's String** | Tells you where the way to the **next** level is, and how far. Never runs out | lapis above, 3 string around, compass in the middle |
 | <img src="docs/icons/reality_freshener.png" width="36" alt=""> | **Reality Freshener** | For a minute nothing collapses around you, and the Red Rooms let you go. 8 uses | glass bottle + iron nugget + orange dye + amethyst shard |
 | <img src="docs/icons/crowbar.png" width="36" alt=""> | **Crowbar** | Opens iron doors, and gets scrap out of empty containers | 4 Scrap Metal in a slanted line: top centre and right, centre, bottom left |
-| <img src="docs/icons/flare.png" width="36" alt=""> | **Flare** | Throw it. Two minutes of light, without holding anything | gunpowder + redstone + paper + red dye (makes 3) |
+| <img src="docs/icons/flare.png" width="36" alt=""> | **Flare** | Throw it. Two minutes of light, and everything within 28 blocks goes to look at it instead of you. Goes out in Level 6 | gunpowder + redstone + paper + red dye (makes 3) |
 | <img src="docs/icons/air_canister.png" width="36" alt=""> | **Air Canister** | Full lungs and two minutes without pressure. 6 uses. For Level 7 and below | iron ingot, redstone, iron ingot; glass bottle, copper ingot, glass bottle; iron ingot, glass bottle, iron ingot |
 | <img src="docs/icons/sigil_of_argos.png" width="36" alt=""> | **Sigil of Argos** | Hold it, and the guards of the Sanctum let you pass | ender eye, 4 copper ingots around it, 4 gold ingots in the corners |
+| <img src="docs/icons/radio_receiver.png" width="36" alt=""> | **Radio Receiver** | Right-click: on/off. Voices: an outpost is near. Static: something else is | copper ingot; iron ingot, Battery, iron ingot; iron ingot, note block, iron ingot |
+| <img src="docs/icons/red_pamphlet.png" width="36" alt=""> | **Red Leather Pamphlet** | From the ship. Each has one page of a story | 2 paper + leather + red dye |
+| <img src="docs/icons/creative_journal.png" width="36" alt=""> | **Creative Journal** | **Creative mode only.** Use it, and your Field Journal is complete | none |
 | <img src="docs/icons/battery.png" width="36" alt=""> | **Battery** | Crouch and use a Flashlight to put it in | copper ingot, redstone, Scrap Metal, top to bottom (makes 2) |
 | <img src="docs/icons/ration_pack.png" width="36" alt=""> | **Ration Pack** | A full meal | bread + dried kelp + sugar + paper (makes 2) |
 | <img src="docs/icons/canned_beans.png" width="36" alt=""> | **Canned Beans** | A small meal | baked potato + beetroot + 2 iron nuggets (makes 2) |
@@ -680,7 +710,7 @@ Everything is sorted into ten tabs, all on one page. Click the arrows above the 
 
 <p align="center"><img src="docs/spawn-eggs.png" alt="The spawn eggs of all 33 creatures" width="792"></p>
 
-There is a **spawn egg for every creature**, 33 in all. They are the only items that you cannot get in survival.
+There is a **spawn egg for every creature**, 33 in all. You cannot get them in survival.
 
 - Whatever comes out of an egg stays. It does not wander off like the ones that find you by themselves.
 - **Bellhop** still bows out if you keep looking at him for seven seconds, like he always does.
@@ -745,6 +775,7 @@ Outposts and doorways, from inside the level they are in. Click the coordinates 
 | `base_alpha`, `traders_vault` | Level 1 |
 | `el3a` | Level 2 |
 | `office_market` | Level 4 |
+| `doorway_level_7_8`, `doorway_level_8_1`, `doorway_sanctum_subterraneous`, `doorway_level_9_2`, `doorway_level_10_2`, `doorway_level_11`, `doorway_level_11_2` | Level 7, 8, 8, 9, 10, 10, 10: the places inside them |
 | `next_exit` | Levels 0 to 4, and the numbered levels of Act II |
 | `way_back` | Everywhere except Level 0 and the Hub |
 | `doorway_level_2`, `doorway_level_1_3`, `doorway_the_hub` and so on | Levels 0 to 4, for the levels they lead to |
@@ -770,11 +801,30 @@ Inside Level 1 and Level 2:
 Dimensions: `level_0`, `level_0_1`, `level_0_5`, `level_0_7`, `the_hub`, `level_1`, `level_1_1`, `level_1_3`, `level_1_5`,
 `level_2`, `level_3`, `level_3_5`, `level_4`, `level_5`, `level_5_1`, `level_5_2`, `level_5_3`, `level_5_5`,
 `level_6`, `level_6_1`, `level_6_2`, `level_6_3`, `level_6_31`, `level_7`, `level_7_6`, `level_7_7`, `level_7_8`, `hadal_zone`, `tartareal_zone`,
-`level_8`, `level_8_1`, `sanctum_subterraneous`, `level_9`, `level_9_2`, `level_10`, `level_10_2`, `level_11` and `level_11_2`. Creatures: `/summon backrooms_level0:smiler`, and so on. All start with `backrooms_level0:`.
+`level_8`, `level_8_1`, `sanctum_subterraneous`, `level_9`, `level_9_2`, `level_10`, `level_10_2`, `level_11` and `level_11_2`. Levels 7.8, 8.1, the Sanctum, 9.2, 10.2, 11 and 11.2 are now inside Levels 7 to 10. Their own dimensions are only still there for bases from before 0.9.3. Creatures: `/summon backrooms_level0:smiler`, and so on. All start with `backrooms_level0:`.
 
 </details>
 
 ## Questions
+
+<details>
+<summary><b>I updated to 0.9.3. What happens to my world?</b></summary>
+
+<br>
+
+Nothing that you have built is lost, but several levels have moved:
+
+- **7.8, 8.1, the Sanctum, 9.2, 10.2, 11 and 11.2** are now places inside Levels 7, 8, 9 and 10. Doorways and keys lead to the new ones. The old
+  ones stay as they were, and you can still get to a base there with a command, for example
+  `/execute in backrooms_level0:level_11 run tp @s <x> <y> <z>`.
+- **The casino, the library, the Snackrooms, the ship and the lighthouse** now exist once. In an old world they are 20000 blocks away from the old ones, in
+  the same dimension, and doorways and keys take you straight there.
+- **The house of Level 7, and the city,** are further out than in a new world, so that they do not end up on top of something you know.
+- Fences, railings and gates that are already there only connect once you place something next to them.
+
+A new world is the best way to see everything, but not the only one.
+
+</details>
 
 <details>
 <summary><b>I updated, and a level still looks the old way</b></summary>
@@ -820,6 +870,7 @@ Close where it can be, but survival comes first:
 - The Red Rooms have no known exit on the wiki. Here they let you go eventually.
 - On the wiki, most doors in the Hub are locked. Here every door to a finished level is open.
 - The wiki's article on Level 0.7 does not describe what it looks like, so that is this mod's own idea.
+- On the wiki, Level 11 is endless. Here it is one large city with an edge, and a road that leads to it.
 - The outposts are smaller than on the wiki, and there is one of each.
 - Levels 1 to 4 are ordinary solid rooms: nothing loops you there.
 - Where the wiki is vague, [the design notes](docs/ARCHITECTURE.md) say what was assumed.
@@ -857,6 +908,8 @@ Build with JDK 25: `./gradlew build`. The jar lands in `build/libs/`. GitHub bui
 | `world/Sites`, `world/Placement`, `world/WorldRecords` | Where doorways, regions and outposts are, and what the world remembers about them |
 | `world/Roads`, `world/Realms` | How the levels of Act II are connected, and which class builds each |
 | `world/FloorPlan`, `world/Indoor` | Irregular floor plans with corridors, steps and stairwells, for anything that is a building |
+| `world/Zone`, `world/Interior`, `world/Joints` | Levels inside levels, places that exist once, and fences that connect |
+| `world/Jobs`, `world/Regulars`, `world/Reception`, `world/Blindness` | Notice boards, friends, the radio, and the sounds of Level 6 |
 | `world/Sea` | The same for everything under water: doorways on stilts or in diving bells |
 | `world/Caves`, `world/City`, `world/Suburbs`, `world/Fields`, `world/Sanctum` | Levels 8 to 11. `City` also builds the Black Market and the Refuge |
 | `casino/` | The rules of the games, without any Minecraft code, and their menus |

@@ -1,11 +1,64 @@
 {
-  "variants": {
-    "axis=x": {
-      "model": "backrooms_level0:block/picket_fence"
+  "multipart": [
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "north": "false",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "backrooms_level0:block/picket_fence"
+      }
     },
-    "axis=z": {
-      "model": "backrooms_level0:block/picket_fence",
-      "y": 90
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "north": "false",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "backrooms_level0:block/picket_fence",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "backrooms_level0:block/picket_fence_arm"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "backrooms_level0:block/picket_fence_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "backrooms_level0:block/picket_fence_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "backrooms_level0:block/picket_fence_arm",
+        "y": 270
+      }
     }
-  }
+  ]
 }

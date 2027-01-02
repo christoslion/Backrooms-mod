@@ -45,6 +45,15 @@ final class Caves extends Realm {
     private final boolean dead;
     private final ConcurrentHashMap<Long, List<Tube>> tubes = new ConcurrentHashMap<>();
 
+    /** A tunnel between a hall of this level and the level inside it. Both ends are floors. */
+    private record Link(int ax, int ay, int az, int bx, int by, int bz) {
+        double length() {
+            return Math.hypot(bx - ax, bz - az);
+        }
+    }
+
+    private volatile @Nullable List<Link> links;
+
     Caves(Sublevel sublevel, long seed, Set<Feature> features, Placement placement) {
         super(sublevel, seed, features, placement);
         dead = sublevel == Sublevel.DEAD_CAVERNS;
@@ -111,6 +120,77 @@ final class Caves extends Realm {
         found.add(new Tube(a, b, length, style.tube * (0.8 + of(a.hash, b.hash, 654) % 100 / 160.0)));
     }
 
+    // ------------------------------------------------------------------ ways into the levels inside this one
+
+    /** The floors of all halls of this level in some distance from the edge of a zone: negative outside. */
+    private List<Spot> halls(Zone zone, int from, int to) {
+        List<Spot> found = new ArrayList<>();
+        int reach = (zone.radius + 90) / style.cell + 1;
+        for (int layer = 0; layer < 2; layer++) {
+            int ci = Math.floorDiv(zone.x, style.cell), cj = Math.floorDiv(zone.z, style.cell);
+            for (int i = ci - reach; i <= ci + reach; i++) {
+                for (int j = cj - reach; j <= cj + reach; j++) {
+                    Hall hall = hall(layer, i, j);
+                    int depth = zone.depth(hall.x, hall.z);
+                    if (depth >= from && depth <= to && hall.kind != Kind.LAKE) found.add(new Spot(hall.x, hall.y, hall.z));
+                }
+            }
+        }
+        return found;
+    }
+
+    /** Eight for each zone, one in every direction. None of them is steeper than a flight of stairs. */
+    private List<Link> links() {
+        List<Link> known = links;
+        if (known != null) return known;
+        List<Link> found = new ArrayList<>();
+        for (Zone zone : zones()) {
+            List<Spot> outside = halls(zone, -75, -14);
+            List<Spot> inside = zone.realm instanceof Caves other ? other.halls(zone, 24, 70) : ((Sanctum) zone.realm).openings(zone);
+            for (int k = 0; k < 8; k++) {
+                Link best = null;
+                double score = Double.MAX_VALUE;
+                for (Spot a : outside) {
+                    double angle = (Math.atan2(a.z() - zone.z, a.x() - zone.x) + Math.PI) / (Math.PI * 2.0) * 8.0;
+                    if ((int) Math.min(7.0, angle) != k) continue;
+                    for (Spot b : inside) {
+                        double flat = Math.hypot(a.x() - b.x(), a.z() - b.z()), rise = Math.abs(b.y() + zone.lift - a.y());
+                        if (flat > 125.0 || rise > flat * 0.62 || flat + rise * 2.0 >= score) continue;
+                        score = flat + rise * 2.0;
+                        best = new Link(a.x(), a.y(), a.z(), b.x(), b.y() + zone.lift, b.z());
+                    }
+                }
+                if (best != null) found.add(best);
+            }
+        }
+        links = found;
+        return found;
+    }
+
+    /** Returns whether somebody will want to walk here. */
+    private boolean link(BlockState[] column, int x, int z) {
+        boolean clear = false;
+        for (Link link : links()) {
+            double length = link.length(), t = Math.clamp(((x - link.ax) * (double) (link.bx - link.ax) + (z - link.az) * (double) (link.bz - link.az)) / (length * length), 0.0, 1.0);
+            double d = Math.hypot(x - link.ax - t * (link.bx - link.ax), z - link.az - t * (link.bz - link.az));
+            if (d > 2.6 + Noise.smooth(this, x, z, 5, 660)) continue;
+            int floor = (int) Math.round(link.ay + (link.by - link.ay) * t);
+            fill(column, floor + 1, Math.min(column.length - 3, floor + 5 + (d < 1.5 ? 1 : 0)), AIR);
+            if (d < 2.0 && !column[floor].canOcclude()) column[floor] = rock(x, floor, z);
+            // Somebody has marked these, too.
+            if (d >= 1.5 && d < 2.3 && Math.floorMod((int) (t * length), 13) == 6) column[floor + 1] = state(ROAD_MARKER);
+            clear |= d < 1.6;
+        }
+        return clear;
+    }
+
+    @Override
+    void over(BlockState[] column, int x, int z, Zone zone) {
+        for (int y = Realms.height(zone.realm.sublevel) - 1 + zone.lift; y < column.length - 1; y++) column[y] = rock(x, y, z);
+        column[column.length - 1] = BEDROCK;
+        link(column, x, z);
+    }
+
     /** What one column of the level consists of. */
     private final class Cut {
         final BlockState[] column;
@@ -162,6 +242,7 @@ final class Caves extends Realm {
             hall(cut, tube.a, wx, wz);
             hall(cut, tube.b, wx, wz);
         }
+        if (!zones().isEmpty() && zoneNear(x, z, 130) != null && link(column, x, z)) cut.clear = true;
         surface(cut);
     }
 

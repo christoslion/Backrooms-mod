@@ -6,8 +6,10 @@ import java.util.function.Supplier;
 
 import io.github.backrooms.level0.BackroomsMod;
 import io.github.backrooms.level0.entity.BackroomsMonster;
+import io.github.backrooms.level0.entity.EntitySpawner;
 import io.github.backrooms.level0.registry.ModComponents;
 import io.github.backrooms.level0.registry.ModSounds;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -48,7 +50,8 @@ public class GunItem extends Item {
 
     /** Ignores the moment of invulnerability after being hit, or a fast trigger would be useless. */
     private static final ResourceKey<DamageType> GUNSHOT = ResourceKey.create(Registries.DAMAGE_TYPE, BackroomsMod.id("gunshot"));
-    private static final double EARSHOT = 40.0;
+    /** How far away a pistol can be heard. Further along a corridor than through walls, see {@link #alert}. */
+    private static final double EARSHOT = 72.0, MUFFLED = 40.0;
 
     private final Stats stats;
     private final Supplier<SoundEvent> shot;
@@ -173,12 +176,30 @@ public class GunItem extends Item {
         });
     }
 
-    /** Everything within earshot now knows where the shooter is. */
-    private static void alert(ServerLevel level, Player player) {
+    /**
+     * Everything within earshot now knows where the shooter is, and walls only help so much. And there is always
+     * something a little further away that had not been interested so far.
+     */
+    private void alert(ServerLevel level, Player player) {
         if (player.isCreative()) return;
-        for (var monster : level.getEntitiesOfClass(BackroomsMonster.class, player.getBoundingBox().inflate(EARSHOT))) {
-            if (monster.getTarget() == null && monster.canAttack(player)) monster.hear(player.position());
+        boolean shotgun = stats.oneByOne();
+        double far = shotgun ? EARSHOT * 1.4 : EARSHOT, near = shotgun ? MUFFLED * 1.4 : MUFFLED;
+        for (var monster : level.getEntitiesOfClass(BackroomsMonster.class, player.getBoundingBox().inflate(far, 12.0, far))) {
+            if (monster.getTarget() != null || !monster.canAttack(player)) continue;
+            if (monster.distanceTo(player) > near && !carries(level, player, monster)) continue;
+            monster.hear(player.position());
         }
+        if (player instanceof ServerPlayer shooter) EntitySpawner.alarm(level, shooter, shotgun ? 2 : 1);
+    }
+
+    /** Whether there is a straight way for the sound at any height a corridor could have. */
+    private static boolean carries(ServerLevel level, Player player, BackroomsMonster monster) {
+        Vec3 from = player.getEyePosition(), to = monster.getEyePosition();
+        int walls = 0;
+        for (double t = 0.05; t < 1.0; t += 1.5 / from.distanceTo(to)) {
+            if (level.getBlockState(BlockPos.containing(from.lerp(to, t))).canOcclude()) walls++;
+        }
+        return walls < 3;
     }
 
     @Override

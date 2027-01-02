@@ -23,6 +23,7 @@ import io.github.backrooms.level0.block.LeakingPipeBlock;
 import io.github.backrooms.level0.block.LevelSignBlock;
 import io.github.backrooms.level0.block.LiveWireBlock;
 import io.github.backrooms.level0.block.ParticleBlock;
+import io.github.backrooms.level0.block.NoticeBoardBlock;
 import io.github.backrooms.level0.block.PropBlock;
 import io.github.backrooms.level0.block.RampBlock;
 import io.github.backrooms.level0.block.RoadMarkingBlock;
@@ -364,7 +365,7 @@ public final class ModBlocks {
             p -> prop(p).sound(BlockSoundSets.GLASS));
     public static final Block PLANTER = block("planter", p -> new ShapedBlock(PropShapes.PLANTER, p),
             p -> prop(p).sound(BlockSoundSets.WOOD));
-    public static final Block NOTICE_BOARD = block("notice_board", p -> new PropBlock(PropShapes.NOTICE_BOARD, p),
+    public static final Block NOTICE_BOARD = block("notice_board", p -> new NoticeBoardBlock(PropShapes.NOTICE_BOARD, p),
             p -> prop(p).sound(BlockSoundSets.WOOD));
     public static final Block STALL_AWNING = block("stall_awning", p -> new ShapedBlock(PropShapes.STALL_AWNING, p),
             p -> prop(p).sound(BlockSoundSets.WOOL));

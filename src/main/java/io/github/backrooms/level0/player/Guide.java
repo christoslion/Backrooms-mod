@@ -37,7 +37,7 @@ public enum Guide {
     LIBRARY(Feature.LIBRARY, 2, 10, Tier.DANGEROUS, "archivist", "falling_books,forgetting"),
     MONASTERIES(Feature.MONASTERIES, 2, 12, Tier.UNSAFE, "argos_sentinel", "restless_dead"),
     LEVEL_6(Feature.LEVEL_6, 0, 14, Tier.DEADLY, "mimicry", "lights_out"),
-    SNACKROOMS(Feature.SNACKROOMS, 2, 14, Tier.SAFE, "faceling", ""),
+    SNACKROOMS(Feature.SNACKROOMS, 2, 14, Tier.SAFE, "", ""),
     NEON_MAZE(Feature.NEON_MAZE, -2, 14, Tier.DEADLY, "neon_lady", "red_light"),
     VANTABLACK(Feature.VANTABLACK, -2, 16, Tier.DEADLY, "hollow", "voices,the_rot"),
     PIERCE_THE_VEIL(Feature.PIERCE_THE_VEIL, -4, 16, Tier.DANGEROUS, "veiled", ""),

@@ -1,10 +1,14 @@
 package io.github.backrooms.level0.entity;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import com.mojang.serialization.Codec;
+import io.github.backrooms.level0.registry.ModItems;
 import io.github.backrooms.level0.registry.ModTriggers;
 import io.github.backrooms.level0.world.Outpost;
+import io.github.backrooms.level0.world.Regulars;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -34,6 +38,7 @@ import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.ValueInput;
@@ -58,6 +63,11 @@ public class Survivor extends AbstractVillager implements Creature {
     private Role role = Role.RESIDENT;
     private BlockPos post = BlockPos.ZERO;
     private int line;
+    /** The id of a level, for people who do not live in an outpost. */
+    private String elsewhere = "";
+    /** How many of the offers everybody gets to see, or -1 before the first customer. */
+    private int usual = -1;
+    private @Nullable List<MerchantOffer> extra;
 
     public Survivor(EntityType<? extends Survivor> type, Level level) {
         super(type, level);
@@ -93,6 +103,17 @@ public class Survivor extends AbstractVillager implements Creature {
         return random.nextBoolean() ? Role.TRADER : Role.RESIDENT;
     }
 
+    /** Somewhere that is not an outpost. Has its own things to say, and to sell. */
+    public void settle(String where, Role role, BlockPos post) {
+        moveIn(Outpost.BASE_ALPHA, role, post);
+        elsewhere = where;
+        setCustomName(Component.translatable("entity.backrooms_level0.survivor." + where + (role == Role.TRADER ? ".trader" : "")));
+    }
+
+    private String circle() {
+        return elsewhere.isEmpty() ? home.feature.id : elsewhere;
+    }
+
     private int range() {
         return role == Role.TRADER || role == Role.GUARD ? 1 : role == Role.SHOPPER ? 16 : 7;
     }
@@ -107,8 +128,30 @@ public class Survivor extends AbstractVillager implements Creature {
 
     /** Everything is back in stock. */
     public void restock() {
-        if (!isTrader() || offers == null) return;
-        for (MerchantOffer offer : offers) offer.resetUses();
+        if (!isTrader()) return;
+        // Written again from scratch, because what an outpost deals in can change with an update.
+        if (!isTrading()) offers = null;
+        usual = -1;
+        extra = null;
+    }
+
+    /** Shows somebody what they may see: the usual things, and for regulars what is under the counter. */
+    private void serve(ServerPlayer customer) {
+        MerchantOffers all = getOffers();
+        if (usual < 0) usual = all.size();
+        while (all.size() > usual) all.removeLast();
+        if (!elsewhere.isEmpty()) return;
+        int spent = Regulars.spent(customer.level(), customer, home);
+        if (spent >= Regulars.REGULAR) {
+            if (extra == null) extra = new ArrayList<>(Trades.forRegulars(home));
+            all.addAll(extra);
+        }
+        for (MerchantOffer offer : all) {
+            offer.resetSpecialPriceDiff();
+            // A tenth off for friends, and never less than one cap.
+            if (spent >= Regulars.FRIEND && offer.getBaseCostA().is(ModItems.STAMPED_BOTTLE_CAP)) offer.addToSpecialPriceDiff(-(offer.getBaseCostA().getCount() + 5) / 10);
+        }
+        Regulars.tip(customer.level(), customer, home);
     }
 
     @Override
@@ -141,11 +184,12 @@ public class Survivor extends AbstractVillager implements Creature {
         if (!isAlive() || isTrading() || hand != InteractionHand.MAIN_HAND) return super.mobInteract(player, hand);
         if (level().isClientSide()) return InteractionResult.SUCCESS;
         if (isTrader() && !getOffers().isEmpty()) {
+            serve((ServerPlayer) player);
             setTradingPlayer(player);
             openTradingScreen(player, getDisplayName(), 1);
         } else {
             line = (line + 1) % LINES;
-            player.sendOverlayMessage(Component.translatable("message.backrooms_level0.survivor." + home.feature.id + "." + line));
+            player.sendOverlayMessage(Component.translatable("message.backrooms_level0.survivor." + circle() + "." + line));
             playSound(SoundEvents.WANDERING_TRADER_AMBIENT, 0.5F, 0.7F);
         }
         return InteractionResult.SUCCESS_SERVER;
@@ -153,12 +197,17 @@ public class Survivor extends AbstractVillager implements Creature {
 
     @Override
     protected void updateTrades(ServerLevel level) {
-        if (isTrader()) Trades.fill(getOffers(), home, getUUID().getLeastSignificantBits());
+        if (!isTrader()) return;
+        long seed = getUUID().getLeastSignificantBits();
+        if (elsewhere.isEmpty()) Trades.fill(getOffers(), home, seed);
+        else Trades.snacks(getOffers(), seed);
     }
 
     @Override
     protected void rewardTradeXp(MerchantOffer offer) {
-        if (getTradingPlayer() instanceof ServerPlayer customer) ModTriggers.fire(customer, "traded_" + home.feature.id);
+        if (!(getTradingPlayer() instanceof ServerPlayer customer) || !elsewhere.isEmpty()) return;
+        ModTriggers.fire(customer, "traded_" + home.feature.id);
+        if (offer.getBaseCostA().is(ModItems.STAMPED_BOTTLE_CAP)) Regulars.spend(customer.level(), customer, home, offer.getCostA().getCount());
     }
 
     @Override
@@ -198,6 +247,8 @@ public class Survivor extends AbstractVillager implements Creature {
         output.store("Role", Codec.INT, role.ordinal());
         output.store("Post", BlockPos.CODEC, post);
         output.store("Look", Codec.INT, variant());
+        if (usual >= 0) output.store("Usual", Codec.INT, usual);
+        if (!elsewhere.isEmpty()) output.store("Elsewhere", Codec.STRING, elsewhere);
     }
 
     @Override
@@ -210,6 +261,8 @@ public class Survivor extends AbstractVillager implements Creature {
         // Before 0.6.0 there were only traders and everybody else.
         boolean trader = input.read("Trader", Codec.BOOL).orElse(false);
         role = Role.values()[Math.clamp(input.read("Role", Codec.INT).orElse(trader ? 1 : 0), 0, Role.values().length - 1)];
+        usual = input.read("Usual", Codec.INT).orElse(-1);
+        elsewhere = input.read("Elsewhere", Codec.STRING).orElse("");
         post = input.read("Post", BlockPos.CODEC).orElse(blockPosition());
         entityData.set(LOOK, input.read("Look", Codec.INT).orElse(0));
         setHomeTo(post, range());

@@ -42,6 +42,26 @@ final class Sanctum extends Realm {
         return new Fort(tx * TILE + 92 + h % 40, tz * TILE + 92 + h / 40 % 40, h / 1600 % 2 == 0, h);
     }
 
+    /** The middle of the fort that is closest to being here. */
+    int[] middle(int x, int z) {
+        Fort fort = fort(x, z);
+        return new int[] {fort.x, fort.z};
+    }
+
+    /** Where somebody could come in through the wall of the cavern, as floors. */
+    List<Spot> openings(Zone zone) {
+        List<Spot> found = new ArrayList<>();
+        BlockState[] column = new BlockState[Realms.height(sublevel)];
+        for (int k = 0; k < 48; k++) {
+            int x = zone.x + (int) Math.round(Math.cos(k * Math.PI / 24.0) * (zone.radius - 14)), z = zone.z + (int) Math.round(Math.sin(k * Math.PI / 24.0) * (zone.radius - 14));
+            java.util.Arrays.fill(column, AIR);
+            paint(column, x, z);
+            int y = ground(x, z);
+            if (column[y].canOcclude() && column[y + 1].isAir() && column[y + 2].isAir() && column[y + 4].isAir()) found.add(new Spot(x, y, z));
+        }
+        return found;
+    }
+
     private int natural(int x, int z) {
         return GROUND + (int) Math.round((Noise.rough(this, x, z, 41, 681) - 0.5) * 20.0);
     }

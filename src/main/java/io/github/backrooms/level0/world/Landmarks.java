@@ -1,5 +1,8 @@
 package io.github.backrooms.level0.world;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.mojang.datafixers.util.Pair;
 import io.github.backrooms.level0.BackroomsMod;
 import net.minecraft.core.BlockPos;
@@ -39,6 +42,12 @@ final class Landmarks {
         }
         if (sub.sublevel.isAct2()) {
             Realm realm = sub.realm();
+            if (name.equals("next_exit")) return realm.nextExit(from.getX(), from.getZ());
+            if (name.startsWith(DOORWAY) && !name.endsWith("level_0")) {
+                Sublevel what = Sublevel.byId(name.substring(DOORWAY.length()));
+                // Nothing needs a doorway that lies inside this very level.
+                if (what.host() == sub.sublevel && realm.find(what) != null) return realm.enter(what, from.getX(), from.getZ(), null, pos -> true);
+            }
             int cx = Math.floorDiv(from.getX(), Realm.SITE), cz = Math.floorDiv(from.getZ(), Realm.SITE);
             int[] cell = doorway(realm.sites(), name, cx, cz);
             return cell == null ? null : Realm.at(Realm.before(realm.doorAt(cell[0], cell[1])));
@@ -52,6 +61,40 @@ final class Landmarks {
         boolean garage = layout.garage != null;
         return doorway(layout.sites(), layout.size, garage ? GarageLayout.CORE_X - 2 : layout.size / 2,
                 garage ? GarageLayout.CORE_Z - 4 : layout.size / 2, name, from);
+    }
+
+    static @Nullable Sites sites(ChunkGenerator generator) {
+        if (generator instanceof Level0ChunkGenerator lobby) return lobby.layout().sites();
+        if (!(generator instanceof SublevelChunkGenerator sub) || sub.sublevel == Sublevel.HUB) return null;
+        return sub.sublevel.isAct2() ? sub.realm().sites() : sub.sublevel.isAct1() ? sub.layout().sites() : null;
+    }
+
+    /** Something that is hard to find. */
+    record Hidden(Feature place, BlockPos at) {}
+
+    /** Everything of that kind around here, in one of Levels 1 to 4. */
+    static List<Hidden> hidden(SublevelChunkGenerator generator, BlockPos from, double reach) {
+        List<Hidden> found = new ArrayList<>();
+        if (!generator.sublevel.isAct1()) return found;
+        LevelLayout layout = generator.layout();
+        Sites sites = layout.sites();
+        int cx = layout.cell(from.getX()), cz = layout.cell(from.getZ());
+        if (sites != null) {
+            for (Sublevel target : sites.rareTargets()) {
+                int[] cell = target == null ? null : sites.nearest(target, cx, cz);
+                if (cell != null) add(found, target.feature, cell, layout.size, from, reach);
+            }
+        }
+        for (Feature region : List.of(Feature.CONCRETE_GARDEN, Feature.LOCKED)) {
+            int[] cell = layout.nearestRegion(region, cx, cz);
+            if (cell != null) add(found, region, cell, layout.size, from, reach);
+        }
+        return found;
+    }
+
+    private static void add(List<Hidden> found, Feature place, int[] cell, int size, BlockPos from, double reach) {
+        BlockPos at = at(cell[0] * size + size / 2, cell[1] * size + size / 2);
+        if (Math.sqrt(at.distSqr(from)) < reach) found.add(new Hidden(place, at));
     }
 
     /** The middle of an outpost, or null if this world has none. */

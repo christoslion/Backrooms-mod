@@ -159,6 +159,11 @@
         {
           "type": "minecraft:empty",
           "weight": 16
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:radio_receiver",
+          "weight": 1
         }
       ]
     }

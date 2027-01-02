@@ -15,24 +15,25 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.jspecify.annotations.Nullable;
 
-/** Level 7.7, The Forsaken Debris: a calm grey sea with one steep rock in it, and a lighthouse on top that shines for nobody. */
+/** Level 7.7, The Forsaken Debris: a calm grey sea with one steep rock in it, and the only lighthouse there is, which shines for nobody. */
 final class Debris extends Sea {
-    private static final int SURFACE = 30, TILE = 160, TOP = SURFACE + 47, FLOORS = 7;
+    private static final int SURFACE = 30, TOP = SURFACE + 47, FLOORS = 7;
     /** The lighthouse is round, and this is the distance from its middle to its wall. */
     private static final int RADIUS = 7;
+    /** Its middle, and a number to decide by. */
+    private final int[] rock;
 
     Debris(long seed, Set<Feature> features, Placement placement) {
         super(Sublevel.FORSAKEN_DEBRIS, seed, features, placement, SURFACE);
+        int[] middle = placement.unique(Feature.FORSAKEN_DEBRIS.id, new int[] {Realms.farHome(placement), 0});
+        rock = new int[] {middle[0], middle[1], of(1, 1, 602)};
+        sites().pin(Math.floorDiv(rock[0], SITE), Math.floorDiv(rock[1], SITE), Sites.Kind.RETURN, Sublevel.LEVEL_7);
+        sites().onlyPins(Sites.Kind.values());
     }
 
     @Override
     BlockState frame() {
         return state(ModBlocks.PALE_WALL);
-    }
-
-    private int[] rock(int x, int z) {
-        int tx = Math.floorDiv(x, TILE), tz = Math.floorDiv(z, TILE);
-        return new int[] {tx * TILE + 80 + of(tx, tz, 600) % 12, tz * TILE + 80 + of(tx, tz, 601) % 12, of(tx, tz, 602)};
     }
 
     @Override
@@ -60,7 +61,6 @@ final class Debris extends Sea {
         if (Math.floorMod(x, 9) == 4 && Math.floorMod(z, 9) == 4) {
             for (int y = SURFACE + 8; y < 116; y += 10) column[y] = state(ModBlocks.GLOW).setValue(GlowBlock.LIGHT, 14);
         }
-        int[] rock = rock(x, z);
         int dx = x - rock[0], dz = z - rock[1];
         double d = Math.hypot(dx, dz);
         if (d > 46.0) {
@@ -158,21 +158,18 @@ final class Debris extends Sea {
 
     @Override
     boolean isSite(int cx, int cz) {
-        int[] rock = rock(cx * SITE + 8, cz * SITE + 8);
         return Math.floorDiv(rock[0], SITE) == cx && Math.floorDiv(rock[1], SITE) == cz;
     }
 
     /** In the lighthouse, opposite its own door. */
     @Override
     Door door(int cx, int cz, Sites.@Nullable Exit exit) {
-        int[] rock = rock(cx * SITE + 8, cz * SITE + 8);
         return new Door(rock[0] + 3, TOP + 1, rock[1], Direction.WEST, exit);
     }
 
     @Override
     @Nullable Spot stand(int cx, int cz) {
         if (!isSite(cx, cz)) return null;
-        int[] rock = rock(cx * SITE + 8, cz * SITE + 8);
         return new Spot(rock[0] - 10, TOP + 1, rock[1]);
     }
 }

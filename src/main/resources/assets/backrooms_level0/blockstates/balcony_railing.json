@@ -1,11 +1,64 @@
 {
-  "variants": {
-    "axis=x": {
-      "model": "backrooms_level0:block/balcony_railing"
+  "multipart": [
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "north": "false",
+        "axis": "x"
+      },
+      "apply": {
+        "model": "backrooms_level0:block/balcony_railing"
+      }
     },
-    "axis=z": {
-      "model": "backrooms_level0:block/balcony_railing",
-      "y": 90
+    {
+      "when": {
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "north": "false",
+        "axis": "z"
+      },
+      "apply": {
+        "model": "backrooms_level0:block/balcony_railing",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "backrooms_level0:block/balcony_railing_arm"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "backrooms_level0:block/balcony_railing_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "backrooms_level0:block/balcony_railing_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "backrooms_level0:block/balcony_railing_arm",
+        "y": 270
+      }
     }
-  }
+  ]
 }

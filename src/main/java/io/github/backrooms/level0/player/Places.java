@@ -24,7 +24,7 @@ public final class Places {
             return layout.place(Math.floorDiv(pos.getX(), Level0Layout.CELL), Math.floorDiv(pos.getZ(), Level0Layout.CELL));
         }
         if (!(level.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator)) return null;
-        if (generator.sublevel.isAct2()) return generator.realm().place(pos.getX(), pos.getY(), pos.getZ());
+        if (generator.sublevel.isAct2()) return generator.realm().placeAt(pos.getX(), pos.getY(), pos.getZ());
         return generator.sublevel.isAct1() ? generator.layout().place(pos.getX(), pos.getY(), pos.getZ()) : generator.sublevel.feature;
     }
 

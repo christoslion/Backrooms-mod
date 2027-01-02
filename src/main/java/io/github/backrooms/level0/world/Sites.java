@@ -1,5 +1,8 @@
 package io.github.backrooms.level0.world;
 
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -45,6 +48,10 @@ public final class Sites {
     private final @Nullable Sublevel main;
     private final boolean hasMain;
     private final List<@Nullable Sublevel> back, rare;
+    /** Doorways whose place somebody else has decided, by cell. */
+    private final Map<Long, Exit> pins = new HashMap<>();
+    /** Kinds of doorways that exist only as pins. */
+    private final Set<Kind> pinned = EnumSet.noneOf(Kind.class);
     /** Site lookups repeat for every column of a chunk. */
     private final ConcurrentHashMap<Long, int[]> cache = new ConcurrentHashMap<>();
 
@@ -67,6 +74,28 @@ public final class Sites {
 
     private int tileCells(int blocks) {
         return Math.max(2, blocks / size);
+    }
+
+    /** Puts a doorway into this cell. Only for constructors. */
+    void pin(int cx, int cz, Kind kind, @Nullable Sublevel target) {
+        pins.put(key(cx, cz), new Exit(kind, target));
+    }
+
+    /** From now on, doorways of these kinds are only where they have been pinned. Only for constructors. */
+    void onlyPins(Kind... kinds) {
+        pinned.addAll(List.of(kinds));
+    }
+
+    private static long key(int cx, int cz) {
+        return (long) cx << 32 ^ cz & 0xFFFFFFFFL;
+    }
+
+    private int @Nullable [] nearestPin(int cx, int cz, java.util.function.Predicate<Exit> wanted) {
+        int[] best = null;
+        for (Map.Entry<Long, Exit> pin : pins.entrySet()) {
+            if (wanted.test(pin.getValue())) best = closer(best, new int[] {(int) (pin.getKey() >> 32), (int) (long) pin.getKey()}, cx, cz);
+        }
+        return best;
     }
 
     private int mainTile() {
@@ -109,17 +138,22 @@ public final class Sites {
 
     /** The doorway in this cell, if there is one. */
     public @Nullable Exit at(int cx, int cz) {
-        if (hasMain) {
+        if (!pins.isEmpty()) {
+            Exit pin = pins.get(key(cx, cz));
+            if (pin != null) return pin;
+        }
+        if (hasMain && !pinned.contains(Kind.MAIN)) {
             int cells = mainTile();
             if (isAt(mainSpot(Math.floorDiv(cx, cells), Math.floorDiv(cz, cells)), cx, cz)) return new Exit(Kind.MAIN, main);
         }
-        if (!back.isEmpty()) {
+        if (!back.isEmpty() && !pinned.contains(Kind.RETURN)) {
             int cells = tileCells(RETURN_TILE);
             int tx = Math.floorDiv(cx, cells), tz = Math.floorDiv(cz, cells);
             if (isAt(spot(tx, tz, cells, 0, 64, null), cx, cz)) {
                 return new Exit(Kind.RETURN, back.get(hash.of(tx, tz, 67) % back.size()));
             }
         }
+        if (pinned.contains(Kind.RARE)) return null;
         int cells = tileCells(RARE_TILE);
         int tx = Math.floorDiv(cx, cells), tz = Math.floorDiv(cz, cells);
         for (int i = 0; i < rare.size(); i++) {
@@ -138,14 +172,15 @@ public final class Sites {
 
     /** The closest main exit, as a cell. Null if there is no next level. */
     public int @Nullable [] nearestMain(int cx, int cz) {
-        return !hasMain ? null : nearest(cx, cz, mainTile(), this::mainSpot);
+        int[] pin = nearestPin(cx, cz, exit -> exit.kind == Kind.MAIN);
+        return pin != null || !hasMain || pinned.contains(Kind.MAIN) ? pin : nearest(cx, cz, mainTile(), this::mainSpot);
     }
 
     /** The closest way back. Falls back to a main exit, and then to the cell itself. */
     public int[] nearestReturn(int cx, int cz) {
         int cells = tileCells(RETURN_TILE);
-        int[] found = null;
-        if (!back.isEmpty()) {
+        int[] found = nearestPin(cx, cz, exit -> exit.kind == Kind.RETURN);
+        if (found == null && !back.isEmpty() && !pinned.contains(Kind.RETURN)) {
             found = nearest(cx, cz, cells, (tx, tz) -> {
                 int[] spot = spot(tx, tz, cells, 0, 64, null);
                 Exit exit = spot.length == 0 ? null : at(spot[0], spot[1]);
@@ -161,8 +196,9 @@ public final class Sites {
      * settles nothing about the tiles it passes over, only about the one it returns.
      */
     public int @Nullable [] nearest(@Nullable Sublevel target, int cx, int cz) {
-        int[] best = hasMain && main == target ? nearestMain(cx, cz) : null;
-        if (back.contains(target)) {
+        int[] best = nearestPin(cx, cz, exit -> exit.target == target);
+        if (hasMain && main == target) best = closer(best, nearestMain(cx, cz), cx, cz);
+        if (back.contains(target) && !pinned.contains(Kind.RETURN)) {
             int cells = tileCells(RETURN_TILE);
             best = closer(best, search(cx, cz, cells, (tx, tz) -> {
                 int[] spot = spot(tx, tz, cells, 0, 64, null);
@@ -170,7 +206,7 @@ public final class Sites {
                 return exit != null && exit.kind == Kind.RETURN && exit.target == target ? spot : NOWHERE;
             }), cx, cz);
         }
-        int index = target == null ? -1 : rare.indexOf(target);
+        int index = target == null || pinned.contains(Kind.RARE) ? -1 : rare.indexOf(target);
         if (index >= 0) {
             int cells = tileCells(RARE_TILE), salt = 70 + index * 4;
             best = closer(best, search(cx, cz, cells, (tx, tz) -> {
@@ -186,6 +222,22 @@ public final class Sites {
             }
         }
         return best;
+    }
+
+    /** Blocks to the closest way to a sub-level, if it is at most this far away. Settles nothing. */
+    int nearestRare(int x, int z, int reach) {
+        int best = reach * 4, cells = reach / size + 1, cx = Math.floorDiv(x, size), cz = Math.floorDiv(z, size);
+        for (int a = -cells; a <= cells; a++) {
+            for (int b = -cells; b <= cells; b++) {
+                Exit exit = at(cx + a, cz + b);
+                if (exit != null && exit.kind == Kind.RARE) best = Math.min(best, (int) Math.hypot((cx + a + 0.5) * size - x, (cz + b + 0.5) * size - z));
+            }
+        }
+        return best;
+    }
+
+    List<@Nullable Sublevel> rareTargets() {
+        return rare;
     }
 
     /** Whether another doorway comes first in the same cell. */

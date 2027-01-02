@@ -12,9 +12,9 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** A row of light beams between two posts. People walk through. Creatures run into it as if it were a wall. */
-public class SecurityGateBlock extends Block {
+public class SecurityGateBlock extends AxisPropBlock {
     public SecurityGateBlock(Properties properties) {
-        super(properties);
+        super(Shapes.block(), properties);
     }
 
     @Override

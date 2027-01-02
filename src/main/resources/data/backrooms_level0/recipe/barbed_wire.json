@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:iron_nugget",
+    "minecraft:iron_nugget",
+    "minecraft:iron_nugget",
+    "minecraft:iron_nugget",
+    "backrooms_level0:sticky_tape"
+  ],
+  "result": {
+    "id": "backrooms_level0:barbed_wire",
+    "count": 6
+  }
+}

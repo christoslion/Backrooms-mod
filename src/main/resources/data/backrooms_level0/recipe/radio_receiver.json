@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  C",
+    "IRI",
+    "INI"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "I": "minecraft:iron_ingot",
+    "R": "backrooms_level0:battery",
+    "N": "minecraft:note_block"
+  },
+  "result": {
+    "id": "backrooms_level0:radio_receiver"
+  }
+}

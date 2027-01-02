@@ -69,6 +69,13 @@ public abstract class Swimmer extends BackroomsMonster {
         if (stranded > 60 && stranded % 20 == 0) hurtServer(level, level.damageSources().dryOut(), 4.0F);
     }
 
+    /** Blocks of water above it, as far as anybody cares. */
+    final int depth(int most) {
+        int depth = 0;
+        while (depth < most && level().getFluidState(blockPosition().above(depth + 1)).is(net.minecraft.tags.FluidTags.WATER)) depth++;
+        return depth;
+    }
+
     @Override
     public boolean canBreatheUnderwater() {
         return true;

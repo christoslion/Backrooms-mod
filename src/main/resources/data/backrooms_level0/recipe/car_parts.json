@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "minecraft:iron_ingot",
+    "minecraft:iron_ingot",
+    "backrooms_level0:scrap_metal",
+    "minecraft:redstone"
+  ],
+  "result": {
+    "id": "backrooms_level0:car_parts"
+  }
+}

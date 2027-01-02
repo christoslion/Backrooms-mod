@@ -1,6 +1,7 @@
 package io.github.backrooms.level0.registry;
 
 import io.github.backrooms.level0.BackroomsMod;
+import io.github.backrooms.level0.world.Jobs;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -18,6 +19,10 @@ public final class ModComponents {
     public static final DataComponentType<Integer> LOADED = number("loaded");
     /** Ticks until a gun is ready again. Only present while it is being reloaded. */
     public static final DataComponentType<Integer> RELOADING = number("reloading");
+
+    /** What a job slip is about. */
+    public static final DataComponentType<Jobs.Slip> SLIP = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, BackroomsMod.id("slip"),
+            new DataComponentType.Builder<Jobs.Slip>().persistent(Jobs.Slip.CODEC).networkSynchronized(ByteBufCodecs.fromCodecWithRegistries(Jobs.Slip.CODEC)).build());
 
     private static DataComponentType<Integer> number(String name) {
         return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, BackroomsMod.id(name), new DataComponentType.Builder<Integer>()

@@ -22,6 +22,8 @@ import org.jspecify.annotations.Nullable;
 final class Suburbs extends Realm {
     private static final int ROW = 74, BLOCK = 150, LOT = 25, BASE = 30;
     private static final double ROAD = 4.0;
+    /** Blocks around the Black Market in which the hills end. */
+    private static final int MEET = 48;
 
     enum Use { HOUSE, EMPTY, PLAYGROUND, CARWASH, BUNGALOW }
 
@@ -63,7 +65,17 @@ final class Suburbs extends Realm {
     }
 
     private int natural(int x, int z) {
-        return BASE + (int) Math.round(Noise.smooth(this, x, z, 84, 732) * 15.0);
+        double y = BASE + Noise.smooth(this, x, z, 84, 732) * 15.0;
+        Zone market = zoneNear(x, z, MEET);
+        // The market is flat, and as high as its own streets.
+        if (market != null) y = Noise.lerp(Math.clamp(-market.depth(x, z) / (double) MEET, 0.0, 1.0), ((City) market.realm).groundY() + market.lift, y);
+        return (int) Math.round(y);
+    }
+
+    @Override
+    void over(BlockState[] column, int x, int z, Zone zone) {
+        column[column.length - 1] = BEDROCK;
+        fill(column, column.length - 4, column.length - 1, state(VANTABLACK));
     }
 
     /** Blocks to the middle of the closest road. Rows are joined by side roads, never one behind the other. */
@@ -103,7 +115,7 @@ final class Suburbs extends Realm {
         int w = 12 + h / 16 % 5, d = 11 + h / 128 % 4, roll = h2 % 100;
         double clear = 99.0;
         for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) clear = Math.min(clear, road(bentX(x + a * w / 2, z + b * d / 2), bentZ(x + a * w / 2, z + b * d / 2)));
-        Use use = clear < ROAD + 2.5 ? Use.EMPTY : roll < 70 ? Use.HOUSE : roll < 84 ? Use.BUNGALOW : roll < 89 ? Use.PLAYGROUND : roll < 91 ? Use.CARWASH : Use.EMPTY;
+        Use use = clear < ROAD + 2.5 || zoneNear(x, z, 20) != null ? Use.EMPTY : roll < 70 ? Use.HOUSE : roll < 84 ? Use.BUNGALOW : roll < 89 ? Use.PLAYGROUND : roll < 91 ? Use.CARWASH : Use.EMPTY;
         House house = new House(use, x, z, natural(x, z), w, d, use == Use.HOUSE ? 2 : 1, north, h2 / 100);
         if (houses.size() > 8192) houses.clear();
         houses.put(key, house);
@@ -398,6 +410,11 @@ final class Suburbs extends Realm {
         Door door = door(cx, cz, null);
         int x = door.x() + 3, z = door.z() + door.side().getStepZ() * 3;
         return road(bentX(x, z), bentZ(x, z)) < ROAD + 1.5 ? new Spot(x, natural(x, z) + 1, z) : null;
+    }
+
+    @Override
+    int clearance() {
+        return 32;
     }
 
     @Override

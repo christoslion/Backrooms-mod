@@ -108,6 +108,26 @@ public final class Objects {
         return cell == null ? null : new BlockPos(cell[0] * Level0Layout.CELL + 4, Level0ChunkGenerator.FLOOR_Y + 1, cell[1] * Level0Layout.CELL + 4);
     }
 
+    /** Creative only: every place, every way and everything there is to know about them. */
+    public static boolean completeJournal(ServerLevel level, ServerPlayer player) {
+        if (!player.isCreative()) {
+            player.sendOverlayMessage(Component.translatable("message.backrooms_level0.journal.creative"));
+            return false;
+        }
+        Journal.complete(player);
+        player.sendOverlayMessage(Component.translatable("message.backrooms_level0.journal.complete"));
+        return true;
+    }
+
+    /** Somebody has written down what happened to them, up to a point. It helps to know that, and sometimes more. */
+    public static boolean readPamphlet(ServerLevel level, ServerPlayer player) {
+        player.sendSystemMessage(Component.translatable("message.backrooms_level0.pamphlet." + player.getRandom().nextInt(6)).withStyle(net.minecraft.ChatFormatting.RED, net.minecraft.ChatFormatting.ITALIC));
+        io.github.backrooms.level0.player.Sanity.change(player, 6.0F);
+        player.giveExperiencePoints(8);
+        if (player.getRandom().nextInt(3) == 0) Journal.rumour(player);
+        return true;
+    }
+
     /** Hints at a way the reader has not taken. Useless, and not used up, for somebody who knows them all. */
     public static boolean readSchematic(ServerLevel level, ServerPlayer player) {
         if (level.getRandom().nextBoolean() && readOutpost(level, player)) return true;

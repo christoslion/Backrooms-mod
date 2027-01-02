@@ -20,7 +20,10 @@ import org.jspecify.annotations.Nullable;
 
 /** Level 7.8, the Impaled Ocean: villages of houses on stilts in a warm, shallow sea, and round holes in its floor without an end. */
 final class StiltSea extends Sea {
-    private static final int SURFACE = 36, PLOT = 17, VILLAGE = 128;
+    private static final int SURFACE = 36;
+    /** Inside Level 7: from its own surface up to that of the ocean, and how much of it is needed there. */
+    static final int LIFT = Ocean.SURFACE - SURFACE, TOP = 61;
+    private static final int PLOT = 17, VILLAGE = 128;
 
     /** One house: its middle, half its size, and how high its floor is. */
     private record House(int x, int z, int w, int d, int y, int look) {}
@@ -53,7 +56,7 @@ final class StiltSea extends Sea {
         int h = of(px, pz, 612), x = px * PLOT + 8, z = pz * PLOT + 8;
         int vx = Math.floorDiv(x, VILLAGE) * VILLAGE + 64, vz = Math.floorDiv(z, VILLAGE) * VILLAGE + 64;
         double away = Math.hypot(x - vx, z - vz);
-        if (h % 100 > 86 - away * 1.05 || eye(x, z) > 0.0) return null;
+        if (h % 100 > 86 - away * 1.05 || eye(x, z) > 0.0 || depthInside(x, z) < 12) return null;
         return new House(x + h / 100 % 3 - 1, z + h / 300 % 3 - 1, 3 + h / 900 % 3, 3 + h / 2700 % 3, SURFACE + 4 + Math.floorMod(vx * 7 + vz * 3, 4), h / 8100);
     }
 

@@ -14,7 +14,9 @@ import io.github.backrooms.level0.item.CapConsumeEffect;
 import io.github.backrooms.level0.item.CrowbarItem;
 import io.github.backrooms.level0.item.FlareItem;
 import io.github.backrooms.level0.item.GunItem;
+import io.github.backrooms.level0.item.JobSlipItem;
 import io.github.backrooms.level0.item.MedicalItem;
+import io.github.backrooms.level0.item.RadioItem;
 import io.github.backrooms.level0.item.Treatments;
 import io.github.backrooms.level0.item.FieldJournalItem;
 import io.github.backrooms.level0.item.StickyTapeItem;
@@ -145,6 +147,17 @@ public final class ModItems {
     // What people find in old cars, and sell.
     public static final Item SCRAP_METAL = item("scrap_metal", p -> described(p, "scrap_metal"));
     public static final Item DEAD_BATTERY = item("dead_battery", p -> described(p, "dead_battery").stacksTo(16));
+
+    public static final Item CAR_PARTS = item("car_parts", p -> described(p, "car_parts").stacksTo(16));
+
+    /** Everybody who can be heard, and everything that should not be. */
+    public static final Item RADIO_RECEIVER = item("radio_receiver", RadioItem::new, p -> described(p, "radio_receiver").stacksTo(1));
+    /** Only from a notice board. */
+    public static final Item JOB_SLIP = item("job_slip", JobSlipItem::new, p -> p.stacksTo(1));
+    /** From the ship in Level 7.6. All of them end a page too early. */
+    public static final Item RED_PAMPHLET = action("red_pamphlet", Objects::readPamphlet, Cost.ONE_ITEM, 20, null, p -> p.stacksTo(16));
+    /** Creative only: fills in the whole Field Journal. */
+    public static final Item CREATIVE_JOURNAL = action("creative_journal", Objects::completeJournal, Cost.NOTHING, 20, null, p -> p.stacksTo(1).rarity(Rarity.EPIC));
 
     // Things that were left behind.
     public static final Item FIELD_JOURNAL = item("field_journal", FieldJournalItem::new, p -> described(p, "field_journal").stacksTo(1));

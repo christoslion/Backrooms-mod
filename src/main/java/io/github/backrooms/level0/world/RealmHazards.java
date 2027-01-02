@@ -10,6 +10,7 @@ import io.github.backrooms.level0.BackroomsMod;
 import io.github.backrooms.level0.block.ThresholdBlock;
 import io.github.backrooms.level0.entity.Hayruler;
 import io.github.backrooms.level0.player.Journal;
+import io.github.backrooms.level0.player.Places;
 import io.github.backrooms.level0.player.Sanity;
 import io.github.backrooms.level0.registry.Act2Blocks;
 import io.github.backrooms.level0.registry.ModBlocks;
@@ -57,8 +58,6 @@ public final class RealmHazards {
     /** Seconds until the next gust. */
     private static final Map<ServerPlayer, Integer> GUST = new WeakHashMap<>();
 
-    /** What still glows in Level 6: the signs above the doorways, and what people have built to live there. */
-    private static final Set<Block> SPARED = Set.of(ModBlocks.LEVEL_SIGN, ModBlocks.EXIT_SIGN, Act2Blocks.SANITY_LAMP, Act2Blocks.GROW_RACK);
 
     interface Hazard {
         void act(ServerLevel level, Realm realm, ServerPlayer player);
@@ -69,7 +68,7 @@ public final class RealmHazards {
     public static void register() {
         HAZARDS.put(Sublevel.LEVEL_5, RealmHazards::hotel);
         HAZARDS.put(Sublevel.LIBRARY, RealmHazards::library);
-        HAZARDS.put(Sublevel.LEVEL_6, RealmHazards::darkness);
+        Blindness.register();
         HAZARDS.put(Sublevel.VANTABLACK, RealmHazards::vantablack);
         HAZARDS.put(Sublevel.LEVEL_7, RealmHazards::ocean);
         HAZARDS.put(Sublevel.EVACUATION, RealmHazards::evacuation);
@@ -81,16 +80,16 @@ public final class RealmHazards {
         HAZARDS.put(Sublevel.HAY_BALE_HEAVEN, RealmHazards::heaven);
         HAZARDS.put(Sublevel.REFUGE, RealmHazards::refuge);
         PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
-            if (player instanceof ServerPlayer farmer && !farmer.isCreative() && state.is(Blocks.HAY_BLOCK) && level.dimension().equals(BackroomsMod.dimension(Sublevel.HAY_BALE_HEAVEN))) Hayruler.offend(farmer);
+            if (player instanceof ServerPlayer farmer && !farmer.isCreative() && state.is(Blocks.HAY_BLOCK) && Places.at((ServerLevel) level, pos) == Feature.HAY_BALE_HEAVEN) Hayruler.offend(farmer);
         });
         ServerTickEvents.END_LEVEL_TICK.register(level -> {
             if (level.players().isEmpty() || !(level.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator)) return;
             if (!generator.sublevel.isAct2()) return;
-            Hazard hazard = HAZARDS.get(generator.sublevel);
-            if (hazard == null) return;
             for (ServerPlayer player : List.copyOf(level.players())) {
                 if (player.isSpectator() || player.isCreative() || !player.isAlive() || (level.getGameTime() + player.getId()) % 20 != 0) continue;
-                hazard.act(level, generator.realm(), player);
+                Realm realm = generator.realm().innermost(player.getBlockX(), player.getBlockZ());
+                Hazard hazard = HAZARDS.get(realm.sublevel);
+                if (hazard != null) hazard.act(level, realm, player);
             }
         });
     }
@@ -135,39 +134,7 @@ public final class RealmHazards {
         if (random.nextInt(4) == 0) level.addFreshEntity(new ItemEntity(level, player.getX(), player.getY() + 1.0, player.getZ(), new ItemStack(Items.BOOK)));
     }
 
-    // ------------------------------------------------------------------ Level 6
-
-    /** No light lasts here. What is left is the sound of waves, and it comes from the way on. */
-    private static void darkness(ServerLevel level, Realm realm, ServerPlayer player) {
-        boolean went = false;
-        for (InteractionHand hand : InteractionHand.values()) {
-            ItemStack stack = player.getItemInHand(hand);
-            if (!stack.has(ModComponents.LIT)) continue;
-            stack.remove(ModComponents.LIT);
-            went = true;
-        }
-        for (BlockPos pos : BlockPos.betweenClosed(player.blockPosition().offset(-6, -3, -6), player.blockPosition().offset(6, 4, 6))) {
-            BlockState state = level.getBlockState(pos);
-            if (state.getLightEmission() < 4 || state.getBlock() instanceof ThresholdBlock || SPARED.contains(state.getBlock()) || state.getDestroySpeed(level, pos) < 0.0F || state.getDestroySpeed(level, pos) > 4.0F) continue;
-            level.destroyBlock(pos.immutable(), true);
-            went = true;
-        }
-        if (went) {
-            Journal.hazard(player, "lights_out");
-            level.playSound(null, player.blockPosition(), SoundEvents.CANDLE_EXTINGUISH, SoundSource.AMBIENT, 1.0F, 0.6F);
-            player.sendOverlayMessage(Component.translatable("message.backrooms_level0.lights_out"));
-        }
-        if (level.getGameTime() / 20 % 5 != player.getId() % 5) return;
-        int[] main = realm.mainNear(Math.floorDiv(player.getBlockX(), Realm.SITE), Math.floorDiv(player.getBlockZ(), Realm.SITE));
-        if (main == null) return;
-        Vec3 way = new Vec3(main[0] * Realm.SITE + 8.5 - player.getX(), 0.0, main[1] * Realm.SITE + 8.5 - player.getZ());
-        double distance = way.length();
-        if (distance < 6.0) return;
-        Vec3 from = player.position().add(way.scale(10.0 / distance));
-        float volume = (float) Math.clamp(1.1 - distance / 400.0, 0.12, 1.0);
-        player.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.WAVES), SoundSource.AMBIENT,
-                from.x, player.getEyeY(), from.z, volume, 1.0F, player.getRandom().nextLong()));
-    }
+    // ------------------------------------------------------------------ Level 6.3
 
     /** Level 6.3: voices that know too much, and paint that has gone off. */
     private static void vantablack(ServerLevel level, Realm realm, ServerPlayer player) {

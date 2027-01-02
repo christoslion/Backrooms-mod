@@ -24,6 +24,8 @@ import org.jspecify.annotations.Nullable;
  * distances, and every block between them cut into lots of its own. Towers, shops, parks, canals and a subway.
  */
 final class City extends Realm {
+    /** How many blocks wide the megacity in Level 10 is, and the part of it that is the Refuge. */
+    static final int BLOCKS = 15, REFUGE_BLOCKS = 3;
     private static final int LINES = 80, WALK = 3, STOREY = 5, CORE = 7;
 
     enum Theme { METROPOLIS, MARKET, REFUGE }
@@ -64,6 +66,8 @@ final class City extends Realm {
     private final Theme theme;
     /** The street. */
     private final int ground;
+    /** Whose streets these are. The Refuge in Level 11 shares those of the city around it. */
+    private City plan = this;
     private final ConcurrentHashMap<Long, Quarter> quarters = new ConcurrentHashMap<>();
 
     City(Sublevel sublevel, long seed, Set<Feature> features, Placement placement) {
@@ -80,16 +84,54 @@ final class City extends Realm {
     // ------------------------------------------------------------------ streets
 
     private int line(boolean alongZ, int k) {
-        return k * LINES + of(k, alongZ ? 1 : 2, 700) % 26;
+        return k * LINES + plan.of(k, alongZ ? 1 : 2, 700) % 26;
     }
 
     private int wide(boolean alongZ, int k) {
-        return of(k, alongZ ? 1 : 2, 701) % 3 == 0 ? 15 : 9;
+        return plan.of(k, alongZ ? 1 : 2, 701) % 3 == 0 ? 15 : 9;
     }
 
     private int index(boolean alongZ, int at) {
         int k = Math.floorDiv(at, LINES);
         return at < line(alongZ, k) ? k - 1 : k;
+    }
+
+    // ------------------------------------------------------------------ as a part of another level
+
+    /** So many blocks of this city, with a street all around. */
+    Zone zone(int x, int z, int blocks, int lift, int top) {
+        int i = index(true, x) - blocks / 2, j = index(false, z) - blocks / 2;
+        while (isCanal(i) || isCanal(i + blocks)) i++;
+        return Zone.square(this, line(true, i), line(false, j), line(true, i + blocks) + wide(true, i + blocks) - 1, line(false, j + blocks) + wide(false, j + blocks) - 1, lift, top);
+    }
+
+    /** The middle of the street from west to east that is closest to z. */
+    int streetNear(int z) {
+        int j = index(false, z);
+        return line(false, j) + wide(false, j) / 2;
+    }
+
+    int groundY() {
+        return ground;
+    }
+
+    /** A few blocks somewhere in this city, where it is winter. The streets around them still belong to the city. */
+    Zone refuge(City refuge, Zone city) {
+        refuge.plan = this;
+        int i = index(true, city.x) + (city.gateX < city.x ? 2 : -4), j = index(false, city.z) + (of(7, 7, 727) % 2 == 0 ? 2 : -4);
+        while (isCanal(i) || isCanal(i + 1) || isCanal(i + 2) || isCanal(i + 3)) i++;
+        Zone zone = Zone.square(refuge, line(true, i) + wide(true, i), line(false, j) + wide(false, j), line(true, i + REFUGE_BLOCKS) - 1, line(false, j + REFUGE_BLOCKS) - 1,
+                ground - refuge.ground, 100);
+        // Away from the edge, where there is something to stand on.
+        zone.gateX = zone.x;
+        zone.gateZ = zone.z;
+        return zone;
+    }
+
+    @Override
+    void over(BlockState[] column, int x, int z, Zone zone) {
+        column[column.length - 1] = BEDROCK;
+        fill(column, column.length - 12 + (int) (Noise.rough(this, x, z, 24, 702) * 3.0), column.length - 1, state(ModBlocks.FOG_BANK));
     }
 
     private boolean isCanal(int i) {

@@ -24,6 +24,7 @@ import io.github.backrooms.level0.world.Level0ChunkGenerator;
 import io.github.backrooms.level0.world.ExitClues;
 import io.github.backrooms.level0.world.LevelHazards;
 import io.github.backrooms.level0.world.Outposts;
+import io.github.backrooms.level0.world.Jobs;
 import io.github.backrooms.level0.world.NoclipHandler;
 import io.github.backrooms.level0.world.PlaceStructure;
 import io.github.backrooms.level0.world.RealmHazards;
@@ -77,6 +78,7 @@ public final class BackroomsMod implements ModInitializer {
         EntitySpawner.register();
         ExitClues.register();
         Outposts.register();
+        Jobs.register();
         Sanity.register();
         Journal.register();
         SecondAct.register();

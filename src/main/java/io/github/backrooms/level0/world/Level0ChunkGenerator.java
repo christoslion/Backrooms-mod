@@ -373,6 +373,11 @@ public class Level0ChunkGenerator extends BackroomsChunkGenerator {
     @Override
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
         super.applyBiomeDecoration(level, chunk, structureManager);
+        barrels(level, chunk);
+        Joints.finish(level, chunk);
+    }
+
+    private void barrels(WorldGenLevel level, ChunkAccess chunk) {
         int minX = chunk.getPos().getMinBlockX(), minZ = chunk.getPos().getMinBlockZ();
         Level0Layout layout = layout();
 

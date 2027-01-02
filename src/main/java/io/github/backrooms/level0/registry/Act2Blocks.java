@@ -2,12 +2,15 @@ package io.github.backrooms.level0.registry;
 
 import io.github.backrooms.level0.block.AlmondStillBlock;
 import io.github.backrooms.level0.block.AxisPropBlock;
+import io.github.backrooms.level0.block.BarbedWireBlock;
 import io.github.backrooms.level0.block.CashierBoothBlock;
+import io.github.backrooms.level0.block.ComfortBlock;
 import io.github.backrooms.level0.block.EggSacBlock;
 import io.github.backrooms.level0.block.GameTableBlock;
 import io.github.backrooms.level0.block.GrowRackBlock;
 import io.github.backrooms.level0.block.HomeMarkerBlock;
 import io.github.backrooms.level0.block.PropBlock;
+import io.github.backrooms.level0.block.RailingBlock;
 import io.github.backrooms.level0.block.ReinforcedDoorBlock;
 import io.github.backrooms.level0.block.RepairBenchBlock;
 import io.github.backrooms.level0.block.SearchableBlock;
@@ -57,9 +60,9 @@ public final class Act2Blocks {
             p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
     public static final Block MAHJONG_TABLE = ModBlocks.block("mahjong_table", p -> new ShapedBlock(PropShapes.MAHJONG_TABLE, p),
             p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOD));
-    public static final Block VELVET_ROPE = ModBlocks.block("velvet_rope", p -> new AxisPropBlock(PropShapes.VELVET_ROPE, p),
+    public static final Block VELVET_ROPE = ModBlocks.block("velvet_rope", p -> new RailingBlock(PropShapes.VELVET_ROPE, p),
             p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
-    public static final Block BALCONY_RAILING = ModBlocks.block("balcony_railing", p -> new AxisPropBlock(PropShapes.BALCONY_RAILING, p),
+    public static final Block BALCONY_RAILING = ModBlocks.block("balcony_railing", p -> new RailingBlock(PropShapes.BALCONY_RAILING, p),
             p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOD));
     public static final Block BOILER = ModBlocks.block("boiler", p -> new PropBlock(PropShapes.BOILER, p),
             p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL).lightLevel(state -> 9));
@@ -205,7 +208,7 @@ public final class Act2Blocks {
             p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
     public static final Block MAILBOX = ModBlocks.block("mailbox", p -> new SearchableBlock(PropShapes.MAILBOX, "mailbox", SoundEvents.IRON_TRAPDOOR_OPEN, p),
             p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
-    public static final Block PICKET_FENCE = ModBlocks.block("picket_fence", p -> new AxisPropBlock(PropShapes.PICKET_FENCE, p),
+    public static final Block PICKET_FENCE = ModBlocks.block("picket_fence", p -> new RailingBlock(PropShapes.PICKET_FENCE, p),
             p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOD));
     public static final Block SOFA = ModBlocks.block("sofa", p -> new PropBlock(PropShapes.SOFA, p),
             p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOL));
@@ -257,6 +260,14 @@ public final class Act2Blocks {
             p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOD));
     public static final Block HOME_MARKER = ModBlocks.block("home_marker", p -> new HomeMarkerBlock(PropShapes.HOME_MARKER, p),
             p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOD));
+    public static final Block BARBED_WIRE = ModBlocks.block("barbed_wire", p -> new BarbedWireBlock(PropShapes.BARBED_WIRE, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL).noCollision());
+    public static final Block BOOMBOX = ModBlocks.block("boombox", p -> new ComfortBlock(PropShapes.BOOMBOX, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
+    public static final Block WARM_DESK_LAMP = ModBlocks.block("warm_desk_lamp", p -> new ComfortBlock(PropShapes.WARM_DESK_LAMP, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL).lightLevel(state -> state.getValue(ComfortBlock.ON) ? 13 : 0));
+    public static final Block FRAMED_PHOTO = ModBlocks.block("framed_photo", p -> new PropBlock(PropShapes.FRAMED_PHOTO, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOD).noCollision());
 
     /** Calling this loads the class, which registers everything above. */
     static void register() {}

@@ -11,6 +11,7 @@ import io.github.backrooms.level0.block.GlowBlock;
 import io.github.backrooms.level0.block.SearchableBlock;
 import io.github.backrooms.level0.registry.ModBlocks;
 import io.github.backrooms.level0.registry.ModEntities;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -23,6 +24,12 @@ import org.jspecify.annotations.Nullable;
  * tracks, lakes that all lie at the same height, and now and then an empty barn. The ground is not to be dug up.
  */
 final class Fields extends Realm {
+    /** The radius of Level 10.2 in Level 10. */
+    static final int HEAVEN = 220;
+    /** Blocks in which the land rises to the city, and to meet Level 10.2. */
+    private static final int CITY_LIMITS = 150, MEET = 50;
+    /** Blocks from the city at which the road turns from one thing into the next. */
+    private static final int SKYLINE = 120, ASPHALT = 260, CRACKS = 430, GRAVEL = 620;
     private static final int PLOT = 62, FARM = 176, LAKE = 26, GROUND = 30, TRACK = 150;
 
     enum Crop { WHEAT, BARLEY, MEADOW, FALLOW, CANOLA }
@@ -43,18 +50,116 @@ final class Fields extends Realm {
         return state(BARN_PLANKS);
     }
 
+    private double wild(int x, int z) {
+        return GROUND + (Noise.smooth(this, x, z, 96, 760) - 0.42) * 19.0 + (Noise.smooth(this, x, z, 29, 761) - 0.5) * 3.0;
+    }
+
     private int natural(int x, int z) {
-        return GROUND + (int) Math.round((Noise.smooth(this, x, z, 96, 760) - 0.42) * 19.0 + (Noise.smooth(this, x, z, 29, 761) - 0.5) * 3.0);
+        double y = wild(x, z);
+        for (Zone zone : zones()) {
+            int away = -zone.depth(x, z);
+            if (zone.realm instanceof City city && away < CITY_LIMITS) {
+                double t = Math.clamp(away / (double) CITY_LIMITS, 0.0, 1.0);
+                y = Noise.lerp(t * t * (3.0 - 2.0 * t), city.groundY(), y);
+            } else if (zone.realm instanceof Fields other && away < MEET) {
+                y = Noise.lerp(Math.clamp(away / (double) MEET, 0.0, 1.0), other.wild(x, z), y);
+            }
+        }
+        return (int) Math.round(y);
+    }
+
+    // ------------------------------------------------------------------ the road to the city
+
+    private @Nullable Zone city() {
+        for (Zone zone : zones()) if (zone.realm instanceof City) return zone;
+        return null;
+    }
+
+    /** Blocks from here to the gate of the city, along the road. Negative on the other side of it. */
+    private static int toGate(Zone city, int x) {
+        return city.gateX < city.x ? city.gateX - x : x - city.gateX;
+    }
+
+    /** The middle of the road. Straight where it is a street, and less and less so after that. */
+    private double roadZ(Zone city, int x) {
+        double wild = Math.clamp((toGate(city, x) - 150) / 500.0, 0.0, 1.0);
+        return city.gateZ + (Noise.smooth(this, x, 0, 170, 784) - 0.5) * 170.0 * wild;
+    }
+
+    /** Blocks to the middle of the road, or a large number where there is none. */
+    private double road(@Nullable Zone city, int x, int z) {
+        if (city == null) return 999.0;
+        int s = toGate(city, x);
+        return s < 0 || s > Math.abs(city.gateX - city.x) + 3400 || Math.abs(z - city.gateZ) > 130 ? 999.0 : Math.abs(z - roadZ(city, x));
+    }
+
+    private void road(BlockState[] column, int x, int z, int y, double d, Zone city) {
+        // Nothing changes along a line.
+        int exact = toGate(city, x), s = Math.max(0, exact + of(x, z, 785) % 70 - 35), roll = of(x, z, 786) % 100;
+        double wide = s > GRAVEL ? 2.4 : s > CRACKS ? 3.2 : 4.6;
+        if (exact < 340 && exact > 3 && d >= 5.0 && d < 6.0 && Math.floorMod(x, 24) == 7) {
+            // None of them works.
+            if (z > roadZ(city, x) == (Math.floorMod(Math.floorDiv(x, 24), 2) == 0) || exact < SKYLINE) {
+                fill(column, y + 1, y + 5, state(Blocks.ANDESITE_WALL));
+                column[y + 5] = state(DEAD_STREET_LAMP);
+            }
+            return;
+        }
+        if (d > wide) {
+            if (s < SKYLINE && d < 6.5) column[y] = state(SIDEWALK);
+            else if (d < wide + 1.2 && roll < 45) column[y] = state(s > ASPHALT ? Blocks.COARSE_DIRT : Blocks.GRAVEL);
+            return;
+        }
+        boolean line = d < 0.6;
+        if (s > GRAVEL) column[y] = state(d < 0.7 ? Blocks.GRASS_BLOCK : roll < 80 ? Blocks.DIRT_PATH : Blocks.COARSE_DIRT);
+        else if (s > CRACKS) column[y] = state(roll < 72 ? Blocks.GRAVEL : roll < 90 ? Blocks.COARSE_DIRT : Blocks.DIRT_PATH);
+        else if (s > ASPHALT) column[y] = state(roll < 62 ? ModBlocks.ASPHALT : roll < 82 ? ModBlocks.CRACKED_CONCRETE : roll < 94 ? Blocks.GRAVEL : Blocks.COARSE_DIRT);
+        else if (s > SKYLINE) column[y] = state(line && roll < 50 ? ModBlocks.MARKED_ASPHALT : roll < 90 ? ModBlocks.ASPHALT : ModBlocks.CRACKED_CONCRETE);
+        else column[y] = state(line && Math.floorMod(x, 6) < 4 ? ModBlocks.MARKED_ASPHALT : ModBlocks.ASPHALT);
+    }
+
+    @Override
+    public @Nullable BlockPos nextExit(int x, int z) {
+        Zone city = city();
+        return city == null ? null : new BlockPos(city.gateX, ((City) city.realm).groundY() + 1, city.gateZ);
+    }
+
+    /** The road, for everybody who is not on it yet. And from there it is obvious. */
+    @Override
+    int @Nullable [] goal(int cx, int cz) {
+        Zone city = city();
+        int x = cx * SITE + 8, z = cz * SITE + 8;
+        double d = road(city, x, z);
+        return d < 7.0 || d > 130.0 ? null : new int[] {x, (int) roadZ(city, x)};
+    }
+
+    @Override
+    int clearance() {
+        return 60;
     }
 
     private Yard yard(int x, int z) {
         int tx = Math.floorDiv(x, FARM), tz = Math.floorDiv(z, FARM), h = of(tx, tz, 762);
         int yx = tx * FARM + 60 + h % 56, yz = tz * FARM + 60 + h / 56 % 56, y = natural(yx, yz), roll = h / 3136 % 100;
-        Farm farm = y <= LAKE + 1 ? Farm.NONE : roll < 36 ? Farm.BARN : roll < 58 ? Farm.HOMESTEAD : roll < 74 ? Farm.MILL : roll < 92 ? Farm.STABLE : Farm.NONE;
+        Zone city = city();
+        boolean taken = road(city, yx, yz) < 40.0 || zoneNear(yx, yz, 40) != null || isAtEdge(yx, yz);
+        Farm farm = y <= LAKE + 1 || taken ? Farm.NONE : roll < 36 ? Farm.BARN : roll < 58 ? Farm.HOMESTEAD : roll < 74 ? Farm.MILL : roll < 92 ? Farm.STABLE : Farm.NONE;
         return new Yard(farm, yx, yz, y, h % 2 == 0, h / 7);
     }
 
+    /** A farm that would be cut in half by the edge of Level 10.2. */
+    private boolean isAtEdge(int x, int z) {
+        return enclosed && depthInside(x, z) < 34;
+    }
+
     private int ground(int x, int z) {
+        Zone city = city();
+        double road = road(city, x, z);
+        if (road < 14.0) {
+            // Across lakes on a dam.
+            int level = Math.max(LAKE + 2, natural(x, (int) roadZ(city, x)));
+            return (int) Math.round(Noise.lerp(Math.clamp((road - 6.0) / 8.0, 0.0, 1.0), level, natural(x, z)));
+        }
         Yard yard = yard(x, z);
         int y = natural(x, z);
         if (yard.farm == Farm.NONE) return y;
@@ -85,6 +190,7 @@ final class Fields extends Realm {
 
     /** Blocks to the middle of the closest track. */
     private double track(int x, int z) {
+        if (zoneNear(x, z, 6) != null) return 99.0;
         double u = x + (Noise.smooth(this, x, z, 120, 764) - 0.5) * 90.0, v = z + (Noise.smooth(this, x, z, 120, 765) - 0.5) * 90.0;
         return Math.min(Math.abs(u - Math.rint(u / TRACK) * TRACK), Math.abs(v - Math.rint(v / TRACK) * TRACK));
     }
@@ -102,6 +208,12 @@ final class Fields extends Realm {
         fill(column, Math.max(6, y - 1), y, state(Blocks.DIRT));
         column[y] = state(Blocks.GRASS_BLOCK);
         sky(column, x, z);
+        Zone city = city();
+        double road = road(city, x, z);
+        if (road < 6.5) {
+            road(column, x, z, y, road, city);
+            return;
+        }
         if (y < LAKE) {
             fill(column, y + 1, LAKE + 1, state(Blocks.WATER));
             column[y] = state(of(x, z, 766) % 5 == 0 ? Blocks.CLAY : Blocks.DIRT);
@@ -136,7 +248,7 @@ final class Fields extends Realm {
         int clouds = column.length - 10;
         if (!heaven || Noise.rough(this, x, z, 38, 769) > 0.6) fill(column, clouds + (int) (Noise.rough(this, x, z, 24, 770) * 3.0), column.length - 1, state(heaven ? Blocks.WOOL.white() : ModBlocks.FOG_BANK));
         if (Math.floorMod(x, 9) == 4 && Math.floorMod(z, 9) == 4) {
-            for (int h = GROUND + 9; h < clouds - 2; h += 9) column[h] = state(ModBlocks.GLOW).setValue(GlowBlock.LIGHT, 15);
+            for (int h = GROUND + 9; h < Math.min(clouds - 2, 92); h += 9) column[h] = state(ModBlocks.GLOW).setValue(GlowBlock.LIGHT, 15);
         }
     }
 
@@ -152,13 +264,13 @@ final class Fields extends Realm {
 
     /** Where nothing may stand in the way. */
     private boolean isFree(int x, int z, int y, double track) {
-        return isDoorstep(x, z, y + 1, 4) || track < 4.0 || y <= LAKE + 1;
+        return isDoorstep(x, z, y + 1, 4) || track < 4.0 || road(city(), x, z) < 9.0 || y <= LAKE + 1;
     }
 
     /** In the hedges of Level 10, and all over the meadows of 10.2. Decided where the trunk is, so that none is cut in half. */
     private void trees(BlockState[] column, int x, int z) {
         int tile = heaven ? 23 : 7, tx = Math.floorDiv(x, tile), tz = Math.floorDiv(z, tile), h = of(tx, tz, 772), dx = Math.floorMod(x, tile) - tile / 2, dz = Math.floorMod(z, tile) - tile / 2;
-        if (h % 10 >= (heaven ? 2 : 3) || Math.abs(dx) > 2 || Math.abs(dz) > 2) return;
+        if (zoneNear(x, z, 4) != null || h % 10 >= (heaven ? 2 : 3) || Math.abs(dx) > 2 || Math.abs(dz) > 2) return;
         int ax = x - dx, az = z - dz, ground = ground(ax, az), edge = plot(ax, az)[2];
         if (isFree(ax, az, ground, track(ax, az)) || (heaven ? edge < 24 || isOnBale(ax, az) : edge >= 10 || Noise.smooth(this, ax, az, 15, 771) > 0.66)) return;
         City.tree(column, dx, dz, ground, h);
@@ -329,7 +441,7 @@ final class Fields extends Realm {
     boolean isSite(int cx, int cz) {
         int x = cx * SITE + 8, z = cz * SITE + 8;
         Yard yard = yard(x, z);
-        return ground(x, z) > LAKE + 1 && (yard.farm == Farm.NONE || Math.hypot(x - yard.x, z - yard.z) > 28);
+        return road(city(), x, z) > 20.0 && ground(x, z) > LAKE + 1 && (yard.farm == Farm.NONE || Math.hypot(x - yard.x, z - yard.z) > 28);
     }
 
     @Override

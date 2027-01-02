@@ -40,18 +40,30 @@ public abstract class Realm implements Sites.Hash {
     public record Spot(int x, int y, int z) {}
 
     /** Somebody who is there from the beginning. */
-    public record Resident(EntityType<? extends Mob> type, int x, int y, int z, float yRot) {}
+    public record Resident(EntityType<? extends Mob> type, int x, int y, int z, float yRot, io.github.backrooms.level0.entity.Survivor.@Nullable Role role) {
+        Resident(EntityType<? extends Mob> type, int x, int y, int z, float yRot) {
+            this(type, x, y, z, yRot, null);
+        }
+    }
 
     public final Sublevel sublevel;
     private final long seed;
     private final Sites sites;
+    /** Whether this is only a part of another level. */
+    final boolean enclosed;
+    /** Other levels that lie inside this one. */
+    private List<Zone> zones = List.of();
+    /** Where this one lies, if it is inside another. */
+    private @Nullable Zone around;
     private final ConcurrentHashMap<Long, List<Door>> doors = new ConcurrentHashMap<>();
 
     Realm(Sublevel sublevel, long seed, Set<Feature> features, Placement placement) {
         this.sublevel = sublevel;
         this.seed = seed;
-        Roads.Road road = Roads.of(sublevel);
-        this.sites = new Sites(this, placement, features, SITE, (cx, cz) -> !isSite(cx, cz), road.main(), List.copyOf(road.back()), List.copyOf(road.rare()));
+        this.enclosed = placement instanceof Zone.Inside;
+        Roads.Road road = enclosed ? Roads.inside(sublevel) : Roads.of(sublevel);
+        this.sites = new Sites(this, placement, features, SITE, (cx, cz) -> !isSite(cx, cz) || zoneNear(cx * SITE + SITE / 2, cz * SITE + SITE / 2, clearance()) != null
+                || !isInside(cx, cz), road.main(), List.copyOf(road.back()), List.copyOf(road.rare()));
     }
 
     // ------------------------------------------------------------------ what every level has to say
@@ -99,6 +111,118 @@ public abstract class Realm implements Sites.Hash {
     /** How far from a doorway the building around it can reach, in blocks. */
     int reach() {
         return 6;
+    }
+
+    /** How far from the edge of a zone the next doorway has to be. */
+    int clearance() {
+        return 24;
+    }
+
+    /** Finishes a column that belongs to a zone: whatever is below and above it. */
+    void over(BlockState[] column, int x, int z, Zone zone) {}
+
+    /** The block that worn arrows around here point to, or null. */
+    int @Nullable [] goal(int cx, int cz) {
+        int[] main = mainNear(cx, cz);
+        if (main == null || Math.hypot(main[0] - cx, main[1] - cz) * SITE > ARROWS || main[0] == cx && main[1] == cz) return null;
+        Door door = doorAt(main[0], main[1]);
+        return new int[] {door.x, door.z};
+    }
+
+    // ------------------------------------------------------------------ levels inside levels
+
+    /** Only for {@link Realms}, right after the constructor. */
+    final void contain(List<Zone> zones) {
+        this.zones = List.copyOf(zones);
+        for (Zone zone : zones) zone.realm.around = zone;
+    }
+
+    final List<Zone> zones() {
+        return zones;
+    }
+
+    final @Nullable Zone zoneAt(int x, int z) {
+        return zoneNear(x, z, 0);
+    }
+
+    /** The zone that is at most this many blocks away. */
+    final @Nullable Zone zoneNear(int x, int z, int margin) {
+        for (Zone zone : zones) if (zone.depth(x, z) >= -margin) return zone;
+        return null;
+    }
+
+    /** Blocks from here to the edge of this level, if it lies inside another one. */
+    final int depthInside(int x, int z) {
+        return around == null ? 9999 : around.depth(x, z);
+    }
+
+    private boolean isInside(int cx, int cz) {
+        return around == null || around.depth(cx * SITE + SITE / 2, cz * SITE + SITE / 2) >= 20;
+    }
+
+    /** The innermost level somebody at this position is in. */
+    public final Realm innermost(int x, int z) {
+        Zone zone = zoneAt(x, z);
+        return zone == null ? this : zone.realm.innermost(x, z);
+    }
+
+    public final Feature placeAt(int x, int y, int z) {
+        Zone zone = zoneAt(x, z);
+        return zone == null ? place(x, y, z) : zone.realm.placeAt(x, y - zone.lift, z);
+    }
+
+    /** An index into {@link Realms#biomes}. */
+    final int biomeAt(int x, int y, int z) {
+        Zone zone = zoneAt(x, z);
+        if (zone == null) return biome(x, y, z);
+        return Realms.firstBiome(sublevel, zone.realm.sublevel) + zone.realm.biomeAt(x, y - zone.lift, z);
+    }
+
+    /** Everybody who lives in a chunk, including those in the zones. */
+    final List<Resident> everybody(int chunkX, int chunkZ) {
+        List<Resident> found = new ArrayList<>();
+        for (Resident one : residents(chunkX, chunkZ)) if (zoneAt(one.x, one.z) == null) found.add(one);
+        for (Zone zone : zones) {
+            if (zone.depth((chunkX << 4) + 8, (chunkZ << 4) + 8) < -16) continue;
+            for (Resident one : zone.realm.everybody(chunkX, chunkZ)) {
+                if (zone.depth(one.x, one.z) >= 2) found.add(new Resident(one.type, one.x, one.y + zone.lift, one.z, one.yRot, one.role));
+            }
+        }
+        return found;
+    }
+
+    /** Somewhere to stand in the zone that is this level, in the coordinates of this one. Random, or close to (x, z) without a source of chance. */
+    final @Nullable BlockPos enter(Sublevel what, int x, int z, net.minecraft.util.@Nullable RandomSource random, java.util.function.Predicate<BlockPos> fits) {
+        for (Zone zone : zones) {
+            if (zone.realm.sublevel != what) {
+                BlockPos deeper = zone.realm.enter(what, x, z, random, pos -> fits.test(pos.above(zone.lift)));
+                if (deeper != null) return deeper.above(zone.lift);
+                continue;
+            }
+            int cx = Math.floorDiv(random == null ? zone.gateX : zone.x, SITE), cz = Math.floorDiv(random == null ? zone.gateZ : zone.z, SITE), reach = zone.radius / SITE + 1;
+            for (int i = 0; i < 400; i++) {
+                // Outwards in a spiral of sorts, or anywhere.
+                double angle = i * 2.4, distance = Math.sqrt(i) * 0.9;
+                int a = random != null ? random.nextInt(reach * 2 + 1) - reach : (int) Math.round(Math.cos(angle) * distance);
+                int b = random != null ? random.nextInt(reach * 2 + 1) - reach : (int) Math.round(Math.sin(angle) * distance);
+                int px = (cx + a) * SITE + SITE / 2, pz = (cz + b) * SITE + SITE / 2;
+                if (zone.depth(px, pz) < 20 || zone.realm.zoneNear(px, pz, 20) != null || zone.realm.sites.at(cx + a, cz + b) != null) continue;
+                Spot spot = zone.realm.stand(cx + a, cz + b);
+                if (spot == null || zone.depth(spot.x, spot.z) < 8) continue;
+                BlockPos pos = at(spot).above(zone.lift);
+                if (fits.test(pos)) return pos;
+            }
+        }
+        return null;
+    }
+
+    final @Nullable Zone find(Sublevel what) {
+        for (Zone zone : zones) {
+            if (zone.realm.sublevel == what) return zone;
+            Zone deeper = zone.realm.find(what);
+            if (deeper != null) return deeper;
+        }
+        return null;
     }
 
     // ------------------------------------------------------------------ the same for all
@@ -160,6 +284,12 @@ public abstract class Realm implements Sites.Hash {
 
     /** One finished column. */
     final void build(BlockState[] column, int x, int z) {
+        Zone zone = zoneAt(x, z);
+        if (zone != null) {
+            zone.build(column, x, z);
+            over(column, x, z, zone);
+            return;
+        }
         paint(column, x, z);
         int cx = Math.floorDiv(x, SITE), cz = Math.floorDiv(z, SITE);
         for (Door door : doorsAround(cx, cz)) frame(column, door, x - door.x, z - door.z);
@@ -175,7 +305,7 @@ public abstract class Realm implements Sites.Hash {
             // Nothing in front of it.
             fill(column, y, y + 3, AIR);
             if (column[y - 1].isAir() || column[y - 1].is(ModBlocks.GLOW)) column[y - 1] = frame();
-            if (out == 1 && across == 0) column[y + 2] = ModBlocks.EXIT_SIGN.defaultBlockState().setValue(PropBlock.FACING, door.side);
+            if (out == 1 && across == 0 && sublevel != Sublevel.LEVEL_6) column[y + 2] = ModBlocks.EXIT_SIGN.defaultBlockState().setValue(PropBlock.FACING, door.side);
             return;
         }
         fill(column, y, y + 3, frame());
@@ -187,13 +317,12 @@ public abstract class Realm implements Sites.Hash {
 
     /** Worn arrows on the floor lead to the next level, like in Levels 0 to 4. */
     private void arrow(BlockState[] column, int x, int z, int cx, int cz) {
-        int[] main = mainNear(cx, cz);
-        if (main == null || Math.hypot(main[0] - cx, main[1] - cz) * SITE > ARROWS || main[0] == cx && main[1] == cz) return;
+        int[] goal = goal(cx, cz);
+        if (goal == null) return;
         for (Spot spot : stands(cx, cz)) {
             if (spot.x != x || spot.z != z || !column[spot.y].isAir() || !column[spot.y - 1].canOcclude()) continue;
-            Door door = doorAt(main[0], main[1]);
             column[spot.y] = ModBlocks.ROAD_MARKING.defaultBlockState().setValue(RoadMarkingBlock.KIND, RoadMarkingBlock.Kind.WORN_ARROW)
-                    .setValue(RoadMarkingBlock.FACING, towards(door.x - x, door.z - z));
+                    .setValue(RoadMarkingBlock.FACING, towards(goal[0] - x, goal[1] - z));
         }
     }
 
@@ -226,7 +355,7 @@ public abstract class Realm implements Sites.Hash {
         return before(doorAt(cell[0], cell[1]));
     }
 
-    public final @Nullable BlockPos nextExit(int x, int z) {
+    public @Nullable BlockPos nextExit(int x, int z) {
         int[] cell = sites.nearestMain(Math.floorDiv(x, SITE), Math.floorDiv(z, SITE));
         return cell == null ? null : at(before(doorAt(cell[0], cell[1])));
     }

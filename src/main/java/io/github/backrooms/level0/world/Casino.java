@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
+
 import io.github.backrooms.level0.block.SearchableBlock;
 import io.github.backrooms.level0.registry.ModBlocks;
 import io.github.backrooms.level0.registry.ModEntities;
@@ -14,75 +15,14 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jspecify.annotations.Nullable;
 
-/** Level 5.1, the casino of the hotel: halls of machines, tables in sunken pits, bars, and a booth to buy chips at. */
-final class Casino extends Indoor {
-    private static final FloorPlan.Style HALLS = new FloorPlan.Style(88, 9, 5, 34, 46, 2, false, 88);
-
-    enum Kind { PROMENADE, SLOTS, TABLES, BAR, CASHIER, LOUNGE, BACK_ROOM }
+/** Level 5.1, the casino of the hotel: one hall with every game in it, a bar, a lounge, and a booth to buy chips at. */
+final class Casino extends Interior {
+    private static final int HIGH = 11;
 
     Casino(long seed, Set<Feature> features, Placement placement) {
-        super(Sublevel.CASINO, seed, features, placement, 32, 14, HALLS);
-    }
-
-    static Kind kind(FloorPlan.Room room) {
-        int roll = room.roll(3, 100);
-        if (room.street) return Kind.PROMENADE;
-        if (room.area() < 110) return roll < 35 ? Kind.CASHIER : roll < 65 ? Kind.LOUNGE : roll < 85 ? Kind.BACK_ROOM : Kind.SLOTS;
-        return roll < 42 ? Kind.SLOTS : roll < 72 ? Kind.TABLES : roll < 84 ? Kind.BAR : roll < 93 ? Kind.CASHIER : Kind.LOUNGE;
-    }
-
-    @Override
-    int height(int storey, FloorPlan.Room room) {
-        return switch (kind(room)) {
-            case BACK_ROOM -> 3;
-            case CASHIER, LOUNGE -> 5;
-            case PROMENADE -> 7;
-            default -> 6 + room.roll(4, 3);
-        };
-    }
-
-    @Override
-    BlockState wall(int storey, FloorPlan.Room room, int height, int x, int z) {
-        if (kind(room) == Kind.BACK_ROOM) return state(ModBlocks.OFFICE_WALL);
-        return state(height <= 1 ? HOTEL_WAINSCOT : height == height(0, room) ? HOTEL_WAINSCOT : CASINO_WALL);
-    }
-
-    @Override
-    BlockState floor(Cell cell) {
-        return state(switch (kind(cell.room)) {
-            case BACK_ROOM -> ModBlocks.OFFICE_CARPET;
-            case PROMENADE, BAR -> cell.edge() == 0 ? WALNUT_FLOOR : HOTEL_MARBLE;
-            case CASHIER -> HOTEL_CARPET;
-            default -> CASINO_CARPET;
-        });
-    }
-
-    @Override
-    BlockState ceiling(Cell cell) {
-        if (kind(cell.room) == Kind.BACK_ROOM) return state(ModBlocks.DROP_CEILING_TILE);
-        return state(Math.floorMod(cell.x, 5) == 0 || Math.floorMod(cell.z, 5) == 0 ? HOTEL_WAINSCOT : GILDED_CEILING);
-    }
-
-    @Override
-    Block filler() {
-        return CASINO_WALL;
-    }
-
-    @Override
-    BlockState threshold(int storey) {
-        return state(HOTEL_MARBLE);
-    }
-
-    @Override
-    Block stairs(int storey) {
-        return Blocks.DARK_OAK_STAIRS;
-    }
-
-    @Override
-    BlockState railing(boolean alongX) {
-        return axis(BALCONY_RAILING, alongX);
+        super(Sublevel.CASINO, seed, features, placement, 30, 22, 32);
+        way(0, 22, Direction.NORTH, Sites.Kind.RETURN, Sublevel.LEVEL_5);
     }
 
     @Override
@@ -91,177 +31,161 @@ final class Casino extends Indoor {
     }
 
     @Override
-    void light(BlockState[] column, Cell cell) {}
-
-    // ------------------------------------------------------------------ furniture
+    Block filler() {
+        return CASINO_WALL;
+    }
 
     @Override
-    void dress(BlockState[] column, Cell cell) {
-        Kind kind = kind(cell.room);
-        lights(column, cell, kind);
-        switch (kind) {
-            case PROMENADE -> {
-                if (!cell.clear && cell.edge() == 0 && cell.along() % 8 == 4) column[cell.stand] = state(ModBlocks.PLANTER);
-                if (!cell.clear && cell.edge() == 1 && cell.along() % 13 == 6) column[cell.stand] = axis(VELVET_ROPE, cell.inwards().getAxis() == Direction.Axis.Z);
+    int height() {
+        return HIGH;
+    }
+
+    @Override
+    BlockState wall(int u, int v, int h) {
+        int along = Math.abs(u) > halfU ? v : u;
+        if (h <= 1 || h == HIGH || Math.floorMod(along, 8) == 0) return state(HOTEL_WAINSCOT);
+        return state(h == 6 ? HOTEL_MARBLE : CASINO_WALL);
+    }
+
+    private static boolean isWalk(int u, int v) {
+        return Math.abs(u) <= 2 || Math.abs(v - 2) <= 1;
+    }
+
+    @Override
+    void inside(BlockState[] column, int u, int v) {
+        int y = floor + 1, edge = edge(u, v);
+        double d = Math.hypot(u, v - 2);
+        column[floor] = state(d < 7.5 ? (int) d % 3 == 0 ? HOTEL_WAINSCOT : HOTEL_MARBLE : isWalk(u, v) ? HOTEL_MARBLE : v < -14 ? HOTEL_CARPET : CASINO_CARPET);
+        int roof = floor + HIGH;
+        column[roof] = state(Math.floorMod(u, 6) == 0 || Math.floorMod(v - 2, 6) == 0 ? HOTEL_WAINSCOT : GILDED_CEILING);
+        lights(column, u, v, roof, edge);
+        if (edge == 0 && Math.floorMod(Math.abs(u) == halfU ? v : u, 8) == 4 && !isInFrontOfDoor(u, v, 3)) column[y + 2] = facing(WALL_SCONCE, inwards(u, v));
+        if (isInFrontOfDoor(u, v, 5)) return;
+        if (d < 7.5) wheel(column, u, v - 2, y, d);
+        else if (v < -14) cashier(column, u, v, y);
+        else if (u < -5) slots(column, u, v, y);
+        else if (u > 5 && v < 1) cards(column, u, v, y);
+        else if (u > 5) bar(column, u, v, y);
+        else if (Math.abs(u) == 4 && v > 11 && v < 21) column[y] = v % 4 == 0 ? state(ModBlocks.PLANTER) : axis(VELVET_ROPE, false);
+    }
+
+    private void lights(BlockState[] column, int u, int v, int roof, int edge) {
+        double d = Math.hypot(u, v - 2);
+        // One of them is as large as a car.
+        if (d < 3.6) {
+            if (d < 1.0) fill(column, roof - 3, roof, state(Blocks.IRON_CHAIN));
+            int down = d > 2.5 ? 4 : 3;
+            if (d < 1.0 || d >= 2.5) column[roof - down] = state(HOTEL_CHANDELIER);
+            else column[roof - 3] = state(HOTEL_WAINSCOT);
+            return;
+        }
+        if (edge > 1 && Math.floorMod(u - 3, 6) == 0 && Math.floorMod(v - 5, 6) == 0) {
+            column[roof - 1] = state(Blocks.IRON_CHAIN);
+            column[roof - 2] = state(HOTEL_CHANDELIER);
+        }
+    }
+
+    /** In the middle: four roulette tables around a pillar with a clock. */
+    private void wheel(BlockState[] column, int u, int v, int y, double d) {
+        if (u == 0 && v == 0) {
+            fill(column, y, y + 3, state(HOTEL_MARBLE));
+            column[y + 3] = state(ModBlocks.PLANTER);
+        } else if (Math.abs(u) == 4 && Math.abs(v) == 3) {
+            column[y] = facing(ROULETTE_TABLE, v > 0 ? Direction.SOUTH : Direction.NORTH);
+        } else if (Math.abs(u) == 4 && Math.abs(v) == 4 || Math.abs(v) == 3 && Math.abs(u) == 6) {
+            column[y] = state(BAR_STOOL);
+        }
+    }
+
+    /** Rows of machines, back to back. */
+    private void slots(BlockState[] column, int u, int v, int y) {
+        if (Math.abs(v - 2) <= 2) return;
+        if (u == -halfU) {
+            if (v % 2 == 0) column[y] = facing(SLOT_MACHINE, Direction.EAST);
+            return;
+        }
+        int row = Math.floorMod(v + 13, 6), k = -6 - u;
+        if (k < 1 || k > 20 || k == 10 || k == 11 || v > 20) return;
+        if (row == 2 || row == 3) column[y] = facing(SLOT_MACHINE, row == 2 ? Direction.NORTH : Direction.SOUTH);
+        else if ((row == 1 || row == 4) && k % 2 == 0) column[y] = state(BAR_STOOL);
+    }
+
+    /** Six tables of blackjack and two of mahjong, each with a rope around its back. */
+    private void cards(BlockState[] column, int u, int v, int y) {
+        int a = u - 8, b = v + 13, i = Math.floorDiv(a, 7), j = Math.floorDiv(b, 6), p = Math.floorMod(a, 7), q = Math.floorMod(b, 6);
+        if (i < 0 || i > 2 || j < 0 || j > 1 || u > 28) return;
+        boolean mahjong = i == 2;
+        if (p == 3 && q == 3) column[y] = mahjong ? state(MAHJONG_TABLE) : facing(BLACKJACK_TABLE, Direction.NORTH);
+        else if (q == 4 && (p == 2 || p == 4) || mahjong && q == 2 && (p == 2 || p == 4)) column[y] = state(BAR_STOOL);
+        else if (!mahjong && q == 0 && p > 0 && p < 6) column[y] = axis(VELVET_ROPE, true);
+    }
+
+    private void bar(BlockState[] column, int u, int v, int y) {
+        if (v <= 4) return;
+        if (u >= 21) {
+            // The bar. Whoever works here comes in from the south.
+            if (u == 23 && v >= 6 && v <= 16 || v == 6 && u > 23 && u <= 29) column[y] = state(ModBlocks.TRADE_COUNTER);
+            else if (u == 22 && v % 2 == 0 && v >= 6 && v <= 16) column[y] = state(BAR_STOOL);
+            else if (u == halfU && v >= 7 && v <= 16) fill(column, y, y + 3, facing(ModBlocks.MEDICINE_SHELF, Direction.WEST));
+            else if (u == halfU && v > 17 && v < 21) column[y] = facing(SNACK_MACHINE, Direction.WEST).setValue(io.github.backrooms.level0.block.SnackMachineBlock.STOCK, io.github.backrooms.level0.block.SnackMachineBlock.FULL);
+            return;
+        }
+        // The lounge.
+        int p = Math.floorMod(u - 7, 5), q = Math.floorMod(v - 7, 5);
+        if (v > 20) {
+            if (v == halfV && u > 6) column[y] = u % 3 == 0 ? state(ModBlocks.PLANTER) : facing(VELVET_ARMCHAIR, Direction.NORTH);
+            return;
+        }
+        if (p == 1 && q == 1) column[y] = of(u, v, 334) % 3 == 0 ? state(MAHJONG_TABLE) : state(ModBlocks.LONG_TABLE);
+        else if (q == 1 && (p == 0 || p == 2)) column[y] = facing(VELVET_ARMCHAIR, p == 0 ? Direction.EAST : Direction.WEST);
+    }
+
+    /** Along the north wall: where chips are bought, where prizes are handed out, and a room with a lock that no longer works. */
+    private void cashier(BlockState[] column, int u, int v, int y) {
+        if (Math.abs(u) <= 12) {
+            if (v == -19) column[y] = Math.abs(u) % 4 == 2 || Math.abs(u) == 12 ? state(ModBlocks.TRADE_COUNTER) : facing(CASHIER_BOOTH, Direction.SOUTH);
+            else if (v == -halfV && u % 3 == 0) column[y] = facing(ModBlocks.STEEL_LOCKER, Direction.SOUTH).setValue(SearchableBlock.SEARCHED, of(u, v, 333) % 2 == 0);
+            else if (v == -15 && Math.abs(u) > 2 && Math.abs(u) < 11) column[y] = axis(VELVET_ROPE, true);
+            return;
+        }
+        if (u > 12) {
+            // The back room.
+            boolean wall = u == 16 || v == -15;
+            if (wall && u >= 16) {
+                fill(column, y, floor + HIGH, state(CASINO_WALL));
+                if (u == 16 && (v == -18 || v == -17)) fill(column, y, y + 2, AIR);
+                return;
             }
-            case SLOTS -> slots(column, cell);
-            case TABLES -> tables(column, cell);
-            case BAR -> bar(column, cell);
-            case CASHIER -> cashier(column, cell);
-            case LOUNGE -> lounge(column, cell);
-            case BACK_ROOM -> backRoom(column, cell);
-        }
-    }
-
-    private void lights(BlockState[] column, Cell cell, Kind kind) {
-        int x = Math.floorMod(cell.dx(), 6), z = Math.floorMod(cell.dz(), 6);
-        if (kind == Kind.BACK_ROOM) {
-            if (cell.edge() > 0 && x == 0 && z == 0) column[cell.ceiling - 1] = axis(ModBlocks.RECESSED_LIGHT, true);
+            if (u < 16) return;
+            column[floor] = state(ModBlocks.OFFICE_CARPET);
+            if (u == 23 && v == -19) column[y + 3] = axis(ModBlocks.RECESSED_LIGHT, true);
+            fill(column, y + 4, floor + HIGH, state(ModBlocks.DROP_CEILING_TILE));
+            if (v == -halfV && u > 17) column[y] = switch (u % 4) {
+                case 0 -> facing(ModBlocks.STEEL_LOCKER, Direction.SOUTH).setValue(SearchableBlock.SEARCHED, u % 8 == 0);
+                case 1 -> facing(ModBlocks.SUPPLY_CRATE, Direction.SOUTH).setValue(SearchableBlock.SEARCHED, false);
+                case 2 -> facing(ModBlocks.FILING_CABINET, Direction.SOUTH).setValue(SearchableBlock.SEARCHED, false);
+                default -> facing(SLOT_MACHINE, Direction.SOUTH);
+            };
+            else if (u == halfU && v == -18) column[y] = facing(HOTEL_BED, Direction.WEST);
+            else if (v == -18 && u == 20) column[y] = facing(ModBlocks.OFFICE_DESK, Direction.SOUTH);
             return;
         }
-        if (cell.edge() >= 1 && x == 0 && z == 0) {
-            // Large halls hang theirs lower. Most of the glow comes from the machines.
-            int drop = cell.ceiling - cell.stand > 7 ? 2 : 1;
-            if (drop == 2) column[cell.ceiling - 1] = state(Blocks.IRON_CHAIN);
-            column[cell.ceiling - drop] = state(HOTEL_CHANDELIER);
-        }
-        if (cell.edge() == 0 && !cell.isCorner() && !cell.isByDoor() && cell.along() % 6 == 2) column[cell.stand + 2] = facing(WALL_SCONCE, cell.inwards());
+        // And opposite of it, luggage that nobody has come back for.
+        if (v == -halfV && u % 3 == 0) column[y] = facing(LUGGAGE_CART, Direction.SOUTH);
+        else if (v == -18 && Math.floorMod(u, 5) < 2) column[y] = facing(WARDROBE, Direction.SOUTH).setValue(SearchableBlock.SEARCHED, u % 2 == 0);
     }
 
-    /** Islands of machines, back to back. The islands run the long way, and not every hall has the same gaps. */
-    private void slots(BlockState[] column, Cell cell) {
-        if (cell.clear) return;
-        boolean alongX = cell.room.width() >= cell.room.depth();
-        int run = alongX ? cell.dx() : cell.dz(), row = alongX ? cell.dz() : cell.dx();
-        int length = 6 + cell.room.roll(6, 4), pitch = 5 + cell.room.roll(7, 2);
-        int r = Math.floorMod(row, pitch), k = Math.floorMod(run + (Math.floorDiv(row, pitch) & 1) * 3, length + 3);
-        if (cell.edge() == 0) {
-            if (cell.along() % 2 == 0 && !cell.isCorner() && cell.roll(330, 100) < 50 && !cell.isByDoor()) column[cell.stand] = facing(SLOT_MACHINE, cell.inwards());
-            return;
-        }
-        if (cell.edge() < 2 || k >= length) return;
-        if (r == 2 || r == 3) {
-            column[cell.stand] = facing(SLOT_MACHINE, alongX ? r == 2 ? Direction.NORTH : Direction.SOUTH : r == 2 ? Direction.WEST : Direction.EAST);
-        } else if ((r == 1 || r == 4 && pitch > 5) && k % 2 == 0 && cell.edge() > 2) {
-            column[cell.stand] = state(BAR_STOOL);
-        }
-    }
-
-    /** What stands at a place in a hall of tables: 0 nothing, 1 roulette, 2 blackjack, 3 the dealer, 4 a stool. */
-    private int table(Cell cell) {
-        if (cell.edge() < 2) return 0;
-        int x = Math.floorMod(cell.dx() + 3, 7), z = Math.floorMod(cell.dz() + 3, 7);
-        int which = of(Math.floorDiv(cell.dx() + 3, 7) + cell.room.hash, Math.floorDiv(cell.dz() + 3, 7), 331) % 10;
-        if (which > 7) return 0;
-        boolean roulette = which < 3;
-        if (x == 3 && z == 5) return roulette ? 1 : 2;
-        if (x == 3 && z == 4) return 3;
-        if (z == 6 && (x == 2 || x == 4) && !roulette) return 4;
-        return 0;
-    }
-
-    private void tables(BlockState[] column, Cell cell) {
-        if (cell.clear) return;
-        switch (table(cell)) {
-            // The wheel of a roulette table is one block to the left, as its dealer sees it.
-            case 1 -> column[cell.stand] = facing(ROULETTE_TABLE, Direction.SOUTH);
-            case 2 -> column[cell.stand] = facing(BLACKJACK_TABLE, Direction.NORTH);
-            case 4 -> column[cell.stand] = state(BAR_STOOL);
-            default -> {
-                if (cell.edge() == 1 && cell.along() % 4 != 0 && cell.room.roll(8, 2) == 0) column[cell.stand] = axis(VELVET_ROPE, cell.inwards().getAxis() == Direction.Axis.Z);
-            }
-        }
-    }
-
-    /** An island of a counter with bottles in the middle of it. */
-    private void bar(BlockState[] column, Cell cell) {
-        if (cell.clear) return;
-        int dx = Math.abs(cell.dx() - cell.room.width() / 4), dz = Math.abs(cell.dz() - 1);
-        int reach = Math.min(5, cell.room.width() / 4 - 1);
-        if (cell.edge() < 2) {
-            if (cell.edge() == 0 && cell.along() % 5 == 2) column[cell.stand] = facing(VELVET_ARMCHAIR, cell.inwards());
-            return;
-        }
-        if (dx == reach && dz <= 2 || dz == 2 && dx <= reach) {
-            // There is a gap for whoever works here.
-            if (dx != 0 || cell.dz() < 1) column[cell.stand] = state(ModBlocks.TRADE_COUNTER);
-        } else if (dz == 0 && dx <= reach - 2) {
-            fill(column, cell.stand, cell.stand + 2, facing(ModBlocks.MEDICINE_SHELF, Direction.SOUTH));
-        } else if ((dx == reach + 1 && dz <= 1 || dz == 3 && dx < reach) && (cell.lx + cell.lz) % 2 == 0) {
-            column[cell.stand] = state(BAR_STOOL);
-        } else if (cell.edge() >= 3 && dx > reach + 2 && Math.floorMod(cell.lx, 4) == 0 && Math.floorMod(cell.lz, 4) == 0) {
-            column[cell.stand] = state(ModBlocks.LONG_TABLE);
-        }
-    }
-
-    /** A row of booths along the quietest wall. */
-    private void cashier(BlockState[] column, Cell cell) {
-        if (cell.clear) return;
-        if (cell.north == 2 && Math.abs(cell.dx()) <= cell.room.width() / 2 - 1) {
-            column[cell.stand] = facing(CASHIER_BOOTH, Direction.SOUTH);
-        } else if (cell.north == 5 && cell.west % 4 < 2 && cell.south > 1) {
-            column[cell.stand] = axis(VELVET_ROPE, true);
-        } else if (cell.north > 2 && cell.edge() == 0 && cell.along() % 5 == 3) {
-            column[cell.stand] = facing(VELVET_ARMCHAIR, cell.inwards());
-        } else if (cell.north == 0 && cell.roll(332, 4) == 0) {
-            column[cell.stand] = facing(ModBlocks.STEEL_LOCKER, Direction.SOUTH).setValue(SearchableBlock.SEARCHED, cell.roll(333, 2) == 0);
-        }
-    }
-
-    private void lounge(BlockState[] column, Cell cell) {
-        if (cell.clear) return;
-        if (cell.edge() == 0) {
-            if (cell.along() % 4 == 2) column[cell.stand] = facing(VELVET_ARMCHAIR, cell.inwards());
-            else if (cell.along() % 8 == 4) column[cell.stand + 1] = facing(HOTEL_PAINTING, cell.inwards());
-        } else if (cell.edge() >= 2 && Math.floorMod(cell.dx() + 2, 5) == 0 && Math.floorMod(cell.dz() + 2, 4) == 0) {
-            column[cell.stand] = cell.roll(334, 3) == 0 ? state(MAHJONG_TABLE) : state(ModBlocks.LONG_TABLE);
-        }
-    }
-
-    private void backRoom(BlockState[] column, Cell cell) {
-        if (cell.clear || cell.edge() != 0) return;
-        int roll = cell.roll(335, 100);
-        Direction in = cell.inwards();
-        if (roll < 14) column[cell.stand] = facing(ModBlocks.STEEL_LOCKER, in).setValue(SearchableBlock.SEARCHED, roll < 6);
-        else if (roll < 24) column[cell.stand] = facing(ModBlocks.SUPPLY_CRATE, in).setValue(SearchableBlock.SEARCHED, roll < 17);
-        else if (roll < 34) column[cell.stand] = facing(ModBlocks.OFFICE_DESK, in);
-        else if (roll < 42) column[cell.stand] = facing(SLOT_MACHINE, in);
-        else if (roll < 50) column[cell.stand] = facing(ModBlocks.FILING_CABINET, in).setValue(SearchableBlock.SEARCHED, roll < 46);
-    }
-
-    // ------------------------------------------------------------------ staff
-
+    /** The staff, and a few guests without a face. */
     @Override
     List<Resident> residents(int chunkX, int chunkZ) {
-        List<Resident> found = new ArrayList<>();
-        FloorPlan plan = plans[0];
-        for (int x = chunkX << 4; x < (chunkX << 4) + 16; x++) {
-            for (int z = chunkZ << 4; z < (chunkZ << 4) + 16; z++) {
-                int lx = plan.local(x), lz = plan.local(z);
-                FloorPlan.Tile tile = plan.at(x, z);
-                FloorPlan.Room room = tile.room(lx, lz);
-                if (room == null || tile.isClear(lx, lz) || isDoorstep(x, z, floorY(0) + 1, 3)) continue;
-                Cell cell = new Cell();
-                cell.room = room;
-                cell.lx = lx;
-                cell.lz = lz;
-                cell.west = lx - room.x0;
-                cell.east = room.x1 - lx;
-                cell.north = lz - room.z0;
-                cell.south = room.z1 - lz;
-                Kind kind = kind(room);
-                boolean dealer = kind == Kind.TABLES && table(cell) == 3 && !tile.isClear(lx, Math.min(lz + 1, room.z1));
-                boolean cashier = kind == Kind.CASHIER && cell.north == 1 && cell.dx() == 2;
-                if (dealer || cashier) found.add(new Resident(ModEntities.CROUPIER, x, floorY(0) + room.floor + 1, z, 0.0F));
-                else if (kind != Kind.BACK_ROOM && kind != Kind.CASHIER && cell.edge() == 1 && percent(x, z, 336, 1)) {
-                    found.add(new Resident(ModEntities.FACELING, x, floorY(0) + room.floor + 1, z, of(x, z, 337) % 360));
-                }
-            }
-        }
-        return found;
-    }
-
-    static @Nullable Kind at(FloorPlan.@Nullable Room room) {
-        return room == null ? null : kind(room);
+        List<Resident> all = new ArrayList<>();
+        for (int u = -8; u <= 8; u += 8) all.add(someone(ModEntities.CROUPIER, u, -20, 0, 0.0F, null));
+        for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) all.add(someone(ModEntities.CROUPIER, 11 + i * 7, -11 + j * 6, 0, 0.0F, null));
+        all.add(someone(ModEntities.CROUPIER, 3, 2, 0, 270.0F, null));
+        all.add(someone(ModEntities.CROUPIER, -3, 2, 0, 90.0F, null));
+        all.add(someone(ModEntities.CROUPIER, 26, 10, 0, 90.0F, null));
+        int[][] guests = {{-13, 2}, {-22, 1}, {10, 2}, {16, 11}, {12, 17}, {-10, 8}};
+        for (int[] guest : guests) all.add(someone(ModEntities.FACELING, guest[0], guest[1], 0, of(guest[0], guest[1], 337) % 360, null));
+        return in(all, chunkX, chunkZ);
     }
 }

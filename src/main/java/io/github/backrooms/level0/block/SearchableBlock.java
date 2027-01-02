@@ -3,6 +3,8 @@ package io.github.backrooms.level0.block;
 import io.github.backrooms.level0.BackroomsMod;
 import io.github.backrooms.level0.entity.ArgosSentinel;
 import io.github.backrooms.level0.player.Journal;
+import io.github.backrooms.level0.player.Places;
+import io.github.backrooms.level0.world.Feature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -30,7 +32,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * Can be searched once. Only the world generator places unsearched ones, so picking one up and
  * putting it down again gives nothing. Needs no block entity. The loot table is
- * "search/(block)/(dimension)", or "search/(block)" where a level has none of its own.
+ * "search/(block)/(place)", "search/(block)/(dimension)", or "search/(block)" where a level has none of its own.
  */
 public class SearchableBlock extends PropBlock {
     public static final BooleanProperty SEARCHED = BooleanProperty.create("searched");
@@ -64,7 +66,7 @@ public class SearchableBlock extends PropBlock {
                 .withOptionalParameter(LootContextParams.THIS_ENTITY, player).create(LootContextParamSets.CHEST);
         if (player instanceof ServerPlayer finder && !finder.isCreative()) ArgosSentinel.offend(finder);
         boolean found = false;
-        for (ItemStack stack : lootTable(server, table(state)).getRandomItems(params)) {
+        for (ItemStack stack : lootTable(server, pos, table(state)).getRandomItems(params)) {
             if (stack.isEmpty()) continue;
             if (player instanceof ServerPlayer finder) Journal.loot(finder, stack);
             Block.popResourceFromFace(level, pos, state.getValue(FACING), stack);
@@ -83,7 +85,11 @@ public class SearchableBlock extends PropBlock {
         return table;
     }
 
-    private static LootTable lootTable(ServerLevel level, String table) {
+    private static LootTable lootTable(ServerLevel level, BlockPos pos, String table) {
+        // Some places are only a part of a dimension, and have things of their own all the same.
+        Feature place = Places.at(level, pos);
+        LootTable here = place == null ? LootTable.EMPTY : find(level, "search/" + table + "/" + place.id);
+        if (here != LootTable.EMPTY) return here;
         LootTable own = find(level, "search/" + table + "/" + level.dimension().identifier().getPath());
         return own != LootTable.EMPTY ? own : find(level, "search/" + table);
     }

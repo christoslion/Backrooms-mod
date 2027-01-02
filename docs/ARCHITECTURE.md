@@ -60,7 +60,8 @@ A car is 2 by 4 blocks: the roof belongs to the model of the block below it, and
 ## Wounds and guns
 
 `Injuries` listens to damage: creatures that implement `Cuts` can cause Bleeding, and a hard fall a Fracture. `GunItem` traces each pellet,
-adds up what hits the same victim and hurts it once. A shot is announced to every `BackroomsMonster` within 40 blocks through `hear`.
+adds up what hits the same victim and hurts it once. A shot is announced to every `BackroomsMonster`
+within 40 blocks through `hear`, and within 72 blocks if there is a free line between them. A flare uses `distract` instead, which also makes them let go of a target.
 
 ## Act II
 
@@ -70,6 +71,23 @@ connected, and `Realms` which class builds which. Doorways follow the same rules
 **Buildings** are `Indoor` realms. `FloorPlan` cuts each tile into unequal rooms, again and again, with a corridor now and then, and gives
 every cut at least one door. That is why everything is connected although no two rooms are alike. Rooms can lie higher than their
 neighbours, with steps in front of the door. Stairwells join the storeys.
+
+**Zones.** A level can contain others: `Sublevel.host` says where, and `Realms.zones` at which spot. A `Zone` is a circle or a square with a `Realm` of its own,
+which is lifted so that its floor fits. Everything that asks about a place (blocks, biome, creatures, journal, arrival) goes through `Realm.zoneAt` or
+`innermost`, so a zone keeps its square in the journal and its game rule. The dimension of a level that has moved still exists, and is
+never led to any more.
+
+**Places that exist once.** Zones, and the buildings that fill a level by themselves (`Interior`, `Evacuation`, `Debris`, the house in `Ocean`), ask `Placement.unique`
+for their spot. `WorldRecords` keeps the first answer for good. It also knows whether a world is older than 0.9.3 (`isOld`), and then everything is placed
+further out, away from what people have explored.
+
+**Joints** is the last step of both chunk generators: fences, walls, railings and gates look at their neighbours, and shelves turn to the open side.
+
+**Level 6** has no light at all. `Blindness` puts out whatever glows near a player, and sends the sounds to go by: echoes that depend on the space around,
+clicks for walls and creatures, pipes, and waves.
+
+**Jobs and friends.** A `Jobs.Slip` only says which outpost, day and number it is, and the rest follows from that. `Regulars` adds up what somebody has spent at an
+outpost. Both use the tallies in `WorldRecords`.
 
 **Act II begins** when the journal of a player first contains Level 5, see `SecondAct`. Nothing else is saved.
 
@@ -83,21 +101,21 @@ not sent until the round is over.
 | **5.2** | The buildings are 84 blocks high instead of endless, and the gap is 36 blocks wide, with a few rope bridges |
 | **5.3** | The Library Mind is the falling books and the forgetting. The Archivist gives it hands |
 | **5.5** | The plain goes on for ever |
-| **6** | Lights that are carried go out within a second, and placed ones break. A trace of light is left so that shapes can be told apart. The tripwire to 6.1 is an ordinary rare doorway |
+| **6** | Lights that are carried go out within a second, and placed ones break. The sounds to find a way by are this mod's own. The tripwire to 6.1 is an ordinary rare doorway |
 | **6.1** | Machines hold four snacks and get one back about every seven minutes. They take the caps from Act I, so there is one currency for food and one for games |
 | **6.2** | The red light rule is this mod's own. On the wiki she is only a voice |
 | **6.3** | Without any marks nobody could find a way, so the paint has worn off where people walk |
 | **7** | 140 blocks deep, not kilometres. The four zones are two biomes. The Fort is not there |
-| **7.7** | One rock every 160 blocks, each with its own lighthouse, instead of one in the whole level |
+| **7.7** | One lighthouse in the whole level, as on the wiki. It stands in the middle |
 | **Hadal, Tartareal** | The bottom is at y 4. Doorways are in diving bells, because a doorway under water would drown whoever arrives |
 | **8** | Ordinary gravity, and no flooding. The 9th Road is a row of lamps. Wranglers would be too large |
 | **8.1** | The collapse the page describes has not happened yet, so there are ways in and out |
-| **The Sanctum** | One every 224 blocks instead of one in total. The Blood Gate stays shut |
+| **The Sanctum** | One in total, inside Level 8. The Blood Gate stays shut |
 | **9** | The signs that lead to Level 11 for a hundred miles are a rare doorway |
 | **9.2** | Chosen over 9.3, 9.5 and 9.9 because it gives stamped caps a use this far down |
 | **10** | Crops are blocks that do not grow, because there is no sun to grow them |
 | **10.2** | It is always day. The Hayruler only minds what happens within 40 blocks |
-| **11** | About a third of the buildings is sealed. The other large groups of the wiki are not there |
+| **11** | Not endless, but a city of 15 by 15 blocks inside Level 10, with a road that leads to it. About a third of the buildings is sealed. The other large groups of the wiki are not there |
 | **11.2** | Snow does not fall, it lies. The barrier around the Banner Building is its walls |
 
 **A claimed home.** `EntitySpawner.isClaimed` looks for a Calming Lamp within 20 blocks of a spot before anything appears there, and
@@ -130,7 +148,7 @@ not sent until the round is over.
 | **Hub doors** | One line each in `HubLayout.Door`. Real iron doors, opened by a button for 3.5 seconds |
 | **Silence** | `Sanity` sets a synced flag while a creature is within 20 blocks. `LoopSoundInstanceMixin` fades the ambient loop on the client |
 | **Outposts** | `Outposts` moves people in when a player first comes near, and restocks once per day |
-| **Searching** | `SearchableBlock` uses the loot table `search/(block)/(dimension)`, or `search/(block)` |
+| **Searching** | `SearchableBlock` uses the loot table `search/(block)/(place)`, then `search/(block)/(dimension)`, or `search/(block)` |
 
 ## Testing by hand
 

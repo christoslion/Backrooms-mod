@@ -25,14 +25,17 @@ public final class Roads {
         road(Sublevel.NEON_MAZE, null, List.of(Sublevel.LEVEL_6), Sublevel.LEVEL_11);
         road(Sublevel.LEVEL_6, Sublevel.LEVEL_7, List.of(Sublevel.LEVEL_5), Sublevel.SNACKROOMS, Sublevel.NEON_MAZE, Sublevel.VANTABLACK);
         road(Sublevel.VANTABLACK, null, List.of(Sublevel.LEVEL_6), Sublevel.PIERCE_THE_VEIL);
-        road(Sublevel.LEVEL_7, Sublevel.LEVEL_8, List.of(Sublevel.LEVEL_6), Sublevel.EVACUATION, Sublevel.FORSAKEN_DEBRIS, Sublevel.IMPALED_OCEAN, Sublevel.HADAL_ZONE);
+        road(Sublevel.LEVEL_7, Sublevel.LEVEL_8, List.of(Sublevel.LEVEL_6), Sublevel.EVACUATION, Sublevel.FORSAKEN_DEBRIS, Sublevel.HADAL_ZONE);
         road(Sublevel.IMPALED_OCEAN, null, List.of(Sublevel.LEVEL_7), Sublevel.FORSAKEN_DEBRIS);
         road(Sublevel.HADAL_ZONE, null, List.of(Sublevel.LEVEL_7), Sublevel.TARTAREAL_ZONE);
-        road(Sublevel.LEVEL_8, Sublevel.LEVEL_9, List.of(Sublevel.LEVEL_7), Sublevel.DEAD_CAVERNS, Sublevel.SANCTUM);
-        road(Sublevel.LEVEL_9, Sublevel.LEVEL_10, List.of(Sublevel.LEVEL_8), Sublevel.BLACK_MARKET, Sublevel.LEVEL_11);
-        road(Sublevel.LEVEL_10, Sublevel.LEVEL_11, List.of(Sublevel.LEVEL_9), Sublevel.HAY_BALE_HEAVEN);
+        road(Sublevel.LEVEL_8, Sublevel.LEVEL_9, List.of(Sublevel.LEVEL_7));
+        road(Sublevel.LEVEL_9, Sublevel.LEVEL_10, List.of(Sublevel.LEVEL_8), Sublevel.LEVEL_11);
+        // The city is at the end of the road.
+        road(Sublevel.LEVEL_10, null, List.of(Sublevel.LEVEL_9));
         // Nothing has to come after the city. Its ways lead to places that are worth going back to.
-        road(Sublevel.LEVEL_11, null, List.of(Sublevel.LEVEL_10), Sublevel.REFUGE, Sublevel.SNACKROOMS);
+        road(Sublevel.LEVEL_11, null, List.of(Sublevel.LEVEL_10), Sublevel.SNACKROOMS);
+        road(Sublevel.REFUGE, null, List.of(Sublevel.LEVEL_11));
+        for (Sublevel level : Sublevel.values()) if (level.host() != null) ALL.putIfAbsent(level, new Road(null, List.of(level.host()), List.of()));
     }
 
     /** Sub-levels lead back to where they belong, and have no ways of their own unless it says so. */
@@ -41,18 +44,36 @@ public final class Roads {
         for (Sublevel sub : rare) ALL.putIfAbsent(sub, new Road(null, List.of(level), List.of()));
     }
 
+    /** The doorways of a level that lies inside another one. Nobody needs one to get out. */
+    static Road inside(Sublevel level) {
+        return new Road(null, List.of(), level == Sublevel.LEVEL_11 ? List.of(Sublevel.SNACKROOMS) : List.of());
+    }
+
+    /** What lies inside a level, without what lies inside of that. */
+    public static List<Sublevel> zones(Sublevel level) {
+        return switch (level) {
+            case LEVEL_7 -> List.of(Sublevel.IMPALED_OCEAN);
+            case LEVEL_8 -> List.of(Sublevel.DEAD_CAVERNS, Sublevel.SANCTUM);
+            case LEVEL_9 -> List.of(Sublevel.BLACK_MARKET);
+            case LEVEL_10 -> List.of(Sublevel.LEVEL_11, Sublevel.HAY_BALE_HEAVEN);
+            case LEVEL_11 -> List.of(Sublevel.REFUGE);
+            default -> List.of();
+        };
+    }
+
     static Road of(Sublevel level) {
         Road road = ALL.get(level);
         if (road == null) throw new IllegalArgumentException("Nothing leads out of " + level);
         return road;
     }
 
-    /** Every way out of a level, for rumours. */
+    /** Every way out of a level, for rumours. That includes simply walking into what lies inside it. */
     public static List<Sublevel> exits(Sublevel level) {
         Road road = of(level);
         List<Sublevel> exits = new ArrayList<>(road.back);
         if (road.main != null) exits.add(road.main);
         exits.addAll(road.rare);
+        exits.addAll(zones(level));
         return Collections.unmodifiableList(exits);
     }
 

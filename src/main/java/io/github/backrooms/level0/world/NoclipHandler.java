@@ -162,6 +162,7 @@ public final class NoclipHandler {
 
     /** Takes a player to a sublevel, or to Level 0 for null. Does nothing if that level is switched off. */
     public static boolean travel(ServerLevel from, ServerPlayer player, @Nullable Sublevel sublevel) {
+        if (sublevel != null && sublevel.host() != null) return enter(from, player, sublevel, false);
         ServerLevel target = from.getServer().getLevel(sublevel == null ? BackroomsMod.LEVEL_0 : BackroomsMod.dimension(sublevel));
         if (target == null || target == from) return false;
         if (!isOn(from, sublevel)) {
@@ -198,6 +199,7 @@ public final class NoclipHandler {
      * have been, and well away from every doorway that leads back. Otherwise the same as walking in.
      */
     public static boolean turnKey(ServerLevel from, ServerPlayer player, @Nullable Sublevel sublevel) {
+        if (sublevel != null && sublevel.host() != null) return enter(from, player, sublevel, true);
         ServerLevel target = from.getServer().getLevel(sublevel == null ? BackroomsMod.LEVEL_0 : BackroomsMod.dimension(sublevel));
         if (sublevel == Sublevel.HUB || target == null || target == from || !isOn(from, sublevel)) return travel(from, player, sublevel);
         int[] before = forgetWayBack(player);
@@ -206,6 +208,22 @@ public final class NoclipHandler {
         player.removeTag(TRAPPED_TAG);
         BlockPos landing = Landings.random(target, x, z, player.getRandom());
         if (landing == null) return travel(from, player, sublevel);
+        send(player, target, landing.getX() + 0.5, landing.getY(), landing.getZ() + 0.5, player.getYRot());
+        return true;
+    }
+
+    /** Into a level that lies inside another one: to its gate, or to a random place. */
+    private static boolean enter(ServerLevel from, ServerPlayer player, Sublevel sublevel, boolean anywhere) {
+        ServerLevel target = from.getServer().getLevel(BackroomsMod.dimension(sublevel.host()));
+        BlockPos landing = target == null || !isOn(from, sublevel) ? null
+                : Landings.zone(target, sublevel, player.getBlockX(), player.getBlockZ(), anywhere ? player.getRandom() : null);
+        if (landing == null) {
+            player.sendOverlayMessage(Component.translatable("message.backrooms_level0.sealed"));
+            return false;
+        }
+        forgetWayBack(player);
+        player.removeTag(STRAYED_TAG);
+        player.removeTag(TRAPPED_TAG);
         send(player, target, landing.getX() + 0.5, landing.getY(), landing.getZ() + 0.5, player.getYRot());
         return true;
     }

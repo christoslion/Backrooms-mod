@@ -1,7 +1,11 @@
 {
   "variants": {
-    "": {
+    "axis=x": {
       "model": "backrooms_level0:block/security_gate"
+    },
+    "axis=z": {
+      "model": "backrooms_level0:block/security_gate",
+      "y": 90
     }
   }
 }

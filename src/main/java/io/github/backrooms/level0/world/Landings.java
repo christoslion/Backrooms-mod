@@ -68,8 +68,18 @@ final class Landings {
         return null;
     }
 
+    /** In a level that lies inside this one. At its gate, or anywhere with a source of chance. */
+    static @Nullable BlockPos zone(ServerLevel level, Sublevel what, int x, int z, @Nullable RandomSource random) {
+        if (!(level.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator)) return null;
+        return generator.realm().enter(what, x, z, random, pos -> {
+            level.getChunk(pos);
+            return isSafe(level, pos);
+        });
+    }
+
     private static @Nullable BlockPos realm(Realm realm, int x, int z) {
         int cx = Math.floorDiv(x, Realm.SITE), cz = Math.floorDiv(z, Realm.SITE);
+        if (realm.zoneNear(x, z, 20) != null) return null;
         Realm.Spot spot = realm.stand(cx, cz);
         return spot == null || isNearDoorway(realm.sites(), cx, cz, Realm.SITE) ? null : Realm.at(spot);
     }
@@ -115,7 +125,7 @@ final class Landings {
         return new int[] {cx * size + dx, cz * size + dz};
     }
 
-    private static boolean isSafe(ServerLevel level, BlockPos pos) {
+    static boolean isSafe(ServerLevel level, BlockPos pos) {
         BlockState floor = level.getBlockState(pos.below());
         if (floor.getCollisionShape(level, pos.below()).isEmpty() || !level.getFluidState(pos).isEmpty()) return false;
         AABB body = EntityTypes.PLAYER.getDimensions().makeBoundingBox(Vec3.atBottomCenterOf(pos).add(0.0, 0.5, 0.0));

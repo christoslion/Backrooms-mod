@@ -115,6 +115,10 @@ public final class ModSounds {
     public static final SoundEvent ENTITY_HAYRULER_RUSTLE = sound("entity.hayruler.rustle");
     public static final SoundEvent ENTITY_COMMUTER_TUT = sound("entity.commuter.tut");
     public static final SoundEvent ENTITY_CRANE_FLUTTER = sound("entity.crane.flutter");
+    public static final SoundEvent CLICK = sound("click");
+    public static final SoundEvent CLANK = sound("clank");
+    public static final SoundEvent ITEM_RADIO = sound("item.radio");
+    public static final SoundEvent BLOCK_BOOMBOX = sound("block.boombox");
 
     private static SoundEvent sound(String name) {
         Identifier id = BackroomsMod.id(name);

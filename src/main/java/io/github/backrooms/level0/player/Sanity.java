@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import io.github.backrooms.level0.block.ComfortBlock;
 import io.github.backrooms.level0.entity.BackroomsMonster;
 import io.github.backrooms.level0.registry.Act2Blocks;
 import io.github.backrooms.level0.registry.ModSounds;
@@ -22,6 +23,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -83,7 +85,8 @@ public final class Sanity {
         if (place == Feature.MANILA_ROOM || place == Feature.REMINISCENCE) return 0.4F;
         // Music, something to eat, and no reason to run.
         if (place == Feature.SNACKROOMS) return 0.35F;
-        if (isNearLamp(level, player.blockPosition())) return 0.5F;
+        float comfort = comfort(level, player.blockPosition());
+        if (isNearLamp(level, player.blockPosition())) return 0.5F + comfort;
         // Other people, and a door that closes.
         if (Places.isOutpost(place)) return 0.8F;
         int light = level.getBrightness(LightLayer.BLOCK, BlockPos.containing(player.getEyePosition()));
@@ -94,10 +97,33 @@ public final class Sanity {
         boolean alone = level.getNearestPlayer(player.getX(), player.getY(), player.getZ(), 24.0,
                 other -> other != player && !other.isSpectator()) == null;
         if (alone && light <= 7) change -= 0.04F;
+        change += comfort;
         boolean hunted = !level.getEntitiesOfClass(BackroomsMonster.class, player.getBoundingBox().inflate(14.0),
                 monster -> monster.isUnsettling() && monster.hasLineOfSight(player)).isEmpty();
         if (hunted) change = Math.min(change, 0.0F) - 0.5F;
         return change;
+    }
+
+    /** Music, a photograph and warm light: each kind helps once, and only where somebody has made the place their own. */
+    private static float comfort(ServerLevel level, BlockPos pos) {
+        boolean music = false, photo = false, light = false;
+        for (BlockPos at : BlockPos.betweenClosed(pos.offset(-6, -2, -6), pos.offset(6, 4, 6))) {
+            BlockState state = level.getBlockState(at);
+            if (state.is(Act2Blocks.BOOMBOX)) music |= state.getValue(ComfortBlock.ON);
+            else if (state.is(Act2Blocks.WARM_DESK_LAMP)) light |= state.getValue(ComfortBlock.ON);
+            else if (state.is(Act2Blocks.FRAMED_PHOTO)) photo = true;
+        }
+        int kinds = (music ? 1 : 0) + (photo ? 1 : 0) + (light ? 1 : 0);
+        return kinds == 0 || !isClaimed(level, pos) ? 0.0F : kinds * 0.12F;
+    }
+
+    /** A Calming Lamp or a Home Marker makes it a fort. */
+    private static boolean isClaimed(ServerLevel level, BlockPos pos) {
+        for (BlockPos at : BlockPos.betweenClosed(pos.offset(-18, -5, -18), pos.offset(18, 6, 18))) {
+            BlockState state = level.getBlockState(at);
+            if (state.is(Act2Blocks.SANITY_LAMP) || state.is(Act2Blocks.HOME_MARKER)) return true;
+        }
+        return false;
     }
 
     private static boolean isNearLamp(ServerLevel level, BlockPos pos) {

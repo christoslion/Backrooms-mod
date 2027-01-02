@@ -1,9 +1,12 @@
 package io.github.backrooms.level0.world;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * The places that have a dimension of their own. The Red Rooms, Level 0.2 and Level 0.3 are not
  * here: they are zones inside Level 0, see {@link Level0Layout.Zone}. Level 1.2 is a region of Level 1
- * and Level 2.1 a region of Level 2, see {@link LevelLayout}.
+ * and Level 2.1 a region of Level 2, see {@link LevelLayout}. Since 0.9.3 some of these lie inside another one,
+ * see {@link #host}. Their old dimensions still exist, for whatever people have built there.
  */
 public enum Sublevel {
     ZENITH("level_0_1", 1, Feature.ZENITH_STATION),
@@ -59,6 +62,17 @@ public enum Sublevel {
     /** Levels 1 to 4 and what belongs to them. Those are laid out by {@link LevelLayout}. */
     public boolean isAct1() {
         return ordinal() > HUB.ordinal() && ordinal() < LEVEL_5.ordinal();
+    }
+
+    /** The level that this one has been moved into, as a {@link Zone}, or null if it is a dimension of its own. */
+    public @Nullable Sublevel host() {
+        return switch (this) {
+            case IMPALED_OCEAN -> LEVEL_7;
+            case DEAD_CAVERNS, SANCTUM -> LEVEL_8;
+            case BLACK_MARKET -> LEVEL_9;
+            case LEVEL_11, HAY_BALE_HEAVEN, REFUGE -> LEVEL_10;
+            default -> null;
+        };
     }
 
     /** Level 5 and everything after it. Each of those is a {@link Realm}. */

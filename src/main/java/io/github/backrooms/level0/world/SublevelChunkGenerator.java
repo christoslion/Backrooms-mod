@@ -10,6 +10,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.backrooms.level0.block.ThresholdBlock;
+import io.github.backrooms.level0.entity.Survivor;
 import io.github.backrooms.level0.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -66,7 +67,7 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
 
                     @Override
                     public int pick(int cx, int y, int cz) {
-                        return realm.biome(cx * CELL + 4, y, cz * CELL + 4);
+                        return realm.biomeAt(cx * CELL + 4, y, cz * CELL + 4);
                     }
                 };
             }, Realms.biomes(sublevel));
@@ -134,6 +135,11 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
     @Override
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
         super.applyBiomeDecoration(level, chunk, structureManager);
+        barrels(level, chunk);
+        Joints.finish(level, chunk);
+    }
+
+    private void barrels(WorldGenLevel level, ChunkAccess chunk) {
         // Nothing beyond Level 0 uses block entities: see SearchableBlock.
         if (sublevel.isAct1() || sublevel.isAct2() || sublevel == Sublevel.HUB) return;
         Columns columns = columns(level.getSeed(), features());
@@ -205,12 +211,13 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
     public void spawnOriginalMobs(WorldGenRegion region) {
         if (!sublevel.isAct2()) return;
         ChunkPos chunk = region.getCenter();
-        for (Realm.Resident resident : realm().residents(chunk.x(), chunk.z())) {
+        for (Realm.Resident resident : realm().everybody(chunk.x(), chunk.z())) {
             Mob mob = resident.type().create(region.getLevel(), EntitySpawnReason.CHUNK_GENERATION);
             if (mob == null) continue;
             mob.snapTo(resident.x() + 0.5, resident.y(), resident.z() + 0.5, resident.yRot(), 0.0F);
             mob.setYHeadRot(resident.yRot());
             mob.setPersistenceRequired();
+            if (mob instanceof Survivor human && resident.role() != null) human.settle(sublevel.id, resident.role(), new BlockPos(resident.x(), resident.y(), resident.z()));
             region.addFreshEntity(mob);
         }
     }

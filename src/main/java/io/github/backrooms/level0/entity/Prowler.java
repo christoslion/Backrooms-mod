@@ -49,7 +49,7 @@ public class Prowler extends BackroomsMonster implements Injuries.Cuts {
     private static boolean isOutside(LivingEntity target) {
         if (!(target.level() instanceof ServerLevel level) || hasRoof(level, target)) return false;
         return !(level.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator)
-                || generator.realm().isStreet(target.getBlockX(), target.getBlockZ());
+                || generator.realm().innermost(target.getBlockX(), target.getBlockZ()).isStreet(target.getBlockX(), target.getBlockZ());
     }
 
     private static boolean hasRoof(ServerLevel level, LivingEntity target) {

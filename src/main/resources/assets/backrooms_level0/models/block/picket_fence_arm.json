@@ -1,0 +1,138 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "picket": "backrooms_level0:block/mat_picket",
+    "particle": "backrooms_level0:block/mat_picket"
+  },
+  "elements": [
+    {
+      "from": [
+        9,
+        0,
+        7.3
+      ],
+      "to": [
+        11,
+        14,
+        8.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#picket"
+        },
+        "south": {
+          "texture": "#picket"
+        },
+        "east": {
+          "texture": "#picket"
+        },
+        "west": {
+          "texture": "#picket"
+        },
+        "up": {
+          "texture": "#picket"
+        },
+        "down": {
+          "texture": "#picket"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        0,
+        7.3
+      ],
+      "to": [
+        15,
+        15,
+        8.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#picket"
+        },
+        "south": {
+          "texture": "#picket"
+        },
+        "east": {
+          "texture": "#picket"
+        },
+        "west": {
+          "texture": "#picket"
+        },
+        "up": {
+          "texture": "#picket"
+        },
+        "down": {
+          "texture": "#picket"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        4,
+        8.3
+      ],
+      "to": [
+        16,
+        6,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#picket"
+        },
+        "south": {
+          "texture": "#picket"
+        },
+        "east": {
+          "texture": "#picket"
+        },
+        "west": {
+          "texture": "#picket"
+        },
+        "up": {
+          "texture": "#picket"
+        },
+        "down": {
+          "texture": "#picket"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        10,
+        8.3
+      ],
+      "to": [
+        16,
+        12,
+        9.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#picket"
+        },
+        "south": {
+          "texture": "#picket"
+        },
+        "east": {
+          "texture": "#picket"
+        },
+        "west": {
+          "texture": "#picket"
+        },
+        "up": {
+          "texture": "#picket"
+        },
+        "down": {
+          "texture": "#picket"
+        }
+      }
+    }
+  ]
+}

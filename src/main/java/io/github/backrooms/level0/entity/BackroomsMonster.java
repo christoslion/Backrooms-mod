@@ -34,6 +34,9 @@ public abstract class BackroomsMonster extends Monster implements Creature {
     private static final int PATIENCE = 20 * 60 * 3;
 
     private int boredom;
+    /** Where the last noise came from, and for how many ticks that is interesting. */
+    private @Nullable Vec3 noise;
+    private int curious, distracted;
 
     protected BackroomsMonster(EntityType<? extends BackroomsMonster> type, Level level) {
         super(type, level);
@@ -57,7 +60,34 @@ public abstract class BackroomsMonster extends Monster implements Creature {
     /** Something loud happened over there. Worth a look. */
     public void hear(Vec3 where) {
         boredom = 0;
+        noise = where;
+        curious = 20 * 20;
         getNavigation().moveTo(where.x, where.y, where.z, 1.15);
+    }
+
+    /** Something bright and loud that is not a person. For a while there is nothing else. */
+    public void distract(Vec3 where, int ticks) {
+        setTarget(null);
+        hear(where);
+        distracted = ticks;
+    }
+
+    @Override
+    public void setTarget(@Nullable LivingEntity target) {
+        // Whoever is hit still hits back.
+        if (distracted > 0 && target != null && getLastHurtByMob() != target) return;
+        super.setTarget(target);
+    }
+
+    /** Long corridors take more than one attempt: paths only ever reach so far. */
+    @Override
+    protected void customServerAiStep(ServerLevel level) {
+        super.customServerAiStep(level);
+        if (distracted > 0) distracted--;
+        if (curious <= 0 || noise == null) return;
+        curious--;
+        if (getTarget() != null || position().distanceToSqr(noise) < 9.0) curious = 0;
+        else if (curious % 20 == 0 && getNavigation().isDone()) getNavigation().moveTo(noise.x, noise.y, noise.z, 1.15);
     }
 
     /** Whether being near it wears on people's nerves. */
