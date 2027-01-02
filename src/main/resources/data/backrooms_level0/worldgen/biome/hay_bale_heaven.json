@@ -1,0 +1,21 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "backrooms_level0:ambient.hay_heaven"
+    },
+    "minecraft:visual/fog_color": "#a8d8f4",
+    "minecraft:visual/fog_start_distance": 60.0,
+    "minecraft:visual/fog_end_distance": 230.0,
+    "minecraft:visual/ambient_light_color": "#a09c84"
+  },
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#58a8d0",
+    "grass_color": "#84bc4c",
+    "foliage_color": "#84bc4c"
+  },
+  "carvers": [],
+  "features": []
+}

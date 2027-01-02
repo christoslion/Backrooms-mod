@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:dirt",
+    "D": "minecraft:rotten_flesh"
+  },
+  "result": {
+    "id": "backrooms_level0:worm_soil",
+    "count": 8
+  }
+}

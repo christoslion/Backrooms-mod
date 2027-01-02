@@ -409,6 +409,11 @@ public final class ModBlocks {
         return properties.strength(4.0F, 30.0F).requiresCorrectToolForDrops().noOcclusion();
     }
 
+    /** Things that grow, or that hands are enough for. */
+    static BlockBehaviour.Properties soft(BlockBehaviour.Properties properties) {
+        return properties.strength(0.4F);
+    }
+
     private static Block blockOnly(String name, Function<BlockBehaviour.Properties, Block> factory,
             UnaryOperator<BlockBehaviour.Properties> settings) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, BackroomsMod.id(name));

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SPS",
+    "SDS",
+    "SPS"
+  ],
+  "key": {
+    "S": "backrooms_level0:scrap_metal",
+    "P": "minecraft:iron_ingot",
+    "D": "minecraft:iron_door"
+  },
+  "result": {
+    "id": "backrooms_level0:reinforced_door"
+  }
+}

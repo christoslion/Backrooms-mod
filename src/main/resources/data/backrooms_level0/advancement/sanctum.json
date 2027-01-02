@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:level_8",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_sanctum_subterraneous"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:argos_eye"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.sanctum.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.sanctum.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

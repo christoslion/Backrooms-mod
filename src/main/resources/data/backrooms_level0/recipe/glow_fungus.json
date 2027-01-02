@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:brown_mushroom",
+    "minecraft:glowstone_dust"
+  ],
+  "result": {
+    "id": "backrooms_level0:glow_fungus",
+    "count": 2
+  }
+}

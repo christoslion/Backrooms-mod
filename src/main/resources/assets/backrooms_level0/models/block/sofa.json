@@ -1,0 +1,107 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "cushion": "backrooms_level0:block/mat_cushion",
+    "denim": "backrooms_level0:block/mat_denim",
+    "particle": "backrooms_level0:block/mat_cushion"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        1
+      ],
+      "to": [
+        16,
+        7,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#denim"
+        },
+        "south": {
+          "texture": "#denim"
+        },
+        "east": {
+          "texture": "#denim"
+        },
+        "west": {
+          "texture": "#denim"
+        },
+        "up": {
+          "texture": "#denim"
+        },
+        "down": {
+          "texture": "#denim"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        7,
+        1
+      ],
+      "to": [
+        16,
+        9,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cushion"
+        },
+        "south": {
+          "texture": "#cushion"
+        },
+        "east": {
+          "texture": "#cushion"
+        },
+        "west": {
+          "texture": "#cushion"
+        },
+        "up": {
+          "texture": "#cushion"
+        },
+        "down": {
+          "texture": "#cushion"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        7,
+        11
+      ],
+      "to": [
+        16,
+        17,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#denim"
+        },
+        "south": {
+          "texture": "#denim"
+        },
+        "east": {
+          "texture": "#denim"
+        },
+        "west": {
+          "texture": "#denim"
+        },
+        "up": {
+          "texture": "#denim"
+        },
+        "down": {
+          "texture": "#denim"
+        }
+      }
+    }
+  ]
+}

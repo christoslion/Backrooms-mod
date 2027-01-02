@@ -1,0 +1,28 @@
+{
+  "parent": "backrooms_level0:level_11",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "fed_a_crane"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:paper"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.fed_a_crane.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.fed_a_crane.description"
+    },
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

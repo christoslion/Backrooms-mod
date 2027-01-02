@@ -33,7 +33,16 @@ public enum Sublevel {
     FORSAKEN_DEBRIS("level_7_7", 43, Feature.FORSAKEN_DEBRIS),
     IMPALED_OCEAN("level_7_8", 44, Feature.IMPALED_OCEAN),
     HADAL_ZONE("hadal_zone", 45, Feature.HADAL_ZONE),
-    TARTAREAL_ZONE("tartareal_zone", 46, Feature.TARTAREAL_ZONE);
+    TARTAREAL_ZONE("tartareal_zone", 46, Feature.TARTAREAL_ZONE),
+    LEVEL_8("level_8", 51, Feature.LEVEL_8),
+    DEAD_CAVERNS("level_8_1", 52, Feature.DEAD_CAVERNS),
+    SANCTUM("sanctum_subterraneous", 53, Feature.SANCTUM),
+    LEVEL_9("level_9", 61, Feature.LEVEL_9),
+    BLACK_MARKET("level_9_2", 62, Feature.BLACK_MARKET),
+    LEVEL_10("level_10", 71, Feature.LEVEL_10),
+    HAY_BALE_HEAVEN("level_10_2", 72, Feature.HAY_BALE_HEAVEN),
+    LEVEL_11("level_11", 81, Feature.LEVEL_11),
+    REFUGE("level_11_2", 82, Feature.REFUGE);
 
     /** Path of the dimension id, and the "sublevel" value in its dimension JSON. */
     public final String id;

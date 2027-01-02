@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SLS",
+    "SDS",
+    "SBS"
+  ],
+  "key": {
+    "S": "backrooms_level0:scrap_metal",
+    "L": "minecraft:redstone_lamp",
+    "D": "minecraft:dirt",
+    "B": "minecraft:bone_meal"
+  },
+  "result": {
+    "id": "backrooms_level0:grow_rack"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "backrooms_level0:level_10",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_11"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:street_lamp"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.level_11.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.level_11.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

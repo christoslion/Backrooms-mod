@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "I I"
+  ],
+  "key": {
+    "S": "minecraft:oak_slab",
+    "I": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "backrooms_level0:park_bench",
+    "count": 2
+  }
+}

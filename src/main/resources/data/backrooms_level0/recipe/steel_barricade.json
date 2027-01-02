@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "SPS",
+    "W W"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "S": "backrooms_level0:scrap_metal",
+    "P": "minecraft:iron_ingot",
+    "W": "minecraft:stick"
+  },
+  "result": {
+    "id": "backrooms_level0:steel_barricade",
+    "count": 4
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:came_home",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "used_a_station"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:grow_rack"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.self_sufficient.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.self_sufficient.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

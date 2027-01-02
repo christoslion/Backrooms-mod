@@ -1,0 +1,206 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "fungus": "backrooms_level0:block/mat_fungus",
+    "fungus_stem": "backrooms_level0:block/mat_fungus_stem",
+    "particle": "backrooms_level0:block/mat_fungus"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        6,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fungus_stem"
+        },
+        "south": {
+          "texture": "#fungus_stem"
+        },
+        "east": {
+          "texture": "#fungus_stem"
+        },
+        "west": {
+          "texture": "#fungus_stem"
+        },
+        "up": {
+          "texture": "#fungus_stem"
+        },
+        "down": {
+          "texture": "#fungus_stem"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        5,
+        4
+      ],
+      "to": [
+        12,
+        8,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fungus"
+        },
+        "south": {
+          "texture": "#fungus"
+        },
+        "east": {
+          "texture": "#fungus"
+        },
+        "west": {
+          "texture": "#fungus"
+        },
+        "up": {
+          "texture": "#fungus"
+        },
+        "down": {
+          "texture": "#fungus"
+        }
+      },
+      "light_emission": 15
+    },
+    {
+      "from": [
+        2,
+        0,
+        10
+      ],
+      "to": [
+        3.5,
+        3,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fungus_stem"
+        },
+        "south": {
+          "texture": "#fungus_stem"
+        },
+        "east": {
+          "texture": "#fungus_stem"
+        },
+        "west": {
+          "texture": "#fungus_stem"
+        },
+        "up": {
+          "texture": "#fungus_stem"
+        },
+        "down": {
+          "texture": "#fungus_stem"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        3,
+        9
+      ],
+      "to": [
+        4.5,
+        4.5,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fungus"
+        },
+        "south": {
+          "texture": "#fungus"
+        },
+        "east": {
+          "texture": "#fungus"
+        },
+        "west": {
+          "texture": "#fungus"
+        },
+        "up": {
+          "texture": "#fungus"
+        },
+        "down": {
+          "texture": "#fungus"
+        }
+      },
+      "light_emission": 15
+    },
+    {
+      "from": [
+        11,
+        0,
+        2
+      ],
+      "to": [
+        12.5,
+        4,
+        3.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fungus_stem"
+        },
+        "south": {
+          "texture": "#fungus_stem"
+        },
+        "east": {
+          "texture": "#fungus_stem"
+        },
+        "west": {
+          "texture": "#fungus_stem"
+        },
+        "up": {
+          "texture": "#fungus_stem"
+        },
+        "down": {
+          "texture": "#fungus_stem"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        4,
+        1
+      ],
+      "to": [
+        13.5,
+        5.5,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fungus"
+        },
+        "south": {
+          "texture": "#fungus"
+        },
+        "east": {
+          "texture": "#fungus"
+        },
+        "west": {
+          "texture": "#fungus"
+        },
+        "up": {
+          "texture": "#fungus"
+        },
+        "down": {
+          "texture": "#fungus"
+        }
+      },
+      "light_emission": 15
+    }
+  ]
+}

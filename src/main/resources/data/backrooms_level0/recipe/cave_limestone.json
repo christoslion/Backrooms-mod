@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CD",
+    "DC"
+  ],
+  "key": {
+    "C": "minecraft:calcite",
+    "D": "minecraft:dripstone_block"
+  },
+  "result": {
+    "id": "backrooms_level0:cave_limestone",
+    "count": 4
+  }
+}

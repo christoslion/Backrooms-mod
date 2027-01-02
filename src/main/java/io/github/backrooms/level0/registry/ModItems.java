@@ -157,6 +157,9 @@ public final class ModItems {
     /** For Level 7 and everything below it. */
     public static final Item AIR_CANISTER = action("air_canister", RealmHazards::breathe, Cost.DURABILITY, 40, null, p -> p.durability(6));
 
+    /** Held in either hand, it opens the Sanctum: the guards let pass whoever shows one. */
+    public static final Item SIGIL_OF_ARGOS = item("sigil_of_argos", Item::new, p -> described(p, "sigil_of_argos").stacksTo(1).rarity(Rarity.UNCOMMON));
+
     // The casino
     public static final Item HOTEL_CHIP = item("hotel_chip", Item::new, p -> described(p, "hotel_chip"));
     public static final Item HIGH_ROLLER_CHIP = item("high_roller_chip", Item::new, p -> described(p, "high_roller_chip").rarity(Rarity.UNCOMMON));
@@ -172,6 +175,10 @@ public final class ModItems {
     public static final Item LEVEL_KEY_5 = key("level_key_5", Sublevel.LEVEL_5);
     public static final Item LEVEL_KEY_6 = key("level_key_6", Sublevel.LEVEL_6);
     public static final Item LEVEL_KEY_7 = key("level_key_7", Sublevel.LEVEL_7);
+    public static final Item LEVEL_KEY_8 = key("level_key_8", Sublevel.LEVEL_8);
+    public static final Item LEVEL_KEY_9 = key("level_key_9", Sublevel.LEVEL_9);
+    public static final Item LEVEL_KEY_10 = key("level_key_10", Sublevel.LEVEL_10);
+    public static final Item LEVEL_KEY_11 = key("level_key_11", Sublevel.LEVEL_11);
     public static final Item HUB_KEY = key("hub_key", Sublevel.HUB);
 
     /** A line of grey text under the item's name. */

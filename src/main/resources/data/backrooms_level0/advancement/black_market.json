@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:level_9",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_9_2"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:trade_counter"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.black_market.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.black_market.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -27,6 +27,14 @@ import io.github.backrooms.level0.entity.TheThing;
 import io.github.backrooms.level0.entity.Tiny;
 import io.github.backrooms.level0.entity.TrenchStalker;
 import io.github.backrooms.level0.entity.Veiled;
+import io.github.backrooms.level0.entity.Brood;
+import io.github.backrooms.level0.entity.Commuter;
+import io.github.backrooms.level0.entity.Dealer;
+import io.github.backrooms.level0.entity.Hayruler;
+import io.github.backrooms.level0.entity.LuckyCrane;
+import io.github.backrooms.level0.entity.Lurker;
+import io.github.backrooms.level0.entity.Prowler;
+import io.github.backrooms.level0.entity.SanctumGuardian;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -53,22 +61,32 @@ public final class ModEntities {
 
     // Level 5
     public static final EntityType<Bellhop> BELLHOP = entity("bellhop", Bellhop::new, 0.6F, 2.0F, Bellhop.attributes());
-    public static final EntityType<Croupier> CROUPIER = entity("croupier", Croupier::new, 0.6F, 2.0F, Croupier.attributes());
-    public static final EntityType<Faceling> FACELING = entity("faceling", Faceling::new, 0.6F, 1.9F, Faceling.attributes());
+    public static final EntityType<Croupier> CROUPIER = resident("croupier", Croupier::new, 0.6F, 2.0F, Croupier.attributes());
+    public static final EntityType<Faceling> FACELING = resident("faceling", Faceling::new, 0.6F, 1.9F, Faceling.attributes());
     public static final EntityType<Archivist> ARCHIVIST = entity("archivist", Archivist::new, 0.7F, 2.5F, Archivist.attributes());
-    public static final EntityType<ArgosSentinel> ARGOS_SENTINEL = entity("argos_sentinel", ArgosSentinel::new, 0.8F, 2.6F, ArgosSentinel.attributes());
+    public static final EntityType<ArgosSentinel> ARGOS_SENTINEL = resident("argos_sentinel", ArgosSentinel::new, 0.8F, 2.6F, ArgosSentinel.attributes());
 
     // Level 6
     public static final EntityType<Mimicry> MIMICRY = entity("mimicry", Mimicry::new, 0.6F, 2.1F, Mimicry.attributes());
     public static final EntityType<NeonLady> NEON_LADY = entity("neon_lady", NeonLady::new, 0.6F, 2.0F, NeonLady.attributes());
     public static final EntityType<Hollow> HOLLOW = entity("hollow", Hollow::new, 0.6F, 2.2F, Hollow.attributes());
-    public static final EntityType<Veiled> VEILED = entity("veiled", Veiled::new, 0.7F, 1.9F, Veiled.attributes());
+    public static final EntityType<Veiled> VEILED = resident("veiled", Veiled::new, 0.7F, 1.9F, Veiled.attributes());
 
     // Level 7. The sizes are multiplied by the scale of each.
     public static final EntityType<Tiny> TINY = entity("tiny", Tiny::new, 1.0F, 0.8F, Tiny.attributes());
     public static final EntityType<TheThing> THE_THING = entity("the_thing", TheThing::new, 1.1F, 1.0F, TheThing.attributes());
     public static final EntityType<TrenchStalker> TRENCH_STALKER = entity("trench_stalker", TrenchStalker::new, 0.8F, 1.1F, TrenchStalker.attributes());
-    public static final EntityType<Seawalker> SEAWALKER = entity("seawalker", Seawalker::new, 0.6F, 1.9F, Seawalker.attributes());
+    public static final EntityType<Seawalker> SEAWALKER = resident("seawalker", Seawalker::new, 0.6F, 1.9F, Seawalker.attributes());
+
+    // Levels 8 to 11
+    public static final EntityType<Lurker> LURKER = entity("lurker", Lurker::new, 0.9F, 0.9F, Lurker.attributes());
+    public static final EntityType<Brood> BROOD = entity("brood", Brood::new, 0.6F, 0.4F, Brood.attributes());
+    public static final EntityType<SanctumGuardian> SANCTUM_GUARDIAN = resident("sanctum_guardian", SanctumGuardian::new, 0.7F, 2.1F, SanctumGuardian.attributes());
+    public static final EntityType<Prowler> PROWLER = entity("prowler", Prowler::new, 0.6F, 2.3F, Prowler.attributes());
+    public static final EntityType<Hayruler> HAYRULER = resident("hayruler", Hayruler::new, 0.9F, 2.9F, Hayruler.attributes());
+    public static final EntityType<Commuter> COMMUTER = resident("commuter", Commuter::new, 0.6F, 2.0F, Commuter.attributes());
+    public static final EntityType<LuckyCrane> LUCKY_CRANE = resident("lucky_crane", LuckyCrane::new, 0.6F, 0.6F, LuckyCrane.attributes());
+    public static final EntityType<Dealer> DEALER = resident("dealer", Dealer::new, 0.6F, 1.9F, Dealer.attributes());
 
     public static final EntityType<Survivor> SURVIVOR = person("survivor", Survivor::new);
 
@@ -84,9 +102,18 @@ public final class ModEntities {
 
     private static <T extends BackroomsMonster> EntityType<T> entity(String name, EntityType.EntityFactory<T> factory,
             float width, float height, AttributeSupplier.Builder attributes) {
+        return register(name, EntityType.Builder.of(factory, MobCategory.MONSTER).sized(width, height).notInPeaceful(), height, attributes);
+    }
+
+    /** Somebody who belongs to a place, and is there only once. Peaceful difficulty must not make them disappear for good. */
+    private static <T extends BackroomsMonster> EntityType<T> resident(String name, EntityType.EntityFactory<T> factory,
+            float width, float height, AttributeSupplier.Builder attributes) {
+        return register(name, EntityType.Builder.of(factory, MobCategory.MONSTER).sized(width, height), height, attributes);
+    }
+
+    private static <T extends BackroomsMonster> EntityType<T> register(String name, EntityType.Builder<T> builder, float height, AttributeSupplier.Builder attributes) {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, BackroomsMod.id(name));
-        EntityType<T> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key, EntityType.Builder.of(factory, MobCategory.MONSTER)
-                .sized(width, height).eyeHeight(height * 0.88F).clientTrackingRange(8).notInPeaceful().build(key));
+        EntityType<T> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.eyeHeight(height * 0.88F).clientTrackingRange(8).build(key));
         FabricDefaultAttributeRegistry.register(type, attributes);
         return type;
     }

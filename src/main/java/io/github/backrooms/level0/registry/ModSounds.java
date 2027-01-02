@@ -99,6 +99,22 @@ public final class ModSounds {
     public static final SoundEvent ENTITY_THE_THING_ROAR = sound("entity.the_thing.roar");
     public static final SoundEvent ENTITY_TRENCH_STALKER_CLICK = sound("entity.trench_stalker.click");
     public static final SoundEvent ENTITY_SEAWALKER_GROAN = sound("entity.seawalker.groan");
+    public static final SoundEvent AMBIENT_CAVES = sound("ambient.caves");
+    public static final SoundEvent AMBIENT_DEAD_CAVERNS = sound("ambient.dead_caverns");
+    public static final SoundEvent AMBIENT_SANCTUM = sound("ambient.sanctum");
+    public static final SoundEvent AMBIENT_SUBURBS = sound("ambient.suburbs");
+    public static final SoundEvent AMBIENT_MARKET_NIGHT = sound("ambient.market_night");
+    public static final SoundEvent AMBIENT_FIELDS = sound("ambient.fields");
+    public static final SoundEvent AMBIENT_HAY_HEAVEN = sound("ambient.hay_heaven");
+    public static final SoundEvent AMBIENT_CITY = sound("ambient.city");
+    public static final SoundEvent AMBIENT_REFUGE = sound("ambient.refuge");
+    public static final SoundEvent LOW_FREQUENCY = sound("low_frequency");
+    public static final SoundEvent ENTITY_LURKER_WAKE = sound("entity.lurker.wake");
+    public static final SoundEvent ENTITY_BROOD_SKITTER = sound("entity.brood.skitter");
+    public static final SoundEvent ENTITY_PROWLER_WHISTLE = sound("entity.prowler.whistle");
+    public static final SoundEvent ENTITY_HAYRULER_RUSTLE = sound("entity.hayruler.rustle");
+    public static final SoundEvent ENTITY_COMMUTER_TUT = sound("entity.commuter.tut");
+    public static final SoundEvent ENTITY_CRANE_FLUTTER = sound("entity.crane.flutter");
 
     private static SoundEvent sound(String name) {
         Identifier id = BackroomsMod.id(name);

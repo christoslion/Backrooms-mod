@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:level_10",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_10_2"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:hay_block"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.hay_heaven.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.hay_heaven.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GNG",
+    "PPP",
+    " S "
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "N": "minecraft:name_tag",
+    "P": "minecraft:oak_planks",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "backrooms_level0:home_marker"
+  }
+}

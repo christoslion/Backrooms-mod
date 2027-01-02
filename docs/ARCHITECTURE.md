@@ -90,6 +90,18 @@ not sent until the round is over.
 | **7** | 140 blocks deep, not kilometres. The four zones are two biomes. The Fort is not there |
 | **7.7** | One rock every 160 blocks, each with its own lighthouse, instead of one in the whole level |
 | **Hadal, Tartareal** | The bottom is at y 4. Doorways are in diving bells, because a doorway under water would drown whoever arrives |
+| **8** | Ordinary gravity, and no flooding. The 9th Road is a row of lamps. Wranglers would be too large |
+| **8.1** | The collapse the page describes has not happened yet, so there are ways in and out |
+| **The Sanctum** | One every 224 blocks instead of one in total. The Blood Gate stays shut |
+| **9** | The signs that lead to Level 11 for a hundred miles are a rare doorway |
+| **9.2** | Chosen over 9.3, 9.5 and 9.9 because it gives stamped caps a use this far down |
+| **10** | Crops are blocks that do not grow, because there is no sun to grow them |
+| **10.2** | It is always day. The Hayruler only minds what happens within 40 blocks |
+| **11** | About a third of the buildings is sealed. The other large groups of the wiki are not there |
+| **11.2** | Snow does not fall, it lies. The barrier around the Banner Building is its walls |
+
+**A claimed home.** `EntitySpawner.isClaimed` looks for a Calming Lamp within 20 blocks of a spot before anything appears there, and
+`Sanity.isNearLamp` within 8 blocks of a player. Both are plain scans, done once per attempt and once per second.
 
 ## Assumptions where the wiki is vague
 

@@ -15,6 +15,7 @@
 <a href="#levels-1-to-4">Levels 1 to 4</a> ·
 <a href="#outposts">Outposts</a> ·
 <a href="#act-ii">Act II</a> ·
+<a href="#your-own-fort">Your fort</a> ·
 <a href="#staying-alive">Staying alive</a> ·
 <a href="#field-journal">Journal</a> ·
 <a href="#items">Items</a> ·
@@ -229,6 +230,52 @@ The sub-levels are hidden in Level 5 like all others. The way to Level 6 is down
 
 In Level 7, pressure starts to hurt about 90 blocks down.
 
+### Level 8 and below the rock
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-8.png" alt="Level 8: Cave Systems"><br><b>Level 8: Cave Systems</b><br>Halls and tunnels on two levels: giant mushrooms, crystals, lakes, tar, camps and old ruins. <b>Small lamps in the floor</b> mark the 9th Road, which leads to the way on. Some boulders are <b>Lurkers</b>.<br><b>Way in:</b> the cave in the mountain of Level 7</td>
+<td width="50%" valign="top"><img src="docs/level-8-1.png" alt="Level 8.1: The Dead Caverns"><br><b>Level 8.1: The Dead Caverns</b><br>Narrow and twisted, with a sound in the walls that you cannot hear. Be out again after three minutes. Crouch near egg sacs.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/sanctum-subterraneous.png" alt="The Sanctum Subterraneous"><br><b>The Sanctum Subterraneous</b><br>A fortress of the Eyes of Argos: forge, pyre, archive, tombs, and sand that heals. The guards give you five seconds. Hold a <b>Sigil of Argos</b> and they let you in.</td>
+</tr>
+</table>
+
+### Levels 9 to 11: places to live
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-9.png" alt="Level 9: The Suburbs"><br><b>Level 9: The Suburbs</b><br>Midnight, and a street full of furnished houses. A <b>Prowler</b> hunts whoever is in the street, and never goes inside. Pick a house and keep it.</td>
+<td width="50%" valign="top"><img src="docs/level-9-2.png" alt="Level 9.2: Black Market"><br><b>Level 9.2: Black Market</b><br>A quiet district at night. <b>Dealers</b> in the parking decks sell guns, keys and worse for stamped caps.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-10.png" alt="Level 10: Bumper Crop"><br><b>Level 10: Bumper Crop</b><br>Fields, lakes, barns, windmills, and no monsters at all. Dig no deeper than one block: below that it is all <b>worms</b>.</td>
+<td width="50%" valign="top"><img src="docs/level-10-2.png" alt="Level 10.2: Hay Bale Heaven"><br><b>Level 10.2: Hay Bale Heaven</b><br>A perfect summer day. <b>Do not break a single hay bale</b> while the Hayruler can see it. The people here trade food.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-11.png" alt="Level 11: The City That Never Sleeps"><br><b>Level 11: The City That Never Sleeps</b><br>Towers, shops, parks, canals and a subway. One in three buildings is sealed, the others are open up to the roof. Keep out of the way of <b>Commuters</b>.</td>
+<td width="50%" valign="top"><img src="docs/level-11-2.png" alt="Level 11.2: The Refuge"><br><b>Level 11.2: The Refuge</b><br>Orange and white flats in the snow. Wear leather, or stay near light. Nobody gets into the colourful building.</td>
+</tr>
+</table>
+
+Nothing comes after Level 11. Its doorways lead to the Refuge, back to the fields, and straight to the Snackrooms.
+
+## Your own fort
+
+These work in every level, and even the Calming Lamp keeps burning in Level 6.
+
+| | Block | What it does | Recipe |
+| :-: | --- | --- | --- |
+| | **Reinforced Door** | Opens by hand. Creatures cannot open it, explosions cannot break it | iron door in the middle, 2 iron ingots above and below, Scrap Metal in the other 6 places |
+| | **Steel Barricade** | Too high to jump over | 3 iron nuggets; Scrap Metal, iron ingot, Scrap Metal; 2 sticks (makes 4) |
+| | **Security Gate** | Lets people through, and nothing else | see your recipe book |
+| | **Calming Lamp** | Your sanity recovers within 8 blocks. **No creature appears within 20** | 3 Almond Water and gold nuggets around glowstone, copper ingot below |
+| | **Almond Still** | Fills 3 bottles by itself as long as it touches water. Use a glass bottle | 4 copper ingots, glass, Super Almond Water, 3 Scrap Metal |
+| | **Grow Rack** | Vegetables without sunlight, about every ten minutes | 6 Scrap Metal, redstone lamp, dirt, bone meal |
+| | **Repair Bench** | Use it with anything damaged: one Scrap Metal mends a fifth | Scrap Metal, iron block, 4 oak planks |
+| | **Home Marker** | Use it, and you wake up there when you die | name tag, 2 gold nuggets, 3 oak planks, stick |
+
 ### The casino
 
 1. Use a **Cashier Booth** with Stamped Bottle Caps in your hand: 5 chips each. Crouch to change them all. Almond Water works too.
@@ -274,6 +321,14 @@ Creatures are rare, never more than a few at a time, and no ordinary Minecraft m
 | **The Thing** | 7 (deep), Tartareal Zone | Hunts any light in your hands. Put it away |
 | **Trench Stalker** | Hadal and Tartareal Zone | Look straight at it and it backs off |
 | **Seawalker** | 7.8 | Peaceful |
+| **Lurker** | 8 | A boulder that is not one. Creep, or bring light |
+| **Brood** | 8, 8.1 | Comes in groups, afraid of light |
+| **Sanctum Guardian** | The Sanctum | Show a Sigil of Argos |
+| **Prowler** | 9 | Get under a roof |
+| **Hayruler** | 10.2 | Leave the hay alone |
+| **Commuter** | 11 | Do not touch |
+| **Lucky Crane** | 11 | Give it paper for luck |
+| **Dealer** | 9.2, 10.2, 11 | Trades. Hit one and all of them come |
 | **The Drowned** | 0.5 | Never stops, dissolves in water |
 
 ### Wounds
@@ -322,7 +377,7 @@ It is a map of how the levels connect, not of any level itself. It starts with L
 - Click a square for its danger, its known ways, and what you have seen there: creatures, hazards and finds.
 - Drag to move, scroll to zoom. Losing the book loses nothing, the notes belong to you.
 
-There are also **76 advancements** in their own tab. 
+There are also **93 advancements** in their own tab. 
 
 <details>
 <summary><b>All advancements (spoilers)</b></summary>
@@ -391,6 +446,23 @@ There are also **76 advancements** in their own tab.
 |  | **Mobile Home** | See a Seawalker |
 | Goal | **Below the Bottom** | Enter the Hadal Zone |
 | Challenge | **The City in the Red** | Enter the Tartareal Zone |
+|  | **Under the Ocean Floor** | Reach the Cave Systems |
+|  | **Bedrock, Mostly** | Squeeze into the Dead Caverns |
+|  | **Eyes Everywhere** | Find the Sanctum Subterraneous |
+| Goal | **Friend of the House** | Show a Sigil of Argos to a guardian |
+| Hidden | **Walk It Off** | Let the courtyard of the Sanctum close your wounds |
+|  | **Quiet Neighbourhood** | Arrive in the Suburbs |
+|  | **Curfew** | Get away from a Prowler by going inside |
+|  | **Fell Off a Lorry** | Find the Black Market |
+|  | **No Questions Asked** | Buy something from a Dealer |
+|  | **Bumper Crop** | Walk out into the fields of Level 10 |
+|  | **Hay There** | Find Hay Bale Heaven |
+| Goal | **The City That Never Sleeps** | Reach Level 11 |
+|  | **Warm Windows** | Find the Refuge |
+| Hidden | **Paper for Paper** | Give a Lucky Crane what it likes |
+|  | **Home, Somehow** | Use a Home Marker |
+|  | **Self-Sufficient** | Use a still, a grow rack or a repair bench of your own |
+| Goal | **Fortress** | Carry a Reinforced Door, a Steel Barricade and a Calming Lamp |
 |  | **Notes of Vanilla** | Drink Almond Water |
 |  | **Read the Label** | Drink something that only looked like Almond Water |
 | Challenge | **The Full Menu** | Try every drink and every snack the Backrooms have to offer |
@@ -427,6 +499,7 @@ There are also **76 advancements** in their own tab.
 | <img src="docs/icons/crowbar.png" width="36" alt=""> | **Crowbar** | Opens iron doors, and gets scrap out of empty containers | 4 Scrap Metal in a slanted line: top centre and right, centre, bottom left |
 | <img src="docs/icons/flare.png" width="36" alt=""> | **Flare** | Throw it. Two minutes of light, without holding anything | gunpowder + redstone + paper + red dye (makes 3) |
 | <img src="docs/icons/air_canister.png" width="36" alt=""> | **Air Canister** | Full lungs and two minutes without pressure. 6 uses. For Level 7 and below | iron ingot, redstone, iron ingot; glass bottle, copper ingot, glass bottle; iron ingot, glass bottle, iron ingot |
+| <img src="docs/icons/sigil_of_argos.png" width="36" alt=""> | **Sigil of Argos** | Hold it, and the guards of the Sanctum let you pass | ender eye, 4 copper ingots around it, 4 gold ingots in the corners |
 | <img src="docs/icons/battery.png" width="36" alt=""> | **Battery** | Crouch and use a Flashlight to put it in | copper ingot, redstone, Scrap Metal, top to bottom (makes 2) |
 | <img src="docs/icons/ration_pack.png" width="36" alt=""> | **Ration Pack** | A full meal | bread + dried kelp + sugar + paper (makes 2) |
 | <img src="docs/icons/canned_beans.png" width="36" alt=""> | **Canned Beans** | A small meal | baked potato + beetroot + 2 iron nuggets (makes 2) |
@@ -476,6 +549,10 @@ away from doorways:
 | <img src="docs/icons/level_key_5.png" width="36" alt=""> | **Level Key: 5** | Level 5 | Hotel Wallpaper |
 | <img src="docs/icons/level_key_6.png" width="36" alt=""> | **Level Key: 6** | Level 6 | Cold Concrete |
 | <img src="docs/icons/level_key_7.png" width="36" alt=""> | **Level Key: 7** | Level 7 | Rusted Hull |
+| <img src="docs/icons/level_key_8.png" width="36" alt=""> | **Level Key: 8** | Level 8 | Cave Limestone |
+| <img src="docs/icons/level_key_9.png" width="36" alt=""> | **Level Key: 9** | Level 9 | White Siding |
+| <img src="docs/icons/level_key_10.png" width="36" alt=""> | **Level Key: 10** | Level 10 | Barn Planks |
+| <img src="docs/icons/level_key_11.png" width="36" alt=""> | **Level Key: 11** | Level 11 | Sidewalk |
 | <img src="docs/icons/hub_key.png" width="36" alt=""> | **Hub Key** | The Hub | Hub Concrete |
 
 ### Materials and the compass
@@ -556,6 +633,8 @@ You can switch any level off when you create a world:
 | `backrooms_level0:generate_level_6`, `_6_1`, `_6_2`, `_6_3`, `_6_31` | The same for Level 6 |
 | `backrooms_level0:generate_level_7`, `_7_6`, `_7_7`, `_7_8` | The same for Level 7 |
 | `backrooms_level0:generate_hadal_zone`, `_tartareal_zone` | The deep zones |
+| `backrooms_level0:generate_level_8`, `_8_1`, `_sanctum_subterraneous` | Level 8 and what belongs to it |
+| `backrooms_level0:generate_level_9`, `_9_2`, `_10`, `_10_2`, `_11`, `_11_2` | That level |
 | `backrooms_level0:generate_level_1_2`, `_2_1` | The Concrete Garden, Locked |
 | `backrooms_level0:generate_base_alpha`, `_traders_vault`, `_el3a`, `_office_market` | That outpost |
 | `backrooms_level0:diegetic_navigation` | Spinning compasses and hidden coordinates |
@@ -612,7 +691,8 @@ Inside Level 1 and Level 2:
 
 Dimensions: `level_0`, `level_0_1`, `level_0_5`, `level_0_7`, `the_hub`, `level_1`, `level_1_1`, `level_1_3`, `level_1_5`,
 `level_2`, `level_3`, `level_3_5`, `level_4`, `level_5`, `level_5_1`, `level_5_2`, `level_5_3`, `level_5_5`,
-`level_6`, `level_6_1`, `level_6_2`, `level_6_3`, `level_6_31`, `level_7`, `level_7_6`, `level_7_7`, `level_7_8`, `hadal_zone` and `tartareal_zone`. Creatures: `/summon backrooms_level0:smiler`, and so on. All start with `backrooms_level0:`.
+`level_6`, `level_6_1`, `level_6_2`, `level_6_3`, `level_6_31`, `level_7`, `level_7_6`, `level_7_7`, `level_7_8`, `hadal_zone`, `tartareal_zone`,
+`level_8`, `level_8_1`, `sanctum_subterraneous`, `level_9`, `level_9_2`, `level_10`, `level_10_2`, `level_11` and `level_11_2`. Creatures: `/summon backrooms_level0:smiler`, and so on. All start with `backrooms_level0:`.
 
 </details>
 
@@ -700,6 +780,7 @@ Build with JDK 25: `./gradlew build`. The jar lands in `build/libs/`. GitHub bui
 | `world/Roads`, `world/Realms` | How the levels of Act II are connected, and which class builds each |
 | `world/FloorPlan`, `world/Indoor` | Irregular floor plans with corridors, steps and stairwells, for anything that is a building |
 | `world/Sea` | The same for everything under water: doorways on stilts or in diving bells |
+| `world/Caves`, `world/City`, `world/Suburbs`, `world/Fields`, `world/Sanctum` | Levels 8 to 11. `City` also builds the Black Market and the Refuge |
 | `casino/` | The rules of the games, without any Minecraft code, and their menus |
 | `world/Outposts`, `world/ExitClues` | People, deliveries, arrows and drafts |
 | `world/SublevelEffects`, `world/LevelHazards`, `world/Objects` | What levels and items do |
@@ -710,7 +791,7 @@ Build with JDK 25: `./gradlew build`. The jar lands in `build/libs/`. GitHub bui
 
 **To add a level:** add it to `Feature` and `Sublevel`, give it a `dimension` and a `biome` JSON,
 plan it in `LevelLayout`, and give it a row in `player/Guide` with a 128x128 picture in `textures/gui/journal/`. For a door in
-the Hub, add it to `HubLayout.Door`, `ThresholdBlock.Target` and `LevelSignBlock.Symbol`. Eight Hub doors are still sealed.
+the Hub, add it to `HubLayout.Door`, `ThresholdBlock.Target` and `LevelSignBlock.Symbol`. Three Hub doors are still sealed.
 The full design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 The tests check that every room and garage floor can be reached, that every 1000 by 1000 area has an exit, that there is one of each outpost, that the Red Rooms repeat without a seam, and that

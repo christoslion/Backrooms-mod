@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:act_2",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "came_home"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:home_marker"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.came_home.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.came_home.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

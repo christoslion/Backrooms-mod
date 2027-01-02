@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:black_market",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "no_questions_asked"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:stamped_bottle_cap"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.no_questions_asked.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.no_questions_asked.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

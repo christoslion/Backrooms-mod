@@ -1,12 +1,19 @@
 package io.github.backrooms.level0.registry;
 
+import io.github.backrooms.level0.block.AlmondStillBlock;
 import io.github.backrooms.level0.block.AxisPropBlock;
 import io.github.backrooms.level0.block.CashierBoothBlock;
+import io.github.backrooms.level0.block.EggSacBlock;
 import io.github.backrooms.level0.block.GameTableBlock;
+import io.github.backrooms.level0.block.GrowRackBlock;
+import io.github.backrooms.level0.block.HomeMarkerBlock;
 import io.github.backrooms.level0.block.PropBlock;
+import io.github.backrooms.level0.block.ReinforcedDoorBlock;
+import io.github.backrooms.level0.block.RepairBenchBlock;
 import io.github.backrooms.level0.block.SearchableBlock;
 import io.github.backrooms.level0.block.ShapedBlock;
 import io.github.backrooms.level0.block.SnackMachineBlock;
+import io.github.backrooms.level0.block.WormSoilBlock;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
@@ -148,6 +155,108 @@ public final class Act2Blocks {
             p -> ModBlocks.tough(p).sound(BlockSoundSets.GLASS).lightLevel(state -> 11));
     public static final Block RED_MURK = ModBlocks.block("red_murk", Block::new,
             p -> ModBlocks.tough(p).sound(BlockSoundSets.GLASS).lightLevel(state -> 10));
+
+    // Level 8
+    public static final Block CAVE_LIMESTONE = ModBlocks.block("cave_limestone", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
+    public static final Block GLOW_FUNGUS = ModBlocks.block("glow_fungus", p -> new ShapedBlock(PropShapes.GLOW_FUNGUS, p),
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.FUNGUS).noCollision().lightLevel(state -> 9));
+    public static final Block ROAD_MARKER = ModBlocks.block("road_marker", p -> new ShapedBlock(PropShapes.ROAD_MARKER, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL).lightLevel(state -> 11));
+    public static final Block EGG_SAC = ModBlocks.block("egg_sac", p -> new EggSacBlock(PropShapes.EGG_SAC, p),
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.SLIME_BLOCK).noCollision());
+
+    // Level 8.1
+    public static final Block DEAD_BEDROCK = ModBlocks.block("dead_bedrock", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.DEEPSLATE));
+    public static final Block WEEPING_STONE = ModBlocks.block("weeping_stone", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.DEEPSLATE));
+
+    // The Sanctum
+    public static final Block SANCTUM_BRICK = ModBlocks.block("sanctum_brick", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.DEEPSLATE_BRICKS));
+    public static final Block SANCTUM_TILE = ModBlocks.block("sanctum_tile", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.DEEPSLATE_TILES));
+    public static final Block ARGOS_EYE = ModBlocks.block("argos_eye", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE).lightLevel(state -> 12));
+    public static final Block HALLOWED_SAND = ModBlocks.block("hallowed_sand", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.SAND));
+    public static final Block BRONZE_RIM = ModBlocks.block("bronze_rim", p -> new ShapedBlock(PropShapes.BRONZE_RIM, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.COPPER));
+
+    // Level 9
+    public static final Block WHITE_SIDING = ModBlocks.block("white_siding", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOD));
+    public static final Block BLUE_SIDING = ModBlocks.block("blue_siding", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOD));
+    public static final Block YELLOW_SIDING = ModBlocks.block("yellow_siding", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOD));
+    public static final Block GREEN_SIDING = ModBlocks.block("green_siding", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOD));
+    public static final Block RED_SHINGLES = ModBlocks.block("red_shingles", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
+    public static final Block GREY_SHINGLES = ModBlocks.block("grey_shingles", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
+    public static final Block SIDEWALK = ModBlocks.block("sidewalk", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
+    public static final Block STREET_LAMP = ModBlocks.block("street_lamp", p -> new ShapedBlock(PropShapes.STREET_LAMP, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL).lightLevel(state -> 15));
+    public static final Block DEAD_STREET_LAMP = ModBlocks.block("dead_street_lamp", p -> new ShapedBlock(PropShapes.DEAD_STREET_LAMP, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
+    public static final Block MAILBOX = ModBlocks.block("mailbox", p -> new SearchableBlock(PropShapes.MAILBOX, "mailbox", SoundEvents.IRON_TRAPDOOR_OPEN, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
+    public static final Block PICKET_FENCE = ModBlocks.block("picket_fence", p -> new AxisPropBlock(PropShapes.PICKET_FENCE, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOD));
+    public static final Block SOFA = ModBlocks.block("sofa", p -> new PropBlock(PropShapes.SOFA, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOL));
+    public static final Block KITCHEN_COUNTER = ModBlocks.block("kitchen_counter", p -> new SearchableBlock(PropShapes.KITCHEN_COUNTER, "kitchen_counter", SoundEvents.BARREL_OPEN, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOD));
+
+    // Level 10
+    public static final Block GOLDEN_WHEAT = ModBlocks.block("golden_wheat", p -> new ShapedBlock(PropShapes.GOLDEN_WHEAT, p),
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.CROP).noCollision());
+    public static final Block BARLEY = ModBlocks.block("barley", p -> new ShapedBlock(PropShapes.BARLEY, p),
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.CROP).noCollision());
+    public static final Block CANOLA = ModBlocks.block("canola", p -> new ShapedBlock(PropShapes.CANOLA, p),
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.CROP).noCollision());
+    public static final Block HEDGE = ModBlocks.block("hedge", Block::new,
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.GRASS));
+    public static final Block BARN_PLANKS = ModBlocks.block("barn_planks", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOD));
+    public static final Block WORM_SOIL = ModBlocks.block("worm_soil", p -> new WormSoilBlock(p),
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.GRAVEL));
+
+    // Level 11
+    public static final Block CANAL_BRICK = ModBlocks.block("canal_brick", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
+    public static final Block SUBWAY_TILE = ModBlocks.block("subway_tile", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
+    public static final Block MIRROR_GLASS = ModBlocks.block("mirror_glass", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.GLASS));
+    public static final Block BARRED_WINDOW = ModBlocks.block("barred_window", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.METAL));
+    public static final Block PARK_BENCH = ModBlocks.block("park_bench", p -> new PropBlock(PropShapes.PARK_BENCH, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOD));
+    public static final Block ORANGE_PANEL = ModBlocks.block("orange_panel", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
+    public static final Block WHITE_PANEL = ModBlocks.block("white_panel", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
+
+    // For a fort of your own
+    public static final Block REINFORCED_DOOR = ModBlocks.block("reinforced_door", ReinforcedDoorBlock::new,
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL).strength(20.0F, 1200.0F));
+    public static final Block STEEL_BARRICADE = ModBlocks.block("steel_barricade", p -> new AxisPropBlock(PropShapes.STEEL_BARRICADE, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL).strength(12.0F, 600.0F));
+    public static final Block SANITY_LAMP = ModBlocks.block("sanity_lamp", p -> new ShapedBlock(PropShapes.SANITY_LAMP, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL).lightLevel(state -> 15));
+    public static final Block ALMOND_STILL = ModBlocks.block("almond_still", p -> new AlmondStillBlock(PropShapes.ALMOND_STILL, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.COPPER).randomTicks());
+    public static final Block GROW_RACK = ModBlocks.block("grow_rack", p -> new GrowRackBlock(PropShapes.GROW_RACK, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL).randomTicks().lightLevel(state -> 8));
+    public static final Block REPAIR_BENCH = ModBlocks.block("repair_bench", p -> new RepairBenchBlock(PropShapes.REPAIR_BENCH, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOD));
+    public static final Block HOME_MARKER = ModBlocks.block("home_marker", p -> new HomeMarkerBlock(PropShapes.HOME_MARKER, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOD));
 
     /** Calling this loads the class, which registers everything above. */
     static void register() {}

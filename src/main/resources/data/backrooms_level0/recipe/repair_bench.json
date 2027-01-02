@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SA",
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "S": "backrooms_level0:scrap_metal",
+    "A": "minecraft:iron_block",
+    "P": "minecraft:oak_planks"
+  },
+  "result": {
+    "id": "backrooms_level0:repair_bench"
+  }
+}

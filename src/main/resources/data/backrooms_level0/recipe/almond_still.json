@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "CAG",
+    "SSS"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "A": "backrooms_level0:super_almond_water",
+    "G": "minecraft:glass",
+    "S": "backrooms_level0:scrap_metal"
+  },
+  "result": {
+    "id": "backrooms_level0:almond_still"
+  }
+}

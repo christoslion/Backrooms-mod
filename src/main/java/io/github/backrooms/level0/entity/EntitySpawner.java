@@ -5,6 +5,7 @@ import java.util.Set;
 
 import io.github.backrooms.level0.BackroomsMod;
 import io.github.backrooms.level0.player.Places;
+import io.github.backrooms.level0.registry.Act2Blocks;
 import io.github.backrooms.level0.registry.ModEntities;
 import io.github.backrooms.level0.world.BackroomsChunkGenerator;
 import io.github.backrooms.level0.world.Feature;
@@ -46,6 +47,7 @@ public final class EntitySpawner {
     private static final int TRIES = 24;
     /** Below this, Level 7 is completely dark. */
     private static final int MIDNIGHT = 78;
+    private static final int LAMP = 20;
     private static final Set<EntityType<?>> SWIMMERS = Set.of(ModEntities.TINY, ModEntities.THE_THING, ModEntities.TRENCH_STALKER);
 
     /** What can turn up somewhere. Only in block light of at most maxLight. */
@@ -75,6 +77,11 @@ public final class EntitySpawner {
             case LEVEL_7 -> new Table(10, List.of(new Entry(ModEntities.TINY, 1, 15)));
             case HADAL_ZONE -> new Table(12, List.of(new Entry(ModEntities.TRENCH_STALKER, 1, 15)));
             case TARTAREAL_ZONE -> new Table(14, List.of(new Entry(ModEntities.TRENCH_STALKER, 3, 15), new Entry(ModEntities.THE_THING, 1, 15)));
+            case LEVEL_8 -> new Table(15, List.of(new Entry(ModEntities.LURKER, 50, 12), new Entry(ModEntities.BROOD, 26, 8), moth, smiler));
+            case DEAD_CAVERNS -> new Table(12, List.of(new Entry(ModEntities.BROOD, 1, 9)));
+            case LEVEL_9 -> new Table(12, List.of(new Entry(ModEntities.PROWLER, 60, 15), hound, stealer, moth));
+            case BLACK_MARKET -> new Table(5, List.of(hound, stealer));
+            case LEVEL_11 -> new Table(22, List.of(new Entry(ModEntities.COMMUTER, 60, 15), new Entry(ModEntities.FACELING, 30, 15), new Entry(ModEntities.LUCKY_CRANE, 8, 15), new Entry(ModEntities.HOUND, 8, 11)));
             case LIBRARY -> new Table(12, List.of(new Entry(ModEntities.ARCHIVIST, 1, 15)));
             // Everywhere else is empty. That is not the same as safe.
             default -> null;
@@ -123,7 +130,8 @@ public final class EntitySpawner {
 
         BlockPos pos = SWIMMERS.contains(entry.type) ? findWater(level, player, entry) : findSpot(level, player, entry);
         if (pos == null) return;
-        int group = !moths ? 1 : place == Feature.LEVEL_3 ? 2 + random.nextInt(3) : 1 + random.nextInt(2);
+        if (isClaimed(level, pos)) return;
+        int group = entry.type == ModEntities.BROOD ? 3 + random.nextInt(3) : entry.type == ModEntities.COMMUTER ? 1 + random.nextInt(3) : !moths ? 1 : place == Feature.LEVEL_3 ? 2 + random.nextInt(3) : 1 + random.nextInt(2);
         for (int i = 0; i < group; i++) spawn(level, entry.type, pos);
         // Now and then the lights know first.
         if (!moths && random.nextInt(4) == 0) LevelHazards.blackout(level, player.blockPosition(), 60 + random.nextInt(60));
@@ -174,6 +182,14 @@ public final class EntitySpawner {
             return pos;
         }
         return null;
+    }
+
+    /** Nothing appears close to a Calming Lamp. That is what makes a house a home. */
+    private static boolean isClaimed(ServerLevel level, BlockPos pos) {
+        for (BlockPos at : BlockPos.betweenClosed(pos.offset(-LAMP, -6, -LAMP), pos.offset(LAMP, 6, LAMP))) {
+            if (level.hasChunkAt(at) && level.getBlockState(at).is(Act2Blocks.SANITY_LAMP)) return true;
+        }
+        return false;
     }
 
     /** Open water around somebody who is in it, and where they are not looking. */

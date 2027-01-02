@@ -811,5 +811,158 @@
         "volume": 1
       }
     ]
+  },
+  "ambient.caves": {
+    "subtitle": "subtitles.backrooms_level0.ambient.caves",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/caves",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.dead_caverns": {
+    "subtitle": "subtitles.backrooms_level0.ambient.dead_caverns",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/dead_caverns",
+        "stream": true,
+        "volume": 0.6
+      }
+    ]
+  },
+  "ambient.sanctum": {
+    "subtitle": "subtitles.backrooms_level0.ambient.sanctum",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/sanctum",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.suburbs": {
+    "subtitle": "subtitles.backrooms_level0.ambient.suburbs",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/suburbs",
+        "stream": true,
+        "volume": 0.45
+      }
+    ]
+  },
+  "ambient.market_night": {
+    "subtitle": "subtitles.backrooms_level0.ambient.market_night",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/market_night",
+        "stream": true,
+        "volume": 0.45
+      }
+    ]
+  },
+  "ambient.fields": {
+    "subtitle": "subtitles.backrooms_level0.ambient.fields",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/fields",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.hay_heaven": {
+    "subtitle": "subtitles.backrooms_level0.ambient.hay_heaven",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/hay_heaven",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.city": {
+    "subtitle": "subtitles.backrooms_level0.ambient.city",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/city",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.refuge": {
+    "subtitle": "subtitles.backrooms_level0.ambient.refuge",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/refuge",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
+  },
+  "low_frequency": {
+    "subtitle": "subtitles.backrooms_level0.low_frequency",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/low_frequency",
+        "volume": 1
+      }
+    ]
+  },
+  "entity.lurker.wake": {
+    "subtitle": "subtitles.backrooms_level0.entity.lurker.wake",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/lurker_wake",
+        "volume": 1
+      }
+    ]
+  },
+  "entity.brood.skitter": {
+    "subtitle": "subtitles.backrooms_level0.entity.brood.skitter",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/brood_skitter",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.prowler.whistle": {
+    "subtitle": "subtitles.backrooms_level0.entity.prowler.whistle",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/prowler_whistle",
+        "volume": 1
+      }
+    ]
+  },
+  "entity.hayruler.rustle": {
+    "subtitle": "subtitles.backrooms_level0.entity.hayruler.rustle",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/hayruler_rustle",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.commuter.tut": {
+    "subtitle": "subtitles.backrooms_level0.entity.commuter.tut",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/commuter_tut",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.crane.flutter": {
+    "subtitle": "subtitles.backrooms_level0.entity.crane.flutter",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/crane_flutter",
+        "volume": 0.6
+      }
+    ]
   }
 }

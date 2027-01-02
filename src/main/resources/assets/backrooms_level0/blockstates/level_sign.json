@@ -35,6 +35,18 @@
     },
     "level=level_7": {
       "model": "backrooms_level0:block/level_sign_level_7"
+    },
+    "level=level_8": {
+      "model": "backrooms_level0:block/level_sign_level_8"
+    },
+    "level=level_9": {
+      "model": "backrooms_level0:block/level_sign_level_9"
+    },
+    "level=level_10": {
+      "model": "backrooms_level0:block/level_sign_level_10"
+    },
+    "level=level_11": {
+      "model": "backrooms_level0:block/level_sign_level_11"
     }
   }
 }

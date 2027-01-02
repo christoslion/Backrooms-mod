@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": "minecraft:smooth_stone_slab"
+  },
+  "result": {
+    "id": "backrooms_level0:sidewalk",
+    "count": 4
+  }
+}

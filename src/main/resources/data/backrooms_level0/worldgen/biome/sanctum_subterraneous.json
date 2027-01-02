@@ -1,0 +1,19 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "backrooms_level0:ambient.sanctum"
+    },
+    "minecraft:visual/fog_color": "#0c1414",
+    "minecraft:visual/fog_start_distance": 14.0,
+    "minecraft:visual/fog_end_distance": 90.0,
+    "minecraft:visual/ambient_light_color": "#283434"
+  },
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#3c8c88"
+  },
+  "carvers": [],
+  "features": []
+}

@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import io.github.backrooms.level0.entity.BackroomsMonster;
+import io.github.backrooms.level0.registry.Act2Blocks;
 import io.github.backrooms.level0.registry.ModSounds;
 import io.github.backrooms.level0.registry.ModTriggers;
 import io.github.backrooms.level0.world.Feature;
@@ -82,6 +83,7 @@ public final class Sanity {
         if (place == Feature.MANILA_ROOM || place == Feature.REMINISCENCE) return 0.4F;
         // Music, something to eat, and no reason to run.
         if (place == Feature.SNACKROOMS) return 0.35F;
+        if (isNearLamp(level, player.blockPosition())) return 0.5F;
         // Other people, and a door that closes.
         if (Places.isOutpost(place)) return 0.8F;
         int light = level.getBrightness(LightLayer.BLOCK, BlockPos.containing(player.getEyePosition()));
@@ -96,6 +98,13 @@ public final class Sanity {
                 monster -> monster.isUnsettling() && monster.hasLineOfSight(player)).isEmpty();
         if (hunted) change = Math.min(change, 0.0F) - 0.5F;
         return change;
+    }
+
+    private static boolean isNearLamp(ServerLevel level, BlockPos pos) {
+        for (BlockPos at : BlockPos.betweenClosed(pos.offset(-8, -4, -8), pos.offset(8, 5, 8))) {
+            if (level.getBlockState(at).is(Act2Blocks.SANITY_LAMP)) return true;
+        }
+        return false;
     }
 
     /** Positive to calm somebody down, negative to frighten them. */

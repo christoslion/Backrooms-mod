@@ -1,0 +1,25 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "backrooms_level0:ambient.suburbs",
+      "additions": {
+        "sound": "backrooms_level0:entity.prowler.whistle",
+        "tick_chance": 0.0002
+      }
+    },
+    "minecraft:visual/fog_color": "#0c1018",
+    "minecraft:visual/fog_start_distance": 16.0,
+    "minecraft:visual/fog_end_distance": 90.0,
+    "minecraft:visual/ambient_light_color": "#242c3c"
+  },
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#5a6468",
+    "grass_color": "#4c6c44",
+    "foliage_color": "#4c6c44"
+  },
+  "carvers": [],
+  "features": []
+}

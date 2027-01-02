@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "G",
+    "I",
+    "I"
+  ],
+  "key": {
+    "G": "minecraft:glowstone_dust",
+    "I": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "backrooms_level0:road_marker",
+    "count": 2
+  }
+}

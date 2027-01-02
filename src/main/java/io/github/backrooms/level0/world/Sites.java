@@ -176,7 +176,7 @@ public final class Sites {
             best = closer(best, search(cx, cz, cells, (tx, tz) -> {
                 int[] spot = spot(tx, tz, cells, 0, salt, null);
                 double x = (tx + 0.5) * cells * size, z = (tz + 0.5) * cells * size;
-                boolean there = spot.length == 2 && placement.wouldExist(target.feature, tx, tz, hash.of(tx, tz, salt + 2) % 1000, Math.hypot(x, z));
+                boolean there = spot.length == 2 && !isTaken(spot, index) && placement.wouldExist(target.feature, tx, tz, hash.of(tx, tz, salt + 2) % 1000, Math.hypot(x, z));
                 return there ? spot : NOWHERE;
             }), cx, cz);
             // Now it is a promise. Another doorway in the same cell would have come first.
@@ -186,6 +186,19 @@ public final class Sites {
             }
         }
         return best;
+    }
+
+    /** Whether another doorway comes first in the same cell. */
+    private boolean isTaken(int[] spot, int index) {
+        int cells = mainTile();
+        if (hasMain && isAt(mainSpot(Math.floorDiv(spot[0], cells), Math.floorDiv(spot[1], cells)), spot[0], spot[1])) return true;
+        cells = tileCells(RETURN_TILE);
+        if (!back.isEmpty() && isAt(spot(Math.floorDiv(spot[0], cells), Math.floorDiv(spot[1], cells), cells, 0, 64, null), spot[0], spot[1])) return true;
+        cells = tileCells(RARE_TILE);
+        for (int i = 0; i < index; i++) {
+            if (isAt(spot(Math.floorDiv(spot[0], cells), Math.floorDiv(spot[1], cells), cells, 0, 70 + i * 4, null), spot[0], spot[1])) return true;
+        }
+        return false;
     }
 
     private static int @Nullable [] closer(int @Nullable [] a, int @Nullable [] b, int cx, int cz) {

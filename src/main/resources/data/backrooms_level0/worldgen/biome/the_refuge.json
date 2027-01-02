@@ -1,0 +1,27 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "backrooms_level0:ambient.refuge"
+    },
+    "minecraft:visual/fog_color": "#0c0c14",
+    "minecraft:visual/fog_start_distance": 16.0,
+    "minecraft:visual/fog_end_distance": 90.0,
+    "minecraft:visual/ambient_light_color": "#383438",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:snowflake"
+        },
+        "probability": 0.02
+      }
+    ]
+  },
+  "has_precipitation": false,
+  "temperature": 0.0,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#5a6468"
+  },
+  "carvers": [],
+  "features": []
+}

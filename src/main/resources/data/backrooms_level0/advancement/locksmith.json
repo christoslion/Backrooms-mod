@@ -111,6 +111,46 @@
         ]
       }
     },
+    "level_key_8": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:level_key_8"
+          }
+        ]
+      }
+    },
+    "level_key_9": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:level_key_9"
+          }
+        ]
+      }
+    },
+    "level_key_10": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:level_key_10"
+          }
+        ]
+      }
+    },
+    "level_key_11": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:level_key_11"
+          }
+        ]
+      }
+    },
     "hub_key": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -167,6 +207,18 @@
     ],
     [
       "level_key_7"
+    ],
+    [
+      "level_key_8"
+    ],
+    [
+      "level_key_9"
+    ],
+    [
+      "level_key_10"
+    ],
+    [
+      "level_key_11"
     ],
     [
       "hub_key"

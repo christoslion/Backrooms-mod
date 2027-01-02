@@ -3,16 +3,22 @@ package io.github.backrooms.level0.world;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
 
+import io.github.backrooms.level0.BackroomsMod;
 import io.github.backrooms.level0.block.ThresholdBlock;
+import io.github.backrooms.level0.entity.Hayruler;
 import io.github.backrooms.level0.player.Journal;
 import io.github.backrooms.level0.player.Sanity;
 import io.github.backrooms.level0.registry.Act2Blocks;
 import io.github.backrooms.level0.registry.ModBlocks;
 import io.github.backrooms.level0.registry.ModComponents;
+import io.github.backrooms.level0.registry.ModEffects;
 import io.github.backrooms.level0.registry.ModSounds;
+import io.github.backrooms.level0.registry.ModTriggers;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -23,6 +29,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -30,6 +37,9 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -47,6 +57,9 @@ public final class RealmHazards {
     /** Seconds until the next gust. */
     private static final Map<ServerPlayer, Integer> GUST = new WeakHashMap<>();
 
+    /** What still glows in Level 6: the signs above the doorways, and what people have built to live there. */
+    private static final Set<Block> SPARED = Set.of(ModBlocks.LEVEL_SIGN, ModBlocks.EXIT_SIGN, Act2Blocks.SANITY_LAMP, Act2Blocks.GROW_RACK);
+
     interface Hazard {
         void act(ServerLevel level, Realm realm, ServerPlayer player);
     }
@@ -63,6 +76,13 @@ public final class RealmHazards {
         HAZARDS.put(Sublevel.FORSAKEN_DEBRIS, RealmHazards::gusts);
         HAZARDS.put(Sublevel.HADAL_ZONE, RealmHazards::trench);
         HAZARDS.put(Sublevel.TARTAREAL_ZONE, RealmHazards::trench);
+        HAZARDS.put(Sublevel.DEAD_CAVERNS, RealmHazards::frequencies);
+        HAZARDS.put(Sublevel.SANCTUM, RealmHazards::hallowed);
+        HAZARDS.put(Sublevel.HAY_BALE_HEAVEN, RealmHazards::heaven);
+        HAZARDS.put(Sublevel.REFUGE, RealmHazards::refuge);
+        PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
+            if (player instanceof ServerPlayer farmer && !farmer.isCreative() && state.is(Blocks.HAY_BLOCK) && level.dimension().equals(BackroomsMod.dimension(Sublevel.HAY_BALE_HEAVEN))) Hayruler.offend(farmer);
+        });
         ServerTickEvents.END_LEVEL_TICK.register(level -> {
             if (level.players().isEmpty() || !(level.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator)) return;
             if (!generator.sublevel.isAct2()) return;
@@ -128,7 +148,7 @@ public final class RealmHazards {
         }
         for (BlockPos pos : BlockPos.betweenClosed(player.blockPosition().offset(-6, -3, -6), player.blockPosition().offset(6, 4, 6))) {
             BlockState state = level.getBlockState(pos);
-            if (state.getLightEmission() < 4 || state.getBlock() instanceof ThresholdBlock || state.is(ModBlocks.LEVEL_SIGN) || state.getDestroySpeed(level, pos) < 0.0F || state.getDestroySpeed(level, pos) > 4.0F) continue;
+            if (state.getLightEmission() < 4 || state.getBlock() instanceof ThresholdBlock || SPARED.contains(state.getBlock()) || state.getDestroySpeed(level, pos) < 0.0F || state.getDestroySpeed(level, pos) > 4.0F) continue;
             level.destroyBlock(pos.immutable(), true);
             went = true;
         }
@@ -259,6 +279,68 @@ public final class RealmHazards {
             if (!level.getBlockState(player.blockPosition().above(i)).getCollisionShape(level, player.blockPosition().above(i)).isEmpty()) return false;
         }
         return true;
+    }
+
+    // ------------------------------------------------------------------ Levels 8 to 11
+
+    /** Level 8.1: a sound too low to hear comes out of the walls. Ten minutes of it are too much for anybody. */
+    private static void frequencies(ServerLevel level, Realm realm, ServerPlayer player) {
+        int seconds = READING.merge(player, 1, Integer::sum);
+        if (seconds % 40 == 0) level.playSound(null, player.blockPosition(), ModSounds.LOW_FREQUENCY, SoundSource.AMBIENT, 0.9F, 0.9F + player.getRandom().nextFloat() * 0.2F);
+        if (seconds < 180) return;
+        Journal.hazard(player, "low_frequencies");
+        Sanity.change(player, -0.3F);
+        if (seconds % 60 == 0) player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 200));
+        if (seconds > 600 && seconds % 45 == 0) player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 80));
+    }
+
+    /** The Grounds of Obdurate Virtue heal everybody who stands on them, whoever that is. */
+    private static void hallowed(ServerLevel level, Realm realm, ServerPlayer player) {
+        if (!level.getBlockState(player.getOnPos()).is(Act2Blocks.HALLOWED_SAND) || player.getHealth() >= player.getMaxHealth()) return;
+        player.heal(3.0F);
+        player.removeEffect(ModEffects.BLEEDING);
+        player.removeEffect(ModEffects.FRACTURE);
+        level.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY(0.6), player.getZ(), 6, 0.3, 0.5, 0.3, 0.0);
+        ModTriggers.fire(player, "healed_by_sand");
+    }
+
+    /** Level 10.2: lovely flowers. Somebody who stays among them for too long does not want to leave. */
+    private static void heaven(ServerLevel level, Realm realm, ServerPlayer player) {
+        boolean flowers = false;
+        for (BlockPos pos : BlockPos.betweenClosed(player.blockPosition().offset(-1, 0, -1), player.blockPosition().offset(1, 1, 1))) {
+            if (level.getBlockState(pos).is(BlockTags.SMALL_FLOWERS)) flowers = true;
+        }
+        if (!flowers) {
+            STARING.remove(player);
+            return;
+        }
+        if (STARING.merge(player, 1, Integer::sum) < 8) return;
+        STARING.remove(player);
+        Journal.hazard(player, "flower_fumes");
+        player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 200));
+        player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 300));
+        Sanity.change(player, -4.0F);
+    }
+
+    /** Level 11.2: eleven degrees below zero. A roof, a fire or warm clothes are enough. And somebody is running past a window. */
+    private static void refuge(ServerLevel level, Realm realm, ServerPlayer player) {
+        RandomSource random = player.getRandom();
+        if (random.nextInt(70) == 0) {
+            Journal.hazard(player, "the_runner");
+            Sanity.change(player, -2.0F);
+            for (int i = 0; i < 6; i++) {
+                level.playSound(null, player.blockPosition().offset(i * 3 - 8, 6, 9), ModSounds.PLAYER_FOOTSTEP, SoundSource.AMBIENT, 1.0F, 1.5F);
+            }
+        }
+        boolean warm = !player.canFreeze() || level.getBrightness(LightLayer.BLOCK, player.blockPosition()) >= 13 || !isOutside(level, player);
+        if (warm) {
+            GUST.remove(player);
+            return;
+        }
+        int seconds = GUST.merge(player, 1, Integer::sum);
+        if (seconds < 45) return;
+        Journal.hazard(player, "bitter_cold");
+        player.setTicksFrozen(Math.min(player.getTicksRequiredToFreeze() + 60, player.getTicksFrozen() + 45));
     }
 
     /** Leaving is what helps. */

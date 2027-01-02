@@ -63,6 +63,8 @@ public abstract class Swimmer extends BackroomsMonster {
         super.customServerAiStep(level);
         LivingEntity target = getTarget();
         if (target != null && !target.isInWater()) setTarget(null);
+        // Up close it needs no path, and the largest of them would not find one.
+        else if (target != null && distanceTo(target) < 10.0F && hasLineOfSight(target)) getMoveControl().setWantedPosition(target.getX(), target.getY(), target.getZ(), 1.3);
         stranded = isInWater() ? 0 : stranded + 1;
         if (stranded > 60 && stranded % 20 == 0) hurtServer(level, level.damageSources().dryOut(), 4.0F);
     }

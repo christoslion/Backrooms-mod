@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:level_8",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_9"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:white_siding"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.level_9.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.level_9.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

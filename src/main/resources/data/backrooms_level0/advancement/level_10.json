@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:level_9",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_10"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:wheat"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.level_10.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.level_10.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

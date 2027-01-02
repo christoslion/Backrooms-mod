@@ -30,6 +30,10 @@ public final class HubLayout {
         LEVEL_5(-1, false, Sublevel.LEVEL_5),
         LEVEL_6(1, false, Sublevel.LEVEL_6),
         LEVEL_7(3, false, Sublevel.LEVEL_7),
+        LEVEL_8(-3, false, Sublevel.LEVEL_8),
+        LEVEL_9(4, false, Sublevel.LEVEL_9),
+        LEVEL_10(-4, false, Sublevel.LEVEL_10),
+        LEVEL_11(2, true, Sublevel.LEVEL_11),
         SEALED(99, true, null, Feature.HUB);
 
         final int index;

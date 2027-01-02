@@ -1,0 +1,28 @@
+{
+  "parent": "backrooms_level0:sanctum",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "shown_the_sigil"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:sigil_of_argos"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.shown_the_sigil.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.shown_the_sigil.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -93,6 +93,17 @@ final class PropShapes {
     static final VoxelShape FRIDGE = shape(box(0, 0, 2, 16, 16, 16));
     static final VoxelShape PANTRY_SHELF = shape(box(0, 0, 2, 16, 16, 16));
     static final VoxelShape DINER_SEAT = shape(box(1, 0, 3, 15, 10, 15), box(1, 10, 12, 15, 16, 16));
+    static final VoxelShape MAILBOX = shape(box(4, 0, 3, 12, 16, 14));
+    static final VoxelShape SOFA = shape(box(0, 0, 1, 16, 9, 15), box(0, 9, 11, 16, 16, 15));
+    static final VoxelShape KITCHEN_COUNTER = shape(box(0, 0, 1, 16, 16, 16));
+    static final VoxelShape PARK_BENCH = shape(box(0, 0, 3, 16, 8.5, 13), box(0, 8, 12, 16, 16, 13));
+    static final VoxelShape ALMOND_STILL = shape(box(1, 0, 1, 15, 16, 15));
+    static final VoxelShape GROW_RACK = shape(box(0, 0, 2, 16, 16, 14));
+    static final VoxelShape GROW_RACK_1 = shape(box(0, 0, 2, 16, 16, 14));
+    static final VoxelShape GROW_RACK_2 = shape(box(0, 0, 2, 16, 16, 14));
+    static final VoxelShape GROW_RACK_3 = shape(box(0, 0, 2, 16, 16, 14));
+    static final VoxelShape REPAIR_BENCH = shape(box(0, 0, 0, 16, 16, 16));
+    static final VoxelShape HOME_MARKER = shape(box(2, 0, 9, 14, 16, 13));
     static final VoxelShape HANGING_LIGHT = shape(box(0, 11, 5, 16, 13, 11), box(3, 13, 7, 13, 16, 9));
     static final VoxelShape RECESSED_LIGHT = shape(box(0, 14, 3, 16, 16, 13));
     static final VoxelShape SAGGING_CABLE = shape(box(0, 11, 7, 16, 15, 10));
@@ -111,6 +122,8 @@ final class PropShapes {
     static final VoxelShape VELVET_ROPE = shape(box(0, 0, 6, 16, 16, 10));
     static final VoxelShape BALCONY_RAILING = shape(box(0, 0, 6, 16, 16, 10));
     static final VoxelShape HANGING_VEIL = shape(box(0, 0, 7, 16, 16, 9));
+    static final VoxelShape PICKET_FENCE = shape(box(0, 0, 7, 16, 16, 10));
+    static final VoxelShape STEEL_BARRICADE = shape(box(0, 0, 5, 16, 24, 12));
     static final VoxelShape LIVE_WIRE = shape(box(6, 2, 7, 10, 16, 10));
     static final VoxelShape REBAR = shape(box(2, 0, 3, 13, 16, 12));
     static final VoxelShape PUDDLE = shape(box(0, 0, 0, 16, 0.25, 16));
@@ -131,6 +144,16 @@ final class PropShapes {
     static final VoxelShape MAHJONG_TABLE = shape(box(0, 0, 0, 16, 15, 16));
     static final VoxelShape BAR_STOOL = shape(box(4, 0, 4, 12, 15, 12));
     static final VoxelShape CAFETERIA_TABLE = shape(box(0, 13, 0, 16, 15, 16), box(6, 0, 6, 10, 13, 10));
+    static final VoxelShape GOLDEN_WHEAT = shape(box(0, 0, 0, 16, 16, 16));
+    static final VoxelShape BARLEY = shape(box(0, 0, 0, 16, 16, 16));
+    static final VoxelShape CANOLA = shape(box(0, 0, 0, 16, 16, 16));
+    static final VoxelShape GLOW_FUNGUS = shape(box(2, 0, 2, 14, 8, 14));
+    static final VoxelShape ROAD_MARKER = shape(box(6, 0, 6, 10, 13, 10));
+    static final VoxelShape EGG_SAC = shape(box(2, 0, 2, 14, 12, 14));
+    static final VoxelShape BRONZE_RIM = shape(box(0, 0, 0, 16, 8, 16));
+    static final VoxelShape STREET_LAMP = shape(box(3, 0, 3, 13, 14, 13));
+    static final VoxelShape DEAD_STREET_LAMP = shape(box(3, 0, 3, 13, 14, 13));
+    static final VoxelShape SANITY_LAMP = shape(box(3, 0, 3, 13, 16, 13));
 
     private static VoxelShape shape(VoxelShape first, VoxelShape... rest) {
         return Shapes.or(first, rest).optimize();

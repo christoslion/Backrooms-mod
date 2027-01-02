@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BEB"
+  ],
+  "key": {
+    "B": "backrooms_level0:sanctum_brick",
+    "E": "minecraft:ender_eye"
+  },
+  "result": {
+    "id": "backrooms_level0:argos_eye",
+    "count": 2
+  }
+}

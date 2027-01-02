@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BT",
+    "TB"
+  ],
+  "key": {
+    "B": "minecraft:cobbled_deepslate",
+    "T": "minecraft:terracotta"
+  },
+  "result": {
+    "id": "backrooms_level0:grey_shingles",
+    "count": 8
+  }
+}

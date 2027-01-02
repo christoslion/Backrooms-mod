@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LL",
+    "LL"
+  ],
+  "key": {
+    "L": "minecraft:oak_leaves"
+  },
+  "result": {
+    "id": "backrooms_level0:hedge",
+    "count": 4
+  }
+}

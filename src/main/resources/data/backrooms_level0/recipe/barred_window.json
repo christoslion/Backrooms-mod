@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BGB"
+  ],
+  "key": {
+    "B": "minecraft:iron_bars",
+    "G": "minecraft:black_stained_glass"
+  },
+  "result": {
+    "id": "backrooms_level0:barred_window",
+    "count": 2
+  }
+}

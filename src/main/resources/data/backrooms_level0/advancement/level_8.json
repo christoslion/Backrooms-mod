@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:level_7",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_8"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:pointed_dripstone"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.level_8.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.level_8.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

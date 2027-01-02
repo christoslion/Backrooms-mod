@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:glass",
+    "D": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "backrooms_level0:mirror_glass",
+    "count": 8
+  }
+}

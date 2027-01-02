@@ -21,11 +21,18 @@ public final class Roads {
 
     static {
         road(Sublevel.LEVEL_5, Sublevel.LEVEL_6, List.of(Sublevel.LEVEL_4), Sublevel.CASINO, Sublevel.SCENIC_VIEWS, Sublevel.LIBRARY, Sublevel.MONASTERIES);
+        road(Sublevel.SNACKROOMS, null, List.of(Sublevel.LEVEL_6), Sublevel.LEVEL_11);
+        road(Sublevel.NEON_MAZE, null, List.of(Sublevel.LEVEL_6), Sublevel.LEVEL_11);
         road(Sublevel.LEVEL_6, Sublevel.LEVEL_7, List.of(Sublevel.LEVEL_5), Sublevel.SNACKROOMS, Sublevel.NEON_MAZE, Sublevel.VANTABLACK);
         road(Sublevel.VANTABLACK, null, List.of(Sublevel.LEVEL_6), Sublevel.PIERCE_THE_VEIL);
-        road(Sublevel.LEVEL_7, null, List.of(Sublevel.LEVEL_6), Sublevel.EVACUATION, Sublevel.FORSAKEN_DEBRIS, Sublevel.IMPALED_OCEAN, Sublevel.HADAL_ZONE);
+        road(Sublevel.LEVEL_7, Sublevel.LEVEL_8, List.of(Sublevel.LEVEL_6), Sublevel.EVACUATION, Sublevel.FORSAKEN_DEBRIS, Sublevel.IMPALED_OCEAN, Sublevel.HADAL_ZONE);
         road(Sublevel.IMPALED_OCEAN, null, List.of(Sublevel.LEVEL_7), Sublevel.FORSAKEN_DEBRIS);
         road(Sublevel.HADAL_ZONE, null, List.of(Sublevel.LEVEL_7), Sublevel.TARTAREAL_ZONE);
+        road(Sublevel.LEVEL_8, Sublevel.LEVEL_9, List.of(Sublevel.LEVEL_7), Sublevel.DEAD_CAVERNS, Sublevel.SANCTUM);
+        road(Sublevel.LEVEL_9, Sublevel.LEVEL_10, List.of(Sublevel.LEVEL_8), Sublevel.BLACK_MARKET, Sublevel.LEVEL_11);
+        road(Sublevel.LEVEL_10, Sublevel.LEVEL_11, List.of(Sublevel.LEVEL_9), Sublevel.HAY_BALE_HEAVEN);
+        // Nothing has to come after the city. Its ways lead to places that are worth going back to.
+        road(Sublevel.LEVEL_11, null, List.of(Sublevel.LEVEL_10), Sublevel.REFUGE, Sublevel.SNACKROOMS);
     }
 
     /** Sub-levels lead back to where they belong, and have no ways of their own unless it says so. */

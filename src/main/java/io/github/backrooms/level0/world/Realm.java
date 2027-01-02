@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
+import io.github.backrooms.level0.block.CarBlock;
 import io.github.backrooms.level0.block.PropBlock;
 import io.github.backrooms.level0.block.RoadMarkingBlock;
 import io.github.backrooms.level0.block.ThresholdBlock;
@@ -88,6 +89,11 @@ public abstract class Realm implements Sites.Hash {
     /** What lies under the floor: a long way down. */
     boolean isVoidDeadly() {
         return false;
+    }
+
+    /** Whether somebody who stands here is out in the street, in levels that have any. */
+    public boolean isStreet(int x, int z) {
+        return true;
     }
 
     /** How far from a doorway the building around it can reach, in blocks. */
@@ -237,6 +243,14 @@ public abstract class Realm implements Sites.Hash {
 
     static BlockState facing(Block block, Direction facing) {
         return block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, facing);
+    }
+
+    /** One block of a parked car whose left headlight is at (0, 0), or null outside of it. */
+    static @Nullable BlockState car(int dx, int dz, Direction front, int model, boolean searched) {
+        Direction right = front.getClockWise();
+        int across = dx * right.getStepX() + dz * right.getStepZ(), along = -(dx * front.getStepX() + dz * front.getStepZ());
+        if (across < 0 || across > 1 || along < 0 || along > 3) return null;
+        return CarBlock.part(ModBlocks.CARS.get(Math.floorMod(model, ModBlocks.CARS.size())), front, across, along, searched);
     }
 
     static BlockState axis(Block block, boolean x) {

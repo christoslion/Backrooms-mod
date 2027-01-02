@@ -1,0 +1,61 @@
+{
+  "parent": "backrooms_level0:came_home",
+  "criteria": {
+    "reinforced_door": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:reinforced_door"
+          }
+        ]
+      }
+    },
+    "steel_barricade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:steel_barricade"
+          }
+        ]
+      }
+    },
+    "sanity_lamp": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "backrooms_level0:sanity_lamp"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:reinforced_door"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.fortress.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.fortress.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "reinforced_door"
+    ],
+    [
+      "steel_barricade"
+    ],
+    [
+      "sanity_lamp"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

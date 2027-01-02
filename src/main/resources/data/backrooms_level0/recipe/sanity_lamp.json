@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GAG",
+    "GLG",
+    " I "
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "A": "backrooms_level0:almond_water",
+    "L": "minecraft:glowstone",
+    "I": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "backrooms_level0:sanity_lamp"
+  }
+}

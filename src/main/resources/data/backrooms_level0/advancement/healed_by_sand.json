@@ -1,0 +1,28 @@
+{
+  "parent": "backrooms_level0:sanctum",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "healed_by_sand"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:hallowed_sand"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.healed_by_sand.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.healed_by_sand.description"
+    },
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:level_11",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_11_2"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:orange_panel"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.the_refuge.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.the_refuge.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

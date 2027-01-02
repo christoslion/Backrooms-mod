@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:level_9",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "safe_indoors"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_door"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.safe_indoors.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.safe_indoors.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

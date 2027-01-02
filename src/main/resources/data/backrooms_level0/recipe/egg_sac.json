@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cobweb",
+    "minecraft:spider_eye",
+    "minecraft:slime_ball"
+  ],
+  "result": {
+    "id": "backrooms_level0:egg_sac",
+    "count": 2
+  }
+}
