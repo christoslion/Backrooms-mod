@@ -7,14 +7,18 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -70,6 +74,19 @@ public abstract class BackroomsMonster extends Monster implements Creature {
     protected final NearestAttackableTargetGoal<Player> hunt(TargetingConditions.Selector when) {
         return new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, when);
     }
+
+    /** Whoever uses a spawn egg wants the creature to stay. */
+    @Override
+    public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData group) {
+        if (reason == EntitySpawnReason.SPAWN_ITEM_USE) {
+            setPersistenceRequired();
+            hatch();
+        }
+        return super.finalizeSpawn(level, difficulty, reason, group);
+    }
+
+    /** Called for a creature that came out of a spawn egg, once it is in place. */
+    protected void hatch() {}
 
     @Override
     public void checkDespawn() {

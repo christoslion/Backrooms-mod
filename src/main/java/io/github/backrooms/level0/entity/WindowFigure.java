@@ -85,6 +85,18 @@ public class WindowFigure extends BackroomsMonster {
         level.addFreshEntity(figure);
     }
 
+    /** It only reaches forwards, so it has to face whoever put it there. */
+    @Override
+    protected void hatch() {
+        Player nearest = level().getNearestPlayer(this, WARNING);
+        if (nearest == null) return;
+        Vec3 towards = nearest.position().subtract(position());
+        float yaw = Direction.getApproximateNearest(towards.x, 0.0, towards.z).toYRot();
+        setYRot(yaw);
+        setYHeadRot(yaw);
+        setYBodyRot(yaw);
+    }
+
     /** The side of a window that has no floor. */
     private static @Nullable Direction outside(ServerLevel level, BlockPos pane) {
         boolean alongX = level.getBlockState(pane).getValue(ClearWindowBlock.AXIS) == Direction.Axis.X;
@@ -176,12 +188,12 @@ public class WindowFigure extends BackroomsMonster {
     /** It is only ever there while somebody is close enough to be warned. */
     @Override
     public void checkDespawn() {
-        if (victim == null && level().getNearestPlayer(this, WARNING + 12.0) == null) discard();
+        if (victim == null && !isPersistenceRequired() && level().getNearestPlayer(this, WARNING + 12.0) == null) discard();
     }
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-        return source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && super.hurtServer(level, source, amount);
+        return (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || source.isCreativePlayer()) && super.hurtServer(level, source, amount);
     }
 
     @Override

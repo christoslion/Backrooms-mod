@@ -28,7 +28,7 @@ an endless maze of damp carpet, yellow wallpaper and humming lights. This mod ad
 Minecraft, with the strange places hidden inside it, Levels 1 to 4 below it, the things that
 live there, a few people who have settled in, and a hub that connects it all.
 
-Everything works in survival. Every item can be crafted, except for the money: that has to be stamped.
+Everything works in survival. Every item can be crafted, except for the money, which has to be stamped, and the spawn eggs.
 
 ## Install
 
@@ -610,6 +610,30 @@ Voidstone needs a diamond pickaxe.
 | 4 Voidstone | 5 obsidian and 4 ink sacs, in a checkerboard |
 
 </details>
+
+### Creative mode
+
+Everything is sorted into ten tabs, all on one page. Click the arrows above the creative inventory to get to it.
+
+| Blocks | Items |
+| --- | --- |
+| Level 0 & Hub | Food & Drinks |
+| Levels 1 to 4 | Tools & Weapons |
+| Level 5 | Keys & Finds |
+| Levels 6 & 7 | Spawn Eggs |
+| Levels 8 to 11 | |
+| Outposts & Fort | |
+
+<p align="center"><img src="docs/spawn-eggs.png" alt="The spawn eggs of all 33 creatures" width="792"></p>
+
+There is a **spawn egg for every creature**, 33 in all. They are the only items that you cannot get in survival.
+
+- Whatever comes out of an egg stays. It does not wander off like the ones that find you by themselves.
+- **Bellhop** still bows out if you keep looking at him for seven seconds, like he always does.
+- Most of the dangerous ones do not appear in Peaceful difficulty.
+- **Window** faces you, and only grabs players in survival or adventure mode. Hit it in creative mode to get rid of it.
+- **Survivor** comes from a random outpost, and about every second one trades. **Guard** shoots every creature it sees.
+- **Tiny**, **The Thing** and **Trench Stalker** need water.
 
 ## Choose your levels
 

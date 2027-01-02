@@ -23,6 +23,11 @@ public class Guard extends Survivor {
     }
 
     @Override
+    protected Role hatchedRole() {
+        return Role.GUARD;
+    }
+
+    @Override
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
         if (pause > 0) pause--;

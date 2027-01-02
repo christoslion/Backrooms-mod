@@ -25,7 +25,6 @@ import io.github.backrooms.level0.world.Objects;
 import io.github.backrooms.level0.world.RealmHazards;
 import io.github.backrooms.level0.world.Sublevel;
 import io.github.backrooms.level0.world.SublevelEffects;
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -56,7 +55,7 @@ import net.minecraft.world.item.consume_effects.RemoveStatusEffectsConsumeEffect
 import org.jspecify.annotations.Nullable;
 
 public final class ModItems {
-    /** Every item that is not a block, in creative-tab order. */
+    /** Every item that is not a block or a spawn egg. See {@link ModTabs} for where each is found in creative mode. */
     public static final List<Item> ITEMS = new ArrayList<>();
 
     private static final Consumable DRINK_ALMOND_WATER = Consumables.defaultDrink()
@@ -153,7 +152,6 @@ public final class ModItems {
     public static final Item CASSETTE_STEPS = cassette("cassette_steps");
     public static final Item CASSETTE_RAIN = cassette("cassette_rain");
 
-    // Object 2. A key is gone once the door behind you has closed.
     /** For Level 7 and everything below it. */
     public static final Item AIR_CANISTER = action("air_canister", RealmHazards::breathe, Cost.DURABILITY, 40, null, p -> p.durability(6));
 
@@ -164,6 +162,7 @@ public final class ModItems {
     public static final Item HOTEL_CHIP = item("hotel_chip", Item::new, p -> described(p, "hotel_chip"));
     public static final Item HIGH_ROLLER_CHIP = item("high_roller_chip", Item::new, p -> described(p, "high_roller_chip").rarity(Rarity.UNCOMMON));
 
+    // Object 2. A key is gone once the door behind you has closed.
     public static final Item LEVEL_KEY_0 = key("level_key_0", null);
     public static final Item LEVEL_KEY_0_1 = key("level_key_0_1", Sublevel.ZENITH);
     public static final Item LEVEL_KEY_0_5 = key("level_key_0_5", Sublevel.INFIRMARY);
@@ -248,16 +247,8 @@ public final class ModItems {
         return Registry.register(BuiltInRegistries.ITEM, key, item);
     }
 
-    public static void register() {
-        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, BackroomsMod.id("main"), FabricCreativeModeTab.builder()
-                .title(Component.translatable("itemGroup.backrooms_level0"))
-                .icon(() -> new ItemStack(ALMOND_WATER))
-                .displayItems((context, output) -> {
-                    ModBlocks.BLOCK_ITEMS.forEach(output::accept);
-                    ITEMS.forEach(output::accept);
-                })
-                .build());
-    }
+    /** Calling this loads the class, which registers everything above. */
+    public static void register() {}
 
     private ModItems() {}
 }

@@ -86,6 +86,8 @@ class SurvivalTest {
         Set<String> missing = new TreeSet<>(items());
         missing.removeAll(owned);
         missing.removeAll(EARNED);
+        // Creative only, like every spawn egg.
+        missing.removeIf(item -> item.endsWith("_spawn_egg"));
         assertTrue(missing.isEmpty(), "not obtainable in survival: " + missing);
     }
 

@@ -15,12 +15,15 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -32,6 +35,7 @@ import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
@@ -73,6 +77,20 @@ public class Survivor extends AbstractVillager implements Creature {
         line = random.nextInt(LINES);
         setHomeTo(post, range());
         setCustomName(Component.translatable("entity.backrooms_level0.survivor." + home.feature.id + (role == Role.TRADER ? ".trader" : role == Role.GUARD ? ".guard" : "")));
+    }
+
+    /** Out of a spawn egg: somebody from any of the outposts. Every other one has something to sell. */
+    @Override
+    public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData group) {
+        if (reason == EntitySpawnReason.SPAWN_ITEM_USE) {
+            Outpost[] homes = Outpost.values();
+            moveIn(homes[random.nextInt(homes.length)], hatchedRole(), blockPosition());
+        }
+        return super.finalizeSpawn(level, difficulty, reason, group);
+    }
+
+    protected Role hatchedRole() {
+        return random.nextBoolean() ? Role.TRADER : Role.RESIDENT;
     }
 
     private int range() {

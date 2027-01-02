@@ -1,5 +1,8 @@
 package io.github.backrooms.level0.registry;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import io.github.backrooms.level0.BackroomsMod;
 import io.github.backrooms.level0.entity.Archivist;
 import io.github.backrooms.level0.entity.ArgosSentinel;
@@ -41,11 +44,15 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 
 /** Models and textures are registered on the client, in BackroomsClient. */
 public final class ModEntities {
+    /** Everything below, in order. Each of them gets a spawn egg, see {@link ModSpawnEggs}. */
+    public static final List<EntityType<? extends Mob>> CREATURES = new ArrayList<>();
+
     public static final EntityType<Smiler> SMILER = entity("smiler", Smiler::new, 0.8F, 2.1F, Smiler.attributes());
     public static final EntityType<Hound> HOUND = entity("hound", Hound::new, 0.9F, 1.1F, Hound.attributes());
     public static final EntityType<Clump> CLUMP = entity("clump", Clump::new, 1.2F, 1.1F, Clump.attributes());
@@ -97,6 +104,7 @@ public final class ModEntities {
         EntityType<T> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key, EntityType.Builder.of(factory, MobCategory.MISC)
                 .sized(0.6F, 1.9F).eyeHeight(1.65F).clientTrackingRange(8).build(key));
         FabricDefaultAttributeRegistry.register(type, Survivor.attributes());
+        CREATURES.add(type);
         return type;
     }
 
@@ -115,6 +123,7 @@ public final class ModEntities {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, BackroomsMod.id(name));
         EntityType<T> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.eyeHeight(height * 0.88F).clientTrackingRange(8).build(key));
         FabricDefaultAttributeRegistry.register(type, attributes);
+        CREATURES.add(type);
         return type;
     }
 

@@ -44,6 +44,11 @@ public class Deathmoth extends BackroomsMonster {
                 .add(Attributes.FLYING_SPEED, 0.5).add(Attributes.ATTACK_DAMAGE, 2.0).add(Attributes.FOLLOW_RANGE, 16.0);
     }
 
+    @Override
+    protected void hatch() {
+        if (random.nextInt(2) == 0) setFemale();
+    }
+
     void setFemale() {
         setVariant(FEMALE);
     }
