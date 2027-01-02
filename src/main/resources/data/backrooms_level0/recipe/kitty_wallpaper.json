@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:pink_wool",
+    "D": "minecraft:paper"
+  },
+  "result": {
+    "id": "backrooms_level0:kitty_wallpaper",
+    "count": 8
+  }
+}

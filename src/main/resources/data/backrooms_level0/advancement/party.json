@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:act_2",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_fun"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:party_cake"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.party.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.party.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

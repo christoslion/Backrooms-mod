@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "RBY"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "R": "minecraft:red_dye",
+    "B": "minecraft:blue_dye",
+    "Y": "minecraft:yellow_dye"
+  },
+  "result": {
+    "id": "backrooms_level0:bunting",
+    "count": 4
+  }
+}

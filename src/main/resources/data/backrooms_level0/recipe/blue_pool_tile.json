@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": "backrooms_level0:pool_tile",
+    "D": "minecraft:light_blue_dye"
+  },
+  "result": {
+    "id": "backrooms_level0:blue_pool_tile",
+    "count": 8
+  }
+}

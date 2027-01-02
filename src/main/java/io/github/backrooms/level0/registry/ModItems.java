@@ -220,6 +220,10 @@ public final class ModItems {
     public static final Item LEVEL_KEY_10_2 = key("level_key_10_2", Sublevel.HAY_BALE_HEAVEN);
     public static final Item LEVEL_KEY_11 = key("level_key_11", Sublevel.LEVEL_11);
     public static final Item LEVEL_KEY_11_2 = key("level_key_11_2", Sublevel.REFUGE);
+    public static final Item LEVEL_KEY_SUBLIMITY = key("level_key_sublimity", Sublevel.SUBLIMITY);
+    public static final Item LEVEL_KEY_LEVEL_FUN = key("level_key_level_fun", Sublevel.LEVEL_FUN);
+    public static final Item LEVEL_KEY_CRIMSON_FOREST = key("level_key_crimson_forest", Sublevel.CRIMSON_FOREST);
+    public static final Item LEVEL_KEY_974 = key("level_key_974", Sublevel.KITTYS_HOUSE);
     public static final Item HUB_KEY = key("hub_key", Sublevel.HUB);
 
     /** A line of grey text under the item's name. */

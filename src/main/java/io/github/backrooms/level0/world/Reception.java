@@ -20,7 +20,7 @@ public final class Reception {
         ChunkGenerator generator = level.getChunkSource().getGenerator();
         BlockPos here = listener.blockPosition();
         double people = Double.MAX_VALUE, strange = Double.MAX_VALUE;
-        if (generator instanceof SublevelChunkGenerator sub && sub.sublevel.isAct1()) {
+        if (generator instanceof SublevelChunkGenerator sub && sub.sublevel.hasLayout()) {
             for (Outpost outpost : Outpost.values()) {
                 if (outpost.level == sub.sublevel) people = Math.min(people, distance(Landmarks.outpost(sub, outpost), here));
             }

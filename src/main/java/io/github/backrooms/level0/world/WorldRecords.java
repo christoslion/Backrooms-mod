@@ -3,6 +3,7 @@ package io.github.backrooms.level0.world;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 import com.mojang.serialization.Codec;
@@ -13,6 +14,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
+import org.jspecify.annotations.Nullable;
 
 /**
  * What the world remembers about its rare places, saved with the world and shared by all dimensions.
@@ -32,11 +34,13 @@ public final class WorldRecords extends SavedData implements Placement {
             Codec.unboundedMap(Codec.STRING, Codec.LONG).optionalFieldOf("restocked", Map.of()).forGetter(records -> records.restocked),
             Codec.unboundedMap(Codec.STRING, Codec.INT.listOf()).optionalFieldOf("unique", Map.of()).forGetter(records -> records.unique),
             Codec.BOOL.optionalFieldOf("new", false).forGetter(records -> !records.old),
-            Codec.unboundedMap(Codec.STRING, Codec.INT).optionalFieldOf("tallies", Map.of()).forGetter(records -> records.tallies))
+            Codec.unboundedMap(Codec.STRING, Codec.INT).optionalFieldOf("tallies", Map.of()).forGetter(records -> records.tallies),
+            Codec.unboundedMap(Codec.STRING, Trip.CODEC).optionalFieldOf("stays", Map.of()).forGetter(records -> records.stays),
+            Codec.unboundedMap(Codec.STRING, Trip.CODEC).optionalFieldOf("runs", Map.of()).forGetter(records -> records.runs))
             .apply(instance, WorldRecords::new));
 
     private static final SavedDataType<WorldRecords> TYPE = new SavedDataType<>(BackroomsMod.id("records"),
-            () -> new WorldRecords(Map.of(), Set.of(), Map.of(), Map.of(), Map.of(), true, Map.of()), CODEC, DataFixTypes.SAVED_DATA_COMMAND_STORAGE);
+            () -> new WorldRecords(Map.of(), Set.of(), Map.of(), Map.of(), Map.of(), true, Map.of(), Map.of(), Map.of()), CODEC, DataFixTypes.SAVED_DATA_COMMAND_STORAGE);
 
     /** Every answer ever given by {@link #exists}, as "(place)/(tile x)/(tile z)". */
     private final Map<String, Boolean> spots;
@@ -52,10 +56,12 @@ public final class WorldRecords extends SavedData implements Placement {
     private final boolean old;
     /** Anything that only has to be counted, such as what each person has spent at each outpost. */
     private final Map<String, Integer> tallies;
+    /** Who is a guest at Kitty's, and who is running for their life, by player. */
+    private final Map<String, Trip> stays, runs;
     private volatile int exitWindow = DEFAULT_EXIT_WINDOW;
 
     private WorldRecords(Map<String, Boolean> spots, Set<String> found, Map<String, List<Integer>> outposts, Map<String, Long> restocked,
-            Map<String, List<Integer>> unique, boolean isNew, Map<String, Integer> tallies) {
+            Map<String, List<Integer>> unique, boolean isNew, Map<String, Integer> tallies, Map<String, Trip> stays, Map<String, Trip> runs) {
         this.spots = new ConcurrentHashMap<>(spots);
         this.found = ConcurrentHashMap.newKeySet();
         this.found.addAll(found);
@@ -64,6 +70,8 @@ public final class WorldRecords extends SavedData implements Placement {
         this.unique = new ConcurrentHashMap<>(unique);
         this.old = !isNew;
         this.tallies = new ConcurrentHashMap<>(tallies);
+        this.stays = new ConcurrentHashMap<>(stays);
+        this.runs = new ConcurrentHashMap<>(runs);
     }
 
     /** Only on the server thread. */
@@ -121,6 +129,28 @@ public final class WorldRecords extends SavedData implements Placement {
     public int tally(String what, int more) {
         setDirty();
         return tallies.merge(what, more, Integer::sum);
+    }
+
+    @Nullable Trip stay(UUID player) {
+        return stays.get(player.toString());
+    }
+
+    void setStay(UUID player, @Nullable Trip trip) {
+        set(stays, player, trip);
+    }
+
+    @Nullable Trip run(UUID player) {
+        return runs.get(player.toString());
+    }
+
+    void setRun(UUID player, @Nullable Trip trip) {
+        set(runs, player, trip);
+    }
+
+    private void set(Map<String, Trip> trips, UUID player, @Nullable Trip trip) {
+        if (trip == null) trips.remove(player.toString());
+        else trips.put(player.toString(), trip);
+        setDirty();
     }
 
     @Override

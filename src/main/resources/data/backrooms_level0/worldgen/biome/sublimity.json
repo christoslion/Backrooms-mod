@@ -1,0 +1,22 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "backrooms_level0:ambient.pools"
+    },
+    "minecraft:visual/fog_color": "#c8e8ec",
+    "minecraft:visual/fog_start_distance": 26.0,
+    "minecraft:visual/fog_end_distance": 110.0,
+    "minecraft:visual/ambient_light_color": "#8ca4a8",
+    "minecraft:visual/water_fog_color": "#48b8c4",
+    "minecraft:visual/water_fog_start_distance": 4.0,
+    "minecraft:visual/water_fog_end_distance": 48.0
+  },
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#58d0d8"
+  },
+  "carvers": [],
+  "features": []
+}

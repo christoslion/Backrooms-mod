@@ -52,6 +52,11 @@ public class ThresholdBlock extends Block {
         LEVEL_10_2("level_10_2", Sublevel.HAY_BALE_HEAVEN),
         LEVEL_11("level_11", Sublevel.LEVEL_11),
         LEVEL_11_2("level_11_2", Sublevel.REFUGE),
+        SUBLIMITY("sublimity", Sublevel.SUBLIMITY),
+        LEVEL_FUN("level_fun", Sublevel.LEVEL_FUN),
+        CRIMSON_FOREST("crimson_forest", Sublevel.CRIMSON_FOREST),
+        LEVEL_974("level_974", Sublevel.KITTYS_HOUSE),
+        LEVEL_RUN("level_run", Sublevel.LEVEL_RUN),
         /** Out of the Backrooms, to the player's respawn point. */
         OUTSIDE("outside", null);
 

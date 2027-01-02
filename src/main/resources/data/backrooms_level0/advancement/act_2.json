@@ -1,5 +1,5 @@
 {
-  "parent": "backrooms_level0:level_4",
+  "parent": "backrooms_level0:root",
   "criteria": {
     "done": {
       "trigger": "backrooms_level0:event",

@@ -34,6 +34,8 @@ final class Snackrooms extends Interior {
         way(0, 26, Direction.NORTH, Sites.Kind.RETURN, Sublevel.LEVEL_6);
         // For those who have rested enough.
         way(0, -26, Direction.SOUTH, Sites.Kind.RARE, Sublevel.LEVEL_11);
+        // Somebody has hung a balloon on it.
+        way(38, 15, Direction.WEST, Sites.Kind.RARE, Sublevel.LEVEL_FUN);
     }
 
     @Override

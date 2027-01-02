@@ -7,6 +7,7 @@ import java.util.Set;
 
 import com.mojang.serialization.Codec;
 import io.github.backrooms.level0.BackroomsMod;
+import io.github.backrooms.level0.player.Act;
 import io.github.backrooms.level0.world.Feature;
 import io.github.backrooms.level0.world.Placement;
 import net.minecraft.commands.arguments.BooleanArgument;
@@ -26,6 +27,9 @@ public final class ModGameRules {
     private static final Map<Feature, GameRule<Boolean>> RULES = new EnumMap<>(Feature.class);
 
     private static final GameRuleCategory CATEGORY = GameRuleCategory.register(BackroomsMod.id("generation"));
+    /** One heading for each act, in which its places sort themselves. */
+    private static final Map<Act, GameRuleCategory> ACTS = new EnumMap<>(Map.of(
+            Act.ONE, GameRuleCategory.register(BackroomsMod.id("act_1")), Act.TWO, GameRuleCategory.register(BackroomsMod.id("act_2"))));
 
     /** On: compasses spin and the debug screen hides coordinates anywhere in the Backrooms. */
     public static final GameRule<Boolean> NAVIGATION = register("diegetic_navigation");
@@ -37,11 +41,15 @@ public final class ModGameRules {
                     Placement.DEFAULT_EXIT_WINDOW, FeatureFlagSet.of()));
 
     public static void register() {
-        for (Feature feature : Feature.values()) RULES.put(feature, register("generate_" + feature.id));
+        for (Feature feature : Feature.values()) RULES.put(feature, register("generate_" + feature.id, ACTS.get(Act.of(feature))));
     }
 
     private static GameRule<Boolean> register(String name) {
-        GameRule<Boolean> rule = new GameRule<>(CATEGORY, GameRuleType.BOOL, BooleanArgument.INSTANCE,
+        return register(name, CATEGORY);
+    }
+
+    private static GameRule<Boolean> register(String name, GameRuleCategory category) {
+        GameRule<Boolean> rule = new GameRule<>(category, GameRuleType.BOOL, BooleanArgument.INSTANCE,
                 GameRuleTypeVisitor::visitBoolean, Codec.BOOL, value -> value ? 1 : 0, true, FeatureFlagSet.of());
         return Registry.register(BuiltInRegistries.GAME_RULE, BackroomsMod.id(name), rule);
     }

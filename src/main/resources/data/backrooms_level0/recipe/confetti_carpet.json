@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:blue_wool",
+    "D": "minecraft:paper"
+  },
+  "result": {
+    "id": "backrooms_level0:confetti_carpet",
+    "count": 8
+  }
+}

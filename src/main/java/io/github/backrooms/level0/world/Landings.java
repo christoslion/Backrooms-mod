@@ -23,7 +23,7 @@ final class Landings {
             double angle = random.nextDouble() * Math.PI * 2.0, distance = Math.sqrt(random.nextDouble()) * RADIUS;
             int px = x + (int) (Math.cos(angle) * distance), pz = z + (int) (Math.sin(angle) * distance);
             BlockPos pos;
-            if (generator instanceof SublevelChunkGenerator sub && sub.sublevel.isAct2()) {
+            if (generator instanceof SublevelChunkGenerator sub && sub.sublevel.hasRealm()) {
                 pos = realm(sub.realm(), px, pz);
             } else {
                 int[] spot = plan(generator, px, pz);
@@ -39,7 +39,7 @@ final class Landings {
     /** In the closest place of a kind that is only a part of this level: the Red Rooms, a garden and the like. */
     static @Nullable BlockPos region(ServerLevel level, Feature what, int x, int z, RandomSource random) {
         ChunkGenerator generator = level.getChunkSource().getGenerator();
-        LevelLayout layout = generator instanceof SublevelChunkGenerator sub && sub.sublevel.isAct1() ? sub.layout() : null;
+        LevelLayout layout = generator instanceof SublevelChunkGenerator sub && sub.sublevel.hasLayout() ? sub.layout() : null;
         Level0Layout lobby = generator instanceof Level0ChunkGenerator first ? first.layout() : null;
         if (layout == null && lobby == null) return null;
         int size = layout == null ? Level0Layout.CELL : layout.size;
@@ -107,7 +107,7 @@ final class Landings {
             z = cell[1] * size;
             sites = layout.sites();
             dx = dz = size / 2;
-        } else if (generator instanceof SublevelChunkGenerator sub && sub.sublevel.isAct1() && sub.layout().sites() != null) {
+        } else if (generator instanceof SublevelChunkGenerator sub && sub.sublevel.hasLayout() && sub.layout().sites() != null) {
             LevelLayout layout = sub.layout();
             size = layout.size;
             boolean garage = layout.garage != null;

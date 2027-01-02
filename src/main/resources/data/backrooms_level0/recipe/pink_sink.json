@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I",
+    "C",
+    "P"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:cauldron",
+    "P": "minecraft:pink_dye"
+  },
+  "result": {
+    "id": "backrooms_level0:pink_sink"
+  }
+}

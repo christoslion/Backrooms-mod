@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GPR",
+    "III"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "P": "minecraft:pink_dye",
+    "R": "minecraft:redstone",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "backrooms_level0:pink_computer"
+  }
+}

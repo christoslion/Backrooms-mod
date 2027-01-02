@@ -1,5 +1,6 @@
 package io.github.backrooms.level0.entity;
 
+import io.github.backrooms.level0.player.Places;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -84,6 +85,8 @@ public abstract class BackroomsMonster extends Monster implements Creature {
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
         if (distracted > 0) distracted--;
+        // Behind the walls of an outpost people are safe, unless they have started it.
+        if ((tickCount + getId()) % 20 == 0 && getTarget() instanceof Player player && getLastHurtByMob() != player && Places.isOutpost(Places.at(level, player.blockPosition()))) setTarget(null);
         if (curious <= 0 || noise == null) return;
         curious--;
         if (getTarget() != null || position().distanceToSqr(noise) < 9.0) curious = 0;

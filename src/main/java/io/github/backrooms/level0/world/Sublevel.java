@@ -45,7 +45,12 @@ public enum Sublevel {
     LEVEL_10("level_10", 71, Feature.LEVEL_10),
     HAY_BALE_HEAVEN("level_10_2", 72, Feature.HAY_BALE_HEAVEN),
     LEVEL_11("level_11", 81, Feature.LEVEL_11),
-    REFUGE("level_11_2", 82, Feature.REFUGE);
+    REFUGE("level_11_2", 82, Feature.REFUGE),
+    SUBLIMITY("sublimity", 91, Feature.SUBLIMITY),
+    LEVEL_FUN("level_fun", 92, Feature.LEVEL_FUN),
+    CRIMSON_FOREST("crimson_forest", 93, Feature.CRIMSON_FOREST),
+    KITTYS_HOUSE("level_974", 94, Feature.KITTYS_HOUSE),
+    LEVEL_RUN("level_run", 95, Feature.LEVEL_RUN);
 
     /** Path of the dimension id, and the "sublevel" value in its dimension JSON. */
     public final String id;
@@ -59,8 +64,8 @@ public enum Sublevel {
         this.feature = feature;
     }
 
-    /** Levels 1 to 4 and what belongs to them. Those are laid out by {@link LevelLayout}. */
-    public boolean isAct1() {
+    /** Levels 1 to 4 and what belongs to them. Those are laid out by {@link LevelLayout}. For the acts of the story, see {@link io.github.backrooms.level0.player.Act}. */
+    public boolean hasLayout() {
         return ordinal() > HUB.ordinal() && ordinal() < LEVEL_5.ordinal();
     }
 
@@ -75,8 +80,8 @@ public enum Sublevel {
         };
     }
 
-    /** Level 5 and everything after it. Each of those is a {@link Realm}. */
-    public boolean isAct2() {
+    /** Level 5 and everything after it in this list. Each of those is a {@link Realm}. */
+    public boolean hasRealm() {
         return ordinal() >= LEVEL_5.ordinal();
     }
 

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:white_concrete",
+    "D": "minecraft:green_dye"
+  },
+  "result": {
+    "id": "backrooms_level0:hospital_wall",
+    "count": 8
+  }
+}

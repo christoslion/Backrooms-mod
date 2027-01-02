@@ -88,7 +88,8 @@ public final class Objects {
         int cx = Math.floorDiv(player.getBlockX(), Level0Layout.CELL), cz = Math.floorDiv(player.getBlockZ(), Level0Layout.CELL);
         // Forwards, if there is a forwards.
         ChunkGenerator levels = level.getChunkSource().getGenerator();
-        BlockPos next = Landmarks.find(levels, "next_exit", player.blockPosition());
+        BlockPos next = levels instanceof SublevelChunkGenerator sub && sub.sublevel.hasRealm() ? sub.realm().onward(player.getBlockX(), player.getBlockZ())
+                : Landmarks.find(levels, "next_exit", player.blockPosition());
         boolean looping = levels instanceof Level0ChunkGenerator && NoclipHandler.layout(level).zone(cx, cz).type() == Level0Layout.ZoneType.RED;
         if (next != null && !looping) return next;
         int[] cell;

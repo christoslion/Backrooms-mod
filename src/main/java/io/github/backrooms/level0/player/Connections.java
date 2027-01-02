@@ -31,8 +31,8 @@ public final class Connections {
         for (Outpost outpost : Outpost.values()) both(ways, outpost.level.feature, outpost.feature);
         for (Sublevel sublevel : Sublevel.values()) {
             if (sublevel == Sublevel.HUB) continue;
-            if (sublevel.isAct2()) for (Sublevel target : Roads.exits(sublevel)) add(ways, sublevel.feature, target);
-            else if (!sublevel.isAct1()) ways.add(new Way(sublevel.feature, Feature.LEVEL_0));
+            if (sublevel.hasRealm()) for (Sublevel target : Roads.exits(sublevel)) add(ways, sublevel.feature, target);
+            else if (!sublevel.hasLayout()) ways.add(new Way(sublevel.feature, Feature.LEVEL_0));
             else for (@Nullable Sublevel target : LevelLayout.allExits(sublevel)) add(ways, sublevel.feature, target);
         }
         for (HubLayout.Door door : HubLayout.Door.values()) {

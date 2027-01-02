@@ -1,0 +1,30 @@
+{
+  "parent": "backrooms_level0:kitty",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "cute_gift"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:pink_petals"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.cute_gift.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.cute_gift.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

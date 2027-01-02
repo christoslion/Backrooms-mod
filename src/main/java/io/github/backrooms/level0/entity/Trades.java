@@ -71,6 +71,13 @@ final class Trades {
         if (seed % 2 == 0) offers.add(sell(6, Items.GOLDEN_CARROT, 4, 3));
     }
 
+    /** At Bigrock Lake: what people need who live in the cold, and something to take to Kitty. */
+    static void rosewood(MerchantOffers offers, long seed) {
+        offers.addAll(List.of(sell(1, Items.COOKED_SALMON, 3, 8), sell(4, Items.LEATHER_CHESTPLATE, 1, 2), sell(2, Act2Blocks.ROSEWOOD_PLANKS, 16, 8), sell(2, Items.CAMPFIRE, 1, 4), sell(3, BANDAGE, 2, 6),
+                sell(1, Items.FEATHER, 4, 6), buy(Items.COAL, 12, 1), buy(ALMOND_WATER, 3, 2)));
+        offers.add(seed % 2 == 0 ? sell(6, Act2Blocks.PLUSH_BEAR, 1, 2) : sell(6, Act2Blocks.PLUSH_CAT, 1, 2));
+    }
+
     /** What a trader pays for something, in stamped caps. */
     private static MerchantOffer buy(ItemLike wanted, int count, int caps) {
         return new MerchantOffer(new ItemCost(wanted, count), Optional.empty(), new ItemStack(STAMPED_BOTTLE_CAP, caps), 16, 1, 0.0F);

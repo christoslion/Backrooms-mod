@@ -40,7 +40,7 @@ final class Landmarks {
         if (name.equals("way_back")) {
             return sub.arrival(from.getX(), from.getZ());
         }
-        if (sub.sublevel.isAct2()) {
+        if (sub.sublevel.hasRealm()) {
             Realm realm = sub.realm();
             if (name.equals("next_exit")) return realm.nextExit(from.getX(), from.getZ());
             if (name.startsWith(DOORWAY) && !name.endsWith("level_0")) {
@@ -52,7 +52,7 @@ final class Landmarks {
             int[] cell = doorway(realm.sites(), name, cx, cz);
             return cell == null ? null : Realm.at(Realm.before(realm.doorAt(cell[0], cell[1])));
         }
-        if (!sub.sublevel.isAct1()) return null;
+        if (!sub.sublevel.hasLayout()) return null;
         LevelLayout layout = sub.layout();
         for (Outpost outpost : Outpost.values()) {
             if (outpost.feature.id.equals(name)) return outpost.level == sub.sublevel ? outpost(sub, outpost) : null;
@@ -66,7 +66,7 @@ final class Landmarks {
     static @Nullable Sites sites(ChunkGenerator generator) {
         if (generator instanceof Level0ChunkGenerator lobby) return lobby.layout().sites();
         if (!(generator instanceof SublevelChunkGenerator sub) || sub.sublevel == Sublevel.HUB) return null;
-        return sub.sublevel.isAct2() ? sub.realm().sites() : sub.sublevel.isAct1() ? sub.layout().sites() : null;
+        return sub.sublevel.hasRealm() ? sub.realm().sites() : sub.sublevel.hasLayout() ? sub.layout().sites() : null;
     }
 
     /** Something that is hard to find. */
@@ -75,7 +75,7 @@ final class Landmarks {
     /** Everything of that kind around here, in one of Levels 1 to 4. */
     static List<Hidden> hidden(SublevelChunkGenerator generator, BlockPos from, double reach) {
         List<Hidden> found = new ArrayList<>();
-        if (!generator.sublevel.isAct1()) return found;
+        if (!generator.sublevel.hasLayout()) return found;
         LevelLayout layout = generator.layout();
         Sites sites = layout.sites();
         int cx = layout.cell(from.getX()), cz = layout.cell(from.getZ());

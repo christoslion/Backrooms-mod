@@ -79,12 +79,13 @@ public final class RealmHazards {
         HAZARDS.put(Sublevel.SANCTUM, RealmHazards::hallowed);
         HAZARDS.put(Sublevel.HAY_BALE_HEAVEN, RealmHazards::heaven);
         HAZARDS.put(Sublevel.REFUGE, RealmHazards::refuge);
+        HAZARDS.put(Sublevel.CRIMSON_FOREST, RealmHazards::chill);
         PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
             if (player instanceof ServerPlayer farmer && !farmer.isCreative() && state.is(Blocks.HAY_BLOCK) && Places.at((ServerLevel) level, pos) == Feature.HAY_BALE_HEAVEN) Hayruler.offend(farmer);
         });
         ServerTickEvents.END_LEVEL_TICK.register(level -> {
             if (level.players().isEmpty() || !(level.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator)) return;
-            if (!generator.sublevel.isAct2()) return;
+            if (!generator.sublevel.hasRealm()) return;
             for (ServerPlayer player : List.copyOf(level.players())) {
                 if (player.isSpectator() || player.isCreative() || !player.isAlive() || (level.getGameTime() + player.getId()) % 20 != 0) continue;
                 Realm realm = generator.realm().innermost(player.getBlockX(), player.getBlockZ());
@@ -308,6 +309,20 @@ public final class RealmHazards {
         if (seconds < 45) return;
         Journal.hazard(player, "bitter_cold");
         player.setTicksFrozen(Math.min(player.getTicksRequiredToFreeze() + 60, player.getTicksFrozen() + 45));
+    }
+
+    /** Eight degrees. Nobody freezes to death, but without warm clothes it gets uncomfortable, and people slow down. */
+    private static void chill(ServerLevel level, Realm realm, ServerPlayer player) {
+        if (player.getRandom().nextInt(4) == 0) {
+            Vec3 breath = player.getEyePosition().add(player.getLookAngle().scale(0.5));
+            level.sendParticles(ParticleTypes.POOF, breath.x, breath.y - 0.15, breath.z, 1, 0.02, 0.02, 0.02, 0.005);
+        }
+        boolean warm = !player.canFreeze() || level.getBrightness(LightLayer.BLOCK, player.blockPosition()) >= 12 || !isOutside(level, player);
+        int seconds = warm ? 0 : GUST.merge(player, 1, Integer::sum);
+        if (warm) GUST.remove(player);
+        if (seconds < 90) return;
+        Journal.hazard(player, "chill");
+        player.setTicksFrozen(Math.min(player.getTicksRequiredToFreeze() * 2 / 3, player.getTicksFrozen() + 45));
     }
 
     /** Leaving is what helps. */

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cake",
+    "minecraft:torch",
+    "minecraft:pink_dye"
+  ],
+  "result": {
+    "id": "backrooms_level0:party_cake"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "balloon_red": "backrooms_level0:block/mat_balloon_red",
+    "black": "backrooms_level0:block/mat_black",
+    "particle": "backrooms_level0:block/mat_balloon_red"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        6,
+        4
+      ],
+      "to": [
+        12,
+        15,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#balloon_red"
+        },
+        "south": {
+          "texture": "#balloon_red"
+        },
+        "east": {
+          "texture": "#balloon_red"
+        },
+        "west": {
+          "texture": "#balloon_red"
+        },
+        "up": {
+          "texture": "#balloon_red"
+        },
+        "down": {
+          "texture": "#balloon_red"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        15,
+        5
+      ],
+      "to": [
+        11,
+        16,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#balloon_red"
+        },
+        "south": {
+          "texture": "#balloon_red"
+        },
+        "east": {
+          "texture": "#balloon_red"
+        },
+        "west": {
+          "texture": "#balloon_red"
+        },
+        "up": {
+          "texture": "#balloon_red"
+        },
+        "down": {
+          "texture": "#balloon_red"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        5,
+        5
+      ],
+      "to": [
+        11,
+        6,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#balloon_red"
+        },
+        "south": {
+          "texture": "#balloon_red"
+        },
+        "east": {
+          "texture": "#balloon_red"
+        },
+        "west": {
+          "texture": "#balloon_red"
+        },
+        "up": {
+          "texture": "#balloon_red"
+        },
+        "down": {
+          "texture": "#balloon_red"
+        }
+      }
+    },
+    {
+      "from": [
+        7.3,
+        4,
+        7.3
+      ],
+      "to": [
+        8.7,
+        5,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#balloon_red"
+        },
+        "south": {
+          "texture": "#balloon_red"
+        },
+        "east": {
+          "texture": "#balloon_red"
+        },
+        "west": {
+          "texture": "#balloon_red"
+        },
+        "up": {
+          "texture": "#balloon_red"
+        },
+        "down": {
+          "texture": "#balloon_red"
+        }
+      }
+    },
+    {
+      "from": [
+        7.8,
+        0,
+        7.8
+      ],
+      "to": [
+        8.2,
+        4,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#black"
+        },
+        "south": {
+          "texture": "#black"
+        },
+        "east": {
+          "texture": "#black"
+        },
+        "west": {
+          "texture": "#black"
+        },
+        "up": {
+          "texture": "#black"
+        },
+        "down": {
+          "texture": "#black"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "backrooms_level0:block/yellow_slide"
+    },
+    "facing=east": {
+      "model": "backrooms_level0:block/yellow_slide",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "backrooms_level0:block/yellow_slide",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "backrooms_level0:block/yellow_slide",
+      "y": 270
+    }
+  }
+}

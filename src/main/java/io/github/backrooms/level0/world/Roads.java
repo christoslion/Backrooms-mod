@@ -20,21 +20,30 @@ public final class Roads {
     private static final Map<Sublevel, Road> ALL = new EnumMap<>(Sublevel.class);
 
     static {
-        road(Sublevel.LEVEL_5, Sublevel.LEVEL_6, List.of(Sublevel.LEVEL_4), Sublevel.CASINO, Sublevel.SCENIC_VIEWS, Sublevel.LIBRARY, Sublevel.MONASTERIES);
-        road(Sublevel.SNACKROOMS, null, List.of(Sublevel.LEVEL_6), Sublevel.LEVEL_11);
+        road(Sublevel.LEVEL_5, Sublevel.LEVEL_6, List.of(Sublevel.LEVEL_4), Sublevel.CASINO, Sublevel.SCENIC_VIEWS, Sublevel.LIBRARY, Sublevel.MONASTERIES,
+                Sublevel.LEVEL_FUN, Sublevel.CRIMSON_FOREST, Sublevel.LEVEL_RUN);
+        road(Sublevel.SNACKROOMS, null, List.of(Sublevel.LEVEL_6), Sublevel.LEVEL_11, Sublevel.LEVEL_FUN);
         road(Sublevel.NEON_MAZE, null, List.of(Sublevel.LEVEL_6), Sublevel.LEVEL_11);
         road(Sublevel.LEVEL_6, Sublevel.LEVEL_7, List.of(Sublevel.LEVEL_5), Sublevel.SNACKROOMS, Sublevel.NEON_MAZE, Sublevel.VANTABLACK);
         road(Sublevel.VANTABLACK, null, List.of(Sublevel.LEVEL_6), Sublevel.PIERCE_THE_VEIL);
-        road(Sublevel.LEVEL_7, Sublevel.LEVEL_8, List.of(Sublevel.LEVEL_6), Sublevel.EVACUATION, Sublevel.FORSAKEN_DEBRIS, Sublevel.HADAL_ZONE);
+        road(Sublevel.LEVEL_7, Sublevel.LEVEL_8, List.of(Sublevel.LEVEL_6), Sublevel.EVACUATION, Sublevel.FORSAKEN_DEBRIS, Sublevel.HADAL_ZONE, Sublevel.SUBLIMITY);
         road(Sublevel.IMPALED_OCEAN, null, List.of(Sublevel.LEVEL_7), Sublevel.FORSAKEN_DEBRIS);
         road(Sublevel.HADAL_ZONE, null, List.of(Sublevel.LEVEL_7), Sublevel.TARTAREAL_ZONE);
         road(Sublevel.LEVEL_8, Sublevel.LEVEL_9, List.of(Sublevel.LEVEL_7));
         road(Sublevel.LEVEL_9, Sublevel.LEVEL_10, List.of(Sublevel.LEVEL_8), Sublevel.LEVEL_11);
         // The city is at the end of the road.
-        road(Sublevel.LEVEL_10, null, List.of(Sublevel.LEVEL_9));
+        road(Sublevel.LEVEL_10, null, List.of(Sublevel.LEVEL_9), Sublevel.CRIMSON_FOREST);
         // Nothing has to come after the city. Its ways lead to places that are worth going back to.
-        road(Sublevel.LEVEL_11, null, List.of(Sublevel.LEVEL_10), Sublevel.SNACKROOMS);
+        road(Sublevel.LEVEL_11, null, List.of(Sublevel.LEVEL_10), Sublevel.SNACKROOMS, Sublevel.SUBLIMITY);
         road(Sublevel.REFUGE, null, List.of(Sublevel.LEVEL_11));
+        ALL.put(Sublevel.SUBLIMITY, new Road(null, List.of(Sublevel.LEVEL_11), List.of(Sublevel.LEVEL_7)));
+        // Easy to get into. There are two ways out, and nobody says where they are, or which is which.
+        ALL.put(Sublevel.LEVEL_FUN, new Road(null, List.of(), List.of(Sublevel.SUBLIMITY, Sublevel.LEVEL_RUN)));
+        ALL.put(Sublevel.CRIMSON_FOREST, new Road(null, List.of(Sublevel.LEVEL_10, Sublevel.LEVEL_5), List.of()));
+        // At the other end of it.
+        ALL.put(Sublevel.LEVEL_RUN, new Road(null, List.of(), List.of(Sublevel.SNACKROOMS)));
+        // No doorway leads there, and none out. See Detour.
+        ALL.put(Sublevel.KITTYS_HOUSE, new Road(null, List.of(), List.of()));
         for (Sublevel level : Sublevel.values()) if (level.host() != null) ALL.putIfAbsent(level, new Road(null, List.of(level.host()), List.of()));
     }
 
@@ -46,7 +55,7 @@ public final class Roads {
 
     /** The doorways of a level that lies inside another one. Nobody needs one to get out. */
     static Road inside(Sublevel level) {
-        return new Road(null, List.of(), level == Sublevel.LEVEL_11 ? List.of(Sublevel.SNACKROOMS) : List.of());
+        return new Road(null, List.of(), level == Sublevel.LEVEL_11 ? List.of(Sublevel.SNACKROOMS, Sublevel.SUBLIMITY) : List.of());
     }
 
     /** What lies inside a level, without what lies inside of that. */

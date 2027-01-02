@@ -2,6 +2,7 @@ package io.github.backrooms.level0.registry;
 
 import io.github.backrooms.level0.block.AlmondStillBlock;
 import io.github.backrooms.level0.block.AxisPropBlock;
+import io.github.backrooms.level0.block.BalloonBlock;
 import io.github.backrooms.level0.block.BarbedWireBlock;
 import io.github.backrooms.level0.block.CashierBoothBlock;
 import io.github.backrooms.level0.block.ComfortBlock;
@@ -9,12 +10,16 @@ import io.github.backrooms.level0.block.EggSacBlock;
 import io.github.backrooms.level0.block.GameTableBlock;
 import io.github.backrooms.level0.block.GrowRackBlock;
 import io.github.backrooms.level0.block.HomeMarkerBlock;
+import io.github.backrooms.level0.block.PartyCakeBlock;
+import io.github.backrooms.level0.block.PinkComputerBlock;
 import io.github.backrooms.level0.block.PropBlock;
 import io.github.backrooms.level0.block.RailingBlock;
 import io.github.backrooms.level0.block.ReinforcedDoorBlock;
 import io.github.backrooms.level0.block.RepairBenchBlock;
 import io.github.backrooms.level0.block.SearchableBlock;
 import io.github.backrooms.level0.block.ShapedBlock;
+import io.github.backrooms.level0.block.SinkBlock;
+import io.github.backrooms.level0.block.SlideBlock;
 import io.github.backrooms.level0.block.SnackMachineBlock;
 import io.github.backrooms.level0.block.WormSoilBlock;
 import net.minecraft.sounds.SoundEvents;
@@ -260,6 +265,82 @@ public final class Act2Blocks {
             p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOD));
     public static final Block HOME_MARKER = ModBlocks.block("home_marker", p -> new HomeMarkerBlock(PropShapes.HOME_MARKER, p),
             p -> ModBlocks.prop(p).sound(BlockSoundSets.WOOD));
+
+    // Sublimity
+    public static final Block POOL_TILE = ModBlocks.block("pool_tile", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
+    public static final Block BLUE_POOL_TILE = ModBlocks.block("blue_pool_tile", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
+    public static final Block POOL_MOSAIC = ModBlocks.block("pool_mosaic", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
+    public static final Block POOL_LIGHT = ModBlocks.block("pool_light", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.GLASS).lightLevel(state -> 15));
+    public static final Block RED_SLIDE = ModBlocks.block("red_slide", p -> new SlideBlock(PropShapes.RED_SLIDE, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
+    public static final Block YELLOW_SLIDE = ModBlocks.block("yellow_slide", p -> new SlideBlock(PropShapes.YELLOW_SLIDE, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
+    public static final Block BLUE_SLIDE = ModBlocks.block("blue_slide", p -> new SlideBlock(PropShapes.BLUE_SLIDE, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
+
+    // Level Fun
+    public static final Block PARTY_WALLPAPER = ModBlocks.block("party_wallpaper", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOL));
+    public static final Block CONFETTI_CARPET = ModBlocks.block("confetti_carpet", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOL));
+    public static final Block BOUNCY_RED = ModBlocks.block("bouncy_red", Block::new,
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.SLIME_BLOCK).bounceRestitution(1.05F).fallDistanceReduction(1.0F));
+    public static final Block BOUNCY_YELLOW = ModBlocks.block("bouncy_yellow", Block::new,
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.SLIME_BLOCK).bounceRestitution(1.05F).fallDistanceReduction(1.0F));
+    public static final Block BOUNCY_BLUE = ModBlocks.block("bouncy_blue", Block::new,
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.SLIME_BLOCK).bounceRestitution(1.05F).fallDistanceReduction(1.0F));
+    public static final Block RED_BALLOON = ModBlocks.block("red_balloon", p -> new BalloonBlock(PropShapes.RED_BALLOON, p),
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.WOOL).noCollision());
+    public static final Block YELLOW_BALLOON = ModBlocks.block("yellow_balloon", p -> new BalloonBlock(PropShapes.YELLOW_BALLOON, p),
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.WOOL).noCollision());
+    public static final Block BLUE_BALLOON = ModBlocks.block("blue_balloon", p -> new BalloonBlock(PropShapes.BLUE_BALLOON, p),
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.WOOL).noCollision());
+    public static final Block PARTY_CAKE = ModBlocks.block("party_cake", p -> new PartyCakeBlock(PropShapes.PARTY_CAKE, p),
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.WOOL));
+    public static final Block BUNTING = ModBlocks.block("bunting", p -> new AxisPropBlock(PropShapes.BUNTING, p),
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.WOOL).noCollision());
+
+    // The Crimson Forest
+    public static final Block CRIMSON_TURF = ModBlocks.block("crimson_turf", Block::new,
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.GRASS));
+    public static final Block CRIMSON_SOIL = ModBlocks.block("crimson_soil", Block::new,
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.GRAVEL));
+    public static final Block CRIMSON_FOLIAGE = ModBlocks.block("crimson_foliage", Block::new,
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.GRASS));
+    public static final Block ROSEWOOD_LOG = ModBlocks.block("rosewood_log", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOD));
+    public static final Block ROSEWOOD_PLANKS = ModBlocks.block("rosewood_planks", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOD));
+
+    // Kitty's House
+    public static final Block KITTY_WALLPAPER = ModBlocks.block("kitty_wallpaper", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOL));
+    public static final Block PINK_RUG = ModBlocks.block("pink_rug", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.WOOL));
+    public static final Block PLUSH_CAT = ModBlocks.block("plush_cat", p -> new PropBlock(PropShapes.PLUSH_CAT, p),
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.WOOL));
+    public static final Block PLUSH_BUNNY = ModBlocks.block("plush_bunny", p -> new PropBlock(PropShapes.PLUSH_BUNNY, p),
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.WOOL));
+    public static final Block PLUSH_BEAR = ModBlocks.block("plush_bear", p -> new PropBlock(PropShapes.PLUSH_BEAR, p),
+            p -> ModBlocks.soft(p).sound(BlockSoundSets.WOOL));
+    public static final Block PINK_SINK = ModBlocks.block("pink_sink", p -> new SinkBlock(PropShapes.PINK_SINK, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
+    public static final Block PINK_COMPUTER = ModBlocks.block("pink_computer", p -> new PinkComputerBlock(PropShapes.PINK_COMPUTER, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
+
+    // Level !
+    public static final Block HOSPITAL_WALL = ModBlocks.block("hospital_wall", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
+    public static final Block HOSPITAL_FLOOR = ModBlocks.block("hospital_floor", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.STONE));
+    public static final Block EMERGENCY_LIGHT = ModBlocks.block("emergency_light", Block::new,
+            p -> ModBlocks.tough(p).sound(BlockSoundSets.GLASS).lightLevel(state -> 10));
+    public static final Block GURNEY = ModBlocks.block("gurney", p -> new AxisPropBlock(PropShapes.GURNEY, p),
+            p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL));
     public static final Block BARBED_WIRE = ModBlocks.block("barbed_wire", p -> new BarbedWireBlock(PropShapes.BARBED_WIRE, p),
             p -> ModBlocks.prop(p).sound(BlockSoundSets.METAL).noCollision());
     public static final Block BOOMBOX = ModBlocks.block("boombox", p -> new ComfortBlock(PropShapes.BOOMBOX, p),

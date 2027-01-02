@@ -1,0 +1,28 @@
+{
+  "parent": "backrooms_level0:act_2",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "second_chance"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:totem_of_undying"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.second_chance.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.second_chance.description"
+    },
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

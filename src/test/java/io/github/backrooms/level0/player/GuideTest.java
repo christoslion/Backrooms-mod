@@ -21,7 +21,7 @@ class GuideTest {
         Set<String> positions = new HashSet<>();
         for (Feature place : Feature.values()) {
             Guide guide = Guide.of(place);
-            assertTrue(positions.add(guide.x + "," + guide.y), place + " is on top of another place");
+            assertTrue(positions.add(guide.x() + "," + guide.y()), place + " is on top of another place");
             assertTrue(Files.exists(ASSETS.resolve("textures/gui/journal/" + place.id + ".png")), place + " has no picture");
             for (String part : new String[] {"", ".number", ".name", ".text"}) {
                 assertTrue(language.contains("\"journal.backrooms_level0." + place.id + part + "\""), place + " is missing its text " + part);
@@ -44,6 +44,8 @@ class GuideTest {
                     if (reached.contains(from) && reached.add(to)) changed = true;
                 }
             }
+            // Nothing leads to Level 974, and everything does.
+            reached.add(Feature.KITTYS_HOUSE);
             assertTrue(reached.size() == Feature.values().length, (outwards ? "cannot reach all: " : "no way back from all: ") + reached);
         }
     }

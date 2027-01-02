@@ -1,5 +1,6 @@
 package io.github.backrooms.level0.entity;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -73,7 +74,7 @@ public final class EntitySpawner {
     /** Below this, Level 7 is completely dark. */
     private static final int MIDNIGHT = 78;
     private static final int LAMP = 20;
-    private static final Set<EntityType<?>> SWIMMERS = Set.of(ModEntities.TINY, ModEntities.THE_THING, ModEntities.TRENCH_STALKER);
+    private static final Set<EntityType<?>> SWIMMERS = Set.of(ModEntities.TINY, ModEntities.THE_THING, ModEntities.TRENCH_STALKER, ModEntities.BILGE_CRAWLER);
 
     /** What can turn up somewhere. Only in block light of at most maxLight. */
     private record Entry(EntityType<? extends BackroomsMonster> type, int weight, int maxLight) {}
@@ -106,11 +107,14 @@ public final class EntitySpawner {
             case LEVEL_7 -> new Table(10, List.of(new Entry(ModEntities.TINY, 1, 15)));
             case HADAL_ZONE -> new Table(12, List.of(new Entry(ModEntities.TRENCH_STALKER, 1, 15)));
             case TARTAREAL_ZONE -> new Table(14, List.of(new Entry(ModEntities.TRENCH_STALKER, 3, 15), new Entry(ModEntities.THE_THING, 1, 15)));
-            case LEVEL_8 -> new Table(15, List.of(new Entry(ModEntities.LURKER, 50, 12), new Entry(ModEntities.BROOD, 26, 8), moth, smiler));
+            case LEVEL_8 -> new Table(15, List.of(new Entry(ModEntities.LURKER, 50, 12), new Entry(ModEntities.BROOD, 26, 8), new Entry(ModEntities.TAR_HAND, 22, 12), moth, smiler));
             case DEAD_CAVERNS -> new Table(12, List.of(new Entry(ModEntities.BROOD, 1, 9)));
             case LEVEL_9 -> new Table(12, List.of(new Entry(ModEntities.PROWLER, 60, 15), hound, stealer, moth));
-            case BLACK_MARKET -> new Table(5, List.of(hound, stealer));
-            case LEVEL_11 -> new Table(22, List.of(new Entry(ModEntities.COMMUTER, 60, 15), new Entry(ModEntities.FACELING, 30, 15), new Entry(ModEntities.LUCKY_CRANE, 8, 15), new Entry(ModEntities.HOUND, 8, 11)));
+            case BLACK_MARKET -> new Table(6, List.of(hound, stealer, new Entry(ModEntities.LAMPLIGHTER, 40, 15)));
+            case REFUGE -> new Table(5, List.of(new Entry(ModEntities.LAMPLIGHTER, 1, 15)));
+            case EVACUATION -> new Table(12, List.of(new Entry(ModEntities.BILGE_CRAWLER, 1, 15)));
+            case LEVEL_FUN -> new Table(12, List.of(new Entry(ModEntities.PARTYGOER, 1, 15)));
+            case LEVEL_11 -> new Table(22, List.of(new Entry(ModEntities.COMMUTER, 60, 15), new Entry(ModEntities.FACELING, 30, 15), new Entry(ModEntities.LUCKY_CRANE, 8, 15), new Entry(ModEntities.LAMPLIGHTER, 16, 15), new Entry(ModEntities.HOUND, 8, 11)));
             case LIBRARY -> new Table(12, List.of(new Entry(ModEntities.ARCHIVIST, 1, 15)));
             // Everywhere else is empty. That is not the same as safe.
             default -> null;
@@ -161,7 +165,7 @@ public final class EntitySpawner {
         // One of these is enough.
         if (entry.type == ModEntities.THE_THING && nearby.stream().anyMatch(monster -> monster instanceof TheThing)) return;
 
-        BlockPos pos = SWIMMERS.contains(entry.type) ? findWater(level, player, entry) : findSpot(level, player, entry);
+        BlockPos pos = SWIMMERS.contains(entry.type) ? findWater(level, player, entry) : entry.type == ModEntities.TAR_HAND ? findTar(level, player) : findSpot(level, player, entry);
         if (pos == null) return;
         if (isClaimed(level, pos)) return;
         int group = entry.type == ModEntities.BROOD ? 3 + random.nextInt(3) : entry.type == ModEntities.COMMUTER ? 1 + random.nextInt(3) : !moths ? 1 : place == Feature.LEVEL_3 ? 2 + random.nextInt(3) : 1 + random.nextInt(2);
@@ -177,6 +181,16 @@ public final class EntitySpawner {
         for (int i = 0; i < times; i++) {
             if (level.getRandom().nextInt(4) == 0) attempt(level, player, place);
         }
+    }
+
+    /** A hand needs something to reach out of. */
+    private static @Nullable BlockPos findTar(ServerLevel level, ServerPlayer player) {
+        List<BlockPos> found = new ArrayList<>();
+        for (BlockPos pos : BlockPos.betweenClosed(player.blockPosition().offset(-20, -6, -20), player.blockPosition().offset(20, 6, 20))) {
+            if (found.size() < 40 && pos.distSqr(player.blockPosition()) > 64.0 && level.getBlockState(pos).is(Act2Blocks.TAR) && level.getBlockState(pos.above()).isAir()
+                    && level.noCollision(ModEntities.TAR_HAND.getSpawnAABB(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5))) found.add(pos.above());
+        }
+        return found.isEmpty() ? null : found.get(level.getRandom().nextInt(found.size()));
     }
 
     private static Entry pick(Table table, RandomSource random) {
@@ -204,7 +218,7 @@ public final class EntitySpawner {
         // Level 1 has several floors. Company comes from the one the player is on.
         int above = Math.floorDiv(player.getBlockY() - BackroomsChunkGenerator.FLOOR_Y, GarageLayout.STOREY) * GarageLayout.STOREY;
         int y = BackroomsChunkGenerator.FLOOR_Y + 1 + (level.dimension().equals(BackroomsMod.dimension(Sublevel.LEVEL_1)) ? above : 0);
-        boolean uneven = level.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator && generator.sublevel.isAct2();
+        boolean uneven = level.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator && generator.sublevel.hasRealm();
         for (int i = 0; i < TRIES; i++) {
             double angle = random.nextDouble() * Math.PI * 2.0;
             double distance = MIN_DISTANCE + random.nextInt(MAX_DISTANCE - MIN_DISTANCE);

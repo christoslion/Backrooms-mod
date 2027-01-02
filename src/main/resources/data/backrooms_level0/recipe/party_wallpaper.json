@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:yellow_wool",
+    "D": "minecraft:paper"
+  },
+  "result": {
+    "id": "backrooms_level0:party_wallpaper",
+    "count": 8
+  }
+}

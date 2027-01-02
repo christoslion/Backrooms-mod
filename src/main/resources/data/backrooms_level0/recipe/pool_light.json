@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PGP"
+  ],
+  "key": {
+    "P": "backrooms_level0:pool_tile",
+    "G": "minecraft:glowstone"
+  },
+  "result": {
+    "id": "backrooms_level0:pool_light",
+    "count": 2
+  }
+}

@@ -6,6 +6,7 @@ import java.util.Locale;
 import java.util.Set;
 
 import io.github.backrooms.level0.BackroomsMod;
+import io.github.backrooms.level0.player.Act;
 import io.github.backrooms.level0.player.Guide;
 import io.github.backrooms.level0.player.JournalData;
 import io.github.backrooms.level0.player.PlayerData;
@@ -76,11 +77,11 @@ final class JournalScreen extends Screen {
     }
 
     private static double centreX(Guide guide) {
-        return guide.x * STEP;
+        return guide.x() * STEP;
     }
 
     private static double centreY(Guide guide) {
-        return guide.y * STEP;
+        return guide.y() * STEP;
     }
 
     private void centreOn(Guide guide) {
@@ -113,6 +114,7 @@ final class JournalScreen extends Screen {
         graphics.pose().scale(zoom, zoom);
         drawGrid(graphics);
         JournalData journal = journal();
+        for (Act act : Act.values()) drawAct(graphics, journal, act);
         drawEdges(graphics, journal);
         Guide hovered = cardAt(graphics.mouseX(), graphics.mouseY());
         for (Guide guide : Guide.values()) {
@@ -129,6 +131,41 @@ final class JournalScreen extends Screen {
         if (selected == null) label(graphics, MARGIN + 4, bottom - 16, Component.translatable("journal.backrooms_level0.help"), FADED);
         graphics.disableScissor();
         if (selected != null) drawDrawer(graphics, journal, selected, right, bottom);
+        // The one place that has no arrows has to explain itself.
+        if (hovered == Guide.KITTYS_HOUSE) tooltip(graphics, Component.translatable(key(hovered) + ".detour"));
+    }
+
+    /** What is known of an act, on a sheet of its own, with its title. It grows with the journal. */
+    private void drawAct(GuiGraphicsExtractor graphics, JournalData journal, Act act) {
+        int left = Integer.MAX_VALUE, top = Integer.MAX_VALUE, right = Integer.MIN_VALUE, bottom = Integer.MIN_VALUE;
+        for (Guide guide : Guide.values()) {
+            if (Act.of(guide.place) != act || !journal.nodes().contains(guide.place.id) && !isRumoured(journal, guide)) continue;
+            left = Math.min(left, (int) centreX(guide));
+            right = Math.max(right, (int) centreX(guide));
+            top = Math.min(top, (int) centreY(guide));
+            bottom = Math.max(bottom, (int) centreY(guide));
+        }
+        if (left > right) return;
+        int margin = CARD / 2 + 11, colour = act == Act.ONE ? 0x6A5A20 : 0x7A2A22;
+        graphics.fill(left - margin, top - margin - 16, right + margin, bottom + margin, 0x16000000 | colour);
+        graphics.outline(left - margin, top - margin - 16, right - left + margin * 2, bottom - top + margin * 2 + 16, 0x50000000 | colour);
+        Component title = Component.translatable("journal.backrooms_level0.act." + act.number + ".title");
+        // As large as it can be without running over the edge.
+        float scale = Math.min(1.4F, (right - left + margin * 2 - 8) / (float) Math.max(1, font.width(title)));
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(left - margin + 5.0F, top - margin - 12.0F);
+        graphics.pose().scale(scale, scale);
+        graphics.text(font, title, 0, 0, 0xFF000000 | colour, false);
+        graphics.pose().popMatrix();
+    }
+
+    private void tooltip(GuiGraphicsExtractor graphics, Component text) {
+        List<FormattedCharSequence> lines = font.split(text, 190);
+        int wide = lines.stream().mapToInt(font::width).max().orElse(0) + 8, high = lines.size() * LINE + 6;
+        int x = Math.clamp(graphics.mouseX() + 10, MARGIN, Math.max(MARGIN, width - MARGIN - wide)), y = Math.clamp(graphics.mouseY() + 10, MARGIN, Math.max(MARGIN, height - MARGIN - high));
+        graphics.fill(x - 1, y - 1, x + wide + 1, y + high + 1, COVER);
+        graphics.fill(x, y, x + wide, y + high, DRAWER);
+        for (int i = 0; i < lines.size(); i++) graphics.text(font, lines.get(i), x + 4, y + 4 + i * LINE, INK, false);
     }
 
     /** Text that stays readable on top of whatever has been moved underneath it. */
@@ -268,8 +305,10 @@ final class JournalScreen extends Screen {
         add(rows, Component.translatable(key(guide)), INK, null, width);
         add(rows, Component.translatable("journal.backrooms_level0.tier." + guide.tier.name().toLowerCase(Locale.ROOT)),
                 0xFF000000 | guide.tier.colour, null, width);
+        add(rows, Component.translatable("journal.backrooms_level0.act." + Act.of(guide.place).number), FADED, null, width);
         gap(rows);
         add(rows, Component.translatable(key(guide) + ".text"), INK, null, width);
+        if (guide == Guide.KITTYS_HOUSE) add(rows, Component.translatable(key(guide) + ".detour"), INK, null, width);
 
         gap(rows);
         add(rows, Component.translatable("journal.backrooms_level0.ways"), FADED, null, width);

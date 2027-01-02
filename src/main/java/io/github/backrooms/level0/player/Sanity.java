@@ -84,7 +84,9 @@ public final class Sanity {
         Feature place = Places.at(level, player.blockPosition());
         if (place == Feature.MANILA_ROOM || place == Feature.REMINISCENCE) return 0.4F;
         // Music, something to eat, and no reason to run.
-        if (place == Feature.SNACKROOMS) return 0.35F;
+        if (place == Feature.SNACKROOMS || place == Feature.KITTYS_HOUSE || place == Feature.CRIMSON_FOREST) return 0.35F;
+        // Warm water, and nobody in it.
+        if (place == Feature.SUBLIMITY) return 0.2F;
         float comfort = comfort(level, player.blockPosition());
         if (isNearLamp(level, player.blockPosition())) return 0.5F + comfort;
         // Other people, and a door that closes.
@@ -104,16 +106,17 @@ public final class Sanity {
         return change;
     }
 
-    /** Music, a photograph and warm light: each kind helps once, and only where somebody has made the place their own. */
+    /** Music, a photograph, warm light and something to hug: each kind helps once, and only where somebody has made the place their own. */
     private static float comfort(ServerLevel level, BlockPos pos) {
-        boolean music = false, photo = false, light = false;
+        boolean music = false, photo = false, light = false, plush = false;
         for (BlockPos at : BlockPos.betweenClosed(pos.offset(-6, -2, -6), pos.offset(6, 4, 6))) {
             BlockState state = level.getBlockState(at);
             if (state.is(Act2Blocks.BOOMBOX)) music |= state.getValue(ComfortBlock.ON);
             else if (state.is(Act2Blocks.WARM_DESK_LAMP)) light |= state.getValue(ComfortBlock.ON);
             else if (state.is(Act2Blocks.FRAMED_PHOTO)) photo = true;
+            else if (state.is(Act2Blocks.PLUSH_CAT) || state.is(Act2Blocks.PLUSH_BUNNY) || state.is(Act2Blocks.PLUSH_BEAR)) plush = true;
         }
-        int kinds = (music ? 1 : 0) + (photo ? 1 : 0) + (light ? 1 : 0);
+        int kinds = (music ? 1 : 0) + (photo ? 1 : 0) + (light ? 1 : 0) + (plush ? 1 : 0);
         return kinds == 0 || !isClaimed(level, pos) ? 0.0F : kinds * 0.12F;
     }
 

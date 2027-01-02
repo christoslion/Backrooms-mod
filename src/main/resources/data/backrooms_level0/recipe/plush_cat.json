@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "W W",
+    "WSW",
+    "WRW"
+  ],
+  "key": {
+    "W": "minecraft:white_wool",
+    "S": "minecraft:string",
+    "R": "minecraft:red_dye"
+  },
+  "result": {
+    "id": "backrooms_level0:plush_cat"
+  }
+}

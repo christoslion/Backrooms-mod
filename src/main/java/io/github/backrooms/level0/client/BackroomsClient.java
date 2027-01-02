@@ -72,6 +72,15 @@ public final class BackroomsClient implements ClientModInitializer {
         creature(ModEntities.LUCKY_CRANE, CreatureShapes::luckyCrane, 0.3F, PLAIN, "lucky_crane");
         creature(ModEntities.DEALER, CreatureShapes::dealer, 0.5F, new boolean[3], "dealer", "dealer_1", "dealer_2");
 
+        // And whoever lives in the more famous places
+        creature(ModEntities.PARTYGOER, CreatureShapes::partygoer, 0.5F, GLOWING, "partygoer");
+        creature(ModEntities.KITTY, CreatureShapes::kitty, 0.4F, PLAIN, "kitty");
+        creature(ModEntities.PERFECTED, CreatureShapes::perfected, 0.0F, new boolean[] {true, true}, "perfected", "perfected_wrath");
+        creature(ModEntities.PURSUER, CreatureShapes::pursuer, 0.0F, GLOWING, "pursuer");
+        creature(ModEntities.BILGE_CRAWLER, CreatureShapes::bilgeCrawler, 0.3F, GLOWING, "bilge_crawler");
+        creature(ModEntities.LAMPLIGHTER, CreatureShapes::lamplighter, 0.4F, new boolean[] {true, true}, "lamplighter", "lamplighter_angry");
+        creature(ModEntities.TAR_HAND, CreatureShapes::tarHand, 0.0F, PLAIN, "tar_hand");
+
         screen(ModMenus.SLOTS, SlotsScreen::new);
         screen(ModMenus.BLACKJACK, BlackjackScreen::new);
         screen(ModMenus.ROULETTE, RouletteScreen::new);

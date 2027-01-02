@@ -50,6 +50,8 @@ public final class NoclipHandler {
     /** How far from where they should arrive people are put if that place is blocked, in blocks. */
     private static final int ARRIVAL_REACH = 12;
     private static final Map<ServerPlayer, Long> LAST_DOORWAY = new WeakHashMap<>();
+    /** Where a journey counts as having begun, if that is not where the player is. */
+    private static final Map<ServerPlayer, int[]> ORIGIN = new WeakHashMap<>();
 
     public static void register() {
         ServerTickEvents.END_LEVEL_TICK.register(level -> {
@@ -89,6 +91,7 @@ public final class NoclipHandler {
             if (last != null && Math.abs(level.getGameTime() - last) < DOORWAY_COOLDOWN) return;
             ThresholdBlock.Target target = feet.getValue(ThresholdBlock.TARGET);
             if (target == ThresholdBlock.Target.OUTSIDE) leave(player);
+            else if (sublevel == Sublevel.LEVEL_RUN) Run.finish(level, player);
             else travel(level, player, target.sublevel);
         } else if (level0) {
             checkRedRooms(level, player);
@@ -98,7 +101,7 @@ public final class NoclipHandler {
     }
 
     private static boolean isDeadly(ServerLevel level, @Nullable Sublevel sublevel) {
-        return sublevel == Sublevel.LEVEL_4 || sublevel != null && sublevel.isAct2()
+        return sublevel == Sublevel.LEVEL_4 || sublevel != null && sublevel.hasRealm()
                 && ((SublevelChunkGenerator) level.getChunkSource().getGenerator()).realm().isVoidDeadly();
     }
 
@@ -162,15 +165,39 @@ public final class NoclipHandler {
 
     /** Takes a player to a sublevel, or to Level 0 for null. Does nothing if that level is switched off. */
     public static boolean travel(ServerLevel from, ServerPlayer player, @Nullable Sublevel sublevel) {
+        if (sublevel == Sublevel.LEVEL_RUN) return Run.enter(from, player);
+        if (sublevel == Sublevel.KITTYS_HOUSE) {
+            // With a key. Then the way on is the way back.
+            Sublevel here = from.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator ? generator.sublevel : null;
+            return here != Sublevel.KITTYS_HOUSE && Detour.visit(from, player, here == Sublevel.LEVEL_RUN ? null : here);
+        }
+        return Detour.divert(from, player, sublevel) || transfer(from, player, sublevel);
+    }
+
+    /** The same, as if they had started at (x, z). */
+    static boolean transferFrom(ServerLevel from, ServerPlayer player, @Nullable Sublevel sublevel, int x, int z) {
+        ORIGIN.put(player, new int[] {x, z});
+        boolean there = transfer(from, player, sublevel);
+        ORIGIN.remove(player);
+        return there;
+    }
+
+    private static int[] origin(ServerPlayer player) {
+        int[] origin = ORIGIN.get(player);
+        return origin != null ? origin : new int[] {player.getBlockX(), player.getBlockZ()};
+    }
+
+    /** Without any detours. */
+    static boolean transfer(ServerLevel from, ServerPlayer player, @Nullable Sublevel sublevel) {
         if (sublevel != null && sublevel.host() != null) return enter(from, player, sublevel, false);
         ServerLevel target = from.getServer().getLevel(sublevel == null ? BackroomsMod.LEVEL_0 : BackroomsMod.dimension(sublevel));
-        if (target == null || target == from) return false;
+        if (target == null || target == from && target == player.level()) return false;
         if (!isOn(from, sublevel)) {
             player.sendOverlayMessage(Component.translatable("message.backrooms_level0.sealed"));
             return false;
         }
 
-        int x = player.getBlockX(), z = player.getBlockZ();
+        int x = origin(player)[0], z = origin(player)[1];
         if (sublevel == Sublevel.HUB) {
             forgetWayBack(player);
             player.addTag(HUB_TAG + ":" + x + ":" + z);
@@ -199,6 +226,8 @@ public final class NoclipHandler {
      * have been, and well away from every doorway that leads back. Otherwise the same as walking in.
      */
     public static boolean turnKey(ServerLevel from, ServerPlayer player, @Nullable Sublevel sublevel) {
+        // A key only ever opens the door that is on it, except that Kitty has a hand in everything.
+        if (sublevel != null && Detour.divert(from, player, sublevel)) return true;
         if (sublevel != null && sublevel.host() != null) return enter(from, player, sublevel, true);
         ServerLevel target = from.getServer().getLevel(sublevel == null ? BackroomsMod.LEVEL_0 : BackroomsMod.dimension(sublevel));
         if (sublevel == Sublevel.HUB || target == null || target == from || !isOn(from, sublevel)) return travel(from, player, sublevel);
@@ -216,7 +245,7 @@ public final class NoclipHandler {
     private static boolean enter(ServerLevel from, ServerPlayer player, Sublevel sublevel, boolean anywhere) {
         ServerLevel target = from.getServer().getLevel(BackroomsMod.dimension(sublevel.host()));
         BlockPos landing = target == null || !isOn(from, sublevel) ? null
-                : Landings.zone(target, sublevel, player.getBlockX(), player.getBlockZ(), anywhere ? player.getRandom() : null);
+                : Landings.zone(target, sublevel, origin(player)[0], origin(player)[1], anywhere ? player.getRandom() : null);
         if (landing == null) {
             player.sendOverlayMessage(Component.translatable("message.backrooms_level0.sealed"));
             return false;
@@ -267,8 +296,15 @@ public final class NoclipHandler {
             return;
         }
         List<Sublevel> choices = Arrays.stream(Sublevel.values())
-                .filter(sublevel -> sublevel != Sublevel.HUB && isOn(from, sublevel)).toList();
+                .filter(sublevel -> sublevel != Sublevel.HUB && sublevel != Sublevel.KITTYS_HOUSE && sublevel != Sublevel.LEVEL_RUN && isOn(from, sublevel)).toList();
         if (!choices.isEmpty()) travel(from, player, choices.get(player.getRandom().nextInt(choices.size())));
+    }
+
+    /** To an exact place, or as close to it as there is room. */
+    static boolean put(ServerPlayer player, ServerLevel target, int x, int y, int z) {
+        target.getChunk(new BlockPos(x, y, z));
+        send(player, target, x + 0.5, y, z + 0.5, player.getYRot());
+        return true;
     }
 
     private static void leave(ServerPlayer player) {

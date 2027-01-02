@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": "backrooms_level0:pool_tile",
+    "D": "minecraft:prismarine_shard"
+  },
+  "result": {
+    "id": "backrooms_level0:pool_mosaic",
+    "count": 8
+  }
+}

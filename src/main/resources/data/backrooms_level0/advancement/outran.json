@@ -1,0 +1,31 @@
+{
+  "parent": "backrooms_level0:act_2",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "outran"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:emergency_light"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.outran.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.outran.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

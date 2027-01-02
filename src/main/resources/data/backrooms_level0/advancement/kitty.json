@@ -1,0 +1,28 @@
+{
+  "parent": "backrooms_level0:act_2",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_974"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:plush_cat"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.kitty.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.kitty.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

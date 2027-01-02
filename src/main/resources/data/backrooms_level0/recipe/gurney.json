@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "III"
+  ],
+  "key": {
+    "W": "minecraft:white_wool",
+    "I": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "backrooms_level0:gurney"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "backrooms_level0:ambient.crimson"
+    },
+    "minecraft:visual/fog_color": "#867278",
+    "minecraft:visual/fog_start_distance": 18.0,
+    "minecraft:visual/fog_end_distance": 150.0,
+    "minecraft:visual/ambient_light_color": "#74545a",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:crimson_spore"
+        },
+        "probability": 0.006
+      }
+    ],
+    "minecraft:visual/water_fog_color": "#3c1018",
+    "minecraft:visual/water_fog_start_distance": 2.0,
+    "minecraft:visual/water_fog_end_distance": 24.0
+  },
+  "has_precipitation": false,
+  "temperature": 0.3,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#5a2c38",
+    "grass_color": "#a02030",
+    "foliage_color": "#a02030"
+  },
+  "carvers": [],
+  "features": []
+}

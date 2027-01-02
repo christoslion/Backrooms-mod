@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:string",
+    "minecraft:slime_ball",
+    "minecraft:yellow_dye"
+  ],
+  "result": {
+    "id": "backrooms_level0:yellow_balloon",
+    "count": 3
+  }
+}

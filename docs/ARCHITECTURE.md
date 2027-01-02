@@ -63,7 +63,7 @@ A car is 2 by 4 blocks: the roof belongs to the model of the block below it, and
 adds up what hits the same victim and hurts it once. A shot is announced to every `BackroomsMonster`
 within 40 blocks through `hear`, and within 72 blocks if there is a free line between them. A flare uses `distract` instead, which also makes them let go of a target.
 
-## Act II
+## Act 2
 
 Every level from 5 on is a `Realm`: one class that fills columns of blocks and says where doorways and people go. `Roads` says how they are
 connected, and `Realms` which class builds which. Doorways follow the same rules as in Levels 1 to 4, because they use the same `Sites`.
@@ -89,7 +89,22 @@ clicks for walls and creatures, pipes, and waves.
 **Jobs and friends.** A `Jobs.Slip` only says which outpost, day and number it is, and the rest follows from that. `Regulars` adds up what somebody has spent at an
 outpost. Both use the tallies in `WorldRecords`.
 
-**Act II begins** when the journal of a player first contains Level 5, see `SecondAct`. Nothing else is saved.
+**Act 2 begins** when the journal of a player first contains Level 5, see `SecondAct`. Nothing else is saved.
+
+**Acts.** Nobody keeps a list of what belongs where. `Act` takes Levels 0 to 4 and 5 to 11 as fixed points and measures how many doorways every other place is away from
+them, in the graph of `Connections`. Ties go to the place that leads there first. `Act.TAGGED` is for the two places that can be reached from anywhere. The journal, the headings
+of the game rules and a test of the advancements all ask `Act.of`. `Guide` finds a square in the journal for a new place by itself, next to its parent. So a new level needs an entry
+in `Feature`, `Sublevel`, `Roads`, `Realms` and `Guide`, its files, and nothing else.
+
+**Level 974** has no doorway. `Detour.divert` is asked before every journey, and writes down what it has interrupted as a `Trip` in `WorldRecords`. `Detour.release` carries on
+from there, with the position that the journey started at.
+
+**Level !** is `Run`. Whoever would die in the Backrooms for the first time is healed in `ALLOW_DEATH`, and sent off when the tick is over. The pursuit is a number, the block it has reached:
+the three creatures are only put where it is. Nobody dies in the corridor. They are sent back first, and then die where their things can be found.
+
+**The fold** of the Crimson Forest is a modifier on the gravity attribute that makes it negative. The game does the rest, on both sides.
+
+**Slides** are traced block by block when somebody sits down. The rider sits on an invisible display entity, which is moved along that path.
 
 **The casino** never trusts the screen. A click sends a button number, `GameMenu` decides, and numbers go back. The dealer's hidden card is
 not sent until the round is over.
@@ -102,12 +117,17 @@ not sent until the round is over.
 | **5.3** | The Library Mind is the falling books and the forgetting. The Archivist gives it hands |
 | **5.5** | The plain goes on for ever |
 | **6** | Lights that are carried go out within a second, and placed ones break. The sounds to find a way by are this mod's own. The tripwire to 6.1 is an ordinary rare doorway |
-| **6.1** | Machines hold four snacks and get one back about every seven minutes. They take the caps from Act I, so there is one currency for food and one for games |
+| **6.1** | Machines hold four snacks and get one back about every seven minutes. They take the caps from Act 1, so there is one currency for food and one for games |
 | **6.2** | The red light rule is this mod's own. On the wiki she is only a voice |
 | **6.3** | Without any marks nobody could find a way, so the paint has worn off where people walk |
 | **7** | 140 blocks deep, not kilometres. The four zones are two biomes. The Fort is not there |
 | **7.7** | One lighthouse in the whole level, as on the wiki. It stands in the middle |
 | **Hadal, Tartareal** | The bottom is at y 4. Doorways are in diving bells, because a doorway under water would drown whoever arrives |
+| **Sublimity** | Two storeys, 20 blocks apart, without an end. The deep pools are 14 blocks deep, and somebody can always get out of them |
+| **Level Fun** | 200 blocks wide. Partygoers wait while they are watched, so that there is something to do about them |
+| **Crimson Forest** | The source is the Backrooms Freewriting wiki. What is taken from it: the Perfected, the fold, the forest in the sky, the cabins of Rosewood at Bigrock Lake, and the cold. The rest is filled in |
+| **974** | Kitty never speaks. The computer does it for her, and knows where its reader was going |
+| **!** | Much shorter for the legs than it looks: Speed IV, no hunger. The pursuit gets faster, but is never more than 72 blocks away |
 | **8** | Ordinary gravity, and no flooding. The 9th Road is a row of lamps. Wranglers would be too large |
 | **8.1** | The collapse the page describes has not happened yet, so there are ways in and out |
 | **The Sanctum** | One in total, inside Level 8. The Blood Gate stays shut |

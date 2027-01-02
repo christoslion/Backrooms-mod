@@ -1,0 +1,333 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "black": "backrooms_level0:block/mat_black",
+    "bunting_a": "backrooms_level0:block/mat_bunting_a",
+    "bunting_b": "backrooms_level0:block/mat_bunting_b",
+    "bunting_c": "backrooms_level0:block/mat_bunting_c",
+    "particle": "backrooms_level0:block/mat_black"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        15,
+        7.7
+      ],
+      "to": [
+        16,
+        15.6,
+        8.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#black"
+        },
+        "south": {
+          "texture": "#black"
+        },
+        "east": {
+          "texture": "#black"
+        },
+        "west": {
+          "texture": "#black"
+        },
+        "up": {
+          "texture": "#black"
+        },
+        "down": {
+          "texture": "#black"
+        }
+      }
+    },
+    {
+      "from": [
+        1.0,
+        13.5,
+        7.8
+      ],
+      "to": [
+        5.0,
+        15.0,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bunting_a"
+        },
+        "south": {
+          "texture": "#bunting_a"
+        },
+        "east": {
+          "texture": "#bunting_a"
+        },
+        "west": {
+          "texture": "#bunting_a"
+        },
+        "up": {
+          "texture": "#bunting_a"
+        },
+        "down": {
+          "texture": "#bunting_a"
+        }
+      }
+    },
+    {
+      "from": [
+        1.7,
+        12.0,
+        7.8
+      ],
+      "to": [
+        4.3,
+        13.5,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bunting_a"
+        },
+        "south": {
+          "texture": "#bunting_a"
+        },
+        "east": {
+          "texture": "#bunting_a"
+        },
+        "west": {
+          "texture": "#bunting_a"
+        },
+        "up": {
+          "texture": "#bunting_a"
+        },
+        "down": {
+          "texture": "#bunting_a"
+        }
+      }
+    },
+    {
+      "from": [
+        2.4,
+        10.5,
+        7.8
+      ],
+      "to": [
+        3.6,
+        12.0,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bunting_a"
+        },
+        "south": {
+          "texture": "#bunting_a"
+        },
+        "east": {
+          "texture": "#bunting_a"
+        },
+        "west": {
+          "texture": "#bunting_a"
+        },
+        "up": {
+          "texture": "#bunting_a"
+        },
+        "down": {
+          "texture": "#bunting_a"
+        }
+      }
+    },
+    {
+      "from": [
+        6.0,
+        13.5,
+        7.8
+      ],
+      "to": [
+        10.0,
+        15.0,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bunting_b"
+        },
+        "south": {
+          "texture": "#bunting_b"
+        },
+        "east": {
+          "texture": "#bunting_b"
+        },
+        "west": {
+          "texture": "#bunting_b"
+        },
+        "up": {
+          "texture": "#bunting_b"
+        },
+        "down": {
+          "texture": "#bunting_b"
+        }
+      }
+    },
+    {
+      "from": [
+        6.7,
+        12.0,
+        7.8
+      ],
+      "to": [
+        9.3,
+        13.5,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bunting_b"
+        },
+        "south": {
+          "texture": "#bunting_b"
+        },
+        "east": {
+          "texture": "#bunting_b"
+        },
+        "west": {
+          "texture": "#bunting_b"
+        },
+        "up": {
+          "texture": "#bunting_b"
+        },
+        "down": {
+          "texture": "#bunting_b"
+        }
+      }
+    },
+    {
+      "from": [
+        7.4,
+        10.5,
+        7.8
+      ],
+      "to": [
+        8.6,
+        12.0,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bunting_b"
+        },
+        "south": {
+          "texture": "#bunting_b"
+        },
+        "east": {
+          "texture": "#bunting_b"
+        },
+        "west": {
+          "texture": "#bunting_b"
+        },
+        "up": {
+          "texture": "#bunting_b"
+        },
+        "down": {
+          "texture": "#bunting_b"
+        }
+      }
+    },
+    {
+      "from": [
+        11.0,
+        13.5,
+        7.8
+      ],
+      "to": [
+        15.0,
+        15.0,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bunting_c"
+        },
+        "south": {
+          "texture": "#bunting_c"
+        },
+        "east": {
+          "texture": "#bunting_c"
+        },
+        "west": {
+          "texture": "#bunting_c"
+        },
+        "up": {
+          "texture": "#bunting_c"
+        },
+        "down": {
+          "texture": "#bunting_c"
+        }
+      }
+    },
+    {
+      "from": [
+        11.7,
+        12.0,
+        7.8
+      ],
+      "to": [
+        14.3,
+        13.5,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bunting_c"
+        },
+        "south": {
+          "texture": "#bunting_c"
+        },
+        "east": {
+          "texture": "#bunting_c"
+        },
+        "west": {
+          "texture": "#bunting_c"
+        },
+        "up": {
+          "texture": "#bunting_c"
+        },
+        "down": {
+          "texture": "#bunting_c"
+        }
+      }
+    },
+    {
+      "from": [
+        12.4,
+        10.5,
+        7.8
+      ],
+      "to": [
+        13.6,
+        12.0,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bunting_c"
+        },
+        "south": {
+          "texture": "#bunting_c"
+        },
+        "east": {
+          "texture": "#bunting_c"
+        },
+        "west": {
+          "texture": "#bunting_c"
+        },
+        "up": {
+          "texture": "#bunting_c"
+        },
+        "down": {
+          "texture": "#bunting_c"
+        }
+      }
+    }
+  ]
+}

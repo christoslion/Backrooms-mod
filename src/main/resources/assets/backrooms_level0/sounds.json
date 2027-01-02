@@ -1008,5 +1008,149 @@
         "volume": 0.7
       }
     ]
+  },
+  "ambient.pools": {
+    "subtitle": "subtitles.backrooms_level0.ambient.pools",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/pools",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.party": {
+    "subtitle": "subtitles.backrooms_level0.ambient.party",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/party",
+        "stream": true,
+        "volume": 0.45
+      }
+    ]
+  },
+  "ambient.crimson": {
+    "subtitle": "subtitles.backrooms_level0.ambient.crimson",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/crimson",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.pink_house": {
+    "subtitle": "subtitles.backrooms_level0.ambient.pink_house",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/pink_house",
+        "stream": true,
+        "volume": 0.4
+      }
+    ]
+  },
+  "ambient.corridor_run": {
+    "subtitle": "subtitles.backrooms_level0.ambient.corridor_run",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/corridor_run",
+        "stream": true,
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.partygoer.giggle": {
+    "subtitle": "subtitles.backrooms_level0.entity.partygoer.giggle",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/giggle1",
+        "volume": 1
+      },
+      {
+        "name": "backrooms_level0:entity/giggle2",
+        "volume": 1
+      }
+    ]
+  },
+  "balloon.pop": {
+    "subtitle": "subtitles.backrooms_level0.balloon.pop",
+    "sounds": [
+      {
+        "name": "backrooms_level0:block/pop",
+        "volume": 1
+      }
+    ]
+  },
+  "entity.kitty.purr": {
+    "subtitle": "subtitles.backrooms_level0.entity.kitty.purr",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/purr",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.perfected.hum": {
+    "subtitle": "subtitles.backrooms_level0.entity.perfected.hum",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/perfected_hum",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.perfected.beam": {
+    "subtitle": "subtitles.backrooms_level0.entity.perfected.beam",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/perfected_beam",
+        "volume": 1
+      }
+    ]
+  },
+  "entity.pursuer.roar": {
+    "subtitle": "subtitles.backrooms_level0.entity.pursuer.roar",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/pursuer_roar",
+        "volume": 1
+      }
+    ]
+  },
+  "pursuit": {
+    "subtitle": "subtitles.backrooms_level0.pursuit",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/pursuit",
+        "volume": 1
+      }
+    ]
+  },
+  "entity.lamplighter.creak": {
+    "subtitle": "subtitles.backrooms_level0.entity.lamplighter.creak",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/lamplighter",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.tar_hand.grab": {
+    "subtitle": "subtitles.backrooms_level0.entity.tar_hand.grab",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/tar_grab",
+        "volume": 0.9
+      }
+    ]
+  },
+  "slide": {
+    "subtitle": "subtitles.backrooms_level0.slide",
+    "sounds": [
+      {
+        "name": "backrooms_level0:block/slide",
+        "volume": 0.7
+      }
+    ]
   }
 }

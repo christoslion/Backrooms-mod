@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:oak_leaves",
+    "D": "minecraft:red_dye"
+  },
+  "result": {
+    "id": "backrooms_level0:crimson_foliage",
+    "count": 8
+  }
+}

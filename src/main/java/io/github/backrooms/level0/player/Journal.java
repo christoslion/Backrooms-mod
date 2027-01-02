@@ -49,6 +49,11 @@ public final class Journal {
     public static void arrive(ServerPlayer player) {
         ServerLevel level = player.level();
         Feature place = Places.at(level, player.blockPosition());
+        if (place == Feature.KITTYS_HOUSE) {
+            // A detour, not a connection. Where they were before still counts as where they come from.
+            visit(player, place);
+            return;
+        }
         Feature before = place == null ? LAST_PLACE.remove(player) : LAST_PLACE.put(player, place);
         if (place == null) {
             if (before != null) ModTriggers.fire(player, "escaped");
@@ -72,6 +77,17 @@ public final class Journal {
         }
         if (SecondAct.hasBegun(journal) && !SecondAct.hasBegun(old)) SecondAct.begin(player);
         milestones(player, journal);
+    }
+
+    /** Writes down that there is such a place, and nothing about how to get there. */
+    private static void visit(ServerPlayer player, Feature place) {
+        JournalData old = PlayerData.journal(player);
+        if (old.nodes().contains(place.id)) return;
+        PlayerData.setJournal(player, old.withNode(place.id));
+        ModTriggers.fire(player, "entered_" + place.id);
+        WorldRecords.of(player.level().getServer()).find(place);
+        player.sendOverlayMessage(Component.translatable("message.backrooms_level0.journal.place", Component.translatable("journal.backrooms_level0." + place.id)));
+        milestones(player, PlayerData.journal(player));
     }
 
     private static void milestones(ServerPlayer player, JournalData journal) {

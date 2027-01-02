@@ -55,7 +55,7 @@ public final class LevelHazards {
     private static void tick(ServerLevel level) {
         if (level.players().isEmpty() || !(level.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator)) return;
         Sublevel sublevel = generator.sublevel;
-        if (!sublevel.isAct1() && sublevel != Sublevel.HUB) return;
+        if (!sublevel.hasLayout() && sublevel != Sublevel.HUB) return;
         LevelLayout layout = sublevel == Sublevel.HUB ? null : generator.layout();
         long time = level.getGameTime();
         for (ServerPlayer player : List.copyOf(level.players())) {

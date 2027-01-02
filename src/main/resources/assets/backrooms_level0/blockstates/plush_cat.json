@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "backrooms_level0:block/plush_cat"
+    },
+    "facing=east": {
+      "model": "backrooms_level0:block/plush_cat",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "backrooms_level0:block/plush_cat",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "backrooms_level0:block/plush_cat",
+      "y": 270
+    }
+  }
+}

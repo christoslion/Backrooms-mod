@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Optional;
 
 import com.mojang.serialization.Codec;
+import io.github.backrooms.level0.player.Places;
+import io.github.backrooms.level0.world.Feature;
 import io.github.backrooms.level0.registry.ModItems;
 import io.github.backrooms.level0.registry.ModTriggers;
 import io.github.backrooms.level0.world.Outpost;
@@ -200,6 +202,7 @@ public class Survivor extends AbstractVillager implements Creature {
         if (!isTrader()) return;
         long seed = getUUID().getLeastSignificantBits();
         if (elsewhere.isEmpty()) Trades.fill(getOffers(), home, seed);
+        else if (elsewhere.equals(Feature.CRIMSON_FOREST.id)) Trades.rosewood(getOffers(), seed);
         else Trades.snacks(getOffers(), seed);
     }
 
@@ -217,6 +220,7 @@ public class Survivor extends AbstractVillager implements Creature {
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if (source.getEntity() instanceof ServerPlayer player && !player.isCreative() && Places.at(level, blockPosition()) == Feature.CRIMSON_FOREST) Perfected.offend(player);
         return (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || source.isCreativePlayer()) && super.hurtServer(level, source, amount);
     }
 

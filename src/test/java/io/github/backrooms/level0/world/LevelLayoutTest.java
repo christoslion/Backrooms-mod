@@ -101,7 +101,7 @@ class LevelLayoutTest {
         Set<Sublevel> reached = new HashSet<>();
         boolean garden = false, locked = false;
         for (Sublevel level : Sublevel.values()) {
-            if (!level.isAct1() || HALLS.contains(level)) continue;
+            if (!level.hasLayout() || HALLS.contains(level)) continue;
             LevelLayout layout = new LevelLayout(level, 99, Feature.ALL);
             for (int cx = -160; cx < 160; cx++) {
                 for (int cz = -160; cz < 160; cz++) {
@@ -115,7 +115,7 @@ class LevelLayoutTest {
         assertTrue(rooms.equals(EnumSet.allOf(LevelLayout.Room.class)), "missing rooms, only found " + rooms);
         assertTrue(garden && locked, "missing region");
         for (Sublevel level : Sublevel.values()) {
-            if (level.isAct1()) assertTrue(reached.contains(level), "nothing leads to " + level);
+            if (level.hasLayout()) assertTrue(reached.contains(level), "nothing leads to " + level);
         }
         LevelLayout alone = new LevelLayout(Sublevel.LEVEL_2, 99, EnumSet.of(Feature.LEVEL_2));
         for (int c = 0; c < 50; c++) assertTrue(alone.exit(c, c) == null, "exit to a level that is switched off");

@@ -14,7 +14,8 @@
 <a href="#level-0-sublevels-and-the-hub">Sublevels</a> ·
 <a href="#levels-1-to-4">Levels 1 to 4</a> ·
 <a href="#outposts">Outposts</a> ·
-<a href="#act-ii">Act II</a> ·
+<a href="#act-2">Act 2</a> ·
+<a href="#the-iconic-places">Poolrooms, Level Fun, Kitty</a> ·
 <a href="#your-own-fort">Your fort</a> ·
 <a href="#staying-alive">Staying alive</a> ·
 <a href="#field-journal">Journal</a> ·
@@ -176,10 +177,12 @@ Outposts deal in **Stamped Bottle Caps**, which cannot be crafted:
 2. Right-click the **cap press** in any outpost to have up to 8 stamped at a time. A press anywhere else does nothing.
 3. Spend them. Traders also pay caps for **Scrap Metal**, **Dead Batteries** and a few other things.
 
-## Act II
+## Act 2
 
-Level 4 used to be the end. Now its way on leads to **Level 5**, and the first step into it begins Act II: your journal says so, and from then on you
-may hear music in places where there is none. There is no Act III and no way to win. Find a place, and live there.
+**Act 1 — The Threshold & Foundation** is Levels 0 to 4. **Act 2 — The Deep Sandbox & Iconic Shifts** is everything after that.
+
+The way on from Level 4 leads to **Level 5**, and the first step into it begins Act 2: your journal says so, and from then on you
+may hear music in places where there is none. There is no Act 3 and no way to win. Find a place, and live there.
 
 ### Level 5 and the hotel
 
@@ -204,7 +207,7 @@ The sub-levels are hidden in Level 5 like all others. The way to Level 6 is down
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/level-6.png" alt="Level 6: Lights Out"><br><b>Level 6: Lights Out</b><br>Nothing gives light here, not even a beacon. <b>You have to listen.</b> <a href="#finding-your-way-in-level-6">How</a></td>
-<td width="50%" valign="top"><img src="docs/level-6-1.png" alt="Level 6.1: The Snackrooms"><br><b>Level 6.1: The Snackrooms</b><br>Six rooms around a food court, and <b>people</b> who never left. One of them cooks, and sells it. The safest place in Act II. <b>Snack Machines</b> take one stamped cap each, hold four snacks, and slowly fill up again. Search the fridges and shelves.</td>
+<td width="50%" valign="top"><img src="docs/level-6-1.png" alt="Level 6.1: The Snackrooms"><br><b>Level 6.1: The Snackrooms</b><br>Six rooms around a food court, and <b>people</b> who never left. One of them cooks, and sells it. The safest place in Act 2. <b>Snack Machines</b> take one stamped cap each, hold four snacks, and slowly fill up again. Search the fridges and shelves.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/level-6-2.png" alt="Level 6.2: The Neon Maze"><br><b>Level 6.2: The Neon Maze</b><br>Follow the lines in the floor. A woman sings. <b>When she turns red, stand still</b> for five seconds.</td>
@@ -281,7 +284,41 @@ In Level 7, pressure starts to hurt about 90 blocks down.
 </tr>
 </table>
 
-Nothing comes after Level 11. Its doorways lead to the Refuge, back to the fields, and straight to the Snackrooms.
+Nothing comes after Level 11. Its doorways lead to the Refuge, back to the fields, and straight to the Snackrooms, and to **Sublimity**.
+
+### The iconic places
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/sublimity.png" alt="Sublimity: The Poolrooms"><br><b>Sublimity: The Poolrooms</b><br>Two storeys of warm pools, canals, pillars and slides, without an end. Nobody lives here, and nothing hunts. Good for your nerves. <b>Way in:</b> hidden in Level 11 and Level 7. Level 11 and Sublimity lead to each other.</td>
+<td width="50%" valign="top"><img src="docs/level-fun.png" alt="Level Fun =)"><br><b>Level Fun =)</b><br>A party, 200 blocks wide. <b>Partygoers</b> stand and smile while you look at them from a distance, and come closer when you do not. Every balloon that pops calls them. <b>Way in:</b> a cheerful door in the Snackrooms, or hidden in Level 5. It does not lead back. Two other doors lead out, in opposite corners.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/crimson-forest.png" alt="The Crimson Forest"><br><b>The Crimson Forest</b><br>Cold air, red trees, and people in cabins at <b>Bigrock Lake</b>. Climb the old tree with the ladder: 100 blocks up, <b>you fall up</b>, and can walk on the forest that hangs there. <b>Crouch</b> to come back down gently. Leave the villagers alone, or the <b>Perfected</b> will see it.<br><b>Way in:</b> hidden in Level 5 and Level 10</td>
+<td width="50%" valign="top"><img src="docs/level-974.png" alt="Level 974: Kitty's House"><br><b>Level 974: Kitty's House</b><br>A pink house with full fridges, running water and a computer. <b>Kitty</b> is three metres tall, has no face, and has never hurt anybody. <a href="#a-detour-to-kitty">How to get there</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-run.png" alt="Level !: Run For Your Life!"><br><b>Level !: Run For Your Life!</b><br>A hospital corridor, <b>10,000 blocks</b> long. You are fast, never hungry, and never tired. Something behind you is not tired either. About 15 minutes if you do not stop. <b>Way in:</b> a door without a sign in Level 5 or Level Fun, or <a href="#the-first-time-you-die">your first death</a></td>
+</tr>
+</table>
+
+**Slides:** right-click any block of a slide, and you go down all of it. They can be crafted, and they turn corners.
+**Bouncy castles** throw you up again and never hurt.
+
+### A detour to Kitty
+
+No door leads to Level 974. Hold **something cute** in either hand while you go from one level to another, by doorway, key or noclip. One time in twenty, you end up at Kitty’s instead.
+A plush, a balloon, a pink flower, a cake, a cookie, a poppy or an axolotl in a bucket will do. Stay as long as you like. Then **give Kitty something cute**, and you arrive where you were going.
+This works again and again. In your journal, Level 974 has no arrows. Point at it to read why. There is also a [Level Key](#level-keys).
+
+### The first time you die
+
+The first time something in the Backrooms would kill you, it does not. You wake up in **Level !**, healed and fed, with everything you carried.
+
+- **Reach the other end** and you are back where it happened, healed. Whatever was near you is gone.
+- **Get caught** and you die after all. Your things lie where it happened the first time, not in the corridor.
+
+It happens once for each player. A Totem of Undying is used up first. Switch off `backrooms_level0:generate_level_run` if you do not want it.
 
 ## Your own fort
 
@@ -364,6 +401,13 @@ Moths count separately, and groups can go over the limit. They come from out of 
 | **Lucky Crane** | 11 | Give it paper for luck |
 | **Dealer** | 9.2, 10.2, 11 | Trades. Hit one and all of them come |
 | **The Drowned** | 0.5 | Never stops, dissolves in water |
+| **Partygoer** | Level Fun | Stands still while you look at it from more than six blocks away. Keep your eyes on it, and leave the balloons alone |
+| **Kitty** | 974 | Harmless, always. Wants something cute |
+| **The Perfected** | Crimson Forest | Destroys everything that hunts people there. Ignores you, unless you attack somebody |
+| **The Pursuers** | Level ! | Do not stop |
+| **Bilge Crawler** | 7.6 | Fast in the water, helpless out of it. Stay on the planks |
+| **Lamplighter** | 9.2, 11, 11.2 | Kind to whoever stands in the light, and good for their nerves. Hunts people in the dark. Step under a lamp, and it lets go |
+| **Tar Hand** | 8 | Cannot move. Pulls you in from five blocks away. Creep past it |
 
 ### Wounds
 
@@ -630,6 +674,10 @@ away from doorways:
 | <img src="docs/icons/level_key_9_2.png" width="36" alt=""> | **Level Key: 9.2** | The Black Market | Asphalt |
 | <img src="docs/icons/level_key_10_2.png" width="36" alt=""> | **Level Key: 10.2** | Hay Bale Heaven | Hay Block |
 | <img src="docs/icons/level_key_11_2.png" width="36" alt=""> | **Level Key: 11.2** | The Refuge | Snow Block |
+| <img src="docs/icons/level_key_sublimity.png" width="36" alt=""> | **Level Key: Sublimity** | Sublimity, the Poolrooms | Pool Tile |
+| <img src="docs/icons/level_key_level_fun.png" width="36" alt=""> | **Level Key: Level Fun** | Level Fun | Party Wallpaper |
+| <img src="docs/icons/level_key_crimson_forest.png" width="36" alt=""> | **Level Key: Crimson Forest** | The Crimson Forest | Crimson Turf |
+| <img src="docs/icons/level_key_974.png" width="36" alt=""> | **Level Key: 974** | Kitty’s House | Kitty Wallpaper |
 
 Manila Room, Red Rooms, 0.2, 0.3, 1.2 and 2.1 are only parts of a level. Their keys take you to the closest one, and
 also work when you are already in that level. Only outposts have no key.
@@ -701,16 +749,17 @@ Everything is sorted into ten tabs, all on one page. Click the arrows above the 
 
 | Blocks | Items |
 | --- | --- |
-| Level 0 & Hub | Food & Drinks |
-| Levels 1 to 4 | Tools & Weapons |
-| Level 5 | Keys & Finds |
-| Levels 6 & 7 | Spawn Eggs |
+| Level 0 & Hub | Food, Tools & Weapons |
+| Levels 1 to 4 | Keys & Finds |
+| Level 5 | Spawn Eggs |
+| Levels 6 & 7 | |
 | Levels 8 to 11 | |
+| Pools, Parties & Kitty | |
 | Outposts & Fort | |
 
-<p align="center"><img src="docs/spawn-eggs.png" alt="The spawn eggs of all 33 creatures" width="792"></p>
+<p align="center"><img src="docs/spawn-eggs.png" alt="The spawn eggs of all 40 creatures" width="792"></p>
 
-There is a **spawn egg for every creature**, 33 in all. You cannot get them in survival.
+There is a **spawn egg for every creature**, 40 in all. You cannot get them in survival.
 
 - Whatever comes out of an egg stays. It does not wander off like the ones that find you by themselves.
 - **Bellhop** still bows out if you keep looking at him for seven seconds, like he always does.
@@ -722,7 +771,7 @@ There is a **spawn egg for every creature**, 33 in all. You cannot get them in s
 ## Choose your levels
 
 You can switch any level off when you create a world:
-**Create New World → More → Game Rules → Backrooms levels**.
+**Create New World → More → Game Rules**, and there under **Backrooms: Act 1** and **Act 2**.
 
 | Game rule | Switches off |
 | --- | --- |
@@ -737,12 +786,14 @@ You can switch any level off when you create a world:
 | `backrooms_level0:generate_the_hub` | The Hub |
 | `backrooms_level0:generate_level_1`, `_2`, `_3`, `_4` | That level |
 | `backrooms_level0:generate_level_1_1`, `_1_3`, `_1_5`, `_3_5` | That sublevel |
-| `backrooms_level0:generate_level_5`, `_5_1`, `_5_2`, `_5_3`, `_5_5` | That level of Act II |
+| `backrooms_level0:generate_level_5`, `_5_1`, `_5_2`, `_5_3`, `_5_5` | That level of Act 2 |
 | `backrooms_level0:generate_level_6`, `_6_1`, `_6_2`, `_6_3`, `_6_31` | The same for Level 6 |
 | `backrooms_level0:generate_level_7`, `_7_6`, `_7_7`, `_7_8` | The same for Level 7 |
 | `backrooms_level0:generate_hadal_zone`, `_tartareal_zone` | The deep zones |
 | `backrooms_level0:generate_level_8`, `_8_1`, `_sanctum_subterraneous` | Level 8 and what belongs to it |
 | `backrooms_level0:generate_level_9`, `_9_2`, `_10`, `_10_2`, `_11`, `_11_2` | That level |
+| `backrooms_level0:generate_sublimity`, `_level_fun`, `_crimson_forest`, `_level_974` | The iconic places |
+| `backrooms_level0:generate_level_run` | Level !, and with it the second chance |
 | `backrooms_level0:generate_level_1_2`, `_2_1` | The Concrete Garden, Locked |
 | `backrooms_level0:generate_base_alpha`, `_traders_vault`, `_el3a`, `_office_market` | That outpost |
 | `backrooms_level0:diegetic_navigation` | Spinning compasses and hidden coordinates |
@@ -776,7 +827,7 @@ Outposts and doorways, from inside the level they are in. Click the coordinates 
 | `el3a` | Level 2 |
 | `office_market` | Level 4 |
 | `doorway_level_7_8`, `doorway_level_8_1`, `doorway_sanctum_subterraneous`, `doorway_level_9_2`, `doorway_level_10_2`, `doorway_level_11`, `doorway_level_11_2` | Level 7, 8, 8, 9, 10, 10, 10: the places inside them |
-| `next_exit` | Levels 0 to 4, and the numbered levels of Act II |
+| `next_exit` | Levels 0 to 4, and the numbered levels of Act 2 |
 | `way_back` | Everywhere except Level 0 and the Hub |
 | `doorway_level_2`, `doorway_level_1_3`, `doorway_the_hub` and so on | Levels 0 to 4, for the levels they lead to |
 
@@ -801,11 +852,21 @@ Inside Level 1 and Level 2:
 Dimensions: `level_0`, `level_0_1`, `level_0_5`, `level_0_7`, `the_hub`, `level_1`, `level_1_1`, `level_1_3`, `level_1_5`,
 `level_2`, `level_3`, `level_3_5`, `level_4`, `level_5`, `level_5_1`, `level_5_2`, `level_5_3`, `level_5_5`,
 `level_6`, `level_6_1`, `level_6_2`, `level_6_3`, `level_6_31`, `level_7`, `level_7_6`, `level_7_7`, `level_7_8`, `hadal_zone`, `tartareal_zone`,
-`level_8`, `level_8_1`, `sanctum_subterraneous`, `level_9`, `level_9_2`, `level_10`, `level_10_2`, `level_11` and `level_11_2`. Levels 7.8, 8.1, the Sanctum, 9.2, 10.2, 11 and 11.2 are now inside Levels 7 to 10. Their own dimensions are only still there for bases from before 0.9.3. Creatures: `/summon backrooms_level0:smiler`, and so on. All start with `backrooms_level0:`.
+`level_8`, `level_8_1`, `sanctum_subterraneous`, `level_9`, `level_9_2`, `level_10`, `level_10_2`, `level_11`, `level_11_2`, `sublimity`, `level_fun`, `crimson_forest`, `level_974` and `level_run`. Levels 7.8, 8.1, the Sanctum, 9.2, 10.2, 11 and 11.2 are now inside Levels 7 to 10. Their own dimensions are only still there for bases from before 0.9.3. Creatures: `/summon backrooms_level0:smiler`, and so on. All start with `backrooms_level0:`.
 
 </details>
 
 ## Questions
+
+<details>
+<summary><b>I updated to 0.10.0. What happens to my world?</b></summary>
+
+<br>
+
+Nothing moves. The doorways to Sublimity, Level Fun, the Crimson Forest and Level ! only appear in parts of Levels 5, 6.1, 7, 10 and 11 that nobody has been to yet.
+Level Keys work at once, and so does a detour to Kitty. Players who have died before still get their one second chance.
+
+</details>
 
 <details>
 <summary><b>I updated to 0.9.3. What happens to my world?</b></summary>
@@ -871,6 +932,7 @@ Close where it can be, but survival comes first:
 - On the wiki, most doors in the Hub are locked. Here every door to a finished level is open.
 - The wiki's article on Level 0.7 does not describe what it looks like, so that is this mod's own idea.
 - On the wiki, Level 11 is endless. Here it is one large city with an edge, and a road that leads to it.
+- Level ! has a second way in here, and it makes you faster than the wiki does: ten thousand blocks are a long way.
 - The outposts are smaller than on the wiki, and there is one of each.
 - Levels 1 to 4 are ordinary solid rooms: nothing loops you there.
 - Where the wiki is vague, [the design notes](docs/ARCHITECTURE.md) say what was assumed.
@@ -906,7 +968,7 @@ Build with JDK 25: `./gradlew build`. The jar lands in `build/libs/`. GitHub bui
 | `world/LevelLayout`, `world/LevelBuilder` | Levels 1 to 4: the plan, and turning it into blocks |
 | `world/GarageLayout`, `world/GarageBuilder` | The same for Level 1 and its five floors |
 | `world/Sites`, `world/Placement`, `world/WorldRecords` | Where doorways, regions and outposts are, and what the world remembers about them |
-| `world/Roads`, `world/Realms` | How the levels of Act II are connected, and which class builds each |
+| `world/Roads`, `world/Realms` | How the levels of Act 2 are connected, and which class builds each |
 | `world/FloorPlan`, `world/Indoor` | Irregular floor plans with corridors, steps and stairwells, for anything that is a building |
 | `world/Zone`, `world/Interior`, `world/Joints` | Levels inside levels, places that exist once, and fences that connect |
 | `world/Jobs`, `world/Regulars`, `world/Reception`, `world/Blindness` | Notice boards, friends, the radio, and the sounds of Level 6 |

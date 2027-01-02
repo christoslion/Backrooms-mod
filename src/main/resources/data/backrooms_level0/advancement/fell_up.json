@@ -1,0 +1,31 @@
+{
+  "parent": "backrooms_level0:crimson",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "fell_up"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.fell_up.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.fell_up.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

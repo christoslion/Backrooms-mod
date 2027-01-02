@@ -24,11 +24,16 @@ final class FloorPlan {
      * @param lift     how many blocks higher than the lowest room others can be
      * @param tower    whether every tile has a stairwell in its corner
      * @param wide     chance in percent that an opening is three blocks wide
+     * @param towerZ   how long the stairwell is. Storeys that are further apart need a longer one
      */
-    record Style(int tile, int min, int corridor, int streets, int grand, int lift, boolean tower, int wide) {}
+    record Style(int tile, int min, int corridor, int streets, int grand, int lift, boolean tower, int wide, int towerZ) {
+        Style(int tile, int min, int corridor, int streets, int grand, int lift, boolean tower, int wide) {
+            this(tile, min, corridor, streets, grand, lift, tower, wide, 16);
+        }
+    }
 
-    /** The stairwell, without its walls. */
-    static final int TOWER_X = 8, TOWER_Z = 16;
+    /** How wide the stairwell is, without its walls. */
+    static final int TOWER_X = 8;
     private static final int KEEP = 2048;
 
     static final class Room {
@@ -276,13 +281,13 @@ final class FloorPlan {
 
         private Shell cut() {
             if (style.tower) {
-                int wx = TOWER_X + 1, wz = TOWER_Z + 1;
-                room(1, 1, TOWER_X, TOWER_Z, false, true);
+                int wx = TOWER_X + 1, wz = style.towerZ + 1;
+                room(1, 1, TOWER_X, style.towerZ, false, true);
                 split(1, wz + 1, TOWER_X, size - 1, 2);
                 cuts.add(new int[] {0, wz, 1, TOWER_X, 1});
                 split(wx + 1, 1, size - 1, size - 1, 0);
                 cuts.add(new int[] {1, wx, 1, size - 1, 1});
-                cuts.add(new int[] {1, wx, 1, TOWER_Z, 0});
+                cuts.add(new int[] {1, wx, 1, style.towerZ, 0});
             } else {
                 split(1, 1, size - 1, size - 1, 0);
             }

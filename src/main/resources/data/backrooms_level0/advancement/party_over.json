@@ -1,0 +1,40 @@
+{
+  "parent": "backrooms_level0:party",
+  "criteria": {
+    "fun": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_fun"
+      }
+    },
+    "pools": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_sublimity"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:red_balloon"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.party_over.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.party_over.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "fun"
+    ],
+    [
+      "pools"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

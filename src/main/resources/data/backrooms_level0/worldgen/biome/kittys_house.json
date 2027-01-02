@@ -1,0 +1,29 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "backrooms_level0:ambient.pink_house"
+    },
+    "minecraft:visual/fog_color": "#f8d0dc",
+    "minecraft:visual/fog_start_distance": 34.0,
+    "minecraft:visual/fog_end_distance": 120.0,
+    "minecraft:visual/ambient_light_color": "#a89098",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:cherry_leaves"
+        },
+        "probability": 0.0006
+      }
+    ]
+  },
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#5a6468",
+    "grass_color": "#88c070",
+    "foliage_color": "#88c070"
+  },
+  "carvers": [],
+  "features": []
+}

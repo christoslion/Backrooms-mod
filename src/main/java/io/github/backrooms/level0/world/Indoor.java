@@ -203,10 +203,15 @@ abstract class Indoor extends Realm {
         return best;
     }
 
+    /** One step of a flight that goes up to the south. Lanes are 0 and 1. */
+    BlockState step(int storey, int lane) {
+        return facing(stairs(storey), Direction.SOUTH);
+    }
+
     private void flight(BlockState[] column, int storey, int x, int z) {
         FloorPlan plan = plans[storey];
         int lx = plan.local(x), lz = plan.local(z), base = floors[storey], from = storey % 2 == 0 ? 2 : 6;
-        if (!plan.style.tower() || lx < 1 || lz < 1 || lx > FloorPlan.TOWER_X || lz > FloorPlan.TOWER_Z) return;
+        if (!plan.style.tower() || lx < 1 || lz < 1 || lx > FloorPlan.TOWER_X || lz > plan.style.towerZ()) return;
         int rise = lz - STAIR_START;
         boolean inHole = rise >= gap - GAP_IN_FLOOR && rise < gap;
         int rail = storey % 2 == 0 ? 4 : 5;
@@ -217,7 +222,7 @@ abstract class Indoor extends Realm {
         int y = base + rise;
         fill(column, base + 1, y, state(filler()));
         if (rise < gap) {
-            column[y] = facing(stairs(storey), Direction.SOUTH);
+            column[y] = step(storey, lx - from);
             fill(column, y + 1, inHole ? base + gap + 1 : Math.min(y + 4, base + gap - 2), AIR);
         }
     }

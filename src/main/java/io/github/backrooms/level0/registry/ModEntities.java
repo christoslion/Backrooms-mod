@@ -38,6 +38,13 @@ import io.github.backrooms.level0.entity.LuckyCrane;
 import io.github.backrooms.level0.entity.Lurker;
 import io.github.backrooms.level0.entity.Prowler;
 import io.github.backrooms.level0.entity.SanctumGuardian;
+import io.github.backrooms.level0.entity.BilgeCrawler;
+import io.github.backrooms.level0.entity.Kitty;
+import io.github.backrooms.level0.entity.Lamplighter;
+import io.github.backrooms.level0.entity.Partygoer;
+import io.github.backrooms.level0.entity.Perfected;
+import io.github.backrooms.level0.entity.Pursuer;
+import io.github.backrooms.level0.entity.TarHand;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -94,6 +101,15 @@ public final class ModEntities {
     public static final EntityType<Commuter> COMMUTER = resident("commuter", Commuter::new, 0.6F, 2.0F, Commuter.attributes());
     public static final EntityType<LuckyCrane> LUCKY_CRANE = resident("lucky_crane", LuckyCrane::new, 0.6F, 0.6F, LuckyCrane.attributes());
     public static final EntityType<Dealer> DEALER = resident("dealer", Dealer::new, 0.6F, 1.9F, Dealer.attributes());
+
+    // The iconic ones, and a few more that fit where they are
+    public static final EntityType<Partygoer> PARTYGOER = entity("partygoer", Partygoer::new, 0.7F, 2.3F, Partygoer.attributes());
+    public static final EntityType<Kitty> KITTY = resident("kitty", Kitty::new, 0.6F, 2.9F, Kitty.attributes());
+    public static final EntityType<Perfected> PERFECTED = resident("perfected", Perfected::new, 1.6F, 1.6F, Perfected.attributes());
+    public static final EntityType<Pursuer> PURSUER = entity("pursuer", Pursuer::new, 1.3F, 1.7F, Pursuer.attributes());
+    public static final EntityType<BilgeCrawler> BILGE_CRAWLER = entity("bilge_crawler", BilgeCrawler::new, 0.9F, 0.6F, BilgeCrawler.attributes());
+    public static final EntityType<Lamplighter> LAMPLIGHTER = entity("lamplighter", Lamplighter::new, 0.6F, 2.5F, Lamplighter.attributes());
+    public static final EntityType<TarHand> TAR_HAND = entity("tar_hand", TarHand::new, 0.8F, 1.7F, TarHand.attributes());
 
     public static final EntityType<Survivor> SURVIVOR = person("survivor", Survivor::new);
 

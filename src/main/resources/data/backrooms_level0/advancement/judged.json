@@ -1,0 +1,28 @@
+{
+  "parent": "backrooms_level0:crimson",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "judged"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:end_crystal"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.judged.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.judged.description"
+    },
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

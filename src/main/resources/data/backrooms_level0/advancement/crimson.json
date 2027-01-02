@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:act_2",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_crimson_forest"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:crimson_foliage"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.crimson.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.crimson.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -56,7 +56,7 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
     }
 
     private static RoomBiomeSource createBiomes(Sublevel sublevel, HolderGetter<Biome> biomes) {
-        if (sublevel.isAct2()) {
+        if (sublevel.hasRealm()) {
             return new RoomBiomeSource(biomes, generator -> {
                 Realm realm = ((SublevelChunkGenerator) generator).realm();
                 return new RoomBiomeSource.Picker() {
@@ -141,7 +141,7 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
 
     private void barrels(WorldGenLevel level, ChunkAccess chunk) {
         // Nothing beyond Level 0 uses block entities: see SearchableBlock.
-        if (sublevel.isAct1() || sublevel.isAct2() || sublevel == Sublevel.HUB) return;
+        if (sublevel.hasLayout() || sublevel.hasRealm() || sublevel == Sublevel.HUB) return;
         Columns columns = columns(level.getSeed(), features());
         int minX = chunk.getPos().getMinBlockX(), minZ = chunk.getPos().getMinBlockZ();
         for (int x = minX; x < minX + 16; x++) {
@@ -194,14 +194,14 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
 
     /** Where someone who enters near (x, z) should arrive: the block their feet are in. */
     public BlockPos arrival(int x, int z) {
-        if (sublevel.isAct2()) return Realm.at(realm().arrival(x, z));
+        if (sublevel.hasRealm()) return Realm.at(realm().arrival(x, z));
         int[] column = arrivalColumn(x, z);
         return new BlockPos(column[0], STAND, column[1]);
     }
 
     private int[] arrivalColumn(int x, int z) {
         if (sublevel == Sublevel.HUB) return new int[] {0, 0};
-        if (sublevel.isAct1()) return layout().arrival(x, z);
+        if (sublevel.hasLayout()) return layout().arrival(x, z);
         int[] cell = new SublevelLayout(sublevel, seed()).arrivalCell(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL));
         return new int[] {cell[0] * CELL + CELL / 2, cell[1] * CELL + CELL / 2};
     }
@@ -209,7 +209,7 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
     /** People who have always been here. */
     @Override
     public void spawnOriginalMobs(WorldGenRegion region) {
-        if (!sublevel.isAct2()) return;
+        if (!sublevel.hasRealm()) return;
         ChunkPos chunk = region.getCenter();
         for (Realm.Resident resident : realm().everybody(chunk.x(), chunk.z())) {
             Mob mob = resident.type().create(region.getLevel(), EntitySpawnReason.CHUNK_GENERATION);
@@ -229,7 +229,7 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
 
     private Columns columns(long seed, Set<Feature> features) {
         int height = getGenDepth();
-        if (sublevel.isAct2()) {
+        if (sublevel.hasRealm()) {
             Realm realm = realm();
             return (x, z) -> {
                 BlockState[] column = air(height);
@@ -237,7 +237,7 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
                 return column;
             };
         }
-        if (sublevel.isAct1()) {
+        if (sublevel.hasLayout()) {
             LevelLayout layout = layout();
             return (x, z) -> {
                 BlockState[] column = air(height);
@@ -267,7 +267,7 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
 
     @Override
     public int getGenDepth() {
-        return sublevel.isAct2() ? Realms.height(sublevel) : sublevel == Sublevel.ELECTROPOLIS ? CITY_HEIGHT : HEIGHT;
+        return sublevel.hasRealm() ? Realms.height(sublevel) : sublevel == Sublevel.ELECTROPOLIS ? CITY_HEIGHT : HEIGHT;
     }
 
     // ------------------------------------------------------------------ one method per sublevel

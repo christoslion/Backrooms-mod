@@ -1,0 +1,237 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "bow": "backrooms_level0:block/mat_bow",
+    "keys": "backrooms_level0:block/mat_keys",
+    "pink_plastic": "backrooms_level0:block/mat_pink_plastic",
+    "screen": "backrooms_level0:block/mat_screen",
+    "particle": "backrooms_level0:block/mat_bow"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        7
+      ],
+      "to": [
+        13,
+        1,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pink_plastic"
+        },
+        "south": {
+          "texture": "#pink_plastic"
+        },
+        "east": {
+          "texture": "#pink_plastic"
+        },
+        "west": {
+          "texture": "#pink_plastic"
+        },
+        "up": {
+          "texture": "#pink_plastic"
+        },
+        "down": {
+          "texture": "#pink_plastic"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        2,
+        6
+      ],
+      "to": [
+        14,
+        13,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#screen"
+        },
+        "south": {
+          "texture": "#pink_plastic"
+        },
+        "east": {
+          "texture": "#pink_plastic"
+        },
+        "west": {
+          "texture": "#pink_plastic"
+        },
+        "up": {
+          "texture": "#pink_plastic"
+        },
+        "down": {
+          "texture": "#pink_plastic"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        3,
+        9
+      ],
+      "to": [
+        12,
+        11,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pink_plastic"
+        },
+        "south": {
+          "texture": "#pink_plastic"
+        },
+        "east": {
+          "texture": "#pink_plastic"
+        },
+        "west": {
+          "texture": "#pink_plastic"
+        },
+        "up": {
+          "texture": "#pink_plastic"
+        },
+        "down": {
+          "texture": "#pink_plastic"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        1,
+        9
+      ],
+      "to": [
+        10,
+        2,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pink_plastic"
+        },
+        "south": {
+          "texture": "#pink_plastic"
+        },
+        "east": {
+          "texture": "#pink_plastic"
+        },
+        "west": {
+          "texture": "#pink_plastic"
+        },
+        "up": {
+          "texture": "#pink_plastic"
+        },
+        "down": {
+          "texture": "#pink_plastic"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        1
+      ],
+      "to": [
+        14,
+        1,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pink_plastic"
+        },
+        "south": {
+          "texture": "#pink_plastic"
+        },
+        "east": {
+          "texture": "#pink_plastic"
+        },
+        "west": {
+          "texture": "#pink_plastic"
+        },
+        "up": {
+          "texture": "#keys"
+        },
+        "down": {
+          "texture": "#pink_plastic"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        13,
+        7
+      ],
+      "to": [
+        12,
+        15,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bow"
+        },
+        "south": {
+          "texture": "#bow"
+        },
+        "east": {
+          "texture": "#bow"
+        },
+        "west": {
+          "texture": "#bow"
+        },
+        "up": {
+          "texture": "#bow"
+        },
+        "down": {
+          "texture": "#bow"
+        }
+      }
+    },
+    {
+      "from": [
+        12.5,
+        13,
+        7
+      ],
+      "to": [
+        14.5,
+        15,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bow"
+        },
+        "south": {
+          "texture": "#bow"
+        },
+        "east": {
+          "texture": "#bow"
+        },
+        "west": {
+          "texture": "#bow"
+        },
+        "up": {
+          "texture": "#bow"
+        },
+        "down": {
+          "texture": "#bow"
+        }
+      }
+    }
+  ]
+}

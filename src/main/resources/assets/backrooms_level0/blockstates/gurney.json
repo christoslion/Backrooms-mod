@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "backrooms_level0:block/gurney"
+    },
+    "axis=z": {
+      "model": "backrooms_level0:block/gurney",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WSW"
+  ],
+  "key": {
+    "W": "minecraft:red_wool",
+    "S": "minecraft:slime_ball"
+  },
+  "result": {
+    "id": "backrooms_level0:bouncy_red",
+    "count": 2
+  }
+}

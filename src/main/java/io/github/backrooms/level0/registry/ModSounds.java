@@ -119,6 +119,21 @@ public final class ModSounds {
     public static final SoundEvent CLANK = sound("clank");
     public static final SoundEvent ITEM_RADIO = sound("item.radio");
     public static final SoundEvent BLOCK_BOOMBOX = sound("block.boombox");
+    public static final SoundEvent AMBIENT_POOLS = sound("ambient.pools");
+    public static final SoundEvent AMBIENT_PARTY = sound("ambient.party");
+    public static final SoundEvent AMBIENT_CRIMSON = sound("ambient.crimson");
+    public static final SoundEvent AMBIENT_PINK_HOUSE = sound("ambient.pink_house");
+    public static final SoundEvent AMBIENT_CORRIDOR_RUN = sound("ambient.corridor_run");
+    public static final SoundEvent ENTITY_PARTYGOER_GIGGLE = sound("entity.partygoer.giggle");
+    public static final SoundEvent BALLOON_POP = sound("balloon.pop");
+    public static final SoundEvent ENTITY_KITTY_PURR = sound("entity.kitty.purr");
+    public static final SoundEvent ENTITY_PERFECTED_HUM = sound("entity.perfected.hum");
+    public static final SoundEvent ENTITY_PERFECTED_BEAM = sound("entity.perfected.beam");
+    public static final SoundEvent ENTITY_PURSUER_ROAR = sound("entity.pursuer.roar");
+    public static final SoundEvent PURSUIT = sound("pursuit");
+    public static final SoundEvent ENTITY_LAMPLIGHTER_CREAK = sound("entity.lamplighter.creak");
+    public static final SoundEvent ENTITY_TAR_HAND_GRAB = sound("entity.tar_hand.grab");
+    public static final SoundEvent SLIDE = sound("slide");
 
     private static SoundEvent sound(String name) {
         Identifier id = BackroomsMod.id(name);

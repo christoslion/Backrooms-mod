@@ -113,6 +113,11 @@ public final class Realms {
             case LEVEL_9 -> new Suburbs(seed, features, placement);
             case LEVEL_10, HAY_BALE_HEAVEN -> new Fields(sublevel, seed, features, placement);
             case LEVEL_11, BLACK_MARKET, REFUGE -> new City(sublevel, seed, features, placement);
+            case SUBLIMITY -> new Pools(seed, features, placement);
+            case LEVEL_FUN -> new PartyRooms(seed, features, placement);
+            case CRIMSON_FOREST -> new CrimsonForest(seed, features, placement);
+            case KITTYS_HOUSE -> new PinkHouse(seed, features, placement);
+            case LEVEL_RUN -> new LongCorridor(seed, features, placement);
             default -> throw new IllegalArgumentException("Not a level of Act 2: " + sublevel);
         };
     }
@@ -161,6 +166,11 @@ public final class Realms {
             case HAY_BALE_HEAVEN -> new String[] {"hay_bale_heaven"};
             case LEVEL_11 -> new String[] {"city_that_never_sleeps"};
             case REFUGE -> new String[] {"the_refuge"};
+            case SUBLIMITY -> new String[] {"sublimity"};
+            case LEVEL_FUN -> new String[] {"level_fun"};
+            case CRIMSON_FOREST -> new String[] {"crimson_forest"};
+            case KITTYS_HOUSE -> new String[] {"kittys_house"};
+            case LEVEL_RUN -> new String[] {"run_for_your_life"};
             default -> throw new IllegalArgumentException("Not a level of Act 2: " + sublevel);
         };
     }
@@ -170,9 +180,9 @@ public final class Realms {
         return switch (sublevel) {
             case SCENIC_VIEWS, LIBRARY, MONASTERIES -> 112;
             // As high as the towers of the city in it.
-            case LEVEL_10, LEVEL_11, HAY_BALE_HEAVEN -> 192;
+            case LEVEL_10, LEVEL_11, HAY_BALE_HEAVEN, CRIMSON_FOREST -> 192;
             case LEVEL_8, LEVEL_9 -> 128;
-            case DEAD_CAVERNS -> 80;
+            case DEAD_CAVERNS, SUBLIMITY -> 80;
             case SANCTUM, BLACK_MARKET, REFUGE -> 112;
             case LEVEL_7 -> 208;
             case HADAL_ZONE, TARTAREAL_ZONE -> 176;

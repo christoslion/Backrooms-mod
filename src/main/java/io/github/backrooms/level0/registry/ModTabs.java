@@ -34,16 +34,18 @@ public final class ModTabs {
         firstAct.removeAll(MORE_OF_LEVEL_0);
         firstAct.removeAll(outposts);
 
+        List<Item> iconic = blocks(Act2Blocks.POOL_TILE, Act2Blocks.GURNEY);
         outposts.addAll(blocks(Act2Blocks.REINFORCED_DOOR, Act2Blocks.FRAMED_PHOTO));
+        outposts.removeAll(iconic);
 
-        List<Item> food = items(ALMOND_WATER);
-        food.addAll(between(ITEMS, SUPER_ALMOND_WATER, DUMB_GUM));
-        food.addAll(items(RATION_PACK, CANNED_BEANS));
+        List<Item> survival = items(ALMOND_WATER);
+        survival.addAll(between(ITEMS, SUPER_ALMOND_WATER, DUMB_GUM));
+        survival.addAll(items(RATION_PACK, CANNED_BEANS));
 
-        List<Item> tools = items(STICKY_TAPE, LEVEL_COMPASS, FLASHLIGHT, CRANK_TORCH, RADIO_RECEIVER, BATTERY, FLARE, AIR_CANISTER);
-        tools.addAll(between(ITEMS, LIQUID_SILENCE, REALITY_FRESHENER));
-        tools.addAll(between(ITEMS, BANDAGE, MEDKIT));
-        tools.addAll(items(CROWBAR, FIRE_AXE, PISTOL, PISTOL_ROUNDS, SHOTGUN, SHOTGUN_SHELLS));
+        survival.addAll(items(STICKY_TAPE, LEVEL_COMPASS, FLASHLIGHT, CRANK_TORCH, RADIO_RECEIVER, BATTERY, FLARE, AIR_CANISTER));
+        survival.addAll(between(ITEMS, LIQUID_SILENCE, REALITY_FRESHENER));
+        survival.addAll(between(ITEMS, BANDAGE, MEDKIT));
+        survival.addAll(items(CROWBAR, FIRE_AXE, PISTOL, PISTOL_ROUNDS, SHOTGUN, SHOTGUN_SHELLS));
 
         List<Item> finds = items(FIELD_JOURNAL, CREATIVE_JOURNAL);
         finds.addAll(between(ITEMS, LEVEL_KEY_0, HUB_KEY));
@@ -57,9 +59,9 @@ public final class ModTabs {
         tab("2_level_5", Act2Blocks.SLOT_MACHINE, blocks(Act2Blocks.HOTEL_WALLPAPER, Act2Blocks.GRAVESTONE));
         tab("3_levels_6_and_7", Act2Blocks.PINK_NEON, blocks(Act2Blocks.COLD_CONCRETE, Act2Blocks.RED_MURK));
         tab("4_levels_8_to_11", Act2Blocks.ARGOS_EYE, blocks(Act2Blocks.CAVE_LIMESTONE, Act2Blocks.WHITE_PANEL));
-        tab("5_outposts", ModBlocks.SANDBAGS, outposts);
-        tab("6_food", ALMOND_WATER, food);
-        tab("7_tools", FLASHLIGHT, tools);
+        tab("5_iconic", Act2Blocks.YELLOW_SLIDE, iconic);
+        tab("6_outposts", ModBlocks.SANDBAGS, outposts);
+        tab("7_survival", FLASHLIGHT, survival);
         tab("8_finds", LEVEL_KEY_0, finds);
         tab("9_spawn_eggs", ModSpawnEggs.EGGS.getFirst(), ModSpawnEggs.EGGS);
     }

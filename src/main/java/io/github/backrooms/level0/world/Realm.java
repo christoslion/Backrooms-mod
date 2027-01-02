@@ -305,7 +305,7 @@ public abstract class Realm implements Sites.Hash {
             // Nothing in front of it.
             fill(column, y, y + 3, AIR);
             if (column[y - 1].isAir() || column[y - 1].is(ModBlocks.GLOW)) column[y - 1] = frame();
-            if (out == 1 && across == 0 && sublevel != Sublevel.LEVEL_6) column[y + 2] = ModBlocks.EXIT_SIGN.defaultBlockState().setValue(PropBlock.FACING, door.side);
+            if (out == 1 && across == 0 && sublevel != Sublevel.LEVEL_6 && (door.exit == null || door.exit.target() != Sublevel.LEVEL_RUN)) column[y + 2] = ModBlocks.EXIT_SIGN.defaultBlockState().setValue(PropBlock.FACING, door.side);
             return;
         }
         fill(column, y, y + 3, frame());
@@ -350,7 +350,7 @@ public abstract class Realm implements Sites.Hash {
     }
 
     /** Where someone who comes in near (x, z) turns up: next to a way back. */
-    public final Spot arrival(int x, int z) {
+    public Spot arrival(int x, int z) {
         int[] cell = sites.nearestReturn(Math.floorDiv(x, SITE), Math.floorDiv(z, SITE));
         return before(doorAt(cell[0], cell[1]));
     }
@@ -358,6 +358,30 @@ public abstract class Realm implements Sites.Hash {
     public @Nullable BlockPos nextExit(int x, int z) {
         int[] cell = sites.nearestMain(Math.floorDiv(x, SITE), Math.floorDiv(z, SITE));
         return cell == null ? null : at(before(doorAt(cell[0], cell[1])));
+    }
+
+    /**
+     * Where to go from here: the sure way on, or the closest of the hidden ones if there is none, but not one that leads
+     * into a trap. Only null if all ways lead back.
+     */
+    final @Nullable BlockPos onward(int x, int z) {
+        Zone zone = zoneAt(x, z);
+        if (zone != null) {
+            BlockPos deeper = zone.realm.onward(x, z);
+            // Only if it is in there as well.
+            if (deeper != null && zone.depth(deeper.getX(), deeper.getZ()) > 0) return deeper.above(zone.lift);
+            if (zone.realm.sublevel == Sublevel.LEVEL_11) return null;
+        }
+        BlockPos main = nextExit(x, z);
+        if (main != null) return main;
+        int[] best = null;
+        int cx = Math.floorDiv(x, SITE), cz = Math.floorDiv(z, SITE);
+        for (Sublevel target : (enclosed ? Roads.inside(sublevel) : Roads.of(sublevel)).rare()) {
+            if (target == Sublevel.LEVEL_RUN || target == Sublevel.LEVEL_FUN) continue;
+            int[] cell = sites.nearest(target, cx, cz);
+            if (cell != null && (best == null || Math.hypot(cell[0] - cx, cell[1] - cz) < Math.hypot(best[0] - cx, best[1] - cz))) best = cell;
+        }
+        return best == null ? null : at(before(doorAt(best[0], best[1])));
     }
 
     static BlockPos at(Spot spot) {
