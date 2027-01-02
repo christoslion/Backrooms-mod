@@ -67,8 +67,8 @@ class PlacementTest {
                 Memory memory = new Memory();
                 memory.window = window;
                 for (Maze maze : levels(seed * 977 + 3, memory)) {
-                    // A single zone of Level 0 can be as wide as the smallest window.
-                    if (window == 200 && maze.cell == Level0Layout.CELL) continue;
+                    // A zone of Level 0 or an open space of Level 4 can be as wide as the smallest window.
+                    if (window == 200 && (maze.cell == Level0Layout.CELL || maze.name.equals("LEVEL_4"))) continue;
                     int reach = window * 3;
                     List<int[]> exits = exits(maze, Sites.Kind.MAIN, -reach, reach);
                     Random random = new Random(seed);
@@ -126,15 +126,16 @@ class PlacementTest {
                 }
                 assertTrue(cells.size() == outpost.cells * outpost.cells, outpost + " covers " + cells.size() + " cells, seed " + seed);
                 int[] area = layout.outpostArea(outpost);
-                int people = 0;
+                int people = 0, guards = 0;
                 for (int x = area[0]; x < area[2]; x++) {
                     for (int z = area[1]; z < area[3]; z++) {
                         int role = layout.resident(x, z);
-                        if (role == 1) people++;
+                        if (role == 1 || role == 4) people++;
+                        if (role == 3) guards++;
                         if (role == 2) traders++;
                     }
                 }
-                assertTrue(traders >= 1 && traders <= 8 && people >= 1, outpost + ": " + traders + " traders, " + people + " others");
+                assertTrue(traders >= 2 && guards == 4 && people >= 4, outpost + ": " + traders + " traders, " + people + " others");
             }
         }
     }
@@ -159,6 +160,36 @@ class PlacementTest {
                     }
                 }
             }
+        }
+    }
+
+    /** Everything in an outpost that somebody has to get to can be reached from its gates, and it has four of them. */
+    @Test
+    void outpostsAreOneBuilding() {
+        for (Outpost outpost : Outpost.values()) {
+            LevelLayout layout = new LevelLayout(outpost.level, 2, Feature.ALL);
+            int width = outpost.cells * layout.size;
+            boolean[] seen = new boolean[width * width];
+            List<int[]> queue = new ArrayList<>(List.of(new int[] {2, 2}));
+            seen[2 * width + 2] = true;
+            while (!queue.isEmpty()) {
+                int[] at = queue.removeLast();
+                for (int[] side : LevelLayout.SIDES) {
+                    int x = at[0] + side[0], z = at[1] + side[1];
+                    if (x < 0 || z < 0 || x >= width || z >= width || seen[x * width + z] || !OutpostPlan.isWalkable(outpost, x, z)) continue;
+                    seen[x * width + z] = true;
+                    queue.add(new int[] {x, z});
+                }
+            }
+            int gates = 0;
+            for (int x = 0; x < width; x++) {
+                for (int z = 0; z < width; z++) {
+                    char letter = OutpostPlan.at(outpost, x, z);
+                    if (letter == 'G') gates++;
+                    assertTrue(!OutpostPlan.isWalkable(outpost, x, z) || seen[x * width + z], outpost + " cut off at " + x + "," + z + ": " + letter);
+                }
+            }
+            assertTrue(gates == 16, outpost + " has " + gates + " blocks of gate");
         }
     }
 

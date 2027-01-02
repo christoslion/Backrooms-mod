@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RWR"
+  ],
+  "key": {
+    "R": "minecraft:red_wool",
+    "W": "minecraft:white_wool"
+  },
+  "result": {
+    "id": "backrooms_level0:stall_awning",
+    "count": 3
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BPB",
+    "BCB",
+    "BAB"
+  ],
+  "key": {
+    "B": "backrooms_level0:bandage",
+    "P": "backrooms_level0:painkillers",
+    "C": "minecraft:chest",
+    "A": "backrooms_level0:almond_water"
+  },
+  "result": {
+    "id": "backrooms_level0:medkit"
+  }
+}

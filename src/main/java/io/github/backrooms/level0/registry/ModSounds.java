@@ -40,6 +40,11 @@ public final class ModSounds {
     public static final SoundEvent ENTITY_DULLER_DRONE = sound("entity.duller.drone");
     public static final SoundEvent ENTITY_AUTOMATON_CLICK = sound("entity.automaton.click");
     public static final SoundEvent ENTITY_WINDOW_KNOCK = sound("entity.window.knock");
+    public static final SoundEvent ITEM_PISTOL_SHOT = sound("item.pistol.shot");
+    public static final SoundEvent ITEM_SHOTGUN_SHOT = sound("item.shotgun.shot");
+    public static final SoundEvent ITEM_GUN_RELOAD = sound("item.gun.reload");
+    public static final SoundEvent ITEM_GUN_LOADED = sound("item.gun.loaded");
+    public static final SoundEvent ITEM_GUN_EMPTY = sound("item.gun.empty");
 
     // Items
     public static final SoundEvent ITEM_CRANK = sound("item.crank");

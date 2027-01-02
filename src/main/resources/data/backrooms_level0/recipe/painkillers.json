@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:poppy",
+    "minecraft:sugar",
+    "minecraft:poppy"
+  ],
+  "result": {
+    "id": "backrooms_level0:painkillers",
+    "count": 2
+  }
+}

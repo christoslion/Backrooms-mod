@@ -6,6 +6,7 @@ import io.github.backrooms.level0.entity.BackroomsMonster;
 import io.github.backrooms.level0.entity.Clump;
 import io.github.backrooms.level0.entity.Deathmoth;
 import io.github.backrooms.level0.entity.Duller;
+import io.github.backrooms.level0.entity.Guard;
 import io.github.backrooms.level0.entity.Hound;
 import io.github.backrooms.level0.entity.SkinStealer;
 import io.github.backrooms.level0.entity.Smiler;
@@ -37,11 +38,13 @@ public final class ModEntities {
     /** Found behind some of the windows of Level 4. The journal knows it as "entity.window". */
     public static final EntityType<WindowFigure> WINDOW = entity("window", WindowFigure::new, 0.6F, 2.2F, WindowFigure.attributes());
 
-    public static final EntityType<Survivor> SURVIVOR = survivor();
+    public static final EntityType<Survivor> SURVIVOR = person("survivor", Survivor::new);
 
-    private static EntityType<Survivor> survivor() {
-        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, BackroomsMod.id("survivor"));
-        EntityType<Survivor> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key, EntityType.Builder.of(Survivor::new, MobCategory.MISC)
+    public static final EntityType<Guard> GUARD = person("guard", Guard::new);
+
+    private static <T extends Survivor> EntityType<T> person(String name, EntityType.EntityFactory<T> factory) {
+        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, BackroomsMod.id(name));
+        EntityType<T> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key, EntityType.Builder.of(factory, MobCategory.MISC)
                 .sized(0.6F, 1.9F).eyeHeight(1.65F).clientTrackingRange(8).build(key));
         FabricDefaultAttributeRegistry.register(type, Survivor.attributes());
         return type;

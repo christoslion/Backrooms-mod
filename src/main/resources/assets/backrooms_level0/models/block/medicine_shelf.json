@@ -1,0 +1,107 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "meds": "backrooms_level0:block/mat_meds",
+    "white_metal": "backrooms_level0:block/mat_white_metal",
+    "particle": "backrooms_level0:block/mat_meds"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        8
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#meds"
+        },
+        "south": {
+          "texture": "#white_metal"
+        },
+        "east": {
+          "texture": "#white_metal"
+        },
+        "west": {
+          "texture": "#white_metal"
+        },
+        "up": {
+          "texture": "#white_metal"
+        },
+        "down": {
+          "texture": "#white_metal"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        7
+      ],
+      "to": [
+        1,
+        16,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#white_metal"
+        },
+        "south": {
+          "texture": "#white_metal"
+        },
+        "east": {
+          "texture": "#white_metal"
+        },
+        "west": {
+          "texture": "#white_metal"
+        },
+        "up": {
+          "texture": "#white_metal"
+        },
+        "down": {
+          "texture": "#white_metal"
+        }
+      }
+    },
+    {
+      "from": [
+        15,
+        0,
+        7
+      ],
+      "to": [
+        16,
+        16,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#white_metal"
+        },
+        "south": {
+          "texture": "#white_metal"
+        },
+        "east": {
+          "texture": "#white_metal"
+        },
+        "west": {
+          "texture": "#white_metal"
+        },
+        "up": {
+          "texture": "#white_metal"
+        },
+        "down": {
+          "texture": "#white_metal"
+        }
+      }
+    }
+  ]
+}

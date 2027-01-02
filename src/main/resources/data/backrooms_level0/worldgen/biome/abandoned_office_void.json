@@ -1,0 +1,19 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "backrooms_level0:ambient.storm_wind"
+    },
+    "minecraft:visual/fog_color": "#e2eaee",
+    "minecraft:visual/fog_start_distance": 24.0,
+    "minecraft:visual/fog_end_distance": 120.0,
+    "minecraft:visual/ambient_light_color": "#5c6266"
+  },
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#5a6468"
+  },
+  "carvers": [],
+  "features": []
+}

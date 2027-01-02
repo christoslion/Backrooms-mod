@@ -74,7 +74,10 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
             }, "abandoned_utility_halls", "locked");
             case LEVEL_3 -> single(biomes, "electrical_station");
             case ELECTROPOLIS -> single(biomes, "electropolis");
-            case LEVEL_4 -> single(biomes, "abandoned_office");
+            case LEVEL_4 -> new RoomBiomeSource(biomes, generator -> {
+                LevelLayout layout = ((SublevelChunkGenerator) generator).layout();
+                return (cx, cz) -> layout.isAbyss(layout.cell(cx * CELL + 4), layout.cell(cz * CELL + 4)) ? 1 : 0;
+            }, "abandoned_office", "abandoned_office_void");
         };
     }
 

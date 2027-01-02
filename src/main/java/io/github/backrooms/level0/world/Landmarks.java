@@ -28,7 +28,8 @@ final class Landmarks {
         return best;
     }
 
-    private static @Nullable BlockPos find(ChunkGenerator generator, String name, BlockPos from) {
+    /** The nearest thing of that name, or null. */
+    static @Nullable BlockPos find(ChunkGenerator generator, String name, BlockPos from) {
         if (generator instanceof Level0ChunkGenerator lobby) {
             return doorway(lobby.layout().sites(), Level0Layout.CELL, Level0Layout.CELL / 2, Level0Layout.CELL / 2, name, from);
         }

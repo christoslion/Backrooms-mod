@@ -34,6 +34,7 @@ public final class BackroomsClient implements ClientModInitializer {
         creature(ModEntities.DULLER, CreatureShapes::duller, 0.4F, PLAIN, "duller");
         creature(ModEntities.WINDOW, CreatureShapes::window, 0.0F, PLAIN, "window");
         creature(ModEntities.SURVIVOR, CreatureShapes::survivor, 0.5F, new boolean[5], "survivor", "survivor_1", "survivor_2", "survivor_3", "survivor_4");
+        creature(ModEntities.GUARD, CreatureShapes::guard, 0.5F, new boolean[5], "guard", "guard_1", "guard_2", "guard_3", "guard_4");
         creature(ModEntities.THE_DROWNED, CreatureShapes::theDrowned, 0.6F, PLAIN, "the_drowned");
         creature(ModEntities.AUTOMATON, CreatureShapes::automaton, 0.5F, GLOWING, "automaton");
 

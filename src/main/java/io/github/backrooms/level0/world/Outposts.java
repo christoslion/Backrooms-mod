@@ -19,7 +19,7 @@ import net.minecraft.world.phys.AABB;
 public final class Outposts {
     private static final int INTERVAL = 40, NEAR = 24, DAY = 24000;
     /** Containers that are filled again each day. */
-    private static final int DELIVERY = 6;
+    private static final int DELIVERY = 10;
 
     public static void register() {
         ServerTickEvents.END_LEVEL_TICK.register(level -> {
@@ -56,13 +56,13 @@ public final class Outposts {
             for (int z = area[1]; z < area[3]; z++) {
                 int role = layout.resident(x, z);
                 if (role == 0) continue;
-                Survivor survivor = ModEntities.SURVIVOR.create(level, EntitySpawnReason.EVENT);
+                Survivor survivor = (role == 3 ? ModEntities.GUARD : ModEntities.SURVIVOR).create(level, EntitySpawnReason.EVENT);
                 if (survivor == null) continue;
                 BlockPos pos = new BlockPos(x, BackroomsChunkGenerator.FLOOR_Y + 1, z);
                 survivor.snapTo(x + 0.5, pos.getY(), z + 0.5, level.getRandom().nextFloat() * 360.0F, 0.0F);
                 // Something else may have been built here, if the area is older than the outposts.
                 if (!level.noCollision(survivor)) continue;
-                survivor.moveIn(outpost, role == 2, pos);
+                survivor.moveIn(outpost, Survivor.Role.values()[role - 1], pos);
                 level.addFreshEntity(survivor);
             }
         }

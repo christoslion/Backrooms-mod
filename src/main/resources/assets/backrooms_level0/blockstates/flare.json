@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "backrooms_level0:block/flare"
+    },
+    "stage=1": {
+      "model": "backrooms_level0:block/flare"
+    },
+    "stage=2": {
+      "model": "backrooms_level0:block/flare"
+    },
+    "stage=3": {
+      "model": "backrooms_level0:block/flare"
+    }
+  }
+}

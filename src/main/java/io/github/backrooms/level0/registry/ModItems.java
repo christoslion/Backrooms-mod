@@ -2,6 +2,7 @@ package io.github.backrooms.level0.registry;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
@@ -9,6 +10,12 @@ import io.github.backrooms.level0.BackroomsMod;
 import io.github.backrooms.level0.item.ActionItem;
 import io.github.backrooms.level0.item.ActionItem.Cost;
 import io.github.backrooms.level0.item.CalmingConsumeEffect;
+import io.github.backrooms.level0.item.CapConsumeEffect;
+import io.github.backrooms.level0.item.CrowbarItem;
+import io.github.backrooms.level0.item.FlareItem;
+import io.github.backrooms.level0.item.GunItem;
+import io.github.backrooms.level0.item.MedicalItem;
+import io.github.backrooms.level0.item.Treatments;
 import io.github.backrooms.level0.item.FieldJournalItem;
 import io.github.backrooms.level0.item.StickyTapeItem;
 import io.github.backrooms.level0.item.TorchItem;
@@ -27,14 +34,17 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.ItemLore;
@@ -55,6 +65,7 @@ public final class ModItems {
                     MobEffects.BLINDNESS, MobEffects.DARKNESS)))
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 30)))
             .onConsume(new CalmingConsumeEffect(35.0F))
+            .onConsume(new CapConsumeEffect())
             .build();
 
     public static final Item ALMOND_WATER = item("almond_water", p -> p
@@ -71,7 +82,7 @@ public final class ModItems {
 
     // Drinks. Most of them look like Almond Water, which is the problem.
     public static final Item SUPER_ALMOND_WATER = item("super_almond_water", p -> drink(p, "super_almond_water", 8, 1.0F,
-            clear(), effect(MobEffects.INSTANT_HEALTH, 0, 1), effect(MobEffects.REGENERATION, 20, 1), effect(MobEffects.ABSORPTION, 120, 1), calm(70))
+            clear(), effect(MobEffects.INSTANT_HEALTH, 0, 1), effect(MobEffects.REGENERATION, 20, 1), effect(MobEffects.ABSORPTION, 120, 1), calm(70), new CapConsumeEffect())
             .rarity(Rarity.RARE));
     public static final Item CASHEW_WATER = item("cashew_water", p -> drink(p, "cashew_water", 0, 0.0F,
             effect(MobEffects.HUNGER, 10, 49), effect(MobEffects.POISON, 6, 0), calm(-10)));
@@ -104,7 +115,33 @@ public final class ModItems {
     public static final Item FLASHLIGHT = item("flashlight", p -> new TorchItem(p, false, 16.0, 13), p -> described(p, "flashlight").durability(600));
     public static final Item CRANK_TORCH = item("crank_torch", p -> new TorchItem(p, true, 9.0, 10), p -> described(p, "crank_torch").durability(120));
 
-    // What people find in old cars, and pay with.
+    // Medicine. See Treatments for what each of them does.
+    public static final Item BANDAGE = medical("bandage", 30, Treatments::bandage, 16);
+    public static final Item TRAUMA_WRAP = medical("trauma_wrap", 20, Treatments::traumaWrap, 8);
+    public static final Item SPLINT = medical("splint", 50, Treatments::splint, 8);
+    public static final Item PAINKILLERS = medical("painkillers", 20, Treatments::painkillers, 8);
+    public static final Item MEDKIT = medical("medkit", 70, Treatments::medkit, 2);
+
+    // Weapons. Ammunition is the expensive part.
+    public static final Item PISTOL_ROUNDS = item("pistol_rounds", p -> described(p, "pistol_rounds"));
+    public static final Item SHOTGUN_SHELLS = item("shotgun_shells", p -> described(p, "shotgun_shells").stacksTo(32));
+    public static final Item PISTOL = item("pistol", p -> new GunItem(p, new GunItem.Stats(() -> PISTOL_ROUNDS, 12, 1, 7.0F, 0.9, 48.0, 0.25, 7, 32, false),
+            () -> ModSounds.ITEM_PISTOL_SHOT), p -> described(p, "pistol").durability(600));
+    public static final Item SHOTGUN = item("shotgun", p -> new GunItem(p, new GunItem.Stats(() -> SHOTGUN_SHELLS, 5, 9, 3.2F, 4.5, 18.0, 1.3, 22, 13, true),
+            () -> ModSounds.ITEM_SHOTGUN_SHOT), p -> described(p, "shotgun").durability(350));
+    public static final Item CROWBAR = item("crowbar", CrowbarItem::new, p -> described(p, "crowbar").sword(ToolMaterial.IRON, 3.0F, -2.6F));
+    public static final Item FIRE_AXE = item("fire_axe", p -> described(p, "fire_axe").axe(ToolMaterial.IRON, 6.0F, -3.0F));
+    public static final Item FLARE = item("flare", FlareItem::new, p -> described(p, "flare").stacksTo(16));
+    public static final Item BATTERY = item("battery", p -> described(p, "battery").stacksTo(16));
+
+    public static final Item RATION_PACK = item("ration_pack", p -> eat(p, "ration_pack", 9, 0.8F, calm(6)).stacksTo(16));
+    public static final Item CANNED_BEANS = item("canned_beans", p -> eat(p, "canned_beans", 6, 0.6F, calm(2)).stacksTo(16));
+
+    // Money. Raw caps are worth nothing until an outpost has stamped them.
+    public static final Item RAW_BOTTLE_CAP = item("raw_bottle_cap", p -> described(p, "raw_bottle_cap"));
+    public static final Item STAMPED_BOTTLE_CAP = item("stamped_bottle_cap", p -> described(p, "stamped_bottle_cap").rarity(Rarity.UNCOMMON));
+
+    // What people find in old cars, and sell.
     public static final Item SCRAP_METAL = item("scrap_metal", p -> described(p, "scrap_metal"));
     public static final Item DEAD_BATTERY = item("dead_battery", p -> described(p, "dead_battery").stacksTo(16));
 
@@ -163,6 +200,10 @@ public final class ModItems {
         return item(name, p -> new ActionItem(p, action, cost, cooldown, leftover), p -> settings.apply(described(p, name)));
     }
 
+    private static Item medical(String name, int ticks, BiConsumer<ServerLevel, LivingEntity> treatment, int stack) {
+        return item(name, p -> new MedicalItem(p, ticks, treatment), p -> described(p, name).stacksTo(stack));
+    }
+
     private static Item cassette(String name) {
         return action(name, (level, player) -> Objects.playCassette(level, player, name), Cost.NOTHING, 20 * 7, null,
                 p -> p.stacksTo(1).rarity(Rarity.UNCOMMON));
@@ -174,7 +215,7 @@ public final class ModItems {
     }
 
     private static Item key(String name, @Nullable Sublevel destination) {
-        return action(name, (level, player) -> NoclipHandler.travel(level, player, destination), Cost.ONE_ITEM, 40, null,
+        return action(name, (level, player) -> NoclipHandler.turnKey(level, player, destination), Cost.ONE_ITEM, 40, null,
                 p -> p.stacksTo(16).rarity(Rarity.UNCOMMON));
     }
 

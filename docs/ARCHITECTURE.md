@@ -52,6 +52,16 @@ only be one, and the day of its last delivery. It is read from world generation 
 ramp up from every second floor and its neighbours have the others, so the floors are too. A ramp climbs a quarter of a block per block.
 A car is 2 by 4 blocks: the roof belongs to the model of the block below it, and each part has one simple collision box.
 
+## Outposts
+
+`OutpostPlans` holds four floor plans drawn by hand, one character per block. `OutpostPlan` reads them, `OutpostBuilder` builds them, and
+`Outposts` moves in residents, traders, guards and shoppers where the plan says. `SecurityGateBlock` is only solid for creatures.
+
+## Wounds and guns
+
+`Injuries` listens to damage: creatures that implement `Cuts` can cause Bleeding, and a hard fall a Fracture. `GunItem` traces each pellet,
+adds up what hits the same victim and hurts it once. A shot is announced to every `BackroomsMonster` within 40 blocks through `hear`.
+
 ## Assumptions where the wiki is vague
 
 - **2.1** has a single stairwell on the wiki. Here its edge is open.
@@ -62,7 +72,8 @@ A car is 2 by 4 blocks: the roof belongs to the model of the block below it, and
 - **Level 0.1's automatons** and **0.5's Drowned** replace the copper golems and Drowned of earlier versions.
 
 - **The Window in Level 4** is not fair without signs, so it has three: clear glass, knocking, and the figure itself.
-- **Trading** uses scrap, batteries and Almond Water. The wiki does not give prices.
+- **Trading** uses stamped bottle caps. The wiki does not give prices. Raw caps can be made, so the stamp is what makes them money:
+  `CapPressBlock` only works inside an outpost.
 
 ## How the parts talk to each other
 

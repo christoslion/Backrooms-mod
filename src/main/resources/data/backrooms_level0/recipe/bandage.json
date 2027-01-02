@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:white_wool"
+  ],
+  "result": {
+    "id": "backrooms_level0:bandage",
+    "count": 2
+  }
+}

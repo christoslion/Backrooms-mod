@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "G",
+    "S"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "G": "minecraft:gunpowder",
+    "S": "backrooms_level0:scrap_metal"
+  },
+  "result": {
+    "id": "backrooms_level0:pistol_rounds",
+    "count": 6
+  }
+}

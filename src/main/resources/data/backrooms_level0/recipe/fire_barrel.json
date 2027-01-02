@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "D"
+  ],
+  "key": {
+    "C": "minecraft:campfire",
+    "D": "backrooms_level0:oil_drum"
+  },
+  "result": {
+    "id": "backrooms_level0:fire_barrel"
+  }
+}

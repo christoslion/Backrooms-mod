@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BSB"
+  ],
+  "key": {
+    "B": "backrooms_level0:bandage",
+    "S": "minecraft:string"
+  },
+  "result": {
+    "id": "backrooms_level0:trauma_wrap"
+  }
+}

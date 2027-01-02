@@ -318,5 +318,36 @@ final class CreatureShapes {
         return LayerDefinition.create(mesh, 128, 128);
     }
 
+    static LayerDefinition guard() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("body", CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-4.5F, 0.0F, -2.0F, 9.0F, 12.0F, 4.0F),
+                PartPose.offset(0.0F, 0.0F, 0.0F));
+        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create()
+                .texOffs(26, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F),
+                PartPose.offset(0.0F, 0.0F, 0.0F));
+        root.addOrReplaceChild("arm_l", CubeListBuilder.create()
+                .texOffs(58, 0).addBox(0.0F, -1.5F, -2.0F, 4.0F, 12.0F, 4.0F),
+                PartPose.offset(4.5F, 1.5F, 0.0F));
+        PartDefinition armR = root.addOrReplaceChild("arm_r", CubeListBuilder.create()
+                .texOffs(74, 0).addBox(-4.0F, -1.5F, -2.0F, 4.0F, 12.0F, 4.0F),
+                PartPose.offset(-4.5F, 1.5F, 0.0F));
+        root.addOrReplaceChild("leg_l", CubeListBuilder.create()
+                .texOffs(90, 0).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F),
+                PartPose.offset(2.0F, 12.0F, 0.0F));
+        root.addOrReplaceChild("leg_r", CubeListBuilder.create()
+                .texOffs(106, 0).addBox(-2.0F, 0.0F, -2.0F, 4.0F, 12.0F, 4.0F),
+                PartPose.offset(-2.0F, 12.0F, 0.0F));
+        head.addOrReplaceChild("helmet", CubeListBuilder.create()
+                .texOffs(0, 16).addBox(-4.5F, -8.6F, -4.5F, 9.0F, 4.0F, 9.0F),
+                PartPose.offset(0.0F, 0.0F, 0.0F));
+        armR.addOrReplaceChild("gun", CubeListBuilder.create()
+                .texOffs(36, 16).addBox(-1.0F, -1.0F, -10.0F, 2.0F, 2.0F, 13.0F)
+                .texOffs(66, 16).addBox(-0.5F, 1.0F, -3.0F, 1.0F, 4.0F, 2.0F),
+                PartPose.offset(-2.0F, 9.0F, 0.0F));
+        return LayerDefinition.create(mesh, 128, 128);
+    }
+
     private CreatureShapes() {}
 }

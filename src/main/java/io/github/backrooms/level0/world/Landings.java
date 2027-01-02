@@ -1,0 +1,76 @@
+package io.github.backrooms.level0.world;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+/** Finds random places where somebody can appear without falling, suffocating or being sent straight back. */
+final class Landings {
+    private static final int RADIUS = 1000, TRIES = 60;
+    /** Further than one can stumble by accident, in blocks. */
+    private static final int AWAY_FROM_DOORWAYS = 40;
+
+    static @Nullable BlockPos random(ServerLevel level, int x, int z, RandomSource random) {
+        ChunkGenerator generator = level.getChunkSource().getGenerator();
+        for (int i = 0; i < TRIES; i++) {
+            double angle = random.nextDouble() * Math.PI * 2.0, distance = Math.sqrt(random.nextDouble()) * RADIUS;
+            int px = x + (int) (Math.cos(angle) * distance), pz = z + (int) (Math.sin(angle) * distance);
+            int[] spot = plan(generator, px, pz);
+            if (spot == null) continue;
+            BlockPos pos = new BlockPos(spot[0], BackroomsChunkGenerator.FLOOR_Y + 1, spot[1]);
+            level.getChunk(pos);
+            if (isSafe(level, pos)) return pos;
+        }
+        return null;
+    }
+
+    /** The middle of the room at this position, if the layout has nothing against it. */
+    private static int @Nullable [] plan(ChunkGenerator generator, int x, int z) {
+        Sites sites;
+        int size, dx, dz;
+        if (generator instanceof Level0ChunkGenerator lobby) {
+            Level0Layout layout = lobby.layout();
+            size = Level0Layout.CELL;
+            int[] cell = layout.safeCell(Math.floorDiv(x, size), Math.floorDiv(z, size));
+            x = cell[0] * size;
+            z = cell[1] * size;
+            sites = layout.sites();
+            dx = dz = size / 2;
+        } else if (generator instanceof SublevelChunkGenerator sub && sub.sublevel.isBeyondLevel0() && sub.layout().sites() != null) {
+            LevelLayout layout = sub.layout();
+            size = layout.size;
+            boolean garage = layout.garage != null;
+            dx = garage ? 24 : size / 2;
+            dz = garage ? 24 : size / 2;
+            int cx = Math.floorDiv(x, size), cz = Math.floorDiv(z, size);
+            if (layout.outpostAt(x, z) != null || layout.isGarden(cx, cz) || layout.isLocked(cx, cz)) return null;
+            if (!garage && !layout.spot(cx * size + dx, cz * size + dz).walkable) return null;
+            sites = layout.sites();
+        } else {
+            return null;
+        }
+        int cx = Math.floorDiv(x, size), cz = Math.floorDiv(z, size), reach = AWAY_FROM_DOORWAYS / size + 1;
+        for (int a = -reach; a <= reach; a++) {
+            for (int b = -reach; b <= reach; b++) {
+                Sites.Exit exit = sites == null ? null : sites.at(cx + a, cz + b);
+                if (exit != null && exit.kind() != Sites.Kind.MAIN) return null;
+            }
+        }
+        return new int[] {cx * size + dx, cz * size + dz};
+    }
+
+    private static boolean isSafe(ServerLevel level, BlockPos pos) {
+        BlockState floor = level.getBlockState(pos.below());
+        if (floor.getCollisionShape(level, pos.below()).isEmpty() || !level.getFluidState(pos).isEmpty()) return false;
+        AABB body = EntityTypes.PLAYER.getDimensions().makeBoundingBox(Vec3.atBottomCenterOf(pos).add(0.0, 0.5, 0.0));
+        return level.noCollision(body);
+    }
+
+    private Landings() {}
+}

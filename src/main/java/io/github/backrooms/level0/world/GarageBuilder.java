@@ -5,6 +5,7 @@ import static io.github.backrooms.level0.world.Furniture.*;
 import io.github.backrooms.level0.block.AxisPropBlock;
 import io.github.backrooms.level0.block.CarBlock;
 import io.github.backrooms.level0.block.FixtureBlock;
+import io.github.backrooms.level0.block.GlowBlock;
 import io.github.backrooms.level0.block.PropBlock;
 import io.github.backrooms.level0.block.RampBlock;
 import io.github.backrooms.level0.block.RoadMarkingBlock;
@@ -15,7 +16,9 @@ import io.github.backrooms.level0.registry.ModBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** Turns {@link GarageLayout} into blocks. The slab under one floor is the ceiling of the one below. */
 final class GarageBuilder {
@@ -30,10 +33,64 @@ final class GarageBuilder {
     static void build(GarageLayout layout, BlockState[] column, int x, int z) {
         int top = base(GarageLayout.HIGHEST + 1);
         column[base(GarageLayout.LOWEST) - 1] = BEDROCK;
-        column[top] = layout.isGarden(Math.floorDiv(x, GarageLayout.MODULE), Math.floorDiv(z, GarageLayout.MODULE))
-                ? state(ModBlocks.FOG_BANK) : state(ModBlocks.HUB_CONCRETE);
+        boolean sky = layout.isGarden(Math.floorDiv(x, GarageLayout.MODULE), Math.floorDiv(z, GarageLayout.MODULE));
+        column[top] = sky ? LevelBuilder.fog(x, z) : state(ModBlocks.HUB_CONCRETE);
         column[top + 1] = BEDROCK;
         for (int floor = GarageLayout.LOWEST; floor <= GarageLayout.HIGHEST; floor++) floor(layout, column, x, floor, z);
+        if (!sky) return;
+        // Daylight, or something that passes for it: lit air that nobody can see.
+        for (int y = base(0) + 7; y < top; y += 6) {
+            if ((x & 3) == 1 && (z & 3) == 1 && column[y].isAir()) column[y] = ModBlocks.GLOW.defaultBlockState().setValue(GlowBlock.LIGHT, 13);
+        }
+    }
+
+    /** Level 1.2: moss over everything, in gentle hills. */
+    private static void meadow(GarageLayout layout, BlockState[] column, int x, int z, GarageLayout.Spot spot, int roll) {
+        int ground = base(0), rise = layout.mound(x, z), patch = layout.percent(x >> 2, z >> 2, 33);
+        fill(column, ground, ground + rise, state(Blocks.DIRT));
+        int y = ground + rise;
+        column[y] = state(patch < 55 ? Blocks.MOSS_BLOCK : patch < 85 ? Blocks.GRASS_BLOCK : patch < 93 ? Blocks.ROOTED_DIRT : Blocks.MOSSY_COBBLESTONE);
+        y++;
+        switch (spot) {
+            case PILLAR -> fill(column, y, ground + STOREY * (2 + roll % 2), state(roll < 50 ? Blocks.MOSSY_STONE_BRICKS : Blocks.MOSSY_COBBLESTONE));
+            case RUIN -> {
+                int height = 1 + roll % 3;
+                fill(column, y, y + height, state(roll % 2 == 0 ? Blocks.MOSSY_STONE_BRICKS : Blocks.MOSSY_COBBLESTONE));
+                column[y + height] = roll < 40 ? state(Blocks.MOSSY_COBBLESTONE_WALL) : state(Blocks.MOSS_CARPET);
+            }
+            case PLANT -> {
+                int kind = layout.percent(x, z, 34);
+                column[y] = kind < 26 ? state(Blocks.MOSS_CARPET) : kind < 32 ? state(Blocks.AZALEA) : kind < 36 ? state(Blocks.FLOWERING_AZALEA)
+                        : kind < 46 ? state(Blocks.FERN) : LevelBuilder.flower(kind);
+            }
+            default -> {
+                if (roll < 22) column[y] = state(Blocks.MOSS_CARPET);
+                // Vines climb whatever is still standing.
+                for (int i = 0; i < 4; i++) {
+                    int[] side = LevelLayout.SIDES[i];
+                    if (layout.spot(x + side[0], 0, z + side[1]) != GarageLayout.Spot.PILLAR || layout.percent(x, z, 35) >= 75) continue;
+                    fill(column, Math.max(y, ground + 1 + layout.mound(x + side[0], z + side[1])), ground + STOREY + roll % STOREY,
+                            Blocks.VINE.defaultBlockState().setValue(VineBlock.PROPERTY_BY_DIRECTION.get(LevelBuilder.SIDES[i]), true));
+                    break;
+                }
+            }
+        }
+    }
+
+    /** What hangs down from the broken edge of the upper floors, into the light. */
+    private static void fringe(GarageLayout layout, BlockState[] column, int x, int floor, int z) {
+        int roll = layout.percent(x, z * 8 + floor, 36), y = base(floor) - 1;
+        if (roll < 30) {
+            int length = 1 + roll % 4;
+            for (int i = 0; i < length; i++) {
+                column[y - i] = (i == length - 1 ? Blocks.CAVE_VINES : Blocks.CAVE_VINES_PLANT).defaultBlockState()
+                        .setValue(BlockStateProperties.BERRIES, (roll + i) % 3 == 0);
+            }
+        } else if (roll < 50) {
+            column[y] = state(Blocks.HANGING_ROOTS);
+        } else if (roll < 54) {
+            column[y] = state(Blocks.SPORE_BLOSSOM);
+        }
     }
 
     private static BlockState concrete(int roll) {
@@ -47,15 +104,24 @@ final class GarageBuilder {
         GarageLayout.Spot spot = layout.spot(x, floor, z);
         boolean garden = layout.isGarden(mx, mz), outpost = floor == 0 && layout.outpost(mx, mz) != null;
 
+        if (outpost) {
+            column[base] = state(ModBlocks.HUB_CONCRETE);
+            OutpostBuilder.build(column, layout.outpost(mx, mz), lx, lz, ceiling, roll);
+            return;
+        }
         if (spot == GarageLayout.Spot.HOLE || spot == GarageLayout.Spot.SHAFT) return;
-        column[base] = garden && floor == 0 ? state(Blocks.GRASS_BLOCK) : spot == GarageLayout.Spot.PUDDLE ? state(ModBlocks.WET_CONCRETE)
-                : outpost ? state(Blocks.CONCRETE.lightGray()) : state(roll < 9 ? ModBlocks.CRACKED_CONCRETE : ModBlocks.HUB_CONCRETE);
+        if (garden && floor == 0) {
+            column[base] = state(Blocks.DIRT);
+            meadow(layout, column, x, z, spot, roll);
+            return;
+        }
+        if (garden) fringe(layout, column, x, floor, z);
+        column[base] = garden ? state(roll < 50 ? Blocks.MOSS_BLOCK : Blocks.MOSSY_COBBLESTONE) : spot.name().startsWith("TILE") ? state(ModBlocks.PRISTINE_TILE) : spot == GarageLayout.Spot.PUDDLE ? state(ModBlocks.WET_CONCRETE)
+                : state(roll < 9 ? ModBlocks.CRACKED_CONCRETE : ModBlocks.HUB_CONCRETE);
 
         switch (spot) {
             case WALL -> {
-                fill(column, stand, ceiling, outpost ? state(ModBlocks.PAINTED_CINDER_BLOCK) : concrete(roll));
-                // Whoever lives here has painted the bottom of every wall, so that people find it.
-                if (outpost) column[stand] = state(layout.outpost(mx, mz) == Outpost.BASE_ALPHA ? Blocks.CONCRETE.blue() : Blocks.CONCRETE.orange());
+                fill(column, stand, ceiling, concrete(roll));
                 if (lx == 0 && lz % 16 == 2 || lz == 0 && lx % 16 == 8) column[stand + 2] = stencil(layout, x, floor, z);
             }
             case PILLAR -> {
@@ -82,34 +148,20 @@ final class GarageBuilder {
                         part.frontSouth() ? 1 - part.across() : part.across(), part.along(), layout.percent(x >> 2, z >> 3, 31) >= 60);
             }
             case CRATE -> column[stand] = prop(ModBlocks.SUPPLY_CRATE, lz % 16 < 8 ? Direction.SOUTH : Direction.NORTH)
-                    .setValue(SearchableBlock.SEARCHED, !outpost && roll >= 50);
+                    .setValue(SearchableBlock.SEARCHED, roll >= 50);
             case CART -> column[stand] = prop(ModBlocks.SHOPPING_CART, LevelBuilder.SIDES[roll % 4]);
             case BOLLARD -> column[stand] = state(ModBlocks.BOLLARD);
             case BUMP -> column[stand] = axis(ModBlocks.SPEED_BUMP, Z);
             case PUDDLE -> column[stand] = state(ModBlocks.PUDDLE);
             case REBAR -> column[stand] = state(ModBlocks.REBAR);
-            case RUIN -> {
-                column[stand] = state(roll < 50 ? Blocks.MOSSY_COBBLESTONE_WALL : Blocks.MOSSY_STONE_BRICKS);
-                if (roll < 25) column[stand + 1] = state(Blocks.MOSSY_COBBLESTONE_WALL);
-            }
-            case PLANT -> column[stand] = LevelBuilder.flower(roll);
-            case SHUTTER -> fill(column, stand + 3, ceiling, state(ModBlocks.ROLLER_SHUTTER));
-            case COT -> column[stand] = prop(ModBlocks.CAMP_COT, lx < 24 ? Direction.EAST : Direction.WEST);
-            case TABLE -> column[stand] = state(ModBlocks.LONG_TABLE);
-            case CHAIR -> column[stand] = prop(ModBlocks.OFFICE_CHAIR, Direction.NORTH);
-            case LOCKER -> column[stand] = prop(ModBlocks.STEEL_LOCKER, lx % 24 < 12 ? Direction.EAST : Direction.WEST).setValue(SearchableBlock.SEARCHED, false);
-            case COUNTER -> column[stand] = state(ModBlocks.TRADE_COUNTER);
-            case COMPUTER -> {
-                column[stand] = prop(ModBlocks.OFFICE_DESK, Direction.SOUTH);
-                column[stand + 1] = prop(roll < 30 ? ModBlocks.CRT_MONITOR : ModBlocks.DEAD_MONITOR, Direction.SOUTH);
-            }
-            case DRUM -> column[stand] = prop(ModBlocks.OIL_DRUM, Direction.SOUTH);
-            case COOLER -> column[stand] = prop(ModBlocks.WATER_COOLER, lx % 24 < 12 ? Direction.EAST : Direction.WEST).setValue(SearchableBlock.SEARCHED, false);
-            case SHELF -> column[stand] = prop(ModBlocks.ARCHIVE_SHELF, lx % 24 < 12 ? Direction.EAST : Direction.WEST);
+            case TILE_WALL -> fill(column, stand, ceiling, state(roll < 90 ? ModBlocks.PRISTINE_TILE : ModBlocks.DECAYED_TILE));
+            case TILE_LOCKER -> column[stand] = prop(ModBlocks.STEEL_LOCKER, Direction.SOUTH).setValue(SearchableBlock.SEARCHED, roll >= 60);
+            case TILE_SINK -> column[stand] = prop(ModBlocks.WATER_COOLER, Direction.SOUTH).setValue(SearchableBlock.SEARCHED, roll >= 35);
+            case TILE_DRAIN -> column[stand] = state(ModBlocks.PUDDLE);
             case FLOOR -> {
-                GarageLayout.Paint paint = outpost || garden ? GarageLayout.Paint.NONE : layout.paint(x, floor, z);
-                GarageLayout.Paint trail = outpost || garden ? null : layout.trail(x, floor, z);
-                int people = outpost || garden ? -1 : layout.outpostTrail(x, floor, z);
+                GarageLayout.Paint paint = garden ? GarageLayout.Paint.NONE : layout.paint(x, floor, z);
+                GarageLayout.Paint trail = garden ? null : layout.trail(x, floor, z);
+                int people = garden ? -1 : layout.outpostTrail(x, floor, z);
                 if (people >= 0) column[stand] = ExitClues.state(new ExitClues.Mark(people), true);
                 else if (trail != null) column[stand] = paint(trail, true);
                 else if (paint != GarageLayout.Paint.NONE) column[stand] = paint(paint, false);
@@ -126,9 +178,9 @@ final class GarageBuilder {
         if (layout.isLight(x, floor, z)) {
             column[ceiling - 1] = axis(ModBlocks.HANGING_LIGHT, lx == 24 ? Z : X)
                     .setValue(FixtureBlock.LIT, garden || layout.percent(x, z * 8 + floor, 32) >= 10);
-        } else if (lz == GarageLayout.RAMP_LOW + 2 && lx >= GarageLayout.RAMP_WEST && lx <= GarageLayout.RAMP_EAST && layout.hasRamp(mx, mz, floor)) {
+        } else if (layout.hasCeiling(x, floor, z) && lz == GarageLayout.RAMP_LOW + 2 && lx >= GarageLayout.RAMP_WEST && lx <= GarageLayout.RAMP_EAST && layout.hasRamp(mx, mz, floor)) {
             // Maximum height, as far as anybody ever checked.
-            column[ceiling - 2] = axis(ModBlocks.CLEARANCE_BAR, X);
+            column[ceiling - 1] = axis(ModBlocks.CLEARANCE_BAR, X);
         }
     }
 

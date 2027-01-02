@@ -28,11 +28,10 @@ public final class GarageLayout {
     static final int CORE_X = 42, CORE_Z = 44;
 
     public enum Spot {
-        FLOOR(true), PUDDLE(true), PLANT(true), BUMP(true), THRESHOLD(true), RAMP(true), PERSON(true), TRADER(true),
+        FLOOR(true), PUDDLE(true), PLANT(true), BUMP(true), THRESHOLD(true), RAMP(true),
         WALL(false), PILLAR(false), FRAME(false), RAMP_SIDE(false), RAIL_X(false), RAIL_Z(false), HOLE(false), SHAFT(false),
         CAR(false), CRATE(false), CART(false), BOLLARD(false), RUIN(false), REBAR(false),
-        // Outposts only
-        COT(false), TABLE(false), CHAIR(false), LOCKER(false), COUNTER(false), COMPUTER(false), DRUM(false), COOLER(false), SHELF(false), SHUTTER(true);
+        TILE_FLOOR(true), TILE_WALL(false), TILE_LOCKER(false), TILE_SINK(false), TILE_DRAIN(true);
 
         public final boolean walkable;
 
@@ -137,8 +136,10 @@ public final class GarageLayout {
             if (lz == RAMP_LOW + 1 && lx >= RAMP_WEST && lx <= RAMP_EAST) return Spot.RAIL_X;
         }
         Outpost outpost = floor == 0 ? outpost(mx, mz) : null;
-        if (outpost != null) return outpost(outpost, x, z, lx, lz, clear);
+        if (outpost != null) return OutpostPlan.isWalkable(outpost, lx, lz) ? Spot.FLOOR : Spot.WALL;
 
+        Spot wing = wing(mx, mz, lx, lz, x, z, floor);
+        if (wing != null) return wing;
         int roll = percent(x, z + floor * 7919, 6);
         if (clear) {
             if (isAisle(lz) && lx == 18 && percent(mx * 3 + lz / 16, mz * 8 + floor, 7) < 25) return Spot.BUMP;
@@ -163,6 +164,40 @@ public final class GarageLayout {
         int stall = percent(x >> 2, (z >> 3) * 8 + floor, 10);
         if (stall >= 90 && lx % 4 >= 1 && lx % 4 <= 2 && row != 4 && row != 11) return stall < 94 ? roll < 55 ? Spot.CRATE : Spot.FLOOR : stall < 97 && roll < 22 ? Spot.CART : Spot.FLOOR;
         return isWet(x, z, floor) ? Spot.PUDDLE : Spot.FLOOR;
+    }
+
+    /**
+     * Rare: a maintenance wing between two aisles, tiled in white, with a corridor that doubles back twice.
+     * Somebody kept this part clean. Entered from one aisle and left to the other.
+     */
+    private @Nullable Spot wing(int mx, int mz, int lx, int lz, int x, int z, int floor) {
+        int z0 = percent(mx, mz * 8 + floor, 20) % 2 == 0 ? 11 : 27;
+        if (lx < 1 || lx > 18 || lz < z0 || lz > z0 + 9 || percent(mx, mz * 8 + floor, 19) >= 11) return null;
+        boolean flipped = percent(mx, mz * 8 + floor, 21) < 50;
+        int a = flipped ? 18 - lx : lx - 1, b = lz - z0;
+        boolean south = b == 9 && (a == 2 || a == 3), north = b == 0 && (a == 14 || a == 15);
+        if (south || north) return Spot.TILE_FLOOR;
+        if (a == 0 || b == 0 || a == 17 || b == 9) return Spot.TILE_WALL;
+        if (b == 3 && a < 13 || b == 6 && a > 4) return Spot.TILE_WALL;
+        // Alcoves off the corridor: showers above, a locker row below.
+        if (b <= 2 && a < 12 && a % 4 == 0 && b == 1) return Spot.TILE_WALL;
+        int roll = percent(x, z * 8 + floor, 22);
+        if (b == 1 && a < 12 && roll < 60) return a % 4 == 2 ? Spot.TILE_DRAIN : Spot.TILE_FLOOR;
+        if (b == 4 && a > 1 && a < 12 && roll < 45) return Spot.TILE_SINK;
+        if (b == 7 && a > 6 && a < 16 && roll < 50) return Spot.TILE_LOCKER;
+        return Spot.TILE_FLOOR;
+    }
+
+    public boolean isWing(int x, int floor, int z) {
+        return wing(Math.floorDiv(x, MODULE), Math.floorDiv(z, MODULE), Math.floorMod(x, MODULE), Math.floorMod(z, MODULE), x, z, floor) != null
+                && spot(x, floor, z).name().startsWith("TILE");
+    }
+
+    /** Whether anything can hang from above: where a ramp comes up or the floors are gone, there is no ceiling. */
+    boolean hasCeiling(int x, int floor, int z) {
+        if (floor == HIGHEST) return true;
+        Spot above = spot(x, floor + 1, z);
+        return above != Spot.HOLE && above != Spot.SHAFT;
     }
 
     private boolean isWet(int x, int z, int floor) {
@@ -235,8 +270,8 @@ public final class GarageLayout {
     public boolean isLight(int x, int floor, int z) {
         int lx = Math.floorMod(x, MODULE), lz = Math.floorMod(z, MODULE);
         int mx = Math.floorDiv(x, MODULE), mz = Math.floorDiv(z, MODULE);
-        // People keep their lights in order, inside the rooms too.
-        if (floor == 0 && outpost(mx, mz) != null) return lx % 8 == 3 && (lz % 16 == 7 || lz == 2 || lz == 15 || lz == 31 || lz == 44);
+        if (!hasCeiling(x, floor, z)) return false;
+        if (isWing(x, floor, z)) return lx % 4 == 2 && (lz % 16 == 12 || lz % 16 == 15);
         boolean row = lx == 8 || lx == 24 || lx == 41, between = lx == 16 || lx == 33;
         if (lz % 16 != 7 || !row && !between) return false;
         if (exitFloor(mx, mz) == floor && sites.at(mx, mz) != null && lx == 41) return true;
@@ -257,60 +292,24 @@ public final class GarageLayout {
             boolean edgeZ = lz == 0 && !isGarden(mx, mz - 1) || lz == MODULE - 1 && !isGarden(mx, mz + 1);
             return edgeX ? Spot.RAIL_Z : edgeZ ? Spot.RAIL_X : Spot.SHAFT;
         }
-        if (lx % 16 == 0 && lz % 16 == 4) return Spot.PILLAR;
+        if (lx % 16 == 0 && lz % 16 == 4) return percent(x, z, 23) < 80 ? Spot.PILLAR : Spot.RUIN;
         int roll = percent(x, z, 16);
+        // What is left of a few walls, in broken lines.
+        if (!isAisle(lz) && !isLane(lx) && (x + z * 2 & 31) < 2 && percent(x >> 3, z >> 3, 24) < 45) return Spot.RUIN;
         if (isAisle(lz) || isLane(lx)) return roll < 30 ? Spot.PLANT : Spot.FLOOR;
         if ((lx == 0 || lz == 0) && percent(x >> 2, z >> 2, 17) < 30) return Spot.RUIN;
         return roll < 55 ? Spot.PLANT : roll < 57 ? Spot.RUIN : Spot.FLOOR;
     }
 
-    // ------------------------------------------------------------------ outposts
-
-    /**
-     * The blocks between the aisles become rooms. Each has a shell, and a three wide opening in the
-     * middle of the side that faces an aisle.
-     */
-    private Spot outpost(Outpost outpost, int x, int z, int lx, int lz, boolean clear) {
-        boolean border = lx == 0 || lz == 0 || lx == MODULE - 1 || lz == MODULE - 1;
-        if (clear) return lx == 24 && lz % 16 == 13 ? Spot.PERSON : Spot.FLOOR;
-        if (border) return Spot.WALL;
-        boolean west = lx < LANE_FROM;
-        int x0 = west ? 1 : LANE_TO + 1, x1 = west ? LANE_FROM - 1 : MODULE - 2;
-        int z0 = lz < 5 ? 1 : lz < 21 ? 11 : lz < 37 ? 27 : 43, z1 = lz < 5 ? 4 : lz < 21 ? 20 : lz < 37 ? 36 : MODULE - 2;
-        int middle = (x0 + x1) / 2;
-        // Rooms in the middle of the building open to the south, the last one to the north.
-        int doorZ = z1 == MODULE - 2 ? z0 : z1;
-        if (lx == x0 || lx == x1 || lz == z0 || lz == z1) {
-            if (lz == doorZ && Math.abs(lx - middle) <= 1) return outpost == Outpost.TRADERS_VAULT ? Spot.SHUTTER : Spot.FLOOR;
-            return Spot.WALL;
-        }
-        int room = (west ? 0 : 1) + (z0 == 1 ? 0 : z0 == 11 ? 2 : z0 == 27 ? 4 : 6);
-        int dx = lx - x0, dz = lz - z0, roll = percent(x, z, 18);
-        if (Math.abs(lx - middle) <= 1) return dz == 4 && z1 - z0 > 6 && lx == middle ? outpost == Outpost.BASE_ALPHA && room != 3 && room != 4 ? Spot.PERSON : Spot.TRADER : Spot.FLOOR;
-        return outpost == Outpost.BASE_ALPHA ? alpha(room, dx, dz, lx, x1, roll) : vault(room, dx, dz, lx, x1, roll);
-    }
-
-    private static Spot alpha(int room, int dx, int dz, int lx, int x1, int roll) {
-        boolean side = dx == 1 || lx == x1 - 1;
-        return switch (room) {
-            case 2 -> dz % 2 == 1 && (dx == 2 || dx == 4 || lx == x1 - 2 || lx == x1 - 4) ? Spot.COT : Spot.FLOOR;
-            case 3 -> dz == 2 ? Spot.COUNTER : side && roll < 60 ? Spot.SHELF : Spot.FLOOR;
-            case 4 -> dz == 2 ? Spot.COUNTER : side ? roll < 50 ? Spot.COOLER : Spot.LOCKER : Spot.FLOOR;
-            case 5 -> dz % 3 == 1 && (dx == 3 || lx == x1 - 3) ? Spot.TABLE : dz % 3 == 2 && (dx == 3 || lx == x1 - 3) ? Spot.CHAIR : Spot.FLOOR;
-            case 0, 1 -> dz == 1 && dx % 3 == 2 ? Spot.COMPUTER : Spot.FLOOR;
-            default -> dz == 2 && roll < 50 ? Spot.CRATE : side && roll < 60 ? Spot.LOCKER : Spot.FLOOR;
-        };
-    }
-
-    private static Spot vault(int room, int dx, int dz, int lx, int x1, int roll) {
-        boolean side = dx == 1 || dx == 2 || lx == x1 - 1 || lx == x1 - 2;
-        if (dz == 2 && !side) return Spot.COUNTER;
-        if (!side) return Spot.FLOOR;
-        return switch (room % 4) {
-            case 0 -> roll < 70 ? Spot.CRATE : Spot.FLOOR;
-            case 1 -> roll < 55 ? Spot.DRUM : Spot.FLOOR;
-            case 2 -> roll < 70 ? Spot.LOCKER : Spot.FLOOR;
-            default -> Spot.SHELF;
-        };
+    /** How high the ground of a garden is at this point, 0 to 4 blocks. Level with the garage at its edges. */
+    int mound(int x, int z) {
+        int mx = Math.floorDiv(x, MODULE), mz = Math.floorDiv(z, MODULE), lx = Math.floorMod(x, MODULE), lz = Math.floorMod(z, MODULE);
+        int edge = MODULE;
+        if (!isGarden(mx - 1, mz)) edge = Math.min(edge, lx);
+        if (!isGarden(mx + 1, mz)) edge = Math.min(edge, MODULE - 1 - lx);
+        if (!isGarden(mx, mz - 1)) edge = Math.min(edge, lz);
+        if (!isGarden(mx, mz + 1)) edge = Math.min(edge, MODULE - 1 - lz);
+        double height = (Noise.smooth(hash, x, z, 11, 25) * 1.5 + Noise.smooth(hash, x, z, 23, 26) - 0.75) * 3.0;
+        return (int) Math.clamp(Math.min(height, (edge - 2) / 2.0), 0, 4);
     }
 }

@@ -5,6 +5,7 @@ import static io.github.backrooms.level0.world.Furniture.*;
 import io.github.backrooms.level0.block.AxisPropBlock;
 import io.github.backrooms.level0.block.ClearWindowBlock;
 import io.github.backrooms.level0.block.FixtureBlock;
+import io.github.backrooms.level0.block.FogBankBlock;
 import io.github.backrooms.level0.block.PropBlock;
 import io.github.backrooms.level0.block.SearchableBlock;
 import io.github.backrooms.level0.block.ThresholdBlock;
@@ -46,17 +47,23 @@ final class LevelBuilder {
 
     /** One storey below Level 2's floor, where the drainage pits end. */
     private static final int PIT_Y = FLOOR_Y - 8;
-    /** The floor above EL3A's shelves. */
-    private static final int MEZZANINE_Y = FLOOR_Y + 5;
+    /** The top of Level 4's open spaces. */
+    private static final int SKY_Y = 60;
 
     static void build(LevelLayout layout, BlockState[] column, int x, int z) {
         LevelBuilder builder = new LevelBuilder(layout, column, x, z);
+        // Solid rock next to a drainage pit has to go down as far as the pit does.
         if (builder.spot == LevelLayout.Spot.VOID || builder.spot == LevelLayout.Spot.FOG) {
             builder.nothing();
             return;
         }
-        if (layout.level == Sublevel.ELECTROPOLIS) builder.city();
+        if (builder.isSuspended()) builder.suspended();
+        else if (layout.level == Sublevel.ELECTROPOLIS) builder.city();
         else builder.indoors();
+    }
+
+    private boolean isSuspended() {
+        return spot == LevelLayout.Spot.FRAGMENT || spot == LevelLayout.Spot.BRIDGE || spot == LevelLayout.Spot.BRIDGE_RAIL;
     }
 
     // ------------------------------------------------------------------ materials
@@ -134,9 +141,14 @@ final class LevelBuilder {
     private void nothing() {
         if (layout.level == Sublevel.LEVEL_4) {
             int ceiling = FLOOR_Y + layout.ceiling(x, z);
-            BlockState fog = state(ModBlocks.FOG_BANK);
+            BlockState fog = fog(x, z), dim = state(ModBlocks.FOG_BANK);
+            if (layout.isAbyss(cx, cz) || layout.isAbyss(cx - 1, cz) && layout.isAbyss(cx, cz - 1)) {
+                abyss(fog, dim);
+                return;
+            }
             if (spot == LevelLayout.Spot.FOG) {
-                fill(column, 4, ceiling + 1, fog);
+                fill(column, 4, ceiling + 1, dim);
+                column[FLOOR_Y + 2] = fog;
             } else {
                 column[4] = fog;
                 column[ceiling] = fog;
@@ -152,6 +164,46 @@ final class LevelBuilder {
         if (slab % 100 < 30) column[FLOOR_Y - 5 + slab / 100 % (ceiling - FLOOR_Y + 2)] = floor();
     }
 
+    /** Light enough to hurt. Only every fourth block really gives light, which is plenty and much faster. */
+    static BlockState fog(int x, int z) {
+        return ModBlocks.FOG_BANK.defaultBlockState().setValue(FogBankBlock.BRIGHT, (x & 3) == 0 && (z & 3) == 0);
+    }
+
+    /** Ten chunks of nothing: fog below, fog above, clouds in between. */
+    private void abyss(BlockState fog, BlockState dim) {
+        column[4] = fog;
+        column[SKY_Y] = fog;
+        column[SKY_Y + 1] = BEDROCK;
+        if (spot != LevelLayout.Spot.FOG) return;
+        double thickness = (layout.cloud(x, z) - 0.5) * 2.0;
+        int middle = 24 + layout.hash(x >> 5, z >> 5, 68) % 18, half = 2 + (int) (thickness * 22.0);
+        fill(column, Math.max(5, middle - half), Math.min(SKY_Y, middle + half + 1), dim);
+    }
+
+    /** The bridge across, and the pieces of office that are still hanging there. */
+    private void suspended() {
+        column[4] = fog(x, z);
+        column[SKY_Y] = fog(x, z);
+        column[SKY_Y + 1] = BEDROCK;
+        if (spot == LevelLayout.Spot.FRAGMENT) {
+            int y = 14 + layout.hash(cx, cz, 69) % 36;
+            column[y] = state(ModBlocks.OFFICE_CARPET);
+            column[y - 1] = state(ModBlocks.DROP_CEILING_TILE);
+            if (roll < 9) column[y + 1] = ModBlocks.OFFICE_DESK.defaultBlockState();
+            else if (roll < 15) column[y + 1] = ModBlocks.OFFICE_CHAIR.defaultBlockState().setValue(PropBlock.FACING, SIDES[roll % 4]);
+            else if (roll < 21) fill(column, y + 1, y + 4, state(ModBlocks.OFFICE_WALL));
+            return;
+        }
+        column[FLOOR_Y - 1] = state(ModBlocks.DROP_CEILING_TILE);
+        column[FLOOR_Y] = state(ModBlocks.OFFICE_CARPET);
+        if (spot == LevelLayout.Spot.BRIDGE_RAIL) {
+            column[STAND] = state(ModBlocks.OFFICE_WALL);
+            // Some of the panes have gone.
+            if (roll < 60) column[STAND + 1] = ModBlocks.CLEAR_WINDOW.defaultBlockState().setValue(AxisPropBlock.AXIS,
+                    layout.spot(x + 1, z) == LevelLayout.Spot.BRIDGE_RAIL ? Direction.Axis.X : Direction.Axis.Z);
+        }
+    }
+
     private void indoors() {
         int ceiling = FLOOR_Y + layout.ceiling(x, z);
         BlockState wall = wall();
@@ -160,6 +212,12 @@ final class LevelBuilder {
         fill(column, ceiling, FLOOR_Y + SHELL, wall);
         column[ceiling] = top();
         column[FLOOR_Y + SHELL] = BEDROCK;
+        int[] area = outpost() ? layout.outpostArea(layout.outpostAt(x, z)) : null;
+        // The outermost ring belongs to the level: that is where its doors are.
+        if (area != null && x > area[0] && z > area[1] && x < area[2] - 1 && z < area[3] - 1) {
+            OutpostBuilder.build(column, layout.outpostAt(x, z), x - area[0], z - area[1], ceiling, roll);
+            return;
+        }
         contents(ceiling, wall);
         // Seen from the side, a broken floor should not show bedrock.
         if (layout.level == Sublevel.CORRIDOR && x >= LevelLayout.HOLES_FROM) column[FLOOR_Y - 1] = column[FLOOR_Y];
@@ -168,16 +226,9 @@ final class LevelBuilder {
             fill(column, ceiling, FLOOR_Y + SHELL + 1, AIR);
             return;
         }
-        if (layout.room(cx, cz) == LevelLayout.Room.SHAFT) fill(column, PIT_Y, FLOOR_Y, wall);
+        if (layout.isPitWall(x, z)) fill(column, PIT_Y - 1, FLOOR_Y, wall);
         if (spot == LevelLayout.Spot.PIT || spot == LevelLayout.Spot.CATWALK || spot == LevelLayout.Spot.PIT_LADDER || spot == LevelLayout.Spot.SHAFT_PIPE) pit(ceiling);
         overhead(ceiling);
-        int mezzanine = layout.mezzanine(x, z);
-        if (mezzanine > 0) {
-            column[MEZZANINE_Y] = state(ModBlocks.CATWALK_GRATE);
-            if (mezzanine == 2) column[MEZZANINE_Y + 1] = ModBlocks.CONCRETE_BARRIER.defaultBlockState().setValue(AxisPropBlock.AXIS, Direction.Axis.Z);
-            else if (mezzanine == 3) column[MEZZANINE_Y + 1] = ModBlocks.CONTROL_DESK.defaultBlockState().setValue(PropBlock.FACING, Direction.EAST);
-            else if (mezzanine == 4) column[MEZZANINE_Y + 1] = ModBlocks.CAMP_COT.defaultBlockState().setValue(PropBlock.FACING, Direction.EAST);
-        }
     }
 
     /** Level 2: a drainage pit, its catwalks, and the pipes that come up out of it. */
@@ -285,7 +336,7 @@ final class LevelBuilder {
                 BlockState pane = (spot == LevelLayout.Spot.OPEN_WINDOW ? ModBlocks.WINDOW_FRAME : ModBlocks.CLEAR_WINDOW).defaultBlockState()
                         .setValue(AxisPropBlock.AXIS, alongX ? Direction.Axis.X : Direction.Axis.Z);
                 if (spot == LevelLayout.Spot.HAUNTED_WINDOW) pane = pane.setValue(ClearWindowBlock.GLARE, false);
-                fill(column, STAND + 1, STAND + 3, pane);
+                fill(column, STAND + 1, STAND + (layout.isNearAbyss(cx, cz) ? 4 : 3), pane);
             }
             case TRANSFORMER -> column[STAND] = facing(ModBlocks.TRANSFORMER);
             case CONTROL_DESK -> {
@@ -297,8 +348,6 @@ final class LevelBuilder {
             case SHELF -> fill(column, STAND, STAND + 2 + roll % 2, facing(ModBlocks.ARCHIVE_SHELF));
             case COPIER -> column[STAND] = facing(ModBlocks.PHOTOCOPIER);
             case COUNTER -> column[STAND] = state(ModBlocks.TRADE_COUNTER);
-            case COT -> column[STAND] = facing(ModBlocks.CAMP_COT);
-            case LADDER -> fill(column, STAND, MEZZANINE_Y + 1, Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.EAST));
             case FLOOR -> {
                 ExitClues.Mark mark = ExitClues.mark(layout.sites(), x, z, layout.size);
                 int people = mark != null || outpost() ? -1 : layout.outpostTrail(x, z);

@@ -188,6 +188,23 @@ public final class NoclipHandler {
         return true;
     }
 
+    /**
+     * What a Level Key does: somewhere safe and random, up to a thousand blocks from where the player would
+     * have been, and well away from every doorway that leads back. Otherwise the same as walking in.
+     */
+    public static boolean turnKey(ServerLevel from, ServerPlayer player, @Nullable Sublevel sublevel) {
+        ServerLevel target = from.getServer().getLevel(sublevel == null ? BackroomsMod.LEVEL_0 : BackroomsMod.dimension(sublevel));
+        if (sublevel == Sublevel.HUB || target == null || target == from || !isOn(from, sublevel)) return travel(from, player, sublevel);
+        int[] before = forgetWayBack(player);
+        int x = before == null ? player.getBlockX() : before[0], z = before == null ? player.getBlockZ() : before[1];
+        player.removeTag(STRAYED_TAG);
+        player.removeTag(TRAPPED_TAG);
+        BlockPos landing = Landings.random(target, x, z, player.getRandom());
+        if (landing == null) return travel(from, player, sublevel);
+        send(player, target, landing.getX() + 0.5, landing.getZ() + 0.5, player.getYRot());
+        return true;
+    }
+
     /** Returns where the player entered the Hub from, if they did, and removes the note. */
     private static int @Nullable [] forgetWayBack(ServerPlayer player) {
         for (String tag : List.copyOf(player.entityTags())) {

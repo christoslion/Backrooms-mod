@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DDD",
+    "PPP"
+  ],
+  "key": {
+    "D": "minecraft:dirt",
+    "P": "minecraft:oak_planks"
+  },
+  "result": {
+    "id": "backrooms_level0:planter",
+    "count": 3
+  }
+}

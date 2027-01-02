@@ -50,6 +50,12 @@ public abstract class BackroomsMonster extends Monster implements Creature {
         entityData.set(VARIANT, variant);
     }
 
+    /** Something loud happened over there. Worth a look. */
+    public void hear(Vec3 where) {
+        boredom = 0;
+        getNavigation().moveTo(where.x, where.y, where.z, 1.15);
+    }
+
     /** Whether being near it wears on people's nerves. */
     public boolean isUnsettling() {
         return true;

@@ -26,7 +26,7 @@ an endless maze of damp carpet, yellow wallpaper and humming lights. This mod ad
 Minecraft, with the strange places hidden inside it, Levels 1 to 4 below it, the things that
 live there, a few people who have settled in, and a hub that connects it all.
 
-Everything works in survival, and every item can be crafted.
+Everything works in survival. Every item can be crafted, except for the money: that has to be stamped.
 
 ## Install
 
@@ -54,7 +54,7 @@ Everything works in survival, and every item can be crafted.
 | **Grate staircase** | In the hospital of Level 0.5 |
 
 > [!TIP]
-> Lost? Ariadne's String tells you where the nearest exit is. It does not work in the Red Rooms.
+> Lost? Ariadne's String always points to the way on, never back. It does not work in the Red Rooms.
 
 ### Marking your way
 
@@ -117,11 +117,11 @@ doorways with a green **exit sign**. Each leads somewhere else, and your journal
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-1.png" alt="Level 1: Habitable Zone"><br><b>Level 1: Habitable Zone</b><br>A parking garage with five floors and no end. Walk up the ramps, search hoods and trunks, mind the puddles. The lower floors are darker. Ways to sub-levels are down there.</td>
+<td width="50%" valign="top"><img src="docs/level-1.png" alt="Level 1: Habitable Zone"><br><b>Level 1: Habitable Zone</b><br>A parking garage with five floors and no end. Walk up the ramps, search hoods and trunks, mind the puddles. The lower floors are darker. Ways to sub-levels are down there. Now and then you walk into a tiled white staff wing.</td>
 <td width="50%" valign="top"><img src="docs/level-1-1.png" alt="Level 1.1: Corrupted Corridor"><br><b>Level 1.1: Corrupted Corridor</b><br>One straight corridor that comes apart the further you go: wrong blocks, then missing ceilings, walls and floor. A strip of floor always holds. The only door is where you came in, and falling takes you home.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/level-1-2.png" alt="Level 1.2: Concrete Garden"><br><b>Level 1.2: Concrete Garden</b><br>Part of Level 1, where the upper floors are gone and a meadow lies under a bright false sky. Very rare. No creatures, but the pollen makes you slow and dizzy.</td>
+<td width="50%" valign="top"><img src="docs/level-1-2.png" alt="Level 1.2: Concrete Garden"><br><b>Level 1.2: Concrete Garden</b><br>Part of Level 1, where the upper floors are gone. Moss, vines and a meadow have taken over the ruins. Very rare. No creatures, but the pollen makes you slow and dizzy.</td>
 <td width="50%" valign="top"><img src="docs/level-1-3.png" alt="Level 1.3: Malignance"><br><b>Level 1.3: Malignance</b><br>A white ward with 16 rooms and medical supplies. In the black, decayed parts you get hurt for being healthy.</td>
 </tr>
 <tr>
@@ -134,7 +134,7 @@ doorways with a green **exit sign**. Each leads somewhere else, and your journal
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/level-3-5.png" alt="Level 3.5: Electropolis"><br><b>Level 3.5: Electropolis</b><br>A dead city under a constant storm. Lightning will find you outdoors. Ladders lead to the roofs, should you want that.</td>
-<td width="50%" valign="top"><img src="docs/level-4.png" alt="Level 4: Abandoned Office"><br><b>Level 4: Abandoned Office</b><br>Cubicles, meeting rooms, server closets, archives. Some windows look out on bright fog with nothing under it. <b>Read <a href="#windows-in-level-4">this</a> first.</b> The way on leads to the Hub.</td>
+<td width="50%" valign="top"><img src="docs/level-4.png" alt="Level 4: Abandoned Office"><br><b>Level 4: Abandoned Office</b><br>Cubicles, meeting rooms, server closets, archives. Then the walls become windows: voids up to 160 blocks wide, full of fog, with bridges across. <b>Read <a href="#windows-in-level-4">this</a> first.</b> The way on leads to the Hub.</td>
 </tr>
 </table>
 
@@ -145,20 +145,26 @@ and many are already empty.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/base-alpha.png" alt="Base Alpha (Level 1)"><br><b>Base Alpha (Level 1)</b><br>The M.E.G. base: cots, computers, a canteen. Blue stripe along the walls. Sells the basics.</td>
-<td width="50%" valign="top"><img src="docs/traders-vault.png" alt="Traders' Vault (Level 1)"><br><b>Traders' Vault (Level 1)</b><br>Storage rooms behind roller shutters. Orange stripe. Sells keys and better gear.</td>
+<td width="50%" valign="top"><img src="docs/base-alpha.png" alt="Base Alpha (Level 1)"><br><b>Base Alpha (Level 1)</b><br>The M.E.G. base: bunks, an infirmary, a canteen, an armoury. Blue stripe. Food, medicine and the basics at fair prices.</td>
+<td width="50%" valign="top"><img src="docs/traders-vault.png" alt="Traders' Vault (Level 1)"><br><b>Traders' Vault (Level 1)</b><br>Storage rooms and a vault. Orange stripe. Guns, keys and better gear.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/el3a.png" alt="EL3A (Level 2)"><br><b>EL3A (Level 2)</b><br>A warehouse with offices on a catwalk. Sells what comes up from Level 3.</td>
-<td width="50%" valign="top"><img src="docs/office-market.png" alt="The Office Market (Level 4)"><br><b>The Office Market (Level 4)</b><br>Stalls between the partitions. Green stripe. Sells everything odd.</td>
+<td width="50%" valign="top"><img src="docs/el3a.png" alt="EL3A (Level 2)"><br><b>EL3A (Level 2)</b><br>A warehouse on two floors with offices on a catwalk. What comes up from Level 3.</td>
+<td width="50%" valign="top"><img src="docs/office-market.png" alt="The Office Market (Level 4)"><br><b>The Office Market (Level 4)</b><br>A hall full of stalls, and people who walk from one to the next. Green stripe. Everything odd.</td>
 </tr>
 </table>
 
 There is **exactly one of each** in a world, 600 to 1500 blocks from the middle of its level. **Blue arrows** on the floor lead there
-from about 150 blocks away, and a Torn Schematic may have one circled. They are safe: no creature gets in,
-and your nerves recover. Traders restock once a day, and so do some of the crates.
+from about 150 blocks away, and a Torn Schematic may have one circled. Walls of scrap, sandbags and armed **guards** keep
+creatures out, and the gates only let people through. Your nerves recover there. Traders restock once a day, and so do some of the crates.
 
-People there want **Scrap Metal** and **Dead Batteries** from old cars, or **Almond Water**.
+### Bottle caps
+
+Outposts deal in **Stamped Bottle Caps**, which cannot be crafted:
+
+1. Drink Almond Water and keep the **Raw Bottle Cap**. You also find them while searching.
+2. Right-click the **cap press** in any outpost to have up to 8 stamped at a time. A press anywhere else does nothing.
+3. Spend them. Traders also pay caps for **Scrap Metal**, **Dead Batteries** and a few other things.
 
 ## Staying alive
 
@@ -178,6 +184,16 @@ Creatures are rare, never more than a few at a time, and no ordinary Minecraft m
 | **Windows** | 1.5, 3.5 | Lit windows. Stay two blocks away |
 | **Windows** | 4 | A black figure behind clean glass. **Deadly within two blocks** |
 | **The Drowned** | 0.5 | Never stops, dissolves in water |
+
+### Wounds
+
+Creatures with claws and teeth can make you **bleed**, and a deep fall can **break a leg**. Bandages stop the first and a
+Splint mends the second. A Medkit fixes both.
+
+### Guns
+
+Use to fire, **crouch and use to reload**. The pistol holds 12, the shotgun 5 and is loaded shell by shell. Ammunition
+is scarce, and **every creature within 40 blocks hears the shot**.
 
 ### Windows in Level 4
 
@@ -215,7 +231,7 @@ It is a map of how the levels connect, not of any level itself. It starts with L
 - Click a square for its danger, its known ways, and what you have seen there: creatures, hazards and finds.
 - Drag to move, scroll to zoom. Losing the book loses nothing, the notes belong to you.
 
-There are also **50 advancements** in their own tab. 
+There are also **53 advancements** in their own tab. 
 
 <details>
 <summary><b>All advancements (spoilers)</b></summary>
@@ -245,6 +261,9 @@ There are also **50 advancements** in their own tab.
 |  | **Mind the Puddles** | Reach Level 1 |
 | Goal | **Somebody Else** | Find Base Alpha. There is only one |
 |  | **Open for Business** | Trade with somebody who lives down here |
+|  | **Legal Tender** | Have a bottle cap stamped |
+|  | **First Aid** | Carry a Bandage, before you need it |
+| Goal | **Loud** | Get hold of a gun |
 | Challenge | **Regular Customer** | Visit all four outposts |
 |  | **Touch Grass** | Find the Concrete Garden. Then leave it again, if you can |
 |  | **Straight and Narrow** | Walk into the Corrupted Corridor |
@@ -289,8 +308,13 @@ There are also **50 advancements** in their own tab.
 | <img src="docs/icons/sticky_tape.png" width="36" alt=""> | **Sticky Tape** | Marks walls, floors and ceilings. 128 uses. [How it works](#marking-your-way) | 3 paper + slime ball *or* honeycomb + blue dye |
 | <img src="docs/icons/almond_water.png" width="36" alt=""> | **Almond Water** | Calms you down, removes most bad effects, 30 s of night vision. Hold it and Dullers stay away | glass bottle + sugar + wheat seeds |
 | <img src="docs/icons/super_almond_water.png" width="36" alt=""> | **Super Almond Water** | Heals you and gives extra hearts | 2 Almond Water + golden apple |
-| <img src="docs/icons/ariadnes_string.png" width="36" alt=""> | **Ariadne's String** | Tells you where the nearest exit is, and how far. Never runs out | lapis above, 3 string around, compass in the middle |
+| <img src="docs/icons/ariadnes_string.png" width="36" alt=""> | **Ariadne's String** | Tells you where the way to the **next** level is, and how far. Never runs out | lapis above, 3 string around, compass in the middle |
 | <img src="docs/icons/reality_freshener.png" width="36" alt=""> | **Reality Freshener** | For a minute nothing collapses around you, and the Red Rooms let you go. 8 uses | glass bottle + iron nugget + orange dye + amethyst shard |
+| <img src="docs/icons/crowbar.png" width="36" alt=""> | **Crowbar** | Opens iron doors, and gets scrap out of empty containers | 4 Scrap Metal in a slanted line: top centre and right, centre, bottom left |
+| <img src="docs/icons/flare.png" width="36" alt=""> | **Flare** | Throw it. Two minutes of light, without holding anything | gunpowder + redstone + paper + red dye (makes 3) |
+| <img src="docs/icons/battery.png" width="36" alt=""> | **Battery** | Crouch and use a Flashlight to put it in | copper ingot, redstone, Scrap Metal, top to bottom (makes 2) |
+| <img src="docs/icons/ration_pack.png" width="36" alt=""> | **Ration Pack** | A full meal | bread + dried kelp + sugar + paper (makes 2) |
+| <img src="docs/icons/canned_beans.png" width="36" alt=""> | **Canned Beans** | A small meal | baked potato + beetroot + 2 iron nuggets (makes 2) |
 | <img src="docs/icons/royal_ration.png" width="36" alt=""> | **Royal Ration** | Fills your whole hunger bar | honeycomb + golden carrot + bread + sugar |
 | <img src="docs/icons/warpberries.png" width="36" alt=""> | **Warpberries** | Takes you to Level 0, or from Level 0 to a random sublevel | 8 sweet berries around an ender pearl (makes 4) |
 | <img src="docs/icons/lucky_milk.png" width="36" alt=""> | **Lucky O' Milk** | Speed, Haste and Luck | glass bottle + sweet berries + cocoa beans |
@@ -303,10 +327,26 @@ There are also **50 advancements** in their own tab.
 | <img src="docs/icons/cashew_water.png" width="36" alt=""> | **Cashew Water** | **Harmful.** Drains your hunger and poisons you | glass bottle + sugar + pumpkin seeds |
 | <img src="docs/icons/dumb_gum.png" width="36" alt=""> | **Dumb Gum** | **Harmful.** You can barely move or see | sand + sugar + orange dye (makes 2) |
 
+### Medicine and weapons
+
+| | Item | What it does | Recipe |
+| :-: | --- | --- | --- |
+| | **Pistol** | 12 rounds, accurate | 2 iron ingots + Scrap Metal; oak planks + iron ingot |
+| | **Shotgun** | 5 shells, throws things back, useless from afar | 2 iron blocks + Scrap Metal; piston + oak planks |
+| <img src="docs/icons/bandage.png" width="36" alt=""> | **Bandage** | Stops bleeding, heals a little | paper + white wool (makes 2) |
+| <img src="docs/icons/trauma_wrap.png" width="36" alt=""> | **Trauma Wrap** | Quick. Stops bleeding and takes the next few hits | Bandage, string, Bandage |
+| <img src="docs/icons/splint.png" width="36" alt=""> | **Splint** | Mends a broken leg | 3 sticks + 2 sticks below, Bandage in the middle |
+| <img src="docs/icons/painkillers.png" width="36" alt=""> | **Painkillers** | You stop noticing that the leg is broken. For a while | glass bottle + sugar + 2 poppies (makes 2) |
+| <img src="docs/icons/medkit.png" width="36" alt=""> | **Medkit** | Heals most wounds and removes bad effects | 5 Bandages, 2 Painkillers and Almond Water around a chest |
+| <img src="docs/icons/pistol_rounds.png" width="36" alt=""> | **Pistol Rounds** | Ammunition | copper ingot, gunpowder, Scrap Metal, top to bottom (makes 6) |
+| <img src="docs/icons/shotgun_shells.png" width="36" alt=""> | **Shotgun Shells** | Ammunition | Scrap Metal, gunpowder, paper, top to bottom (makes 3) |
+| <img src="docs/icons/fire_axe.png" width="36" alt=""> | **Fire Axe** | Hits hard, chops wood | iron axe with red dye in the corner |
+
 ### Level Keys
 
 Right-click anywhere to go to that level. Used up when it works. Each one is an
-**iron ingot + gold nugget + ender pearl** and one block:
+**iron ingot + gold nugget + ender pearl** and one block. You land somewhere safe within 1000 blocks of the middle,
+away from doorways:
 
 | | Key | Leads to | Block |
 | :-: | --- | --- | --- |
@@ -325,8 +365,10 @@ Right-click anywhere to go to that level. Used up when it works. Each one is an
 | | Item | What it does | Recipe |
 | :-: | --- | --- | --- |
 | <img src="docs/icons/wallpaper_scrap.png" width="36" alt=""> | **Wallpaper Scrap** | 4 make Yellow Wallpaper | 2 paper + yellow dye + wheat seeds (makes 4) |
-| <img src="docs/icons/scrap_metal.png" width="36" alt=""> | **Scrap Metal** | Money. Smelts into 3 iron nuggets | iron ingot + flint (makes 3), or search a car |
-| <img src="docs/icons/dead_battery.png" width="36" alt=""> | **Dead Battery** | Money. With flint it gives 2 redstone | 2 iron nuggets above Scrap Metal, redstone, Scrap Metal |
+| <img src="docs/icons/scrap_metal.png" width="36" alt=""> | **Scrap Metal** | Sells at outposts. Smelts into 3 iron nuggets | iron ingot + flint (makes 3), or search a car |
+| <img src="docs/icons/dead_battery.png" width="36" alt=""> | **Dead Battery** | Sells at outposts. With flint it gives 2 redstone | 2 iron nuggets above Scrap Metal, redstone, Scrap Metal |
+| <img src="docs/icons/raw_bottle_cap.png" width="36" alt=""> | **Raw Bottle Cap** | Have it stamped to make money | 2 iron nuggets + yellow dye (makes 2), or drink Almond Water |
+| <img src="docs/icons/stamped_bottle_cap.png" width="36" alt=""> | **Stamped Bottle Cap** | Money | Only from a cap press in an outpost |
 | <img src="docs/icons/carpet_fiber.png" width="36" alt=""> | **Soggy Carpet Fiber** | 4 make Damp Carpet | yellow wool + brown dye (makes 4) |
 | | **Level 0 Compass** | Points to world spawn. Spins in the Backrooms | compass with 4 Wallpaper Scraps around it |
 
@@ -452,11 +494,12 @@ Dimensions: `level_0`, `level_0_1`, `level_0_5`, `level_0_7`, `the_hub`, `level_
 ## Questions
 
 <details>
-<summary><b>I updated from 0.4.0 and Level 1 is still a warehouse</b></summary>
+<summary><b>I updated, and a level still looks the old way</b></summary>
 
 <br>
 
-Areas that were already explored keep their look. For a clean garage, leave Level 1, close the world, and delete the folder
+Areas that were already explored keep their look. New outposts, the mossy garden and the wide voids of Level 4 only
+appear where nobody has been. For a clean Level 1, leave it, close the world, and delete the folder
 `dimensions/backrooms_level0/level_1` inside your world's save folder. Everything you left in Level 1 goes with it. The same works
 for `level_1_1`, `level_2`, `level_3` and `level_4`. Your journal and advancements stay.
 

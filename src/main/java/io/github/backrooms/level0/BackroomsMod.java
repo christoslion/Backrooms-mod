@@ -2,11 +2,14 @@ package io.github.backrooms.level0;
 
 import io.github.backrooms.level0.entity.EntitySpawner;
 import io.github.backrooms.level0.item.CalmingConsumeEffect;
+import io.github.backrooms.level0.item.CapConsumeEffect;
+import io.github.backrooms.level0.player.Injuries;
 import io.github.backrooms.level0.player.Journal;
 import io.github.backrooms.level0.player.PlayerData;
 import io.github.backrooms.level0.player.Sanity;
 import io.github.backrooms.level0.registry.ModBlocks;
 import io.github.backrooms.level0.registry.ModComponents;
+import io.github.backrooms.level0.registry.ModEffects;
 import io.github.backrooms.level0.registry.ModEntities;
 import io.github.backrooms.level0.registry.ModGameRules;
 import io.github.backrooms.level0.registry.ModItems;
@@ -47,6 +50,8 @@ public final class BackroomsMod implements ModInitializer {
         ModSounds.register();
         ModComponents.register();
         CalmingConsumeEffect.register();
+        CapConsumeEffect.register();
+        ModEffects.register();
         ModTriggers.register();
         PlayerData.register();
         ModBlocks.register();
@@ -63,5 +68,6 @@ public final class BackroomsMod implements ModInitializer {
         Outposts.register();
         Sanity.register();
         Journal.register();
+        Injuries.register();
     }
 }

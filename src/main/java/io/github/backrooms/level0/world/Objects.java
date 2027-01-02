@@ -21,6 +21,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.projectile.hurtingprojectile.SmallFireball;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -85,6 +86,11 @@ public final class Objects {
 
     private static @Nullable BlockPos nearestExit(ServerLevel level, ServerPlayer player) {
         int cx = Math.floorDiv(player.getBlockX(), Level0Layout.CELL), cz = Math.floorDiv(player.getBlockZ(), Level0Layout.CELL);
+        // Forwards, if there is a forwards.
+        ChunkGenerator levels = level.getChunkSource().getGenerator();
+        BlockPos next = Landmarks.find(levels, "next_exit", player.blockPosition());
+        boolean looping = levels instanceof Level0ChunkGenerator && NoclipHandler.layout(level).zone(cx, cz).type() == Level0Layout.ZoneType.RED;
+        if (next != null && !looping) return next;
         int[] cell;
         if (level.getChunkSource().getGenerator() instanceof Level0ChunkGenerator) {
             Level0Layout layout = NoclipHandler.layout(level);

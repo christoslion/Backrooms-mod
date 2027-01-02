@@ -20,7 +20,9 @@ import org.junit.jupiter.api.Test;
 class SurvivalTest {
     private static final String PREFIX = "backrooms_level0:";
     /** Portals, the Hub's signs, and marks left by the Sticky Tape item. */
-    private static final Set<String> NO_ITEM = Set.of("threshold", "level_sign", "tape", "glow", "rusted_car", "blue_car", "white_van");
+    private static final Set<String> NO_ITEM = Set.of("threshold", "level_sign", "tape", "glow", "rusted_car", "blue_car", "white_van", "flare");
+    /** Money is earned, or it would not be money: raw caps are stamped in an outpost. */
+    private static final Set<String> EARNED = Set.of("backrooms_level0:stamped_bottle_cap");
     private static final Path RESOURCES = Path.of("src/main/resources");
     private static final Path DATA = RESOURCES.resolve("data/backrooms_level0");
 
@@ -83,6 +85,7 @@ class SurvivalTest {
         }
         Set<String> missing = new TreeSet<>(items());
         missing.removeAll(owned);
+        missing.removeAll(EARNED);
         assertTrue(missing.isEmpty(), "not obtainable in survival: " + missing);
     }
 

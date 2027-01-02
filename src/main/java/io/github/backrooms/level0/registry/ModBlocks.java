@@ -7,11 +7,14 @@ import java.util.function.UnaryOperator;
 
 import io.github.backrooms.level0.BackroomsMod;
 import io.github.backrooms.level0.block.AxisPropBlock;
+import io.github.backrooms.level0.block.CapPressBlock;
 import io.github.backrooms.level0.block.CarBlock;
 import io.github.backrooms.level0.block.ClearWindowBlock;
 import io.github.backrooms.level0.block.ConnectingPipeBlock;
 import io.github.backrooms.level0.block.DoorButtonBlock;
 import io.github.backrooms.level0.block.FixtureBlock;
+import io.github.backrooms.level0.block.FireBarrelBlock;
+import io.github.backrooms.level0.block.FlareBlock;
 import io.github.backrooms.level0.block.FlickeringFixtureBlock;
 import io.github.backrooms.level0.block.FlickeringLightBlock;
 import io.github.backrooms.level0.block.FogBankBlock;
@@ -25,6 +28,7 @@ import io.github.backrooms.level0.block.RampBlock;
 import io.github.backrooms.level0.block.RoadMarkingBlock;
 import io.github.backrooms.level0.block.RustyBarsBlock;
 import io.github.backrooms.level0.block.SearchableBlock;
+import io.github.backrooms.level0.block.SecurityGateBlock;
 import io.github.backrooms.level0.block.ShapedBlock;
 import io.github.backrooms.level0.block.SludgeBlock;
 import io.github.backrooms.level0.block.SparkingLightBlock;
@@ -343,9 +347,41 @@ public final class ModBlocks {
             p -> prop(p).sound(BlockSoundSets.GLASS));
     public static final Block WINDOW_FRAME = block("window_frame", p -> new AxisPropBlock(PropShapes.WINDOW_FRAME, p),
             p -> prop(p).sound(BlockSoundSets.METAL));
+    // Outposts
+    public static final Block CORRUGATED_METAL = block("corrugated_metal", Block::new,
+            p -> tough(p).sound(BlockSoundSets.METAL));
+    public static final Block SCRAP_BARRICADE = block("scrap_barricade", p -> new PropBlock(PropShapes.SCRAP_BARRICADE, p),
+            p -> prop(p).strength(12.0F, 60.0F).sound(BlockSoundSets.METAL));
+    public static final Block SANDBAGS = block("sandbags", p -> new ShapedBlock(PropShapes.SANDBAGS, p),
+            p -> prop(p).sound(BlockSoundSets.GRAVEL));
+    public static final Block SECURITY_GATE = block("security_gate", SecurityGateBlock::new,
+            p -> prop(p).strength(20.0F, 1200.0F).noCollision().sound(BlockSoundSets.METAL).lightLevel(state -> 6));
+    public static final Block FIRE_BARREL = block("fire_barrel", p -> new FireBarrelBlock(PropShapes.FIRE_BARREL, p),
+            p -> prop(p).sound(BlockSoundSets.METAL).lightLevel(state -> 15));
+    public static final Block BUNK_BED = block("bunk_bed", p -> new PropBlock(PropShapes.BUNK_BED, p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
+    public static final Block MEDICINE_SHELF = block("medicine_shelf", p -> new PropBlock(PropShapes.MEDICINE_SHELF, p),
+            p -> prop(p).sound(BlockSoundSets.GLASS));
+    public static final Block PLANTER = block("planter", p -> new ShapedBlock(PropShapes.PLANTER, p),
+            p -> prop(p).sound(BlockSoundSets.WOOD));
+    public static final Block NOTICE_BOARD = block("notice_board", p -> new PropBlock(PropShapes.NOTICE_BOARD, p),
+            p -> prop(p).sound(BlockSoundSets.WOOD));
+    public static final Block STALL_AWNING = block("stall_awning", p -> new ShapedBlock(PropShapes.STALL_AWNING, p),
+            p -> prop(p).sound(BlockSoundSets.WOOL));
+    public static final Block BLUE_STALL_AWNING = block("blue_stall_awning", p -> new ShapedBlock(PropShapes.STALL_AWNING, p),
+            p -> prop(p).sound(BlockSoundSets.WOOL));
+    /** Found in outposts only, where it also is the only place it works. */
+    public static final Block CAP_PRESS = block("cap_press", p -> new CapPressBlock(PropShapes.CAP_PRESS, p),
+            p -> prop(p).sound(BlockSoundSets.ANVIL));
+    /** No item of its own: the Flare places it. */
+    public static final Block FLARE = blockOnly("flare", p -> new FlareBlock(PropShapes.FLARE, p),
+            p -> p.instabreak().noCollision().noOcclusion().noLootTable().sound(BlockSoundSets.METAL).pushReaction(PushReaction.POPPED)
+                    .lightLevel(state -> 15 - state.getValue(FlareBlock.STAGE) * 2));
+
     /** Looks solid. Is not. */
     public static final Block FOG_BANK = block("fog_bank", FogBankBlock::new,
-            p -> p.instabreak().noCollision().noTerrainParticles().sound(BlockSoundSets.WOOL).lightLevel(state -> 13));
+            p -> p.instabreak().noCollision().noTerrainParticles().sound(BlockSoundSets.WOOL)
+                    .lightLevel(state -> state.getValue(FogBankBlock.BRIGHT) ? 13 : 0));
 
     public static final Block DOOR_BUTTON = block("door_button", DoorButtonBlock::new,
             p -> p.strength(1.5F).noCollision().sound(BlockSoundSets.METAL).pushReaction(PushReaction.POPPED));

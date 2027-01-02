@@ -13,7 +13,10 @@ import org.junit.jupiter.api.Test;
 class LevelLayoutTest {
     private static final List<Sublevel> GRIDS = List.of(Sublevel.LEVEL_2, Sublevel.LEVEL_3, Sublevel.LEVEL_4, Sublevel.ELECTROPOLIS);
     private static final List<Sublevel> HALLS = List.of(Sublevel.CORRIDOR, Sublevel.MALIGNANCE, Sublevel.INVERTED);
-    private static final int MIN = -240, SIZE = 480;
+    private static final Set<LevelLayout.Spot> NOTHING = EnumSet.of(LevelLayout.Spot.VOID, LevelLayout.Spot.FOG, LevelLayout.Spot.FRAGMENT, LevelLayout.Spot.BRIDGE_RAIL);
+    private static final int MIN = -480, SIZE = 960;
+    /** The detour around one of Level 4's open spaces can be this long. */
+    private static final int DETOUR = 220;
 
     /** Flood fill from the arrival point. Nothing may be cut off, least of all a doorway out. */
     private static boolean[] explore(LevelLayout layout) {
@@ -42,14 +45,14 @@ class LevelLayoutTest {
                 LevelLayout layout = new LevelLayout(level, seed * 7919L - 100, Feature.ALL);
                 boolean[] seen = explore(layout);
                 int doorways = 0;
-                for (int x = MIN + 32; x < MIN + SIZE - 32; x++) {
-                    for (int z = MIN + 32; z < MIN + SIZE - 32; z++) {
+                for (int x = MIN + DETOUR; x < MIN + SIZE - DETOUR; x++) {
+                    for (int z = MIN + DETOUR; z < MIN + SIZE - DETOUR; z++) {
                         boolean centre = Math.floorMod(x, layout.size) == layout.size / 2 && Math.floorMod(z, layout.size) == layout.size / 2;
                         boolean doorway = layout.spot(x, z) == LevelLayout.Spot.THRESHOLD;
                         if (doorway) doorways++;
                         LevelLayout.Room room = layout.room(layout.cell(x), layout.cell(z));
                         // Dead space has no floor, and meeting rooms have their table in the middle.
-                        if (centre && room == LevelLayout.Room.WELL) continue;
+                        if (centre && (room == LevelLayout.Room.WELL || room == LevelLayout.Room.ABYSS)) continue;
                         if (centre && room == LevelLayout.Room.CONFERENCE) {
                             assertTrue(seen[(x - 5 - MIN) * SIZE + z - 5 - MIN], "cut off: " + room + " " + x + "," + z + " seed " + seed);
                             continue;
@@ -158,7 +161,7 @@ class LevelLayoutTest {
                 else if (spot == LevelLayout.Spot.OPEN_WINDOW) open++;
                 else continue;
                 boolean void_ = false;
-                for (int[] side : LevelLayout.SIDES) void_ |= layout.spot(x + side[0], z + side[1]) == LevelLayout.Spot.VOID;
+                for (int[] side : LevelLayout.SIDES) void_ |= NOTHING.contains(layout.spot(x + side[0], z + side[1]));
                 assertTrue(void_, "a window onto a wall at " + x + "," + z);
             }
         }
@@ -184,5 +187,42 @@ class LevelLayoutTest {
             }
             assertTrue(open >= 2, "blocked at " + x);
         }
+    }
+
+    /** Level 4's open spaces are about ten chunks across, and can be walked around and across. */
+    @Test
+    void theOpenSpacesAreVast() {
+        LevelLayout layout = new LevelLayout(Sublevel.LEVEL_4, 11, Feature.ALL);
+        int widest = 0, bridges = 0, cells = 0;
+        for (int cz = -100; cz < 100; cz++) {
+            int run = 0;
+            for (int cx = -100; cx < 100; cx++) {
+                run = layout.isAbyss(cx, cz) ? run + 1 : 0;
+                if (run > 0) cells++;
+                widest = Math.max(widest, run * layout.size);
+                if (layout.isAbyss(cx, cz) && layout.spot(cx * 12 + 6, cz * 12 + 6) == LevelLayout.Spot.BRIDGE) bridges++;
+            }
+        }
+        assertTrue(widest >= 144 && widest <= 220, "widest " + widest);
+        assertTrue(bridges > 20 && cells > 1000, bridges + " bridge cells, " + cells + " open cells");
+    }
+
+    /** No drainage pit may open into the void, whichever cell its neighbours belong to. */
+    @Test
+    void pitsAreLined() {
+        LevelLayout layout = new LevelLayout(Sublevel.LEVEL_2, 3, Feature.ALL);
+        Set<LevelLayout.Spot> pit = EnumSet.of(LevelLayout.Spot.PIT, LevelLayout.Spot.CATWALK, LevelLayout.Spot.PIT_LADDER, LevelLayout.Spot.SHAFT_PIPE);
+        int lined = 0;
+        for (int x = -300; x < 300; x++) {
+            for (int z = -300; z < 300; z++) {
+                if (!pit.contains(layout.spot(x, z))) continue;
+                for (int[] side : LevelLayout.SIDES) {
+                    int nx = x + side[0], nz = z + side[1];
+                    assertTrue(pit.contains(layout.spot(nx, nz)) || layout.isPitWall(nx, nz), "open pit at " + x + "," + z);
+                    lined++;
+                }
+            }
+        }
+        assertTrue(lined > 1000, "no pits");
     }
 }

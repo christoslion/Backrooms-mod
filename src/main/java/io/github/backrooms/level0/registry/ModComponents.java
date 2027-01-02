@@ -4,6 +4,8 @@ import io.github.backrooms.level0.BackroomsMod;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Unit;
 
 public final class ModComponents {
@@ -11,6 +13,16 @@ public final class ModComponents {
     public static final DataComponentType<Unit> LIT = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, BackroomsMod.id("lit"),
             new DataComponentType.Builder<Unit>().persistent(Unit.CODEC).networkSynchronized(Unit.STREAM_CODEC)
                     .ignoreSwapAnimation().build());
+
+    /** Rounds in a gun. */
+    public static final DataComponentType<Integer> LOADED = number("loaded");
+    /** Ticks until a gun is ready again. Only present while it is being reloaded. */
+    public static final DataComponentType<Integer> RELOADING = number("reloading");
+
+    private static DataComponentType<Integer> number(String name) {
+        return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, BackroomsMod.id(name), new DataComponentType.Builder<Integer>()
+                .persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT).ignoreSwapAnimation().build());
+    }
 
     /** Calling this loads the class, which registers everything above. */
     public static void register() {}

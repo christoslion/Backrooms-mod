@@ -295,6 +295,51 @@
       }
     ]
   },
+  "item.pistol.shot": {
+    "subtitle": "subtitles.backrooms_level0.item.pistol.shot",
+    "sounds": [
+      {
+        "name": "backrooms_level0:item/pistol_shot",
+        "volume": 1
+      }
+    ]
+  },
+  "item.shotgun.shot": {
+    "subtitle": "subtitles.backrooms_level0.item.shotgun.shot",
+    "sounds": [
+      {
+        "name": "backrooms_level0:item/shotgun_shot",
+        "volume": 1
+      }
+    ]
+  },
+  "item.gun.reload": {
+    "subtitle": "subtitles.backrooms_level0.item.gun.reload",
+    "sounds": [
+      {
+        "name": "backrooms_level0:item/gun_reload",
+        "volume": 0.8
+      }
+    ]
+  },
+  "item.gun.loaded": {
+    "subtitle": "subtitles.backrooms_level0.item.gun.loaded",
+    "sounds": [
+      {
+        "name": "backrooms_level0:item/gun_loaded",
+        "volume": 0.8
+      }
+    ]
+  },
+  "item.gun.empty": {
+    "subtitle": "subtitles.backrooms_level0.item.gun.empty",
+    "sounds": [
+      {
+        "name": "backrooms_level0:item/gun_empty",
+        "volume": 0.7
+      }
+    ]
+  },
   "item.crank": {
     "subtitle": "subtitles.backrooms_level0.item.crank",
     "sounds": [

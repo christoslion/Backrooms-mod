@@ -96,6 +96,14 @@
     "backrooms_level0:sector_stencil",
     "backrooms_level0:rusted_car",
     "backrooms_level0:blue_car",
-    "backrooms_level0:white_van"
+    "backrooms_level0:white_van",
+    "backrooms_level0:corrugated_metal",
+    "backrooms_level0:scrap_barricade",
+    "backrooms_level0:bunk_bed",
+    "backrooms_level0:medicine_shelf",
+    "backrooms_level0:notice_board",
+    "backrooms_level0:cap_press",
+    "backrooms_level0:sandbags",
+    "backrooms_level0:fire_barrel"
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:open_for_business",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "stamped_caps"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:stamped_bottle_cap"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.legal_tender.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.legal_tender.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

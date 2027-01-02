@@ -44,10 +44,14 @@ public class Survivor extends AbstractVillager implements Creature {
     /** How many looks there are. */
     public static final int LOOKS = 5;
     private static final int LINES = 5;
+
+    /** What somebody does all day. In the order of {@link io.github.backrooms.level0.world.OutpostPlan}. */
+    public enum Role { RESIDENT, TRADER, GUARD, SHOPPER }
+
     private static final EntityDataAccessor<Integer> LOOK = SynchedEntityData.defineId(Survivor.class, EntityDataSerializers.INT);
 
     private Outpost home = Outpost.BASE_ALPHA;
-    private boolean trader;
+    private Role role = Role.RESIDENT;
     private BlockPos post = BlockPos.ZERO;
     private int line;
 
@@ -60,19 +64,23 @@ public class Survivor extends AbstractVillager implements Creature {
         return Mob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.45);
     }
 
-    /** Traders stay where they are put. Everybody else strolls about nearby. */
-    public void moveIn(Outpost home, boolean trader, BlockPos post) {
+    /** Traders and guards stay where they are put. Everybody else strolls about, shoppers further than most. */
+    public void moveIn(Outpost home, Role role, BlockPos post) {
         this.home = home;
-        this.trader = trader;
+        this.role = role;
         this.post = post;
         entityData.set(LOOK, random.nextInt(LOOKS));
         line = random.nextInt(LINES);
-        setHomeTo(post, trader ? 1 : 7);
-        setCustomName(Component.translatable("entity.backrooms_level0.survivor." + home.feature.id + (trader ? ".trader" : "")));
+        setHomeTo(post, range());
+        setCustomName(Component.translatable("entity.backrooms_level0.survivor." + home.feature.id + (role == Role.TRADER ? ".trader" : role == Role.GUARD ? ".guard" : "")));
+    }
+
+    private int range() {
+        return role == Role.TRADER || role == Role.GUARD ? 1 : role == Role.SHOPPER ? 16 : 7;
     }
 
     public boolean isTrader() {
-        return trader;
+        return role == Role.TRADER;
     }
 
     public Outpost home() {
@@ -81,7 +89,7 @@ public class Survivor extends AbstractVillager implements Creature {
 
     /** Everything is back in stock. */
     public void restock() {
-        if (!trader || offers == null) return;
+        if (!isTrader() || offers == null) return;
         for (MerchantOffer offer : offers) offer.resetUses();
     }
 
@@ -100,10 +108,10 @@ public class Survivor extends AbstractVillager implements Creature {
     protected void registerGoals() {
         goalSelector.addGoal(1, new LookAtTradingPlayerGoal(this));
         goalSelector.addGoal(3, new MoveTowardsRestrictionGoal(this, 0.8));
-        goalSelector.addGoal(5, new RandomStrollGoal(this, 0.7, 240) {
+        goalSelector.addGoal(5, new RandomStrollGoal(this, 0.7, 120) {
             @Override
             public boolean canUse() {
-                return !trader && !isTrading() && super.canUse();
+                return (role == Role.RESIDENT || role == Role.SHOPPER) && !isTrading() && super.canUse();
             }
         });
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));
@@ -114,7 +122,7 @@ public class Survivor extends AbstractVillager implements Creature {
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (!isAlive() || isTrading() || hand != InteractionHand.MAIN_HAND) return super.mobInteract(player, hand);
         if (level().isClientSide()) return InteractionResult.SUCCESS;
-        if (trader && !getOffers().isEmpty()) {
+        if (isTrader() && !getOffers().isEmpty()) {
             setTradingPlayer(player);
             openTradingScreen(player, getDisplayName(), 1);
         } else {
@@ -127,7 +135,7 @@ public class Survivor extends AbstractVillager implements Creature {
 
     @Override
     protected void updateTrades(ServerLevel level) {
-        if (trader) Trades.fill(getOffers(), home, getUUID().getLeastSignificantBits());
+        if (isTrader()) Trades.fill(getOffers(), home, getUUID().getLeastSignificantBits());
     }
 
     @Override
@@ -169,7 +177,7 @@ public class Survivor extends AbstractVillager implements Creature {
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         output.store("Home", Codec.STRING, home.feature.id);
-        output.store("Trader", Codec.BOOL, trader);
+        output.store("Role", Codec.INT, role.ordinal());
         output.store("Post", BlockPos.CODEC, post);
         output.store("Look", Codec.INT, variant());
     }
@@ -181,9 +189,11 @@ public class Survivor extends AbstractVillager implements Creature {
         for (Outpost outpost : Outpost.values()) {
             if (id.isPresent() && outpost.feature.id.equals(id.get())) home = outpost;
         }
-        trader = input.read("Trader", Codec.BOOL).orElse(false);
+        // Before 0.6.0 there were only traders and everybody else.
+        boolean trader = input.read("Trader", Codec.BOOL).orElse(false);
+        role = Role.values()[Math.clamp(input.read("Role", Codec.INT).orElse(trader ? 1 : 0), 0, Role.values().length - 1)];
         post = input.read("Post", BlockPos.CODEC).orElse(blockPosition());
         entityData.set(LOOK, input.read("Look", Codec.INT).orElse(0));
-        setHomeTo(post, trader ? 1 : 7);
+        setHomeTo(post, range());
     }
 }

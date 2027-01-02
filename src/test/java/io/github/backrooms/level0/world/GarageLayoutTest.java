@@ -61,7 +61,8 @@ class GarageLayoutTest {
                         int lx = Math.floorMod(x, GarageLayout.MODULE), lz = Math.floorMod(z, GarageLayout.MODULE);
                         boolean garden = floor > 0 && garage.isGarden(Math.floorDiv(x, GarageLayout.MODULE), Math.floorDiv(z, GarageLayout.MODULE));
                         boolean crossing = lx == 24 && lz % 16 == 7 && !garden;
-                        boolean important = spot == GarageLayout.Spot.THRESHOLD || spot == GarageLayout.Spot.TRADER || crossing;
+                        boolean tiled = spot == GarageLayout.Spot.TILE_FLOOR;
+                        boolean important = spot == GarageLayout.Spot.THRESHOLD || crossing || tiled;
                         assertTrue(!important || seen[index(x, floor, z)], spot + " cut off at " + x + "," + floor + "," + z + " seed " + seed);
                         // Nobody may walk off an upper floor by accident.
                         if (!spot.walkable || spot == GarageLayout.Spot.RAMP) continue;

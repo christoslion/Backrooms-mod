@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PSP",
+    "SPS"
+  ],
+  "key": {
+    "P": "minecraft:oak_planks",
+    "S": "backrooms_level0:scrap_metal"
+  },
+  "result": {
+    "id": "backrooms_level0:scrap_barricade",
+    "count": 3
+  }
+}

@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "bright=true": {
+      "model": "backrooms_level0:block/fog_bank"
+    },
+    "bright=false": {
       "model": "backrooms_level0:block/fog_bank"
     }
   }

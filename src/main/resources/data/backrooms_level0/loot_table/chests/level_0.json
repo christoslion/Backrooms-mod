@@ -10,6 +10,37 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "backrooms_level0:bandage",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:canned_beans",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "backrooms_level0:raw_bottle_cap",
+          "weight": 3,
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
           "name": "backrooms_level0:field_journal",
           "weight": 2
         },

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "N",
+    "G",
+    "P"
+  ],
+  "key": {
+    "N": "backrooms_level0:scrap_metal",
+    "G": "minecraft:gunpowder",
+    "P": "minecraft:paper"
+  },
+  "result": {
+    "id": "backrooms_level0:shotgun_shells",
+    "count": 3
+  }
+}

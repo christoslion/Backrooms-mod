@@ -22,7 +22,7 @@ public final class LevelLayout {
         OPEN, EXIT, HALL, OUTPOST,
         STORES, LOUNGE, SHAFT,                                                  // 2 and 2.1
         GENERATORS, BOILERS, ASSEMBLY, SANCTUM, CAGE, TRANSFORMERS, CONTROL,    // 3
-        CUBICLES, BREAK_ROOM, RECORDS, CONFERENCE, SERVERS, COPY_ROOM, WELL     // 4
+        CUBICLES, BREAK_ROOM, RECORDS, CONFERENCE, SERVERS, COPY_ROOM, WELL, ABYSS, GALLERY     // 4
     }
 
     /** What a column contains between floor and ceiling. */
@@ -36,8 +36,8 @@ public final class LevelLayout {
         PIT(false), CATWALK(true), PIT_LADDER(false), SHAFT_PIPE(false),          // 2
         TRANSFORMER(false), CONTROL_DESK(false),                                  // 3
         TABLE(false), RACK(false), SHELF(false), COPIER(false),                   // 4
-        SAFE_WINDOW(false), HAUNTED_WINDOW(false), OPEN_WINDOW(false), FOG(false),
-        COUNTER(false), COT(false), PERSON(true), TRADER(true);                   // outposts
+        SAFE_WINDOW(false), HAUNTED_WINDOW(false), OPEN_WINDOW(false), FOG(false), FRAGMENT(false), BRIDGE(true), BRIDGE_RAIL(false),
+        COUNTER(false);                   // outposts
 
         public final boolean walkable;
 
@@ -56,6 +56,8 @@ public final class LevelLayout {
     static final int[] SECTORS = {160, 360, 600, 900};
     /** Half the width of each sector, and how high it is. */
     private static final int[] SECTOR_HALF = {2, 3, 4, 5, 7}, SECTOR_HEIGHT = {4, 5, 8, 6, 12};
+    /** Level 4: one vast open space at most per this many cells. */
+    private static final int ABYSS_TILE = 34;
     /** From here on the floor has holes, and the walls a little later. */
     static final int HOLES_FROM = 360, GAPS_FROM = 600;
     // Level 1.3: a main hallway along x with eight rooms on either side.
@@ -109,7 +111,7 @@ public final class LevelLayout {
             case LEVEL_3 -> new Sites(hash, placement, features, size, this::isOutpost, Sublevel.LEVEL_4,
                     List.of(Sublevel.LEVEL_2), List.of(Sublevel.ELECTROPOLIS));
             // There is no Level 5 yet, so the Hub stands in for it.
-            case LEVEL_4 -> new Sites(hash, placement, features, size, this::isOutpost, Sublevel.HUB,
+            case LEVEL_4 -> new Sites(hash, placement, features, size, (cx, cz) -> isOutpost(cx, cz) || isNearAbyss(cx, cz), Sublevel.HUB,
                     List.of(Sublevel.LEVEL_3, Sublevel.LEVEL_2), List.of());
             default -> null;
         };
@@ -191,6 +193,8 @@ public final class LevelLayout {
             }
             case LEVEL_4 -> {
                 if (isOutpost(cx, cz)) return Room.OUTPOST;
+                if (isAbyss(cx, cz)) return Room.ABYSS;
+                if (isNearAbyss(cx, cz)) return Room.GALLERY;
                 if (isExit(cx, cz)) return Room.EXIT;
                 if (maze.room(cx, cz) == Level0Layout.Room.HALL) return Room.HALL;
                 if (isWell(cx, cz)) return Room.WELL;
@@ -425,6 +429,21 @@ public final class LevelLayout {
         return lx == size - 2 && lz == size - 2 || lx == size - 2 && lz == 2 ? Spot.SHAFT_PIPE : Spot.PIT;
     }
 
+    private static boolean isPit(Spot spot) {
+        return spot == Spot.PIT || spot == Spot.CATWALK || spot == Spot.PIT_LADDER || spot == Spot.SHAFT_PIPE;
+    }
+
+    /** Level 2: whether this column holds back the earth around a drainage pit. Never leaves a gap, whichever cell it is in. */
+    boolean isPitWall(int x, int z) {
+        if (level != Sublevel.LEVEL_2 || isPit(spot(x, z))) return false;
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (isPit(spot(x + dx, z + dz))) return true;
+            }
+        }
+        return false;
+    }
+
     // ------------------------------------------------------------------ outposts of Levels 2 and 4
 
     /** The blocks an outpost of this level covers: from (0, 1) up to but not including (2, 3). */
@@ -452,23 +471,12 @@ public final class LevelLayout {
         return garage != null ? garage.hasOutpost(outpost) : this.outpost == outpost;
     }
 
-    /** Who lives in this column: 0 for nobody, 1 for somebody, 2 for a trader. */
+    /** Who lives in this column, see {@link OutpostPlan#resident}. */
     public int resident(int x, int z) {
-        if (outpostAt(x, z) == null) return 0;
-        if (garage != null) {
-            GarageLayout.Spot spot = garage.spot(x, 0, z);
-            return spot == GarageLayout.Spot.PERSON ? 1 : spot == GarageLayout.Spot.TRADER ? 2 : 0;
-        }
-        Spot spot = spot(x, z);
-        return spot == Spot.PERSON ? 1 : spot == Spot.TRADER ? 2 : 0;
-    }
-
-    /** EL3A: the offices above the shelves. 0 is nothing, 1 is floor, 2 the railing, 3 a desk and 4 a bed. */
-    int mezzanine(int x, int z) {
-        if (outpost != Outpost.EL3A || !isOutpost(cell(x), cell(z))) return 0;
-        int ax = x - outpostCell[0] * size, az = z - outpostCell[1] * size, width = outpost.cells * size;
-        if (ax < 1 || ax > 7 || az < 1 || az >= width - 1 || ax == 1 && az == 9) return 0;
-        return ax == 7 ? 2 : ax == 1 && az > 12 && az % 4 == 0 ? 3 : ax == 1 && az < 8 && az % 3 == 1 ? 4 : 1;
+        Outpost here = outpostAt(x, z);
+        if (here == null) return 0;
+        int[] area = outpostArea(here);
+        return OutpostPlan.resident(here, x - area[0], z - area[1]);
     }
 
     /** One big hall with a door wherever the maze has one. Everything in it keeps clear of the lines between the doors. */
@@ -482,28 +490,13 @@ public final class LevelLayout {
                     : lx >= from && lx <= to && maze.northOpen(cx, az == 0 ? cz : cz + 1);
             return door ? Spot.FLOOR : Spot.WALL;
         }
-        if (onCross(lx, lz)) return (ax == width / 2 && az == size + size / 2 || ax == size + size / 2 && az == width / 2) ? Spot.PERSON : Spot.FLOOR;
-        boolean east = lx > to, south = lz > to;
-        int px = east ? size - 1 - lx : lx, pz = south ? size - 1 - lz : lz;
-        if (outpost == Outpost.EL3A) {
-            // Shelves full of what came from Levels 2 and 3, and one counter to trade at.
-            if (cx == outpostCell[0] + 1 && cz == outpostCell[1] + 2) return !south ? Spot.FLOOR : pz == 2 ? Spot.COUNTER : pz == 1 && px == 1 ? Spot.TRADER : Spot.FLOOR;
-            if (az == 9 && ax == 1) return Spot.LADDER;
-            return pz == 2 && ax > 1 ? percent(x, z, 33) < 85 ? Spot.SHELF : Spot.CRATE : Spot.FLOOR;
-        }
-        // The market: a stall in most corners of the former offices, and somebody behind every third one.
-        int stall = percent(cx * 2 + (east ? 1 : 0), cz * 2 + (south ? 1 : 0), 34);
-        if (stall >= 80) return px == 2 && pz == 2 ? Spot.TABLE : px == 3 && pz == 2 ? Spot.CHAIR : Spot.FLOOR;
-        if (pz == 3) return Spot.COUNTER;
-        if (pz == 1) return px == 1 ? Spot.CRATE : px == 4 ? Spot.SHELF : Spot.FLOOR;
-        boolean manned = cx == outpostCell[0] + 1 + (east ? 1 : 0) && cz == outpostCell[1] + 1 + (south ? 1 : 0);
-        return pz == 2 && px == 2 && manned ? Spot.TRADER : Spot.FLOOR;
+        return OutpostPlan.isWalkable(outpost, ax, az) ? Spot.FLOOR : Spot.SHELF;
     }
 
     /** Level 4: dead space between the rooms, open to a sky that is nothing but fog. Only ever replaces a dead end. */
     private boolean isWell(int cx, int cz) {
         if (percent(cx, cz, 35) >= 75 || maze.room(cx, cz) == Level0Layout.Room.HALL || isOutpost(cx, cz) || isExit(cx, cz)) return false;
-        return ways(cx, cz) == 1;
+        return ways(cx, cz) == 1 && !isNearAbyss(cx, cz);
     }
 
     private int ways(int cx, int cz) {
@@ -511,21 +504,91 @@ public final class LevelLayout {
                 + (maze.northOpen(cx, cz) ? 1 : 0) + (maze.northOpen(cx, cz + 1) ? 1 : 0);
     }
 
+    /**
+     * Level 4: how deep a point is inside one of the vast open spaces, in blocks from its edge. Zero or less is
+     * outside. They are about ten chunks across, and never round. Measured at whole cells, so that walls line up.
+     */
+    private double abyss(int cx, int cz) {
+        if (level != Sublevel.LEVEL_4) return -1;
+        int tx = Math.floorDiv(cx, ABYSS_TILE), tz = Math.floorDiv(cz, ABYSS_TILE);
+        if (percent(tx, tz, 60) >= 62) return -1;
+        int[] centre = abyssCentre(tx, tz);
+        if (outpost != null) {
+            int ox = outpostCell[0] + 2 - centre[0], oz = outpostCell[1] + 2 - centre[1];
+            if (ox * ox + oz * oz < 14 * 14) return -1;
+        }
+        double dx = cx - centre[0], dz = cz - centre[1], angle = Math.atan2(dz, dx), turn = hash(tx, tz, 63) % 628 / 100.0;
+        double radius = 6.6 + 1.1 * Math.sin(angle * 2.0 + turn) + 0.7 * Math.sin(angle * 3.0 - turn * 2.0);
+        return radius - Math.hypot(dx, dz);
+    }
+
+    private int[] abyssCentre(int tx, int tz) {
+        int room = ABYSS_TILE - 20;
+        return new int[] {tx * ABYSS_TILE + 10 + hash(tx, tz, 61) % room, tz * ABYSS_TILE + 10 + hash(tx, tz, 62) % room};
+    }
+
+    public boolean isAbyss(int cx, int cz) {
+        return abyss(cx, cz) > 0.0;
+    }
+
+    /** The cells around an open space are one continuous gallery, so that the maze stays connected around it. */
+    public boolean isNearAbyss(int cx, int cz) {
+        if (level != Sublevel.LEVEL_4) return false;
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (isAbyss(cx + dx, cz + dz)) return true;
+            }
+        }
+        return false;
+    }
+
+    /** One narrow bridge crosses each open space, from wall to wall. */
+    private @Nullable Spot inAbyss(int x, int z, int cx, int cz) {
+        int[] centre = abyssCentre(Math.floorDiv(cx, ABYSS_TILE), Math.floorDiv(cz, ABYSS_TILE));
+        boolean turned = percent(centre[0], centre[1], 64) < 50;
+        int across = (turned ? x - centre[0] * size : z - centre[1] * size) - size / 2;
+        if (Math.abs(across) <= 1) return Spot.BRIDGE;
+        if (Math.abs(across) == 2) return Spot.BRIDGE_RAIL;
+        if (percent(cx, cz, 65) < 9 && abyss(cx, cz) > 1.5 && Math.abs(across) > 8) {
+            // Somebody's desk is still out there.
+            int lx = Math.floorMod(x, size), lz = Math.floorMod(z, size);
+            if (lx >= 3 && lx <= 8 && lz >= 2 && lz <= 7 && percent(x, z, 66) < 88) return Spot.FRAGMENT;
+        }
+        return null;
+    }
+
+    /** How thick the fog is in the middle of an open space: 0 is clear, 1 is solid cloud. */
+    double cloud(int x, int z) {
+        double depth = Noise.lerp(Math.floorMod(x, size) / (double) size, abyss(cell(x), cell(z)), abyss(cell(x) + 1, cell(z)));
+        return Math.clamp((depth - 2.2) / 2.5, 0.0, 1.0) * (0.45 + Noise.rough((a, b, salt) -> hash(a, b, salt), x, z, 17, 67));
+    }
+
     /** Level 4: what is in a wall between an office and a well. The same along the whole wall. */
     private Spot windowWall(int cx, int cz, boolean west, int offset) {
-        if (offset < 2 || offset > size - 2 || offset == size / 2 - 2 || offset == size / 2 + 2) return Spot.WALL;
+        boolean great = isNearAbyss(cx, cz);
+        if (great ? offset % 6 == 0 : offset < 2 || offset > size - 2 || offset == size / 2 - 2 || offset == size / 2 + 2) return Spot.WALL;
         int kind = percent(cx * 2 + (west ? 1 : 0), cz, 36);
-        return kind < 32 ? Spot.HAUNTED_WINDOW : kind < 50 ? Spot.OPEN_WINDOW : Spot.SAFE_WINDOW;
+        // Along the great galleries a few more of them are occupied.
+        return kind < (isNearAbyss(cx, cz) ? 36 : 32) ? Spot.HAUNTED_WINDOW : kind < 50 ? Spot.OPEN_WINDOW : Spot.SAFE_WINDOW;
     }
 
     private Spot office(int x, int z) {
         int cx = cell(x), cz = cell(z), lx = Math.floorMod(x, size), lz = Math.floorMod(z, size);
         if (isOutpost(cx, cz)) return outpostSpot(x, z);
-        if (lx == 0 && lz == 0) return Spot.WALL;
+        if (lx == 0 && lz == 0) {
+            boolean open = room(cx, cz) == Room.ABYSS && room(cx - 1, cz) == Room.ABYSS && room(cx, cz - 1) == Room.ABYSS && room(cx - 1, cz - 1) == Room.ABYSS;
+            return open ? cloud(x, z) > 0.5 ? Spot.FOG : Spot.VOID : Spot.WALL;
+        }
         if (lx == 0 || lz == 0) {
             boolean west = lx == 0;
             int offset = west ? lz : lx;
             Room here = room(cx, cz), beyond = room(west ? cx - 1 : cx, west ? cz : cz - 1);
+            if (here == Room.ABYSS || beyond == Room.ABYSS) {
+                Spot bridge = inAbyss(x, z, here == Room.ABYSS ? cx : west ? cx - 1 : cx, here == Room.ABYSS ? cz : west ? cz : cz - 1);
+                if (here == beyond) return bridge == null ? cloud(x, z) > 0.5 ? Spot.FOG : Spot.VOID : bridge;
+                return bridge == Spot.BRIDGE ? Spot.FLOOR : windowWall(cx, cz, west, offset);
+            }
+            if (here == Room.GALLERY && beyond == Room.GALLERY) return offset == 1 || offset == size - 1 ? Spot.WALL : Spot.FLOOR;
             if (here == Room.WELL || beyond == Room.WELL) return here == beyond || beyond == Room.OUTPOST ? Spot.WALL : windowWall(cx, cz, west, offset);
             // An outpost has walls of its own, one block further in.
             if (beyond == Room.OUTPOST) return (west ? maze.westOpen(cx, cz) : maze.northOpen(cx, cz)) && offset >= from && offset <= to ? Spot.FLOOR : Spot.WALL;
@@ -538,6 +601,10 @@ public final class LevelLayout {
         if (room == Room.EXIT) {
             Spot doorway = doorway(lx, lz);
             if (doorway != null) return doorway;
+        }
+        if (room == Room.ABYSS) {
+            Spot thing = inAbyss(x, z, cx, cz);
+            return thing != null ? thing : cloud(x, z) > 0.5 ? Spot.FOG : Spot.VOID;
         }
         if (room == Room.WELL) return lx >= 2 && lx <= size - 2 && lz >= 2 && lz <= size - 2 ? Spot.FOG : Spot.VOID;
         int roll = percent(x, z, 9);
@@ -566,6 +633,10 @@ public final class LevelLayout {
                 if (pz == 1) return px == 2 ? quarter < 50 ? Spot.COMPUTER : Spot.DESK : px == 1 && quarter < 25 ? Spot.CABINET : Spot.FLOOR;
                 if (pz == 4 && px <= 3) return quarter < 60 ? Spot.PARTITION_X : Spot.FLOOR;
                 return pz == 2 && px == 2 ? quarter % 3 == 0 ? Spot.FALLEN_CHAIR : Spot.CHAIR : Spot.FLOOR;
+            }
+            // Nobody works here. People come to look.
+            case GALLERY -> {
+                return roll == 0 ? Spot.CHAIR : roll == 1 && side == 1 ? Spot.WATER_COOLER : roll == 2 ? Spot.FALLEN_CHAIR : Spot.FLOOR;
             }
             case BREAK_ROOM -> {
                 if (lz == 1) return lx == 2 || lx == 3 && percent(cx, cz, 16) < 40 ? Spot.VENDING_MACHINE : lx == 9 ? Spot.WATER_COOLER : Spot.FLOOR;
@@ -728,7 +799,7 @@ public final class LevelLayout {
             case LEVEL_3 -> inBox(cx, cz, Math.floorMod(x, size), Math.floorMod(z, size))
                     ? room(cx, cz) == Room.SANCTUM ? 9 : 4 + hash(cx, cz, 22) % 5 : isCrawlspace(x, z) ? 3 : 4;
             case CORRIDOR -> SECTOR_HEIGHT[sector(x) - 1];
-            case LEVEL_4 -> room(cx, cz) == Room.OUTPOST ? 6 : 5;
+            case LEVEL_4 -> room(cx, cz) == Room.OUTPOST ? 6 : isNearAbyss(cx, cz) ? 7 : 5;
             case INVERTED -> isDark(x) ? 11 : 4;
             case ELECTROPOLIS -> 6;
             default -> 5;
@@ -750,7 +821,7 @@ public final class LevelLayout {
             case LEVEL_1 -> garage.isLight(x, 0, z);
             case LEVEL_2 -> centre && (exit || room(cx, cz) == Room.OUTPOST || room(cx, cz) == Room.SHAFT || percent(cx, cz, 25) < 55);
             case LEVEL_3 -> centre && (exit || percent(cx, cz, 25) < 38);
-            case LEVEL_4 -> lz == middle && (lx == 3 || lx == 9) && room(cx, cz) != Room.WELL && (exit || room(cx, cz) == Room.OUTPOST || percent(cx * 2 + lx / 5, cz, 25) < 70);
+            case LEVEL_4 -> lz == middle && (lx == 3 || lx == 9) && room(cx, cz) != Room.WELL && room(cx, cz) != Room.ABYSS && (exit || room(cx, cz) == Room.GALLERY && lx == 3 || room(cx, cz) == Room.OUTPOST || percent(cx * 2 + lx / 5, cz, 25) < 70);
             case CORRIDOR -> z == 0 && x >= 0 && switch (sector(x)) {
                 case 1 -> x % 6 == 2;
                 case 2 -> x % 10 == 2;

@@ -1,0 +1,35 @@
+{
+  "parent": "backrooms_level0:batteries",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "backrooms_level0:pistol",
+              "backrooms_level0:shotgun"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:pistol"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.armed.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.armed.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

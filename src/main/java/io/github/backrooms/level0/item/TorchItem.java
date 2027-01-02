@@ -2,6 +2,7 @@ package io.github.backrooms.level0.item;
 
 import io.github.backrooms.level0.block.GlowBlock;
 import io.github.backrooms.level0.registry.ModComponents;
+import io.github.backrooms.level0.registry.ModItems;
 import io.github.backrooms.level0.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -12,6 +13,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -71,6 +73,14 @@ public class TorchItem extends Item {
             stack.setDamageValue(Math.max(0, stack.getDamageValue() - CRANK_CHARGE));
             player.getCooldowns().addCooldown(stack, CRANK_TICKS);
             level.playSound(null, player.blockPosition(), ModSounds.ITEM_CRANK, SoundSource.PLAYERS, 0.7F, 0.9F + level.getRandom().nextFloat() * 0.2F);
+            return InteractionResult.SUCCESS_SERVER;
+        }
+        int fresh = player.getInventory().findSlotMatchingItem(new ItemStack(ModItems.BATTERY));
+        if (fresh >= 0) {
+            player.getInventory().getItem(fresh).shrink(1);
+            player.getInventory().placeItemBackInInventory(new ItemStack(ModItems.DEAD_BATTERY), Prediction.SERVER_ONLY);
+            stack.setDamageValue(0);
+            level.playSound(null, player.blockPosition(), ModSounds.ITEM_SWITCH, SoundSource.PLAYERS, 0.8F, 0.7F);
             return InteractionResult.SUCCESS_SERVER;
         }
         int slot = player.getInventory().findSlotMatchingItem(new ItemStack(Items.REDSTONE));
