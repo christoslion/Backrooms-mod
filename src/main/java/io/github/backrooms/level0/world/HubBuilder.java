@@ -7,6 +7,7 @@ import java.util.Set;
 import io.github.backrooms.level0.block.FixtureBlock;
 import io.github.backrooms.level0.block.LevelSignBlock;
 import io.github.backrooms.level0.block.PropBlock;
+import io.github.backrooms.level0.block.RoadMarkingBlock;
 import io.github.backrooms.level0.block.ThresholdBlock;
 import io.github.backrooms.level0.registry.ModBlocks;
 import net.minecraft.core.Direction;
@@ -21,60 +22,87 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
  * beside it, as buttons do, so opening and closing (and the sound of it) is plain redstone.
  */
 final class HubBuilder {
-    private static final int CEILING_Y = FLOOR_Y + HubLayout.CEILING;
+    /** The symbol above a door. */
+    static final int SIGN = STAND + 2;
 
     static void build(SublevelLayout layout, Set<Feature> features, BlockState[] column, int x, int z) {
         if (!HubLayout.isInside(x, z)) return;
-        int roll = layout.hash(x, z, 30) % 100;
-        BlockState wall = state(roll < 22 ? ModBlocks.CRACKED_CONCRETE : roll < 30 ? ModBlocks.REBAR_CONCRETE : ModBlocks.HUB_CONCRETE);
-        column[FLOOR_Y - 1] = BEDROCK;
-        fill(column, FLOOR_Y, CEILING_Y + 3, wall);
-
-        int offset = HubLayout.doorOffset(x), depth = Math.abs(z) - HubLayout.HALF_WIDTH;
-        boolean north = z < 0;
-        HubLayout.Door door = openDoor(features, HubLayout.door(x, north));
-        Direction inward = north ? Direction.SOUTH : Direction.NORTH;
+        int roll = layout.hash(x, z, 30) % 100, across = HubLayout.across(x, z), depth = Math.abs(across) - HubLayout.HALF_WIDTH;
+        boolean north = across < 0;
+        column[FLOOR_Y - 2] = BEDROCK;
+        fill(column, FLOOR_Y - 1, FLOOR_Y + 11, state(ModBlocks.TUNNEL_CONCRETE));
+        int offset = HubLayout.doorOffset(x);
+        HubLayout.Door door = door(features, x, north);
         if (HubLayout.isOpen(x, z)) {
-            corridor(column, x, z, offset, roll);
-            if (depth == 0 && offset == 1) {
-                // A sealed door has a locked panel where the button should be.
-                column[STAND + 1] = door == HubLayout.Door.SEALED
-                        ? ModBlocks.LOCKED_SERVICE_PANEL.defaultBlockState().setValue(PropBlock.FACING, inward)
-                        : ModBlocks.DOOR_BUTTON.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, inward);
-            }
+            tunnel(layout, column, x, z, across, offset, roll);
+            if (depth == 0 && offset == 1) column[STAND + 1] = control(door, north);
+            if (depth == 0 && offset == -1) column[STAND + 2] = beacon(door, north);
             return;
         }
         if (offset != 0) return;
         if (depth == 1) {
-            BlockState leaf = Blocks.IRON_DOOR.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, inward.getOpposite());
+            BlockState leaf = Blocks.IRON_DOOR.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, north ? Direction.NORTH : Direction.SOUTH);
             column[STAND] = leaf;
             column[STAND + 1] = leaf.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF, DoubleBlockHalf.UPPER);
-            column[STAND + 2] = ModBlocks.LEVEL_SIGN.defaultBlockState().setValue(LevelSignBlock.LEVEL, LevelSignBlock.Symbol.of(door));
-        } else if (depth == 2 && door != HubLayout.Door.SEALED) {
-            fill(column, STAND, STAND + 2, ModBlocks.THRESHOLD.defaultBlockState()
-                    .setValue(ThresholdBlock.TARGET, ThresholdBlock.Target.to(door.destination)));
+            column[SIGN] = sign(door);
+        } else if (depth == 2) {
+            fill(column, STAND, STAND + 2, beyond(door));
         }
     }
 
-    private static void corridor(BlockState[] column, int x, int z, int offset, int roll) {
-        fill(column, STAND, CEILING_Y, AIR);
-        column[FLOOR_Y] = state(roll < 18 ? ModBlocks.WET_CONCRETE : ModBlocks.ASPHALT);
-        if (roll < 12) column[STAND] = state(ModBlocks.PUDDLE);
-        // One weak tube for every second pair of doors. Most of the corridor stays dark.
-        boolean tube = offset == 0 && z == 0 && Math.floorMod(x, HubLayout.SPACING * 2) == 0;
-        if (tube) {
-            column[CEILING_Y - 1] = ModBlocks.HANGING_LIGHT.defaultBlockState().setValue(FixtureBlock.LIT, x == 0 || roll < 70);
-        } else if (z == -1) {
-            column[CEILING_Y - 1] = ModBlocks.PIPE.defaultBlockState()
-                    .setValue(PipeBlock.EAST, HubLayout.isOpen(x + 1, z)).setValue(PipeBlock.WEST, HubLayout.isOpen(x - 1, z));
-        } else if (z == 1 && roll < 30) {
-            column[CEILING_Y - 1] = state(ModBlocks.SAGGING_CABLE);
+    private static void tunnel(SublevelLayout layout, BlockState[] column, int x, int z, int across, int offset, int roll) {
+        int side = Math.abs(across), ceiling = FLOOR_Y + HubLayout.ceiling(across), slot = HubLayout.slot(x);
+        fill(column, STAND, ceiling, AIR);
+        if (side <= HubLayout.ROAD) {
+            // Water stands in patches, not in single blocks.
+            boolean wet = layout.hash(Math.floorDiv(x, 3), Math.floorDiv(z, 3), 31) % 100 < 7;
+            column[FLOOR_Y - 1] = state(wet ? ModBlocks.WET_CONCRETE : roll < 5 ? ModBlocks.CRACKED_ASPHALT : ModBlocks.ASPHALT);
+            column[FLOOR_Y] = wet && roll < 60 ? state(ModBlocks.PUDDLE)
+                    : side == HubLayout.ROAD || side == 2 && Math.floorMod(x, 8) < 3 ? ModBlocks.ROAD_MARKING.defaultBlockState()
+                            .setValue(PropBlock.FACING, Direction.EAST).setValue(RoadMarkingBlock.KIND, RoadMarkingBlock.Kind.LINE) : AIR;
+        } else if (side == HubLayout.STEP) {
+            column[FLOOR_Y] = state(Blocks.STONE_SLAB);
+        } else {
+            column[FLOOR_Y] = state(ModBlocks.TUNNEL_CONCRETE);
+        }
+        // Four fans in a row, three blocks long. None of them turns.
+        if ((side == 2 || side == 5) && Math.floorMod(slot, 3) == 1 && offset >= -3 && offset <= -1) column[ceiling - 1] = state(ModBlocks.JET_FAN);
+        // A lamp over every door, and one between every two. Cables run along the walls behind them.
+        if (side == HubLayout.HALF_WIDTH && Math.floorMod(x, HubLayout.SPACING / 2) == 0) {
+            column[ceiling - 1] = ModBlocks.SODIUM_LAMP.defaultBlockState().setValue(FixtureBlock.LIT, offset == 0 || roll >= 15);
+        } else if (side == HubLayout.HALF_WIDTH - 1) {
+            column[ceiling - 1] = ModBlocks.CONDUIT.defaultBlockState()
+                    .setValue(PipeBlock.EAST, HubLayout.across(x + 1, z) == across).setValue(PipeBlock.WEST, HubLayout.across(x - 1, z) == across);
         }
     }
+
+    // ------------------------------------------------------------------ what differs from door to door, see HubDoors
 
     /** A door to a level that is switched off looks like any other sealed door. */
-    private static HubLayout.Door openDoor(Set<Feature> features, HubLayout.Door door) {
-        return features.contains(door.feature) ? door : HubLayout.Door.SEALED;
+    static HubLayout.Door door(Set<Feature> features, int x, boolean north) {
+        HubLayout.Door door = HubLayout.door(x, north);
+        return features.contains(door.feature()) ? door : HubLayout.Door.SEALED;
+    }
+
+    static BlockState sign(HubLayout.Door door) {
+        return ModBlocks.LEVEL_SIGN.defaultBlockState().setValue(LevelSignBlock.LEVEL, LevelSignBlock.Symbol.of(door));
+    }
+
+    /** A sealed door has a locked panel where the button should be. */
+    static BlockState control(HubLayout.Door door, boolean north) {
+        Direction inward = north ? Direction.SOUTH : Direction.NORTH;
+        return door == HubLayout.Door.SEALED ? ModBlocks.LOCKED_SERVICE_PANEL.defaultBlockState().setValue(PropBlock.FACING, inward)
+                : ModBlocks.DOOR_BUTTON.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, inward);
+    }
+
+    /** Green light beside every door that opens. */
+    static BlockState beacon(HubLayout.Door door, boolean north) {
+        return door == HubLayout.Door.SEALED ? AIR : ModBlocks.EXIT_SIGN.defaultBlockState().setValue(PropBlock.FACING, north ? Direction.SOUTH : Direction.NORTH);
+    }
+
+    static BlockState beyond(HubLayout.Door door) {
+        return door == HubLayout.Door.SEALED ? state(ModBlocks.TUNNEL_CONCRETE)
+                : ModBlocks.THRESHOLD.defaultBlockState().setValue(ThresholdBlock.TARGET, ThresholdBlock.Target.to(door.destination()));
     }
 
     private HubBuilder() {}

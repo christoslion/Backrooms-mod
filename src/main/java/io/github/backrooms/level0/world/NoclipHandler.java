@@ -205,7 +205,7 @@ public final class NoclipHandler {
         if (sublevel == Sublevel.HUB) {
             forgetWayBack(player);
             player.addTag(HUB_TAG + ":" + x + ":" + z);
-            send(player, target, 0.5, STAND, 0.5, player.getYRot());
+            send(player, target, 0.5, STAND, HubLayout.MIDDLE + HubLayout.HALF_WIDTH - 0.5, 90.0F);
             return true;
         }
         int[] before = forgetWayBack(player);

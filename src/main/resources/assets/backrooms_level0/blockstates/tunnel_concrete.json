@@ -1,0 +1,360 @@
+{
+  "variants": {
+    "trim=none": [
+      {
+        "model": "backrooms_level0:block/tunnel_concrete",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v1",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v1",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v1",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v1",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v2",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v2",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v2",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v2",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v3"
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v3",
+        "y": 90
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v3",
+        "y": 180
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v3",
+        "y": 270
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v4"
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v4",
+        "y": 90
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v4",
+        "y": 180
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v4",
+        "y": 270
+      }
+    ],
+    "trim=base": [
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_base",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_base",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_base",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_base",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v1_base",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v1_base",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v1_base",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v1_base",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v2_base",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v2_base",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v2_base",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v2_base",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v3_base"
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v3_base",
+        "y": 90
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v3_base",
+        "y": 180
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v3_base",
+        "y": 270
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v4_base"
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v4_base",
+        "y": 90
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v4_base",
+        "y": 180
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v4_base",
+        "y": 270
+      }
+    ],
+    "trim=crown": [
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_crown",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_crown",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_crown",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_crown",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v1_crown",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v1_crown",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v1_crown",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v1_crown",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v2_crown",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v2_crown",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v2_crown",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v2_crown",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v3_crown"
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v3_crown",
+        "y": 90
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v3_crown",
+        "y": 180
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v3_crown",
+        "y": 270
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v4_crown"
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v4_crown",
+        "y": 90
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v4_crown",
+        "y": 180
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v4_crown",
+        "y": 270
+      }
+    ],
+    "trim=both": [
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_both",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_both",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_both",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_both",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v1_both",
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v1_both",
+        "y": 90,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v1_both",
+        "y": 180,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v1_both",
+        "y": 270,
+        "weight": 6
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v2_both",
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v2_both",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v2_both",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v2_both",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v3_both"
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v3_both",
+        "y": 90
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v3_both",
+        "y": 180
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v3_both",
+        "y": 270
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v4_both"
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v4_both",
+        "y": 90
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v4_both",
+        "y": 180
+      },
+      {
+        "model": "backrooms_level0:block/tunnel_concrete_v4_both",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "axis=x,lit=true": {
+      "model": "backrooms_level0:block/sodium_lamp"
+    },
+    "axis=x,lit=false": {
+      "model": "backrooms_level0:block/sodium_lamp_off"
+    },
+    "axis=z,lit=true": {
+      "model": "backrooms_level0:block/sodium_lamp",
+      "y": 90
+    },
+    "axis=z,lit=false": {
+      "model": "backrooms_level0:block/sodium_lamp_off",
+      "y": 90
+    }
+  }
+}

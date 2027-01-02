@@ -52,16 +52,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#velvet"
+          "texture": "#velvet",
+          "uv": [
+            1,
+            5,
+            15,
+            16
+          ]
         },
         "south": {
-          "texture": "#velvet"
+          "texture": "#velvet",
+          "uv": [
+            1,
+            5,
+            15,
+            16
+          ]
         },
         "east": {
-          "texture": "#velvet"
+          "texture": "#velvet",
+          "uv": [
+            1,
+            5,
+            5,
+            16
+          ]
         },
         "west": {
-          "texture": "#velvet"
+          "texture": "#velvet",
+          "uv": [
+            11,
+            5,
+            15,
+            16
+          ]
         },
         "up": {
           "texture": "#velvet"

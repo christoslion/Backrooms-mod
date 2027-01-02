@@ -53,16 +53,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#cloth"
+          "texture": "#cloth",
+          "uv": [
+            3,
+            5,
+            13,
+            16
+          ]
         },
         "south": {
-          "texture": "#cloth"
+          "texture": "#cloth",
+          "uv": [
+            3,
+            5,
+            13,
+            16
+          ]
         },
         "east": {
-          "texture": "#cloth"
+          "texture": "#cloth",
+          "uv": [
+            2,
+            5,
+            4,
+            16
+          ]
         },
         "west": {
-          "texture": "#cloth"
+          "texture": "#cloth",
+          "uv": [
+            12,
+            5,
+            14,
+            16
+          ]
         },
         "up": {
           "texture": "#cloth"

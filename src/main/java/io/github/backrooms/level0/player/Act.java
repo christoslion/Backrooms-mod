@@ -50,7 +50,7 @@ public enum Act {
     /** The place that leads here first, or null for Level 0 and for places without a doorway. */
     public static @Nullable Feature parent(Feature place) {
         if (place == Feature.LEVEL_0) return null;
-        for (Connections.Way way : Connections.ALL) if (way.to() == place && way.from() != place) return way.from();
+        for (Connections.Way way : Connections.ALL) if (way.to() == place && way.from() != place && way.from() != Feature.HUB) return way.from();
         return null;
     }
 
@@ -92,6 +92,8 @@ public enum Act {
         while (!next.isEmpty()) {
             Feature here = next.remove();
             for (Connections.Way way : Connections.ALL) {
+                // The Hub leads everywhere, so it says nothing about where a place belongs.
+                if (way.from() == Feature.HUB) continue;
                 Feature there = way.from() == here ? way.to() : way.to() == here ? way.from() : null;
                 // Nobody gets from one place to another through a level that has an act of its own.
                 if (there == null || found.containsKey(there) || anchor(there) != null || TAGGED.containsKey(there)) continue;

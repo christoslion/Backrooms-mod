@@ -84,16 +84,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#denim"
+          "texture": "#denim",
+          "uv": [
+            0,
+            6,
+            16,
+            16
+          ]
         },
         "south": {
-          "texture": "#denim"
+          "texture": "#denim",
+          "uv": [
+            0,
+            6,
+            16,
+            16
+          ]
         },
         "east": {
-          "texture": "#denim"
+          "texture": "#denim",
+          "uv": [
+            1,
+            6,
+            5,
+            16
+          ]
         },
         "west": {
-          "texture": "#denim"
+          "texture": "#denim",
+          "uv": [
+            11,
+            6,
+            15,
+            16
+          ]
         },
         "up": {
           "texture": "#denim"

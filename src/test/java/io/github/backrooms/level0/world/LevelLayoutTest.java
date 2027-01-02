@@ -171,22 +171,27 @@ class LevelLayoutTest {
     /** One door per level, each with a button spot and darkness behind it, and a clear way along the corridor. */
     @Test
     void theHubWorks() {
-        for (HubLayout.Door door : HubLayout.Door.values()) {
-            if (door == HubLayout.Door.SEALED) continue;
-            int x = door.x();
-            boolean north = door.z() < 0;
-            assertTrue(HubLayout.door(x, north) == door, door + " is not where it says");
-            int lane = north ? -HubLayout.HALF_WIDTH : HubLayout.HALF_WIDTH;
-            assertTrue(HubLayout.isOpen(x, lane) && HubLayout.isOpen(x + 1, lane), door + " cannot be reached");
-            assertTrue(!HubLayout.isOpen(x + 1, lane + Integer.signum(lane)), door + " has no wall for its button");
+        Set<Sublevel> reached = EnumSet.noneOf(Sublevel.class);
+        for (HubLayout.Door door : HubLayout.Door.all()) {
+            int x = door.x(), inward = door.north() ? 1 : -1;
+            assertTrue(HubLayout.door(x, door.north()) == door, door + " is not where it says");
+            assertTrue(HubLayout.isOpen(x, door.z() + inward * 2) && HubLayout.isOpen(x + 1, door.z() + inward * 2), door + " cannot be reached");
+            assertTrue(!HubLayout.isOpen(x + 1, door.z() + inward), door + " has no wall for its button");
+            assertTrue(java.nio.file.Files.exists(java.nio.file.Path.of("src/main/resources/assets/backrooms_level0/textures/block/level_sign_" + door.symbol() + ".png")), door + " has no symbol");
+            if (door.destination() != null) assertTrue(reached.add(door.destination()), door + " is there twice");
         }
-        for (int x = -HubLayout.HALF_LENGTH; x <= HubLayout.HALF_LENGTH; x++) {
-            int open = 0;
-            for (int z = -HubLayout.HALF_WIDTH; z <= HubLayout.HALF_WIDTH; z++) {
-                if (HubLayout.isOpen(x, z)) open++;
-            }
-            assertTrue(open >= 2, "blocked at " + x);
+        // Every dimension has a door, now and in the future. Level ! and Level 974 are connected to nothing.
+        for (Sublevel sublevel : Sublevel.values()) {
+            boolean apart = sublevel == Sublevel.HUB || sublevel == Sublevel.KITTYS_HOUSE || sublevel == Sublevel.LEVEL_RUN;
+            if (sublevel.host() == null) assertTrue(reached.contains(sublevel) != apart, sublevel + " and the Hub");
         }
+        for (int x = HubLayout.west(); x < HubLayout.east(); x++) {
+            int along = 0;
+            for (int z = HubLayout.MIDDLE - 60; z <= HubLayout.MIDDLE + 60; z++) if (HubLayout.isOpen(x, z) && HubLayout.isOpen(x + 1, z)) along++;
+            assertTrue(along >= HubLayout.HALF_WIDTH * 2, "too narrow at " + x);
+        }
+        // Nobody sees the far end from the middle.
+        assertTrue(Math.abs(HubLayout.across(HubLayout.east(), HubLayout.MIDDLE)) > HubLayout.HALF_WIDTH, "straight");
     }
 
     /** Level 4's open spaces are about ten chunks across, and can be walked around and across. */

@@ -7,10 +7,10 @@
         "tick_chance": 0.0012
       }
     },
-    "minecraft:visual/fog_color": "#060505",
-    "minecraft:visual/fog_start_distance": 2.0,
-    "minecraft:visual/fog_end_distance": 18.0,
-    "minecraft:visual/ambient_light_color": "#141110"
+    "minecraft:visual/fog_color": "#4c2e0e",
+    "minecraft:visual/fog_start_distance": 20.0,
+    "minecraft:visual/fog_end_distance": 120.0,
+    "minecraft:visual/ambient_light_color": "#3a2812"
   },
   "has_precipitation": false,
   "temperature": 0.8,

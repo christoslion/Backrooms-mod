@@ -35,9 +35,7 @@ public final class Connections {
             else if (!sublevel.hasLayout()) ways.add(new Way(sublevel.feature, Feature.LEVEL_0));
             else for (@Nullable Sublevel target : LevelLayout.allExits(sublevel)) add(ways, sublevel.feature, target);
         }
-        for (HubLayout.Door door : HubLayout.Door.values()) {
-            if (door != HubLayout.Door.SEALED) add(ways, Feature.HUB, door.destination);
-        }
+        for (HubLayout.Door door : HubLayout.Door.all()) add(ways, Feature.HUB, door.destination());
         return List.copyOf(ways);
     }
 

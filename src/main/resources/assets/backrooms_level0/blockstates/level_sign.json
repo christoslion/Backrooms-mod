@@ -47,6 +47,63 @@
     },
     "level=level_11": {
       "model": "backrooms_level0:block/level_sign_level_11"
+    },
+    "level=level_1_1": {
+      "model": "backrooms_level0:block/level_sign_level_1_1"
+    },
+    "level=level_1_3": {
+      "model": "backrooms_level0:block/level_sign_level_1_3"
+    },
+    "level=level_1_5": {
+      "model": "backrooms_level0:block/level_sign_level_1_5"
+    },
+    "level=level_3_5": {
+      "model": "backrooms_level0:block/level_sign_level_3_5"
+    },
+    "level=level_5_1": {
+      "model": "backrooms_level0:block/level_sign_level_5_1"
+    },
+    "level=level_5_2": {
+      "model": "backrooms_level0:block/level_sign_level_5_2"
+    },
+    "level=level_5_3": {
+      "model": "backrooms_level0:block/level_sign_level_5_3"
+    },
+    "level=level_5_5": {
+      "model": "backrooms_level0:block/level_sign_level_5_5"
+    },
+    "level=level_6_1": {
+      "model": "backrooms_level0:block/level_sign_level_6_1"
+    },
+    "level=level_6_2": {
+      "model": "backrooms_level0:block/level_sign_level_6_2"
+    },
+    "level=level_6_3": {
+      "model": "backrooms_level0:block/level_sign_level_6_3"
+    },
+    "level=level_6_31": {
+      "model": "backrooms_level0:block/level_sign_level_6_31"
+    },
+    "level=level_7_6": {
+      "model": "backrooms_level0:block/level_sign_level_7_6"
+    },
+    "level=level_7_7": {
+      "model": "backrooms_level0:block/level_sign_level_7_7"
+    },
+    "level=hadal_zone": {
+      "model": "backrooms_level0:block/level_sign_hadal_zone"
+    },
+    "level=tartareal_zone": {
+      "model": "backrooms_level0:block/level_sign_tartareal_zone"
+    },
+    "level=sublimity": {
+      "model": "backrooms_level0:block/level_sign_sublimity"
+    },
+    "level=level_fun": {
+      "model": "backrooms_level0:block/level_sign_level_fun"
+    },
+    "level=crimson_forest": {
+      "model": "backrooms_level0:block/level_sign_crimson_forest"
     }
   }
 }

@@ -117,16 +117,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#lamp"
+          "texture": "#lamp",
+          "uv": [
+            4.5,
+            11,
+            11.5,
+            16
+          ]
         },
         "south": {
-          "texture": "#lamp"
+          "texture": "#lamp",
+          "uv": [
+            4.5,
+            11,
+            11.5,
+            16
+          ]
         },
         "east": {
-          "texture": "#lamp"
+          "texture": "#lamp",
+          "uv": [
+            2.5,
+            11,
+            9.5,
+            16
+          ]
         },
         "west": {
-          "texture": "#lamp"
+          "texture": "#lamp",
+          "uv": [
+            6.5,
+            11,
+            13.5,
+            16
+          ]
         },
         "up": {
           "texture": "#lamp"

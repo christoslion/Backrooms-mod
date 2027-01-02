@@ -1,0 +1,109 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "dark_steel": "backrooms_level0:block/mat_dark_steel",
+    "sodium": "backrooms_level0:block/mat_sodium",
+    "steel": "backrooms_level0:block/mat_steel",
+    "particle": "backrooms_level0:block/mat_steel"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        11,
+        4
+      ],
+      "to": [
+        14,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark_steel"
+        },
+        "south": {
+          "texture": "#dark_steel"
+        },
+        "east": {
+          "texture": "#dark_steel"
+        },
+        "west": {
+          "texture": "#dark_steel"
+        },
+        "up": {
+          "texture": "#dark_steel"
+        },
+        "down": {
+          "texture": "#dark_steel"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        10,
+        3
+      ],
+      "to": [
+        15,
+        11,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#steel"
+        },
+        "south": {
+          "texture": "#steel"
+        },
+        "east": {
+          "texture": "#steel"
+        },
+        "west": {
+          "texture": "#steel"
+        },
+        "up": {
+          "texture": "#steel"
+        },
+        "down": {
+          "texture": "#steel"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        8.5,
+        4.5
+      ],
+      "to": [
+        13.5,
+        10,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#sodium"
+        },
+        "south": {
+          "texture": "#sodium"
+        },
+        "east": {
+          "texture": "#sodium"
+        },
+        "west": {
+          "texture": "#sodium"
+        },
+        "up": {
+          "texture": "#sodium"
+        },
+        "down": {
+          "texture": "#sodium"
+        }
+      },
+      "light_emission": 15
+    }
+  ]
+}

@@ -173,7 +173,8 @@ not sent until the round is over.
 | **Advancements** | Trigger `backrooms_level0:event` with an event name, fired by `ModTriggers.fire(player, "name")` |
 | **Spawn eggs, creative tabs** | `ModSpawnEggs` makes one egg for everything in `ModEntities.CREATURES`. `ModTabs` sorts all items into ten tabs. A new item has to be added to one of them, by hand or by lying inside one of its ranges |
 | **Creatures** | `EntitySpawner` is the only source. How often and how many follows the tier of the place in `Guide`, see `Pace`. It also refuses every vanilla mob that is not a pet or summoned |
-| **Hub doors** | One line each in `HubLayout.Door`. Real iron doors, opened by a button for 3.5 seconds |
+| **Hub doors** | `HubLayout` gives every `Sublevel` without a host a door, except 974 and Level !. New ones are added at the eastern end, where sealed doors wait. `HubDoors` opens them in worlds that already have a Hub, and follows the game rules |
+| **Models** | Every face has to stay inside its texture (0 to 16). A see-through face outside of it makes the game refuse the whole model. `SurvivalTest` checks this |
 | **Silence** | `Sanity` sets a synced flag while a creature is within 20 blocks. `LoopSoundInstanceMixin` fades the ambient loop on the client |
 | **Outposts** | `Outposts` moves people in when a player first comes near, and restocks once per day |
 | **Skirting** | `TrimmedBlock` has a `trim` of none, base, crown or both, from the floor and ceiling next to it. `Joints` sets it at the end of every chunk, neighbours keep it up to date |

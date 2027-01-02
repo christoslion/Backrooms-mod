@@ -139,6 +139,8 @@ public final class ModBlocks {
     // The Hub
     public static final Block HUB_CONCRETE = block("hub_concrete", TrimmedBlock::new,
             p -> tough(p).sound(BlockSoundSets.STONE));
+    public static final Block TUNNEL_CONCRETE = block("tunnel_concrete", TrimmedBlock::new,
+            p -> tough(p).sound(BlockSoundSets.STONE));
     public static final Block ASPHALT = block("asphalt", Block::new,
             p -> tough(p).sound(BlockSoundSets.STONE).speedFactor(1.1F));
     public static final Block CRACKED_ASPHALT = block("cracked_asphalt", Block::new,
@@ -222,6 +224,11 @@ public final class ModBlocks {
     public static final Block RECESSED_LIGHT = block("recessed_light", p -> new FixtureBlock(PropShapes.RECESSED_LIGHT, p),
             p -> prop(p).sound(BlockSoundSets.GLASS).randomTicks()
                     .lightLevel(state -> state.getValue(FixtureBlock.LIT) ? 14 : 0));
+    /** Hangs over the walkways of the Hub. Orange, like every tunnel at night. */
+    public static final Block SODIUM_LAMP = block("sodium_lamp", p -> new FixtureBlock(Block.box(1.0, 8.5, 3.0, 15.0, 16.0, 13.0), p),
+            p -> prop(p).sound(BlockSoundSets.METAL).lightLevel(state -> state.getValue(FixtureBlock.LIT) ? 14 : 0));
+    public static final Block JET_FAN = block("jet_fan", p -> new AxisPropBlock(Block.box(0.0, -7.0, -2.0, 16.0, 16.0, 18.0), p),
+            p -> prop(p).sound(BlockSoundSets.METAL));
     public static final Block EXIT_SIGN = block("exit_sign", p -> new PropBlock(PropShapes.EXIT_SIGN, p),
             p -> prop(p).sound(BlockSoundSets.GLASS).lightLevel(state -> 5));
     public static final Block FLOODLIGHT = block("floodlight", p -> new PropBlock(PropShapes.FLOODLIGHT, p),

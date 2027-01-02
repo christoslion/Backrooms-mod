@@ -94,6 +94,32 @@ class SurvivalTest {
         assertTrue(missing.isEmpty(), "not obtainable in survival: " + missing);
     }
 
+    /** A face that reaches outside its texture shows something else, and a see-through one makes the game refuse the whole model. */
+    @Test
+    void everyFaceStaysInsideItsTexture() throws IOException {
+        for (Path file : json(RESOURCES.resolve("assets/backrooms_level0/models/block"))) {
+            JsonObject model = read(file);
+            if (!model.has("elements")) continue;
+            for (JsonElement part : model.getAsJsonArray("elements")) {
+                JsonObject element = part.getAsJsonObject();
+                for (var face : element.getAsJsonObject("faces").entrySet()) {
+                    JsonObject side = face.getValue().getAsJsonObject();
+                    List<Float> edges = new ArrayList<>();
+                    if (side.has("uv")) {
+                        for (JsonElement edge : side.getAsJsonArray("uv")) edges.add(edge.getAsFloat());
+                    } else {
+                        for (int axis = 0; axis < 3; axis++) {
+                            if (axis == ("east west".contains(face.getKey()) ? 0 : "up down".contains(face.getKey()) ? 1 : 2)) continue;
+                            edges.add(element.getAsJsonArray("from").get(axis).getAsFloat());
+                            edges.add(element.getAsJsonArray("to").get(axis).getAsFloat());
+                        }
+                    }
+                    assertTrue(edges.stream().allMatch(edge -> edge >= 0.0F && edge <= 16.0F), name(file) + " " + face.getKey() + " " + edges);
+                }
+            }
+        }
+    }
+
     /** Without the tags a block drops nothing and players do not suffocate (or noclip) in it. */
     @Test
     void everyBlockDropsSomethingAndIsTagged() throws IOException {

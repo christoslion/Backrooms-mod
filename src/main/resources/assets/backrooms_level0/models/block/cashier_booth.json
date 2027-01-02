@@ -85,16 +85,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#booth"
+          "texture": "#booth",
+          "uv": [
+            0,
+            1,
+            16,
+            16
+          ]
         },
         "south": {
-          "texture": "#booth"
+          "texture": "#booth",
+          "uv": [
+            0,
+            1,
+            16,
+            16
+          ]
         },
         "east": {
-          "texture": "#mahogany"
+          "texture": "#mahogany",
+          "uv": [
+            8,
+            1,
+            10,
+            16
+          ]
         },
         "west": {
-          "texture": "#mahogany"
+          "texture": "#mahogany",
+          "uv": [
+            6,
+            1,
+            8,
+            16
+          ]
         },
         "up": {
           "texture": "#mahogany"
@@ -111,28 +135,114 @@
         4
       ],
       "to": [
+        15.8,
+        32,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#gold",
+          "uv": [
+            0.0,
+            0,
+            16.0,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#gold",
+          "uv": [
+            4,
+            0,
+            10,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#gold",
+          "uv": [
+            0.0,
+            4,
+            16.0,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#gold",
+          "uv": [
+            0.0,
+            6,
+            16.0,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        15.8,
+        31,
+        4
+      ],
+      "to": [
         16.2,
         32,
         10
       ],
       "faces": {
         "north": {
-          "texture": "#gold"
+          "texture": "#gold",
+          "uv": [
+            15.6,
+            0,
+            16.0,
+            1
+          ]
         },
         "south": {
-          "texture": "#gold"
+          "texture": "#gold",
+          "uv": [
+            15.6,
+            0,
+            16.0,
+            1
+          ]
         },
         "east": {
-          "texture": "#gold"
-        },
-        "west": {
-          "texture": "#gold"
+          "texture": "#gold",
+          "uv": [
+            6,
+            0,
+            12,
+            1
+          ]
         },
         "up": {
-          "texture": "#gold"
+          "texture": "#gold",
+          "uv": [
+            15.6,
+            4,
+            16.0,
+            10
+          ]
         },
         "down": {
-          "texture": "#gold"
+          "texture": "#gold",
+          "uv": [
+            15.6,
+            6,
+            16.0,
+            12
+          ]
         }
       }
     }

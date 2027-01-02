@@ -54,16 +54,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#post_blue"
+          "texture": "#post_blue",
+          "uv": [
+            4,
+            8,
+            12,
+            16
+          ]
         },
         "south": {
-          "texture": "#post_blue"
+          "texture": "#post_blue",
+          "uv": [
+            4,
+            8,
+            12,
+            16
+          ]
         },
         "east": {
-          "texture": "#post_blue"
+          "texture": "#post_blue",
+          "uv": [
+            2,
+            8,
+            13,
+            16
+          ]
         },
         "west": {
-          "texture": "#post_blue"
+          "texture": "#post_blue",
+          "uv": [
+            3,
+            8,
+            14,
+            16
+          ]
         },
         "up": {
           "texture": "#post_blue"
@@ -86,16 +110,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#steel"
+          "texture": "#steel",
+          "uv": [
+            5,
+            11,
+            11,
+            16
+          ]
         },
         "south": {
-          "texture": "#steel"
+          "texture": "#steel",
+          "uv": [
+            5,
+            11,
+            11,
+            16
+          ]
         },
         "east": {
-          "texture": "#steel"
+          "texture": "#steel",
+          "uv": [
+            13,
+            11,
+            13.4,
+            16
+          ]
         },
         "west": {
-          "texture": "#steel"
+          "texture": "#steel",
+          "uv": [
+            2.6,
+            11,
+            3,
+            16
+          ]
         },
         "up": {
           "texture": "#steel"
@@ -118,16 +166,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#red"
+          "texture": "#red",
+          "uv": [
+            3.4,
+            13,
+            4,
+            16
+          ]
         },
         "south": {
-          "texture": "#red"
+          "texture": "#red",
+          "uv": [
+            12,
+            13,
+            12.6,
+            16
+          ]
         },
         "east": {
-          "texture": "#red"
+          "texture": "#red",
+          "uv": [
+            6,
+            13,
+            10,
+            16
+          ]
         },
         "west": {
-          "texture": "#red"
+          "texture": "#red",
+          "uv": [
+            6,
+            13,
+            10,
+            16
+          ]
         },
         "up": {
           "texture": "#red"

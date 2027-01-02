@@ -93,7 +93,7 @@ Each of these is its own dimension. You always arrive next to a way back.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/the-hub.png" alt="The Hub"><br><b>The Hub</b><br>A low, dark service corridor. You never see further than the next pair of doors. Press the red button, step through before the door falls shut. The symbol above shows the level; a red cross means it stays shut.<br><b>Way in:</b> smooth concrete room, an exit in Level 4, or a Hub Key</td>
+<td width="50%" valign="top"><img src="docs/the-hub.png" alt="The Hub"><br><b>The Hub</b><br>A road tunnel under orange lamps, with still fans on the ceiling and a door in the wall every few steps. **34 doors, one to every level with a dimension of its own.** Act 1 lies to the west, everything later to the east. A green sign means that the door opens: press the red button and step through before it falls shut. The symbol above shows the level.<br><b>Way in:</b> smooth concrete room, an exit in Level 4, or a Hub Key</td>
 <td width="50%" valign="top"><img src="docs/level-0-1.png" alt="Level 0.1: Zenith Station"><br><b>Level 0.1: Zenith Station</b><br>A wrecked station of metal and glass: bedrooms, kitchens, greenhouses with crops, and tall glass halls. A few automatons still do their rounds and only hit back. Some zones burn you (orange fog) or freeze you (pale fog). Best loot.<br><b>Way in:</b> metal room</td>
 </tr>
 <tr>
@@ -831,7 +831,7 @@ look, but doorways and keys to a level that is off stop working at once.
 
 ```
 /execute in backrooms_level0:level_0 run tp @s 4 33 4
-/execute in backrooms_level0:the_hub run tp @s 0 33 0
+/execute in backrooms_level0:the_hub run tp @s 0 33 1032
 ```
 
 Outposts and doorways, from inside the level they are in. Click the coordinates in the answer to go there:
@@ -877,6 +877,18 @@ Dimensions: `level_0`, `level_0_1`, `level_0_5`, `level_0_7`, `the_hub`, `level_
 </details>
 
 ## Questions
+
+<details>
+<summary><b>I updated to 0.11.1. What happens to my world?</b></summary>
+
+<br>
+
+**The Hub is a tunnel again**, and you get to the new one by yourself the next time. The old corridor is still there, with everything you left in it:
+`/execute in backrooms_level0:the_hub run tp @s 0 33 0`. Its doors still work.
+
+Slot machines, roulette tables and snack machines that were black and pink look right at once.
+
+</details>
 
 <details>
 <summary><b>I updated to 0.11.0. What happens to my world?</b></summary>
@@ -945,17 +957,6 @@ for `level_1_1`, `level_2`, `level_3` and `level_4`. Your journal and advancemen
 </details>
 
 <details>
-<summary><b>I updated from 0.3.0 and my Hub still looks the old way</b></summary>
-
-<br>
-
-Areas that were already explored keep their look. Leave the Hub, close the world, and delete the folder
-`dimensions/backrooms_level0/the_hub` inside your world's save folder. The new Hub appears on your next visit.
-Doorways to Level 1 only turn up in parts of Level 0 that nobody has been to yet.
-
-</details>
-
-<details>
 <summary><b>I updated from 0.2.0. What happens to my world?</b></summary>
 
 <br>
@@ -974,7 +975,7 @@ their old look, so walk somewhere new or start a new world to see everything.
 Close where it can be, but survival comes first:
 
 - The Red Rooms have no known exit on the wiki. Here they let you go eventually.
-- On the wiki, most doors in the Hub are locked. Here every door to a finished level is open.
+- On the wiki, most doors in the Hub are locked. Here every door to a finished level is open. Level 974 and Level ! have none, because nothing leads to them.
 - The wiki's article on Level 0.7 does not describe what it looks like, so that is this mod's own idea.
 - On the wiki, Level 11 is endless. Here it is one large city with an edge, and a road that leads to it.
 - On the wiki, people can walk into Level !. Here they only get there by dying. It also makes you faster than the wiki does: ten thousand blocks are a long way.
@@ -1028,8 +1029,9 @@ Build with JDK 25: `./gradlew build`. The jar lands in `build/libs/`. GitHub bui
 | `world/Feature`, `registry/ModGameRules` | The world options |
 
 **To add a level:** add it to `Feature` and `Sublevel`, give it a `dimension` and a `biome` JSON,
-plan it in `LevelLayout`, and give it a row in `player/Guide` with a 128x128 picture in `textures/gui/journal/`. For a door in
-the Hub, add it to `HubLayout.Door`, `ThresholdBlock.Target` and `LevelSignBlock.Symbol`. Three Hub doors are still sealed.
+plan it in `LevelLayout`, and give it a row in `player/Guide` with a 128x128 picture in `textures/gui/journal/`. Add it to
+`ThresholdBlock.Target` and `LevelSignBlock.Symbol`, with a `level_sign_(id)` texture. **The Hub then gives it a door by itself**, also in worlds that already have a Hub.
+A test fails if a dimension has none.
 The full design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 The tests check that every room and garage floor can be reached, that every 1000 by 1000 area has an exit, that there is one of each outpost, that the Red Rooms repeat without a seam, and that

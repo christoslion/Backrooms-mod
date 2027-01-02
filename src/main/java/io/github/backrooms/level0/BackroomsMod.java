@@ -23,6 +23,7 @@ import io.github.backrooms.level0.registry.Woods;
 import io.github.backrooms.level0.registry.ModTriggers;
 import io.github.backrooms.level0.world.Level0ChunkGenerator;
 import io.github.backrooms.level0.world.ExitClues;
+import io.github.backrooms.level0.world.HubDoors;
 import io.github.backrooms.level0.world.LevelHazards;
 import io.github.backrooms.level0.world.Outposts;
 import io.github.backrooms.level0.world.Jobs;
@@ -79,6 +80,7 @@ public final class BackroomsMod implements ModInitializer {
         NoclipHandler.register();
         SublevelEffects.register();
         LevelHazards.register();
+        HubDoors.register();
         RealmHazards.register();
         Run.register();
         Keepsake.register();

@@ -200,7 +200,7 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
     }
 
     private int[] arrivalColumn(int x, int z) {
-        if (sublevel == Sublevel.HUB) return new int[] {0, 0};
+        if (sublevel == Sublevel.HUB) return new int[] {0, HubLayout.MIDDLE + HubLayout.HALF_WIDTH - 1};
         if (sublevel.hasLayout()) return layout().arrival(x, z);
         int[] cell = new SublevelLayout(sublevel, seed()).arrivalCell(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL));
         return new int[] {cell[0] * CELL + CELL / 2, cell[1] * CELL + CELL / 2};
