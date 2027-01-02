@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "mahogany": "backrooms_level0:block/mat_mahogany",
+    "painting": "backrooms_level0:block/mat_painting",
+    "particle": "backrooms_level0:block/mat_mahogany"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        2,
+        15
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#painting"
+        },
+        "south": {
+          "texture": "#mahogany"
+        },
+        "east": {
+          "texture": "#mahogany"
+        },
+        "west": {
+          "texture": "#mahogany"
+        },
+        "up": {
+          "texture": "#mahogany"
+        },
+        "down": {
+          "texture": "#mahogany"
+        }
+      }
+    }
+  ]
+}

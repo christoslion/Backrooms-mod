@@ -1,0 +1,28 @@
+{
+  "parent": "backrooms_level0:high_roller",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "cursed_pull"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_eye"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.cursed_pull.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.cursed_pull.description"
+    },
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

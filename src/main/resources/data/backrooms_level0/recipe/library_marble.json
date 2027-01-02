@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "QD",
+    "DQ"
+  ],
+  "key": {
+    "Q": "minecraft:quartz_block",
+    "D": "minecraft:diorite"
+  },
+  "result": {
+    "id": "backrooms_level0:library_marble",
+    "count": 4
+  }
+}

@@ -153,6 +153,10 @@ public final class ModItems {
     public static final Item CASSETTE_RAIN = cassette("cassette_rain");
 
     // Object 2. A key is gone once the door behind you has closed.
+    // The casino
+    public static final Item HOTEL_CHIP = item("hotel_chip", Item::new, p -> described(p, "hotel_chip"));
+    public static final Item HIGH_ROLLER_CHIP = item("high_roller_chip", Item::new, p -> described(p, "high_roller_chip").rarity(Rarity.UNCOMMON));
+
     public static final Item LEVEL_KEY_0 = key("level_key_0", null);
     public static final Item LEVEL_KEY_0_1 = key("level_key_0_1", Sublevel.ZENITH);
     public static final Item LEVEL_KEY_0_5 = key("level_key_0_5", Sublevel.INFIRMARY);
@@ -161,6 +165,7 @@ public final class ModItems {
     public static final Item LEVEL_KEY_2 = key("level_key_2", Sublevel.LEVEL_2);
     public static final Item LEVEL_KEY_3 = key("level_key_3", Sublevel.LEVEL_3);
     public static final Item LEVEL_KEY_4 = key("level_key_4", Sublevel.LEVEL_4);
+    public static final Item LEVEL_KEY_5 = key("level_key_5", Sublevel.LEVEL_5);
     public static final Item HUB_KEY = key("hub_key", Sublevel.HUB);
 
     /** A line of grey text under the item's name. */

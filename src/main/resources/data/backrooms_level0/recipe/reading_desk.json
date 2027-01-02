@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GT",
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "T": "minecraft:torch",
+    "P": "minecraft:dark_oak_planks"
+  },
+  "result": {
+    "id": "backrooms_level0:reading_desk"
+  }
+}

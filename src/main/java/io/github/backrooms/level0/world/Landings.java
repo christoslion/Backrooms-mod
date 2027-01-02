@@ -21,13 +21,35 @@ final class Landings {
         for (int i = 0; i < TRIES; i++) {
             double angle = random.nextDouble() * Math.PI * 2.0, distance = Math.sqrt(random.nextDouble()) * RADIUS;
             int px = x + (int) (Math.cos(angle) * distance), pz = z + (int) (Math.sin(angle) * distance);
-            int[] spot = plan(generator, px, pz);
-            if (spot == null) continue;
-            BlockPos pos = new BlockPos(spot[0], BackroomsChunkGenerator.FLOOR_Y + 1, spot[1]);
+            BlockPos pos;
+            if (generator instanceof SublevelChunkGenerator sub && sub.sublevel.isAct2()) {
+                pos = realm(sub.realm(), px, pz);
+            } else {
+                int[] spot = plan(generator, px, pz);
+                pos = spot == null ? null : new BlockPos(spot[0], BackroomsChunkGenerator.FLOOR_Y + 1, spot[1]);
+            }
+            if (pos == null) continue;
             level.getChunk(pos);
             if (isSafe(level, pos)) return pos;
         }
         return null;
+    }
+
+    private static @Nullable BlockPos realm(Realm realm, int x, int z) {
+        int cx = Math.floorDiv(x, Realm.SITE), cz = Math.floorDiv(z, Realm.SITE);
+        Realm.Spot spot = realm.stand(cx, cz);
+        return spot == null || isNearDoorway(realm.sites(), cx, cz, Realm.SITE) ? null : Realm.at(spot);
+    }
+
+    private static boolean isNearDoorway(Sites sites, int cx, int cz, int size) {
+        int reach = AWAY_FROM_DOORWAYS / size + 1;
+        for (int a = -reach; a <= reach; a++) {
+            for (int b = -reach; b <= reach; b++) {
+                Sites.Exit exit = sites.at(cx + a, cz + b);
+                if (exit != null && exit.kind() != Sites.Kind.MAIN) return true;
+            }
+        }
+        return false;
     }
 
     /** The middle of the room at this position, if the layout has nothing against it. */
@@ -42,7 +64,7 @@ final class Landings {
             z = cell[1] * size;
             sites = layout.sites();
             dx = dz = size / 2;
-        } else if (generator instanceof SublevelChunkGenerator sub && sub.sublevel.isBeyondLevel0() && sub.layout().sites() != null) {
+        } else if (generator instanceof SublevelChunkGenerator sub && sub.sublevel.isAct1() && sub.layout().sites() != null) {
             LevelLayout layout = sub.layout();
             size = layout.size;
             boolean garage = layout.garage != null;
@@ -55,13 +77,8 @@ final class Landings {
         } else {
             return null;
         }
-        int cx = Math.floorDiv(x, size), cz = Math.floorDiv(z, size), reach = AWAY_FROM_DOORWAYS / size + 1;
-        for (int a = -reach; a <= reach; a++) {
-            for (int b = -reach; b <= reach; b++) {
-                Sites.Exit exit = sites == null ? null : sites.at(cx + a, cz + b);
-                if (exit != null && exit.kind() != Sites.Kind.MAIN) return null;
-            }
-        }
+        int cx = Math.floorDiv(x, size), cz = Math.floorDiv(z, size);
+        if (sites != null && isNearDoorway(sites, cx, cz, size)) return null;
         return new int[] {cx * size + dx, cz * size + dz};
     }
 

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "backrooms_level0:hotel_chip",
+    "backrooms_level0:hotel_chip",
+    "backrooms_level0:hotel_chip",
+    "backrooms_level0:hotel_chip",
+    "backrooms_level0:hotel_chip",
+    "backrooms_level0:hotel_chip",
+    "backrooms_level0:hotel_chip",
+    "backrooms_level0:hotel_chip",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "backrooms_level0:high_roller_chip"
+  }
+}

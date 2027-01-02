@@ -110,9 +110,9 @@ public final class LevelLayout {
                     List.of(Sublevel.LEVEL_1), List.of(Sublevel.LEVEL_4));
             case LEVEL_3 -> new Sites(hash, placement, features, size, this::isOutpost, Sublevel.LEVEL_4,
                     List.of(Sublevel.LEVEL_2), List.of(Sublevel.ELECTROPOLIS));
-            // There is no Level 5 yet, so the Hub stands in for it.
-            case LEVEL_4 -> new Sites(hash, placement, features, size, (cx, cz) -> isOutpost(cx, cz) || isNearAbyss(cx, cz), Sublevel.HUB,
-                    List.of(Sublevel.LEVEL_3, Sublevel.LEVEL_2), List.of());
+            // Without Level 5, the Hub stands in for it.
+            case LEVEL_4 -> new Sites(hash, placement, features, size, (cx, cz) -> isOutpost(cx, cz) || isNearAbyss(cx, cz),
+                    features.contains(Feature.LEVEL_5) ? Sublevel.LEVEL_5 : Sublevel.HUB, List.of(Sublevel.LEVEL_3, Sublevel.LEVEL_2), List.of());
             default -> null;
         };
     }
@@ -218,7 +218,7 @@ public final class LevelLayout {
             case LEVEL_1 -> Arrays.asList(null, Sublevel.LEVEL_2, Sublevel.CORRIDOR, Sublevel.MALIGNANCE, Sublevel.INVERTED);
             case LEVEL_2 -> List.of(Sublevel.LEVEL_1, Sublevel.LEVEL_3, Sublevel.LEVEL_4);
             case LEVEL_3 -> List.of(Sublevel.LEVEL_2, Sublevel.LEVEL_4, Sublevel.ELECTROPOLIS);
-            case LEVEL_4 -> List.of(Sublevel.LEVEL_2, Sublevel.LEVEL_3, Sublevel.HUB);
+            case LEVEL_4 -> List.of(Sublevel.LEVEL_2, Sublevel.LEVEL_3, Sublevel.LEVEL_5);
             case ELECTROPOLIS -> List.of(Sublevel.LEVEL_3);
             default -> List.of(Sublevel.LEVEL_1);
         };

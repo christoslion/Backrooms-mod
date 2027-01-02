@@ -1,0 +1,140 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "door_h": "backrooms_level0:block/mat_door_h",
+    "gold": "backrooms_level0:block/mat_gold",
+    "mahogany": "backrooms_level0:block/mat_mahogany",
+    "particle": "backrooms_level0:block/mat_door_h"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        14
+      ],
+      "to": [
+        15,
+        30,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mahogany"
+        },
+        "south": {
+          "texture": "#mahogany"
+        },
+        "east": {
+          "texture": "#mahogany"
+        },
+        "west": {
+          "texture": "#mahogany"
+        },
+        "up": {
+          "texture": "#mahogany"
+        },
+        "down": {
+          "texture": "#mahogany"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        1,
+        13.4
+      ],
+      "to": [
+        14,
+        29,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#door_h"
+        },
+        "south": {
+          "texture": "#door_h"
+        },
+        "east": {
+          "texture": "#door_h"
+        },
+        "west": {
+          "texture": "#door_h"
+        },
+        "up": {
+          "texture": "#door_h"
+        },
+        "down": {
+          "texture": "#door_h"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        21,
+        13
+      ],
+      "to": [
+        10,
+        24,
+        13.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        13,
+        12.4
+      ],
+      "to": [
+        13.4,
+        14.4,
+        13.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WW",
+    "WW"
+  ],
+  "key": {
+    "W": "minecraft:dark_oak_planks"
+  },
+  "result": {
+    "id": "backrooms_level0:hotel_wainscot",
+    "count": 4
+  }
+}

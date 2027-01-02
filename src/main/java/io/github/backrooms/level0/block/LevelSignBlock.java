@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 public class LevelSignBlock extends Block {
     /** {@link HubLayout.Door} as a block state property. */
     public enum Symbol implements StringRepresentable {
-        LEVEL_0, LEVEL_0_1, LEVEL_0_5, LEVEL_0_7, LEVEL_1, LEVEL_2, LEVEL_3, LEVEL_4, SEALED;
+        LEVEL_0, LEVEL_0_1, LEVEL_0_5, LEVEL_0_7, LEVEL_1, LEVEL_2, LEVEL_3, LEVEL_4, LEVEL_5, SEALED;
 
         @Override
         public String getSerializedName() {

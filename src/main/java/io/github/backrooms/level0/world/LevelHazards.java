@@ -55,7 +55,7 @@ public final class LevelHazards {
     private static void tick(ServerLevel level) {
         if (level.players().isEmpty() || !(level.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator)) return;
         Sublevel sublevel = generator.sublevel;
-        if (!sublevel.isBeyondLevel0() && sublevel != Sublevel.HUB) return;
+        if (!sublevel.isAct1() && sublevel != Sublevel.HUB) return;
         LevelLayout layout = sublevel == Sublevel.HUB ? null : generator.layout();
         long time = level.getGameTime();
         for (ServerPlayer player : List.copyOf(level.players())) {
@@ -151,7 +151,7 @@ public final class LevelHazards {
 
     // ------------------------------------------------------------------ Levels 2 and 3
 
-    private static void steam(ServerLevel level, ServerPlayer player, long time) {
+    static void steam(ServerLevel level, ServerPlayer player, long time) {
         BlockPos feet = player.blockPosition();
         for (BlockPos pos : BlockPos.betweenClosed(feet.offset(-1, 1, -1), feet.offset(1, LeakingPipeBlock.REACH, 1))) {
             if (!level.getBlockState(pos).is(ModBlocks.LEAKING_PIPE) || !LeakingPipeBlock.isVenting(level.getBlockState(pos), pos, time)) continue;

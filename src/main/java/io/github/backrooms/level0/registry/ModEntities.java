@@ -1,11 +1,16 @@
 package io.github.backrooms.level0.registry;
 
 import io.github.backrooms.level0.BackroomsMod;
+import io.github.backrooms.level0.entity.Archivist;
+import io.github.backrooms.level0.entity.ArgosSentinel;
 import io.github.backrooms.level0.entity.Automaton;
 import io.github.backrooms.level0.entity.BackroomsMonster;
+import io.github.backrooms.level0.entity.Bellhop;
 import io.github.backrooms.level0.entity.Clump;
+import io.github.backrooms.level0.entity.Croupier;
 import io.github.backrooms.level0.entity.Deathmoth;
 import io.github.backrooms.level0.entity.Duller;
+import io.github.backrooms.level0.entity.Faceling;
 import io.github.backrooms.level0.entity.Guard;
 import io.github.backrooms.level0.entity.Hound;
 import io.github.backrooms.level0.entity.SkinStealer;
@@ -37,6 +42,13 @@ public final class ModEntities {
 
     /** Found behind some of the windows of Level 4. The journal knows it as "entity.window". */
     public static final EntityType<WindowFigure> WINDOW = entity("window", WindowFigure::new, 0.6F, 2.2F, WindowFigure.attributes());
+
+    // Level 5
+    public static final EntityType<Bellhop> BELLHOP = entity("bellhop", Bellhop::new, 0.6F, 2.0F, Bellhop.attributes());
+    public static final EntityType<Croupier> CROUPIER = entity("croupier", Croupier::new, 0.6F, 2.0F, Croupier.attributes());
+    public static final EntityType<Faceling> FACELING = entity("faceling", Faceling::new, 0.6F, 1.9F, Faceling.attributes());
+    public static final EntityType<Archivist> ARCHIVIST = entity("archivist", Archivist::new, 0.7F, 2.5F, Archivist.attributes());
+    public static final EntityType<ArgosSentinel> ARGOS_SENTINEL = entity("argos_sentinel", ArgosSentinel::new, 0.8F, 2.6F, ArgosSentinel.attributes());
 
     public static final EntityType<Survivor> SURVIVOR = person("survivor", Survivor::new);
 

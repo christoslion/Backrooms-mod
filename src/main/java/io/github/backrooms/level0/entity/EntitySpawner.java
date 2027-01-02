@@ -10,6 +10,7 @@ import io.github.backrooms.level0.world.Feature;
 import io.github.backrooms.level0.world.GarageLayout;
 import io.github.backrooms.level0.world.Sublevel;
 import io.github.backrooms.level0.world.LevelHazards;
+import io.github.backrooms.level0.world.SublevelChunkGenerator;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
@@ -60,6 +61,9 @@ public final class EntitySpawner {
             case LOCKED -> new Table(12, List.of(hound, hound, smiler, moth, wretch));
             case LEVEL_3 -> new Table(16, List.of(smiler, hound, clump, moth, stealer, wretch));
             case LEVEL_4 -> new Table(7, List.of(hound, new Entry(ModEntities.DULLER, 40, 15)));
+            case LEVEL_5 -> new Table(11, List.of(new Entry(ModEntities.BELLHOP, 40, 15), moth, hound));
+            case SCENIC_VIEWS -> new Table(9, List.of(moth));
+            case LIBRARY -> new Table(12, List.of(new Entry(ModEntities.ARCHIVIST, 1, 15)));
             // Everywhere else is empty. That is not the same as safe.
             default -> null;
         };
@@ -136,12 +140,15 @@ public final class EntitySpawner {
         // Level 1 has several floors. Company comes from the one the player is on.
         int above = Math.floorDiv(player.getBlockY() - BackroomsChunkGenerator.FLOOR_Y, GarageLayout.STOREY) * GarageLayout.STOREY;
         int y = BackroomsChunkGenerator.FLOOR_Y + 1 + (level.dimension().equals(BackroomsMod.dimension(Sublevel.LEVEL_1)) ? above : 0);
+        boolean uneven = level.getChunkSource().getGenerator() instanceof SublevelChunkGenerator generator && generator.sublevel.isAct2();
         for (int i = 0; i < TRIES; i++) {
             double angle = random.nextDouble() * Math.PI * 2.0;
             double distance = MIN_DISTANCE + random.nextInt(MAX_DISTANCE - MIN_DISTANCE);
             BlockPos pos = new BlockPos(player.getBlockX() + (int) (Math.cos(angle) * distance), y,
                     player.getBlockZ() + (int) (Math.sin(angle) * distance));
-            if (!level.hasChunkAt(pos) || level.getBlockState(pos.below()).getCollisionShape(level, pos.below()).isEmpty()) continue;
+            if (!level.hasChunkAt(pos)) continue;
+            if (uneven) pos = floorNear(level, pos.atY(player.getBlockY()));
+            if (pos == null || level.getBlockState(pos.below()).getCollisionShape(level, pos.below()).isEmpty()) continue;
             if (level.getBrightness(LightLayer.BLOCK, pos.above()) > entry.maxLight || Places.at(level, pos) != place) continue;
             if (!level.noCollision(entry.type.getSpawnAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5))) continue;
             Vec3 eye = player.getEyePosition();
@@ -151,6 +158,16 @@ public final class EntitySpawner {
             boolean inView = player.getLookAngle().dot(Vec3.atCenterOf(pos).subtract(eye).normalize()) > 0.3;
             if (visible && inView) continue;
             return pos;
+        }
+        return null;
+    }
+
+    /** The closest floor above or below, because Act 2 is anything but flat. */
+    private static @Nullable BlockPos floorNear(ServerLevel level, BlockPos pos) {
+        for (int i = 0; i < 12; i++) {
+            BlockPos at = pos.above(i % 2 == 0 ? i / 2 : -i / 2 - 1);
+            boolean solid = !level.getBlockState(at.below()).getCollisionShape(level, at.below()).isEmpty();
+            if (solid && level.getBlockState(at).getCollisionShape(level, at).isEmpty()) return at;
         }
         return null;
     }

@@ -1,5 +1,6 @@
 package io.github.backrooms.level0;
 
+import io.github.backrooms.level0.entity.ArgosSentinel;
 import io.github.backrooms.level0.entity.EntitySpawner;
 import io.github.backrooms.level0.item.CalmingConsumeEffect;
 import io.github.backrooms.level0.item.CapConsumeEffect;
@@ -7,12 +8,14 @@ import io.github.backrooms.level0.player.Injuries;
 import io.github.backrooms.level0.player.Journal;
 import io.github.backrooms.level0.player.PlayerData;
 import io.github.backrooms.level0.player.Sanity;
+import io.github.backrooms.level0.player.SecondAct;
 import io.github.backrooms.level0.registry.ModBlocks;
 import io.github.backrooms.level0.registry.ModComponents;
 import io.github.backrooms.level0.registry.ModEffects;
 import io.github.backrooms.level0.registry.ModEntities;
 import io.github.backrooms.level0.registry.ModGameRules;
 import io.github.backrooms.level0.registry.ModItems;
+import io.github.backrooms.level0.registry.ModMenus;
 import io.github.backrooms.level0.registry.ModSounds;
 import io.github.backrooms.level0.registry.ModTriggers;
 import io.github.backrooms.level0.world.Level0ChunkGenerator;
@@ -21,6 +24,7 @@ import io.github.backrooms.level0.world.LevelHazards;
 import io.github.backrooms.level0.world.Outposts;
 import io.github.backrooms.level0.world.NoclipHandler;
 import io.github.backrooms.level0.world.PlaceStructure;
+import io.github.backrooms.level0.world.RealmHazards;
 import io.github.backrooms.level0.world.Sublevel;
 import io.github.backrooms.level0.world.SublevelChunkGenerator;
 import io.github.backrooms.level0.world.SublevelEffects;
@@ -57,17 +61,21 @@ public final class BackroomsMod implements ModInitializer {
         ModBlocks.register();
         ModEntities.register();
         ModItems.register();
+        ModMenus.register();
         Registry.register(BuiltInRegistries.CHUNK_GENERATOR, id("level_0"), Level0ChunkGenerator.CODEC);
         Registry.register(BuiltInRegistries.CHUNK_GENERATOR, id("sublevel"), SublevelChunkGenerator.CODEC);
         PlaceStructure.register();
         NoclipHandler.register();
         SublevelEffects.register();
         LevelHazards.register();
+        RealmHazards.register();
+        ArgosSentinel.register();
         EntitySpawner.register();
         ExitClues.register();
         Outposts.register();
         Sanity.register();
         Journal.register();
+        SecondAct.register();
         Injuries.register();
     }
 }

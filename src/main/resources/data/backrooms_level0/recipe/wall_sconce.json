@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "T",
+    "G"
+  ],
+  "key": {
+    "T": "minecraft:torch",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "backrooms_level0:wall_sconce"
+  }
+}

@@ -17,7 +17,12 @@ public enum Sublevel {
     LEVEL_2("level_2", 15, Feature.LEVEL_2),
     LEVEL_3("level_3", 16, Feature.LEVEL_3),
     ELECTROPOLIS("level_3_5", 17, Feature.ELECTROPOLIS),
-    LEVEL_4("level_4", 18, Feature.LEVEL_4);
+    LEVEL_4("level_4", 18, Feature.LEVEL_4),
+    LEVEL_5("level_5", 21, Feature.LEVEL_5),
+    CASINO("level_5_1", 22, Feature.CASINO),
+    SCENIC_VIEWS("level_5_2", 23, Feature.SCENIC_VIEWS),
+    LIBRARY("level_5_3", 24, Feature.LIBRARY),
+    MONASTERIES("level_5_5", 25, Feature.MONASTERIES);
 
     /** Path of the dimension id, and the "sublevel" value in its dimension JSON. */
     public final String id;
@@ -31,9 +36,14 @@ public enum Sublevel {
         this.feature = feature;
     }
 
-    /** Level 1 and everything after it. Those are laid out by {@link LevelLayout}. */
-    public boolean isBeyondLevel0() {
-        return ordinal() > HUB.ordinal();
+    /** Levels 1 to 4 and what belongs to them. Those are laid out by {@link LevelLayout}. */
+    public boolean isAct1() {
+        return ordinal() > HUB.ordinal() && ordinal() < LEVEL_5.ordinal();
+    }
+
+    /** Level 5 and everything after it. Each of those is a {@link Realm}. */
+    public boolean isAct2() {
+        return ordinal() >= LEVEL_5.ordinal();
     }
 
     public static Sublevel byId(String id) {

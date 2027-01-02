@@ -1,6 +1,7 @@
 package io.github.backrooms.level0.block;
 
 import io.github.backrooms.level0.BackroomsMod;
+import io.github.backrooms.level0.entity.ArgosSentinel;
 import io.github.backrooms.level0.player.Journal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -61,6 +62,7 @@ public class SearchableBlock extends PropBlock {
         level.playSound(null, pos, sound, SoundSource.BLOCKS, 0.8F, 0.8F + level.getRandom().nextFloat() * 0.3F);
         LootParams params = new LootParams.Builder(server).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
                 .withOptionalParameter(LootContextParams.THIS_ENTITY, player).create(LootContextParamSets.CHEST);
+        if (player instanceof ServerPlayer finder && !finder.isCreative()) ArgosSentinel.offend(finder);
         boolean found = false;
         for (ItemStack stack : lootTable(server, table(state)).getRandomItems(params)) {
             if (stack.isEmpty()) continue;

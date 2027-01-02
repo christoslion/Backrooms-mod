@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    " P ",
+    " P "
+  ],
+  "key": {
+    "B": "minecraft:bone_meal",
+    "P": "minecraft:dark_oak_planks"
+  },
+  "result": {
+    "id": "backrooms_level0:mahjong_table"
+  }
+}

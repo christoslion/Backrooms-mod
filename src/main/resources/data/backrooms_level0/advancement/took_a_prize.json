@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:high_roller",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "took_a_prize"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:cashier_booth"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.took_a_prize.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.took_a_prize.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

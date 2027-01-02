@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WS",
+    "SW"
+  ],
+  "key": {
+    "W": "minecraft:dark_oak_planks",
+    "S": "minecraft:stripped_dark_oak_log"
+  },
+  "result": {
+    "id": "backrooms_level0:walnut_floor",
+    "count": 4
+  }
+}

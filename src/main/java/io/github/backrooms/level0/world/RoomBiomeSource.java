@@ -23,6 +23,11 @@ final class RoomBiomeSource extends BiomeSource {
     /** Returns an index into the list of biomes for the cell (cx, cz). */
     interface Picker {
         int pick(int cx, int cz);
+
+        /** For buildings in which the storeys differ. */
+        default int pick(int cx, int y, int cz) {
+            return pick(cx, cz);
+        }
     }
 
     interface PickerFactory {
@@ -60,6 +65,6 @@ final class RoomBiomeSource extends BiomeSource {
         // Minecraft asks for this once, before the level is ready, and keeps it. So look everything up late.
         // A cell is two biome samples wide.
         return (quartX, quartY, quartZ) ->
-                biomes.get(factory.create(generator).pick(quartX >> 1, quartZ >> 1));
+                biomes.get(factory.create(generator).pick(quartX >> 1, quartY << 2, quartZ >> 1));
     }
 }

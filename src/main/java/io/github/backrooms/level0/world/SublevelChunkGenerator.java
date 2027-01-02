@@ -18,6 +18,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -52,6 +55,22 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
     }
 
     private static RoomBiomeSource createBiomes(Sublevel sublevel, HolderGetter<Biome> biomes) {
+        if (sublevel.isAct2()) {
+            return new RoomBiomeSource(biomes, generator -> {
+                Realm realm = ((SublevelChunkGenerator) generator).realm();
+                return new RoomBiomeSource.Picker() {
+                    @Override
+                    public int pick(int cx, int cz) {
+                        return pick(cx, FLOOR_Y, cz);
+                    }
+
+                    @Override
+                    public int pick(int cx, int y, int cz) {
+                        return realm.biome(cx * CELL + 4, y, cz * CELL + 4);
+                    }
+                };
+            }, Realms.biomes(sublevel));
+        }
         return switch (sublevel) {
             case ZENITH -> new RoomBiomeSource(biomes, generator -> {
                 SublevelLayout layout = new SublevelLayout(Sublevel.ZENITH, generator.seed());
@@ -78,6 +97,7 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
                 LevelLayout layout = ((SublevelChunkGenerator) generator).layout();
                 return (cx, cz) -> layout.isAbyss(layout.cell(cx * CELL + 4), layout.cell(cz * CELL + 4)) ? 1 : 0;
             }, "abandoned_office", "abandoned_office_void");
+            default -> throw new IllegalArgumentException("No biomes for " + sublevel);
         };
     }
 
@@ -115,7 +135,7 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
         super.applyBiomeDecoration(level, chunk, structureManager);
         // Nothing beyond Level 0 uses block entities: see SearchableBlock.
-        if (sublevel.isBeyondLevel0() || sublevel == Sublevel.HUB) return;
+        if (sublevel.isAct1() || sublevel.isAct2() || sublevel == Sublevel.HUB) return;
         Columns columns = columns(level.getSeed(), features());
         int minX = chunk.getPos().getMinBlockX(), minZ = chunk.getPos().getMinBlockZ();
         for (int x = minX; x < minX + 16; x++) {
@@ -150,12 +170,49 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
         return last.layout;
     }
 
-    /** The block column where someone who enters near (x, z) should arrive. */
-    public int[] arrival(int x, int z) {
+    private record Built(Set<Feature> features, int exitWindow, Realm realm) {}
+
+    private volatile @Nullable Built built;
+
+    /** The same for a level of Act 2. */
+    public Realm realm() {
+        Built last = built;
+        Set<Feature> features = features();
+        int window = placement().exitWindow();
+        if (last == null || last.exitWindow != window || !last.features.equals(features)) {
+            last = new Built(features, window, Realms.create(sublevel, seed(), features, placement()));
+            built = last;
+        }
+        return last.realm;
+    }
+
+    /** Where someone who enters near (x, z) should arrive: the block their feet are in. */
+    public BlockPos arrival(int x, int z) {
+        if (sublevel.isAct2()) return Realm.at(realm().arrival(x, z));
+        int[] column = arrivalColumn(x, z);
+        return new BlockPos(column[0], STAND, column[1]);
+    }
+
+    private int[] arrivalColumn(int x, int z) {
         if (sublevel == Sublevel.HUB) return new int[] {0, 0};
-        if (sublevel.isBeyondLevel0()) return layout().arrival(x, z);
+        if (sublevel.isAct1()) return layout().arrival(x, z);
         int[] cell = new SublevelLayout(sublevel, seed()).arrivalCell(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL));
         return new int[] {cell[0] * CELL + CELL / 2, cell[1] * CELL + CELL / 2};
+    }
+
+    /** People who have always been here. */
+    @Override
+    public void spawnOriginalMobs(WorldGenRegion region) {
+        if (!sublevel.isAct2()) return;
+        ChunkPos chunk = region.getCenter();
+        for (Realm.Resident resident : realm().residents(chunk.x(), chunk.z())) {
+            Mob mob = resident.type().create(region.getLevel(), EntitySpawnReason.CHUNK_GENERATION);
+            if (mob == null) continue;
+            mob.snapTo(resident.x() + 0.5, resident.y(), resident.z() + 0.5, resident.yRot(), 0.0F);
+            mob.setYHeadRot(resident.yRot());
+            mob.setPersistenceRequired();
+            region.addFreshEntity(mob);
+        }
     }
 
     /** Works out one column of the level, as block states indexed by y. */
@@ -165,7 +222,15 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
 
     private Columns columns(long seed, Set<Feature> features) {
         int height = getGenDepth();
-        if (sublevel.isBeyondLevel0()) {
+        if (sublevel.isAct2()) {
+            Realm realm = realm();
+            return (x, z) -> {
+                BlockState[] column = air(height);
+                realm.build(column, x, z);
+                return column;
+            };
+        }
+        if (sublevel.isAct1()) {
             LevelLayout layout = layout();
             return (x, z) -> {
                 BlockState[] column = air(height);
@@ -195,7 +260,7 @@ public class SublevelChunkGenerator extends BackroomsChunkGenerator {
 
     @Override
     public int getGenDepth() {
-        return sublevel == Sublevel.ELECTROPOLIS ? CITY_HEIGHT : HEIGHT;
+        return sublevel.isAct2() ? Realms.height(sublevel) : sublevel == Sublevel.ELECTROPOLIS ? CITY_HEIGHT : HEIGHT;
     }
 
     // ------------------------------------------------------------------ one method per sublevel

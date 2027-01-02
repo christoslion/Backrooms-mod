@@ -9,6 +9,7 @@ import io.github.backrooms.level0.BackroomsMod;
 import io.github.backrooms.level0.player.Guide;
 import io.github.backrooms.level0.player.JournalData;
 import io.github.backrooms.level0.player.PlayerData;
+import io.github.backrooms.level0.player.SecondAct;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
@@ -120,6 +121,9 @@ final class JournalScreen extends Screen {
         }
         graphics.pose().popMatrix();
         label(graphics, MARGIN + 4, MARGIN + 4, title, INK);
+        // Which act the reader has got to. There are only two.
+        Component act = Component.translatable("journal.backrooms_level0.act." + (SecondAct.hasBegun(journal) ? 2 : 1));
+        label(graphics, MARGIN + 12 + font.width(title), MARGIN + 4, act, SecondAct.hasBegun(journal) ? 0xFF9A2A22 : FADED);
         label(graphics, MARGIN + 4, MARGIN + 17, Component.translatable("journal.backrooms_level0.count",
                 journal.nodes().size(), Guide.values().length), FADED);
         if (selected == null) label(graphics, MARGIN + 4, bottom - 16, Component.translatable("journal.backrooms_level0.help"), FADED);

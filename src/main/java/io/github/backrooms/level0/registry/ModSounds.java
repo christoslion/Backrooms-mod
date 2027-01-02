@@ -51,6 +51,28 @@ public final class ModSounds {
     public static final SoundEvent ITEM_SWITCH = sound("item.switch");
     public static final SoundEvent ITEM_CASSETTE = sound("item.cassette");
 
+    // Act 2
+    public static final SoundEvent AMBIENT_HOTEL = sound("ambient.hotel");
+    public static final SoundEvent AMBIENT_BOILERS = sound("ambient.boilers");
+    public static final SoundEvent AMBIENT_CASINO = sound("ambient.casino");
+    public static final SoundEvent AMBIENT_SCENIC = sound("ambient.scenic");
+    public static final SoundEvent AMBIENT_LIBRARY = sound("ambient.library");
+    public static final SoundEvent AMBIENT_MONASTERIES = sound("ambient.monasteries");
+    public static final SoundEvent ACT_TWO = sound("act.two");
+    public static final SoundEvent ECHO_JAZZ = sound("echo.jazz");
+    public static final SoundEvent ENTITY_BELLHOP_BELL = sound("entity.bellhop.bell");
+    public static final SoundEvent ENTITY_BELLHOP_HUM = sound("entity.bellhop.hum");
+    public static final SoundEvent ENTITY_ARCHIVIST_HUSH = sound("entity.archivist.hush");
+    public static final SoundEvent ENTITY_ARCHIVIST_RUSTLE = sound("entity.archivist.rustle");
+    public static final SoundEvent ENTITY_SENTINEL_WAKE = sound("entity.sentinel.wake");
+    public static final SoundEvent ENTITY_SENTINEL_BREATH = sound("entity.sentinel.breath");
+    public static final SoundEvent ENTITY_CROUPIER_SHUFFLE = sound("entity.croupier.shuffle");
+    public static final SoundEvent CASINO_TICK = sound("casino.tick");
+    public static final SoundEvent CASINO_LEVER = sound("casino.lever");
+    public static final SoundEvent CASINO_CHIPS = sound("casino.chips");
+    public static final SoundEvent CASINO_WIN = sound("casino.win");
+    public static final SoundEvent CASINO_WHEEL = sound("casino.wheel");
+
     private static SoundEvent sound(String name) {
         Identifier id = BackroomsMod.id(name);
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));

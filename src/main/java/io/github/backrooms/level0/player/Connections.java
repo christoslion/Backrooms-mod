@@ -8,6 +8,7 @@ import io.github.backrooms.level0.world.HubLayout;
 import io.github.backrooms.level0.world.Level0Layout;
 import io.github.backrooms.level0.world.LevelLayout;
 import io.github.backrooms.level0.world.Outpost;
+import io.github.backrooms.level0.world.Roads;
 import io.github.backrooms.level0.world.Sublevel;
 import org.jspecify.annotations.Nullable;
 
@@ -30,7 +31,8 @@ public final class Connections {
         for (Outpost outpost : Outpost.values()) both(ways, outpost.level.feature, outpost.feature);
         for (Sublevel sublevel : Sublevel.values()) {
             if (sublevel == Sublevel.HUB) continue;
-            if (!sublevel.isBeyondLevel0()) ways.add(new Way(sublevel.feature, Feature.LEVEL_0));
+            if (sublevel.isAct2()) for (Sublevel target : Roads.exits(sublevel)) add(ways, sublevel.feature, target);
+            else if (!sublevel.isAct1()) ways.add(new Way(sublevel.feature, Feature.LEVEL_0));
             else for (@Nullable Sublevel target : LevelLayout.allExits(sublevel)) add(ways, sublevel.feature, target);
         }
         for (HubLayout.Door door : HubLayout.Door.values()) {

@@ -1,0 +1,31 @@
+{
+  "parent": "backrooms_level0:level_4",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "act_2"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:hotel_wallpaper"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.act_2.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.act_2.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

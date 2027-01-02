@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GVG"
+  ],
+  "key": {
+    "G": "minecraft:gold_nugget",
+    "V": "minecraft:red_wool"
+  },
+  "result": {
+    "id": "backrooms_level0:velvet_rope",
+    "count": 3
+  }
+}

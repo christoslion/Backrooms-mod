@@ -27,6 +27,11 @@ public class ThresholdBlock extends Block {
         LEVEL_3("level_3", Sublevel.LEVEL_3),
         LEVEL_3_5("level_3_5", Sublevel.ELECTROPOLIS),
         LEVEL_4("level_4", Sublevel.LEVEL_4),
+        LEVEL_5("level_5", Sublevel.LEVEL_5),
+        LEVEL_5_1("level_5_1", Sublevel.CASINO),
+        LEVEL_5_2("level_5_2", Sublevel.SCENIC_VIEWS),
+        LEVEL_5_3("level_5_3", Sublevel.LIBRARY),
+        LEVEL_5_5("level_5_5", Sublevel.MONASTERIES),
         /** Out of the Backrooms, to the player's respawn point. */
         OUTSIDE("outside", null);
 

@@ -62,6 +62,28 @@ A car is 2 by 4 blocks: the roof belongs to the model of the block below it, and
 `Injuries` listens to damage: creatures that implement `Cuts` can cause Bleeding, and a hard fall a Fracture. `GunItem` traces each pellet,
 adds up what hits the same victim and hurts it once. A shot is announced to every `BackroomsMonster` within 40 blocks through `hear`.
 
+## Act II
+
+Every level from 5 on is a `Realm`: one class that fills columns of blocks and says where doorways and people go. `Roads` says how they are
+connected, and `Realms` which class builds which. Doorways follow the same rules as in Levels 1 to 4, because they use the same `Sites`.
+
+**Buildings** are `Indoor` realms. `FloorPlan` cuts each tile into unequal rooms, again and again, with a corridor now and then, and gives
+every cut at least one door. That is why everything is connected although no two rooms are alike. Rooms can lie higher than their
+neighbours, with steps in front of the door. Stairwells join the storeys.
+
+**Act II begins** when the journal of a player first contains Level 5, see `SecondAct`. Nothing else is saved.
+
+**The casino** never trusts the screen. A click sends a button number, `GameMenu` decides, and numbers go back. The dealer's hidden card is
+not sent until the round is over.
+
+| Level | Assumption |
+| --- | --- |
+| **5** | The Bellhop is this mod's own. The wiki's entities for the hotel are mostly those of other levels |
+| **5.1** | Two kinds of chips instead of five. The Beast of Level 5 is not there. It may be watching |
+| **5.2** | The buildings are 84 blocks high instead of endless, and the gap is 36 blocks wide, with a few rope bridges |
+| **5.3** | The Library Mind is the falling books and the forgetting. The Archivist gives it hands |
+| **5.5** | The plain goes on for ever |
+
 ## Assumptions where the wiki is vague
 
 - **2.1** has a single stairwell on the wiki. Here its edge is open.

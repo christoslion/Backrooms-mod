@@ -1,0 +1,21 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "backrooms_level0:ambient.monasteries"
+    },
+    "minecraft:visual/fog_color": "#b4bcb8",
+    "minecraft:visual/fog_start_distance": 30.0,
+    "minecraft:visual/fog_end_distance": 130.0,
+    "minecraft:visual/ambient_light_color": "#80857a"
+  },
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#5a6468",
+    "grass_color": "#6c8a4c",
+    "foliage_color": "#6c8a4c"
+  },
+  "carvers": [],
+  "features": []
+}

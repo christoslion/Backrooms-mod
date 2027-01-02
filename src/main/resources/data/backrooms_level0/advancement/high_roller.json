@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:act_2",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "won_at_casino"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:hotel_chip"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.high_roller.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.high_roller.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

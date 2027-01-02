@@ -400,12 +400,12 @@ public final class ModBlocks {
             p -> p.strength(-1.0F, 3600000.0F).noCollision().noLootTable().noTerrainParticles());
 
     /** Very slow to mine, blast proof, and needs a pickaxe to drop anything. */
-    private static BlockBehaviour.Properties tough(BlockBehaviour.Properties properties) {
+    static BlockBehaviour.Properties tough(BlockBehaviour.Properties properties) {
         return properties.strength(30.0F, 1200.0F).requiresCorrectToolForDrops();
     }
 
     /** Equipment: not a full cube, and quicker to take apart than the building itself. */
-    private static BlockBehaviour.Properties prop(BlockBehaviour.Properties properties) {
+    static BlockBehaviour.Properties prop(BlockBehaviour.Properties properties) {
         return properties.strength(4.0F, 30.0F).requiresCorrectToolForDrops().noOcclusion();
     }
 
@@ -416,7 +416,7 @@ public final class ModBlocks {
                 factory.apply(settings.apply(BlockBehaviour.Properties.of().setId(key))));
     }
 
-    private static Block block(String name, Function<BlockBehaviour.Properties, Block> factory,
+    static Block block(String name, Function<BlockBehaviour.Properties, Block> factory,
             UnaryOperator<BlockBehaviour.Properties> settings) {
         Block block = blockOnly(name, factory, settings);
 
@@ -427,7 +427,9 @@ public final class ModBlocks {
     }
 
     /** Calling this loads the class, which registers everything above. */
-    public static void register() {}
+    public static void register() {
+        Act2Blocks.register();
+    }
 
     private ModBlocks() {}
 }

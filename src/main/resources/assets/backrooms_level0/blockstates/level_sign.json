@@ -26,6 +26,9 @@
     },
     "level=level_4": {
       "model": "backrooms_level0:block/level_sign_level_4"
+    },
+    "level=level_5": {
+      "model": "backrooms_level0:block/level_sign_level_5"
     }
   }
 }

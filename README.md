@@ -14,6 +14,7 @@
 <a href="#level-0-sublevels-and-the-hub">Sublevels</a> ·
 <a href="#levels-1-to-4">Levels 1 to 4</a> ·
 <a href="#outposts">Outposts</a> ·
+<a href="#act-ii">Act II</a> ·
 <a href="#staying-alive">Staying alive</a> ·
 <a href="#field-journal">Journal</a> ·
 <a href="#items">Items</a> ·
@@ -134,7 +135,7 @@ doorways with a green **exit sign**. Each leads somewhere else, and your journal
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/level-3-5.png" alt="Level 3.5: Electropolis"><br><b>Level 3.5: Electropolis</b><br>A dead city under a constant storm. Lightning will find you outdoors. Ladders lead to the roofs, should you want that.</td>
-<td width="50%" valign="top"><img src="docs/level-4.png" alt="Level 4: Abandoned Office"><br><b>Level 4: Abandoned Office</b><br>Cubicles, meeting rooms, server closets, archives. Then the walls become windows: voids up to 160 blocks wide, full of fog, with bridges across. <b>Read <a href="#windows-in-level-4">this</a> first.</b> The way on leads to the Hub.</td>
+<td width="50%" valign="top"><img src="docs/level-4.png" alt="Level 4: Abandoned Office"><br><b>Level 4: Abandoned Office</b><br>Cubicles, meeting rooms, server closets, archives. Then the walls become windows: voids up to 160 blocks wide, full of fog, with bridges across. <b>Read <a href="#windows-in-level-4">this</a> first.</b></td>
 </tr>
 </table>
 
@@ -166,6 +167,45 @@ Outposts deal in **Stamped Bottle Caps**, which cannot be crafted:
 2. Right-click the **cap press** in any outpost to have up to 8 stamped at a time. A press anywhere else does nothing.
 3. Spend them. Traders also pay caps for **Scrap Metal**, **Dead Batteries** and a few other things.
 
+## Act II
+
+Level 4 used to be the end. Now its way on leads to **Level 5**, and the first step into it begins Act II: your journal says so, and from then on you
+may hear music in places where there is none. There is no Act III and no way to win. Find a place, and live there.
+
+### Level 5 and the hotel
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-5.png" alt="Level 5: Terror Hotel"><br><b>Level 5: Terror Hotel</b><br>Two storeys of corridors, suites and ballrooms, and boiler rooms underneath. Keep looking at the <b>Bellhop</b>. Leave the wallpaper alone.<br><b>Way in:</b> the way on from Level 4</td>
+<td width="50%" valign="top"><img src="docs/level-5-1.png" alt="Level 5.1: Terror Hotel Casino"><br><b>Level 5.1: Terror Hotel Casino</b><br>Slot machines, blackjack and roulette that really work, staff with playing cards for faces, and prizes. <a href="#the-casino">How to play</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-5-2.png" alt="Level 5.2: Scenic Views"><br><b>Level 5.2: Scenic Views</b><br>The outside of the hotel: fourteen walkways above each other, and a drop that nobody survives. Facelings live here. They are harmless.</td>
+<td width="50%" valign="top"><img src="docs/level-5-3.png" alt="Level 5.3: Promethei Bibliotheca"><br><b>Level 5.3: Promethei Bibliotheca</b><br>Seven floors of books. <b>Creep</b>: the Archivist has no eyes, but good ears. After eight minutes you start to forget things.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/level-5-5.png" alt="Level 5.5: The Ruined Monasteries"><br><b>Level 5.5: The Ruined Monasteries</b><br>Abbeys, crypts, old farms and crooked villages in daylight. Good land for a base. Digging or taking things near a <b>Sentinel</b> wakes it.</td>
+</tr>
+</table>
+
+The sub-levels are hidden in Level 5 like all others. The way to Level 6 will be in the boiler rooms.
+
+### The casino
+
+1. Use a **Cashier Booth** with Stamped Bottle Caps in your hand: 5 chips each. Crouch to change them all. Almond Water works too.
+2. Right-click a machine or a table.
+3. Use the booth with chips in your hand to get caps back, 6 chips each, or right-click a **Croupier** for prizes.
+
+| Game | Stakes | Good to know |
+| --- | --- | --- |
+| **Lucky Eye** | 1 or 10 | Two bottles double your bet, three crowns pay 100 times. **Two or three eyes cost you sanity** |
+| **Blackjack** | 2, 10 or 50 | The dealer draws to 17. A blackjack pays 3 to 2 |
+| **Roulette** | 2, 10 or 50 | Red, Black, Odd, Even, or a number for 36 times your bet |
+
+<p align="center"><img src="docs/casino.png" alt="The three games of the casino"></p>
+
+Red chips are worth 1, golden ones 20. In the long run, the house wins.
+
 ## Staying alive
 
 <p align="center"><img src="docs/creatures.png" alt="Smiler, Hound, Clump, two Deathmoths, Skin-Stealer before and after, Wretch, Duller, The Drowned, Automaton"></p>
@@ -183,6 +223,10 @@ Creatures are rare, never more than a few at a time, and no ordinary Minecraft m
 | **Duller** | 4 | Steals from you through walls. Kill it to get your things back. Hates Almond Water |
 | **Windows** | 1.5, 3.5 | Lit windows. Stay two blocks away |
 | **Windows** | 4 | A black figure behind clean glass. **Deadly within two blocks** |
+| **Bellhop** | 5 | Stands still while you look at it. A bell means it is right behind you. Look for seven seconds and it leaves |
+| **Archivist** | 5.3 | Hunts by ear. Creep |
+| **Argosian Sentinel** | 5.5 | Leaves you alone unless you dig or take things near it |
+| **Croupier**, **Faceling** | 5.1, 5.2 | Peaceful. Hit a Croupier and all of them come |
 | **The Drowned** | 0.5 | Never stops, dissolves in water |
 
 ### Wounds
@@ -231,7 +275,7 @@ It is a map of how the levels connect, not of any level itself. It starts with L
 - Click a square for its danger, its known ways, and what you have seen there: creatures, hazards and finds.
 - Drag to move, scroll to zoom. Losing the book loses nothing, the notes belong to you.
 
-There are also **53 advancements** in their own tab. 
+There are also **62 advancements** in their own tab. 
 
 <details>
 <summary><b>All advancements (spoilers)</b></summary>
@@ -277,6 +321,15 @@ There are also **53 advancements** in their own tab.
 | Hidden | **Nowhere to Ground** | Be struck by lightning in Electropolis and live |
 | Goal | **Out of Office** | Reach Level 4 |
 | Hidden | **Window Seat** | Get too close to a very clean window |
+| Goal | **Act II** | Check in to the Terror Hotel. Nobody checks out |
+|  | **No Service** | Keep looking at a Bellhop until it gives up |
+|  | **Beginner’s Luck** | Win something in the casino |
+| Challenge | **Broke the Bank** | Win 200 chips or more at once |
+|  | **Everything Must Go** | Trade chips for a prize with a Croupier |
+| Hidden | **The House Always Watches** | See all three eyes on a slot machine |
+|  | **Room With a View** | Step outside, at Scenic Views |
+|  | **Overdue** | Find the Promethei Bibliotheca |
+|  | **Older Than the Hotel** | Find the Ruined Monasteries |
 |  | **Notes of Vanilla** | Drink Almond Water |
 |  | **Read the Label** | Drink something that only looked like Almond Water |
 | Challenge | **The Full Menu** | Try every drink and every snack the Backrooms have to offer |
@@ -358,6 +411,7 @@ away from doorways:
 | <img src="docs/icons/level_key_2.png" width="36" alt=""> | **Level Key: 2** | Level 2 | Chalky Concrete |
 | <img src="docs/icons/level_key_3.png" width="36" alt=""> | **Level Key: 3** | Level 3 | Station Bricks |
 | <img src="docs/icons/level_key_4.png" width="36" alt=""> | **Level Key: 4** | Level 4 | Office Wall |
+| <img src="docs/icons/level_key_5.png" width="36" alt=""> | **Level Key: 5** | Level 5 | Hotel Wallpaper |
 | <img src="docs/icons/hub_key.png" width="36" alt=""> | **Hub Key** | The Hub | Hub Concrete |
 
 ### Materials and the compass
@@ -369,6 +423,8 @@ away from doorways:
 | <img src="docs/icons/dead_battery.png" width="36" alt=""> | **Dead Battery** | Sells at outposts. With flint it gives 2 redstone | 2 iron nuggets above Scrap Metal, redstone, Scrap Metal |
 | <img src="docs/icons/raw_bottle_cap.png" width="36" alt=""> | **Raw Bottle Cap** | Have it stamped to make money | 2 iron nuggets + yellow dye (makes 2), or drink Almond Water |
 | <img src="docs/icons/stamped_bottle_cap.png" width="36" alt=""> | **Stamped Bottle Cap** | Money | Only from a cap press in an outpost |
+| <img src="docs/icons/hotel_chip.png" width="36" alt=""> | **Hotel Chip** | For the casino | red dye + clay ball + gold nugget (makes 4) |
+| <img src="docs/icons/high_roller_chip.png" width="36" alt=""> | **High Roller Chip** | Worth 20 Hotel Chips | 8 Hotel Chips + gold ingot |
 | <img src="docs/icons/carpet_fiber.png" width="36" alt=""> | **Soggy Carpet Fiber** | 4 make Damp Carpet | yellow wool + brown dye (makes 4) |
 | | **Level 0 Compass** | Points to world spawn. Spins in the Backrooms | compass with 4 Wallpaper Scraps around it |
 
@@ -432,6 +488,7 @@ You can switch any level off when you create a world:
 | `backrooms_level0:generate_the_hub` | The Hub |
 | `backrooms_level0:generate_level_1`, `_2`, `_3`, `_4` | That level |
 | `backrooms_level0:generate_level_1_1`, `_1_3`, `_1_5`, `_3_5` | That sublevel |
+| `backrooms_level0:generate_level_5`, `_5_1`, `_5_2`, `_5_3`, `_5_5` | That level of Act II |
 | `backrooms_level0:generate_level_1_2`, `_2_1` | The Concrete Garden, Locked |
 | `backrooms_level0:generate_base_alpha`, `_traders_vault`, `_el3a`, `_office_market` | That outpost |
 | `backrooms_level0:diegetic_navigation` | Spinning compasses and hidden coordinates |
@@ -464,7 +521,7 @@ Outposts and doorways, from inside the level they are in. Click the coordinates 
 | `base_alpha`, `traders_vault` | Level 1 |
 | `el3a` | Level 2 |
 | `office_market` | Level 4 |
-| `next_exit` | Levels 0 to 4 |
+| `next_exit` | Levels 0 to 4, and the numbered levels of Act II |
 | `way_back` | Everywhere except Level 0 and the Hub |
 | `doorway_level_2`, `doorway_level_1_3`, `doorway_the_hub` and so on | Levels 0 to 4, for the levels they lead to |
 
@@ -487,7 +544,7 @@ Inside Level 1 and Level 2:
 ```
 
 Dimensions: `level_0`, `level_0_1`, `level_0_5`, `level_0_7`, `the_hub`, `level_1`, `level_1_1`, `level_1_3`, `level_1_5`,
-`level_2`, `level_3`, `level_3_5` and `level_4`. Creatures: `/summon backrooms_level0:smiler`, and so on. All start with `backrooms_level0:`.
+`level_2`, `level_3`, `level_3_5`, `level_4`, `level_5`, `level_5_1`, `level_5_2`, `level_5_3` and `level_5_5`. Creatures: `/summon backrooms_level0:smiler`, and so on. All start with `backrooms_level0:`.
 
 </details>
 
@@ -538,7 +595,6 @@ Close where it can be, but survival comes first:
 - On the wiki, most doors in the Hub are locked. Here every door to a finished level is open.
 - The wiki's article on Level 0.7 does not describe what it looks like, so that is this mod's own idea.
 - The outposts are smaller than on the wiki, and there is one of each.
-- There is no Level 5 yet, so the way on from Level 4 leads to the Hub.
 - Levels 1 to 4 are ordinary solid rooms: nothing loops you there.
 - Where the wiki is vague, [the design notes](docs/ARCHITECTURE.md) say what was assumed.
 
@@ -573,6 +629,9 @@ Build with JDK 25: `./gradlew build`. The jar lands in `build/libs/`. GitHub bui
 | `world/LevelLayout`, `world/LevelBuilder` | Levels 1 to 4: the plan, and turning it into blocks |
 | `world/GarageLayout`, `world/GarageBuilder` | The same for Level 1 and its five floors |
 | `world/Sites`, `world/Placement`, `world/WorldRecords` | Where doorways, regions and outposts are, and what the world remembers about them |
+| `world/Roads`, `world/Realms` | How the levels of Act II are connected, and which class builds each |
+| `world/FloorPlan`, `world/Indoor` | Irregular floor plans with corridors, steps and stairwells, for anything that is a building |
+| `casino/` | The rules of the games, without any Minecraft code, and their menus |
 | `world/Outposts`, `world/ExitClues` | People, deliveries, arrows and drafts |
 | `world/SublevelEffects`, `world/LevelHazards`, `world/Objects` | What levels and items do |
 | `entity/` | Creatures, and the only thing that spawns them |

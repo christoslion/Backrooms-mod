@@ -49,8 +49,10 @@ public final class ExitClues {
             if (level.getGameTime() % 40 != 0 || level.players().isEmpty()) return;
             ChunkGenerator generator = level.getChunkSource().getGenerator();
             if (generator instanceof Level0ChunkGenerator lobby) look(level, lobby.layout().sites(), Level0Layout.CELL);
-            else if (generator instanceof SublevelChunkGenerator sub && sub.sublevel.isBeyondLevel0()) {
+            else if (generator instanceof SublevelChunkGenerator sub && sub.sublevel.isAct1()) {
                 look(level, sub.layout().sites(), sub.layout().size);
+            } else if (generator instanceof SublevelChunkGenerator sub && sub.sublevel.isAct2()) {
+                look(level, sub.realm().sites(), Realm.SITE);
             }
         });
     }
@@ -69,7 +71,8 @@ public final class ExitClues {
             }
             int[] main = sites.nearestMain(cx, cz);
             if (main == null || player.getRandom().nextInt(3) != 0) continue;
-            BlockPos door = new BlockPos(main[0] * size + size - 4, BackroomsChunkGenerator.FLOOR_Y + 2, main[1] * size + size - 4);
+            BlockPos door = level.getChunkSource().getGenerator() instanceof SublevelChunkGenerator sub && sub.sublevel.isAct2()
+                    ? Realm.at(Realm.before(sub.realm().doorAt(main[0], main[1]))) : new BlockPos(main[0] * size + size - 4, BackroomsChunkGenerator.FLOOR_Y + 2, main[1] * size + size - 4);
             double distance = Math.sqrt(door.distSqr(player.blockPosition()));
             if (distance > DRAFT) continue;
             // Loud enough to carry, and only for this player.

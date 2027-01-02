@@ -35,10 +35,15 @@ final class Landmarks {
         }
         if (!(generator instanceof SublevelChunkGenerator sub) || sub.sublevel == Sublevel.HUB) return null;
         if (name.equals("way_back")) {
-            int[] column = sub.arrival(from.getX(), from.getZ());
-            return at(column[0], column[1]);
+            return sub.arrival(from.getX(), from.getZ());
         }
-        if (!sub.sublevel.isBeyondLevel0()) return null;
+        if (sub.sublevel.isAct2()) {
+            Realm realm = sub.realm();
+            int cx = Math.floorDiv(from.getX(), Realm.SITE), cz = Math.floorDiv(from.getZ(), Realm.SITE);
+            int[] cell = doorway(realm.sites(), name, cx, cz);
+            return cell == null ? null : Realm.at(Realm.before(realm.doorAt(cell[0], cell[1])));
+        }
+        if (!sub.sublevel.isAct1()) return null;
         LevelLayout layout = sub.layout();
         for (Outpost outpost : Outpost.values()) {
             if (outpost.feature.id.equals(name)) return outpost.level == sub.sublevel ? outpost(sub, outpost) : null;
@@ -61,14 +66,15 @@ final class Landmarks {
     private static @Nullable BlockPos doorway(@Nullable Sites sites, int size, int dx, int dz, String name, BlockPos from) {
         if (sites == null) return null;
         int cx = Math.floorDiv(from.getX(), size), cz = Math.floorDiv(from.getZ(), size);
-        int[] cell = null;
-        if (name.equals("next_exit")) {
-            cell = sites.nearestMain(cx, cz);
-        } else if (name.startsWith(DOORWAY)) {
-            String id = name.substring(DOORWAY.length());
-            cell = sites.nearest(id.equals(Feature.LEVEL_0.id) ? null : Sublevel.byId(id), cx, cz);
-        }
+        int[] cell = doorway(sites, name, cx, cz);
         return cell == null ? null : at(cell[0] * size + dx, cell[1] * size + dz);
+    }
+
+    private static int @Nullable [] doorway(Sites sites, String name, int cx, int cz) {
+        if (name.equals("next_exit")) return sites.nearestMain(cx, cz);
+        if (!name.startsWith(DOORWAY)) return null;
+        String id = name.substring(DOORWAY.length());
+        return sites.nearest(id.equals(Feature.LEVEL_0.id) ? null : Sublevel.byId(id), cx, cz);
     }
 
     private static BlockPos at(int x, int z) {

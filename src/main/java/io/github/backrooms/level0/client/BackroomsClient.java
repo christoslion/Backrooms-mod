@@ -3,6 +3,7 @@ package io.github.backrooms.level0.client;
 import io.github.backrooms.level0.BackroomsMod;
 import io.github.backrooms.level0.item.FieldJournalItem;
 import io.github.backrooms.level0.registry.ModEntities;
+import io.github.backrooms.level0.registry.ModMenus;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -10,14 +11,20 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
 
 /** Everything that only exists where there is a screen. */
 public final class BackroomsClient implements ClientModInitializer {
@@ -38,9 +45,25 @@ public final class BackroomsClient implements ClientModInitializer {
         creature(ModEntities.THE_DROWNED, CreatureShapes::theDrowned, 0.6F, PLAIN, "the_drowned");
         creature(ModEntities.AUTOMATON, CreatureShapes::automaton, 0.5F, GLOWING, "automaton");
 
+        // Level 5
+        creature(ModEntities.BELLHOP, CreatureShapes::bellhop, 0.4F, PLAIN, "bellhop");
+        creature(ModEntities.CROUPIER, CreatureShapes::croupier, 0.5F, PLAIN, "croupier");
+        creature(ModEntities.FACELING, CreatureShapes::faceling, 0.5F, new boolean[3], "faceling", "faceling_1", "faceling_2");
+        creature(ModEntities.ARCHIVIST, CreatureShapes::archivist, 0.6F, PLAIN, "archivist");
+        creature(ModEntities.ARGOS_SENTINEL, CreatureShapes::argosSentinel, 0.7F, new boolean[] {false, true}, "argos_sentinel", "argos_sentinel_awake");
+
+        screen(ModMenus.SLOTS, SlotsScreen::new);
+        screen(ModMenus.BLACKJACK, BlackjackScreen::new);
+        screen(ModMenus.ROULETTE, RouletteScreen::new);
+
         // Beneath everything else on the screen.
         HudElementRegistry.attachElementBefore(VanillaHudElements.MISC_OVERLAYS, BackroomsMod.id("unease"), new UneaseOverlay());
         FieldJournalItem.openScreen = () -> Minecraft.getInstance().gui.setScreen(new JournalScreen());
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <M extends AbstractContainerMenu, S extends Screen & MenuAccess<M>> void screen(MenuType<M> type, MenuScreens.ScreenConstructor<M, S> screen) {
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, type, screen);
     }
 
     private static void creature(EntityType<? extends Mob> type, ModelLayerRegistry.TexturedLayerDefinitionProvider shape,

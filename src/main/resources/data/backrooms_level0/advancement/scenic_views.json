@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:act_2",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_5_2"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:balcony_railing"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.scenic_views.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.scenic_views.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

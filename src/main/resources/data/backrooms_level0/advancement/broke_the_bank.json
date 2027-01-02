@@ -1,0 +1,31 @@
+{
+  "parent": "backrooms_level0:high_roller",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "broke_the_bank"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:high_roller_chip"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.broke_the_bank.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.broke_the_bank.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

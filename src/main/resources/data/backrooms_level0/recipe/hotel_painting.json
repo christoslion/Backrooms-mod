@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:painting",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "backrooms_level0:hotel_painting",
+    "count": 2
+  }
+}

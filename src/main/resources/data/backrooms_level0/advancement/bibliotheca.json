@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:act_2",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "entered_level_5_3"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "backrooms_level0:dusty_bookcase"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.bibliotheca.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.bibliotheca.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "loop": "backrooms_level0:ambient.boilers",
+      "additions": {
+        "sound": "backrooms_level0:entity.clump.creak",
+        "tick_chance": 0.0008
+      }
+    },
+    "minecraft:visual/fog_color": "#2c1608",
+    "minecraft:visual/fog_start_distance": 5.0,
+    "minecraft:visual/fog_end_distance": 34.0,
+    "minecraft:visual/ambient_light_color": "#3a2212",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:white_ash"
+        },
+        "probability": 0.006
+      }
+    ]
+  },
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#5a6468"
+  },
+  "carvers": [],
+  "features": []
+}

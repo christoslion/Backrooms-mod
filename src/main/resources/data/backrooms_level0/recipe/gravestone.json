@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "CCC"
+  ],
+  "key": {
+    "C": "minecraft:cobblestone"
+  },
+  "result": {
+    "id": "backrooms_level0:gravestone",
+    "count": 2
+  }
+}

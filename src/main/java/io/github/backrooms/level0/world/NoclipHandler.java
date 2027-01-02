@@ -33,7 +33,7 @@ import org.jspecify.annotations.Nullable;
  * Out: fall down a pitfall, or through the floor of Level 1.1, or find the grate staircase in Level 0.5. Both lead to your respawn point.
  */
 public final class NoclipHandler {
-    private static final int PIT_EXIT_Y = 12;
+    private static final int PIT_EXIT_Y = 12, STAND = BackroomsChunkGenerator.FLOOR_Y + 1;
     /** Checked once a second while suffocating, so most people slip through before they die. */
     private static final int NOCLIP_ODDS = 5;
     /** Chance of being let out of the Red Rooms, rolled whenever the loop closes. */
@@ -72,9 +72,9 @@ public final class NoclipHandler {
             return;
         }
         if (player.getY() < PIT_EXIT_Y) {
-            if (sublevel == Sublevel.LEVEL_4 && !player.isCreative()) {
+            if (isDeadly(level, sublevel) && !player.isCreative()) {
                 // There is no way out through the fog.
-                Journal.hazard(player, "fog");
+                Journal.hazard(player, sublevel == Sublevel.LEVEL_4 ? "fog" : "fall");
                 WindowFigure.kill(level, player);
                 return;
             }
@@ -95,6 +95,11 @@ public final class NoclipHandler {
         } else if (sublevel == Sublevel.REMINISCENCE) {
             checkRetraced(level, player);
         }
+    }
+
+    private static boolean isDeadly(ServerLevel level, @Nullable Sublevel sublevel) {
+        return sublevel == Sublevel.LEVEL_4 || sublevel != null && sublevel.isAct2()
+                && ((SublevelChunkGenerator) level.getChunkSource().getGenerator()).realm().isVoidDeadly();
     }
 
     private static void checkOutside(ServerLevel level, ServerPlayer player) {
@@ -168,7 +173,7 @@ public final class NoclipHandler {
         if (sublevel == Sublevel.HUB) {
             forgetWayBack(player);
             player.addTag(HUB_TAG + ":" + x + ":" + z);
-            send(player, target, 0.5, 0.5, player.getYRot());
+            send(player, target, 0.5, STAND, 0.5, player.getYRot());
             return true;
         }
         int[] before = forgetWayBack(player);
@@ -180,10 +185,10 @@ public final class NoclipHandler {
         player.removeTag(TRAPPED_TAG);
         if (sublevel == null) {
             int[] cell = layout(target).safeCell(cell(x), cell(z));
-            send(player, target, centre(cell[0]), centre(cell[1]), player.getYRot());
+            send(player, target, centre(cell[0]), STAND, centre(cell[1]), player.getYRot());
         } else {
-            int[] column = ((SublevelChunkGenerator) target.getChunkSource().getGenerator()).arrival(x, z);
-            send(player, target, column[0] + 0.5, column[1] + 0.5, player.getYRot());
+            BlockPos spot = ((SublevelChunkGenerator) target.getChunkSource().getGenerator()).arrival(x, z);
+            send(player, target, spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, player.getYRot());
         }
         return true;
     }
@@ -201,7 +206,7 @@ public final class NoclipHandler {
         player.removeTag(TRAPPED_TAG);
         BlockPos landing = Landings.random(target, x, z, player.getRandom());
         if (landing == null) return travel(from, player, sublevel);
-        send(player, target, landing.getX() + 0.5, landing.getZ() + 0.5, player.getYRot());
+        send(player, target, landing.getX() + 0.5, landing.getY(), landing.getZ() + 0.5, player.getYRot());
         return true;
     }
 
@@ -232,9 +237,10 @@ public final class NoclipHandler {
         player.teleport(player.findRespawnPositionAndUseSpawnBlock(false, TeleportTransition.DO_NOTHING));
     }
 
-    private static void send(ServerPlayer player, ServerLevel target, double x, double z, float yRot) {
+    private static void send(ServerPlayer player, ServerLevel target, double x, int y, double z, float yRot) {
         // Half a block up, because Level 0.5's floor is half a block higher than the others.
-        Vec3 arrival = clear(player, target, new Vec3(x, Level0ChunkGenerator.FLOOR_Y + 1.5, z));
+        Vec3 arrival = clear(player, target, new Vec3(x, y + 0.5, z));
+        RealmHazards.forget(player);
         player.resetFallDistance();
         LAST_DOORWAY.put(player, target.getGameTime());
         player.teleport(new TeleportTransition(target, arrival, Vec3.ZERO, yRot, player.getXRot(),

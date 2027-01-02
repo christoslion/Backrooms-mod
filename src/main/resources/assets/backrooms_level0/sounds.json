@@ -366,5 +366,191 @@
         "volume": 0.7
       }
     ]
+  },
+  "ambient.hotel": {
+    "subtitle": "subtitles.backrooms_level0.ambient.hotel",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/hotel",
+        "stream": true,
+        "volume": 0.4
+      }
+    ]
+  },
+  "ambient.boilers": {
+    "subtitle": "subtitles.backrooms_level0.ambient.boilers",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/boilers",
+        "stream": true,
+        "volume": 0.55
+      }
+    ]
+  },
+  "ambient.casino": {
+    "subtitle": "subtitles.backrooms_level0.ambient.casino",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/casino",
+        "stream": true,
+        "volume": 0.45
+      }
+    ]
+  },
+  "ambient.scenic": {
+    "subtitle": "subtitles.backrooms_level0.ambient.scenic",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/scenic",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.library": {
+    "subtitle": "subtitles.backrooms_level0.ambient.library",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/library",
+        "stream": true,
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.monasteries": {
+    "subtitle": "subtitles.backrooms_level0.ambient.monasteries",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/monasteries",
+        "stream": true,
+        "volume": 0.45
+      }
+    ]
+  },
+  "act.two": {
+    "subtitle": "subtitles.backrooms_level0.act.two",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/act_two",
+        "volume": 1
+      }
+    ]
+  },
+  "echo.jazz": {
+    "subtitle": "subtitles.backrooms_level0.echo.jazz",
+    "sounds": [
+      {
+        "name": "backrooms_level0:ambient/echo_jazz",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.bellhop.bell": {
+    "subtitle": "subtitles.backrooms_level0.entity.bellhop.bell",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/bell",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.bellhop.hum": {
+    "subtitle": "subtitles.backrooms_level0.entity.bellhop.hum",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/bellhop_hum",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.archivist.hush": {
+    "subtitle": "subtitles.backrooms_level0.entity.archivist.hush",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/archivist_hush",
+        "volume": 1
+      }
+    ]
+  },
+  "entity.archivist.rustle": {
+    "subtitle": "subtitles.backrooms_level0.entity.archivist.rustle",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/archivist_rustle",
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.sentinel.wake": {
+    "subtitle": "subtitles.backrooms_level0.entity.sentinel.wake",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/sentinel_wake",
+        "volume": 1
+      }
+    ]
+  },
+  "entity.sentinel.breath": {
+    "subtitle": "subtitles.backrooms_level0.entity.sentinel.breath",
+    "sounds": [
+      {
+        "name": "backrooms_level0:entity/sentinel_breath",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.croupier.shuffle": {
+    "subtitle": "subtitles.backrooms_level0.entity.croupier.shuffle",
+    "sounds": [
+      {
+        "name": "backrooms_level0:casino/shuffle",
+        "volume": 0.7
+      }
+    ]
+  },
+  "casino.tick": {
+    "subtitle": "subtitles.backrooms_level0.casino.tick",
+    "sounds": [
+      {
+        "name": "backrooms_level0:casino/tick",
+        "volume": 0.5
+      }
+    ]
+  },
+  "casino.lever": {
+    "subtitle": "subtitles.backrooms_level0.casino.lever",
+    "sounds": [
+      {
+        "name": "backrooms_level0:casino/lever",
+        "volume": 0.8
+      }
+    ]
+  },
+  "casino.chips": {
+    "subtitle": "subtitles.backrooms_level0.casino.chips",
+    "sounds": [
+      {
+        "name": "backrooms_level0:casino/chips",
+        "volume": 0.7
+      }
+    ]
+  },
+  "casino.win": {
+    "subtitle": "subtitles.backrooms_level0.casino.win",
+    "sounds": [
+      {
+        "name": "backrooms_level0:casino/win",
+        "volume": 0.8
+      }
+    ]
+  },
+  "casino.wheel": {
+    "subtitle": "subtitles.backrooms_level0.casino.wheel",
+    "sounds": [
+      {
+        "name": "backrooms_level0:casino/wheel",
+        "volume": 0.8
+      }
+    ]
   }
 }

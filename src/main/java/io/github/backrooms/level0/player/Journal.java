@@ -70,6 +70,7 @@ public final class Journal {
             player.sendOverlayMessage(Component.translatable("message.backrooms_level0.journal.place",
                     Component.translatable("journal.backrooms_level0." + place.id)));
         }
+        if (SecondAct.hasBegun(journal) && !SecondAct.hasBegun(old)) SecondAct.begin(player);
         milestones(player, journal);
     }
 

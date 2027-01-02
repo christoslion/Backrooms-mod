@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "backrooms_level0:block/cashier_booth"
+    },
+    "facing=east": {
+      "model": "backrooms_level0:block/cashier_booth",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "backrooms_level0:block/cashier_booth",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "backrooms_level0:block/cashier_booth",
+      "y": 270
+    }
+  }
+}

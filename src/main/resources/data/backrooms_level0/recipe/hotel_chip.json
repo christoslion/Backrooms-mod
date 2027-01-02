@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:red_dye",
+    "minecraft:clay_ball",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "backrooms_level0:hotel_chip",
+    "count": 4
+  }
+}

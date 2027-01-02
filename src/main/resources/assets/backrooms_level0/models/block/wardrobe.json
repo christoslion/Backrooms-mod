@@ -1,0 +1,204 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": true,
+  "textures": {
+    "door_h": "backrooms_level0:block/mat_door_h",
+    "gold": "backrooms_level0:block/mat_gold",
+    "mahogany": "backrooms_level0:block/mat_mahogany",
+    "particle": "backrooms_level0:block/mat_door_h"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        4
+      ],
+      "to": [
+        16,
+        28,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mahogany"
+        },
+        "south": {
+          "texture": "#mahogany"
+        },
+        "east": {
+          "texture": "#mahogany"
+        },
+        "west": {
+          "texture": "#mahogany"
+        },
+        "up": {
+          "texture": "#mahogany"
+        },
+        "down": {
+          "texture": "#mahogany"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        2,
+        3
+      ],
+      "to": [
+        7.7,
+        26,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#door_h"
+        },
+        "south": {
+          "texture": "#door_h"
+        },
+        "east": {
+          "texture": "#door_h"
+        },
+        "west": {
+          "texture": "#door_h"
+        },
+        "up": {
+          "texture": "#door_h"
+        },
+        "down": {
+          "texture": "#door_h"
+        }
+      }
+    },
+    {
+      "from": [
+        8.3,
+        2,
+        3
+      ],
+      "to": [
+        15,
+        26,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#door_h"
+        },
+        "south": {
+          "texture": "#door_h"
+        },
+        "east": {
+          "texture": "#door_h"
+        },
+        "west": {
+          "texture": "#door_h"
+        },
+        "up": {
+          "texture": "#door_h"
+        },
+        "down": {
+          "texture": "#door_h"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        12,
+        2.4
+      ],
+      "to": [
+        7.3,
+        14,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        }
+      }
+    },
+    {
+      "from": [
+        8.7,
+        12,
+        2.4
+      ],
+      "to": [
+        9.5,
+        14,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        }
+      }
+    },
+    {
+      "from": [
+        -1,
+        28,
+        3
+      ],
+      "to": [
+        17,
+        30,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#mahogany"
+        },
+        "south": {
+          "texture": "#mahogany"
+        },
+        "east": {
+          "texture": "#mahogany"
+        },
+        "west": {
+          "texture": "#mahogany"
+        },
+        "up": {
+          "texture": "#mahogany"
+        },
+        "down": {
+          "texture": "#mahogany"
+        }
+      }
+    }
+  ]
+}

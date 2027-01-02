@@ -1,0 +1,27 @@
+{
+  "parent": "backrooms_level0:act_2",
+  "criteria": {
+    "done": {
+      "trigger": "backrooms_level0:event",
+      "conditions": {
+        "event": "no_service"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:bell"
+    },
+    "title": {
+      "translate": "advancements.backrooms_level0.no_service.title"
+    },
+    "description": {
+      "translate": "advancements.backrooms_level0.no_service.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}
